@@ -4,6 +4,7 @@ import { Movedex } from '../../moves/movedex';
 import { NATURES } from '../index';
 import { STATS } from '../../index';
 import * as GAMES from '../../games';
+import { GEN_1 } from '../../generations';
 
 let oldMath = global.Math;
 let oldCalcOtherVars = CalcDamage.calcOtherVars;
@@ -383,6 +384,65 @@ describe('calcCritChance', () => {
   });
   test('level 6 returns false cause invalid', () => {
     expect(CalcDamage.calcCritChance(6)).toBeFalsy();
+  });
+});
+
+describe('Gen 1 calcCritChance (speed-based formula)', () => {
+  // Pikachu base Speed = 90 → T = floor(90/2) = 45
+  // Crit if floor(random * 256) < 45 → threshold random < 45/256 ≈ 0.1758
+  const pikachuAttacker = {
+    getBaseStats: () => ({ [STATS.SPEED]: 90 }),
+    modifiers: { critical: 1 },
+  };
+
+  // Geodude base Speed = 20 → T = floor(20/2) = 10
+  const geodudeAttacker = {
+    getBaseStats: () => ({ [STATS.SPEED]: 20 }),
+    modifiers: { critical: 1 },
+  };
+
+  test('crits when random roll is below speed threshold (Pikachu, roll 44/256)', () => {
+    let mockMath = Object.create(global.Math);
+    mockMath.random = () => 44 / 256; // floor(44/256 * 256) = 44 < 45 → crit
+    global.Math = mockMath;
+    expect(GEN_1.calcCritChance(pikachuAttacker, 1)).toBe(true);
+    global.Math = oldMath;
+  });
+
+  test('does not crit when random roll equals speed threshold (Pikachu, roll 45/256)', () => {
+    let mockMath = Object.create(global.Math);
+    mockMath.random = () => 45 / 256; // floor(45/256 * 256) = 45, not < 45 → no crit
+    global.Math = mockMath;
+    expect(GEN_1.calcCritChance(pikachuAttacker, 1)).toBe(false);
+    global.Math = oldMath;
+  });
+
+  test('high-crit move (critLevel 2) multiplies T by 8 (Geodude T=80)', () => {
+    // Geodude: T = 10, high-crit: T = min(255, 10*8) = 80
+    let mockMath = Object.create(global.Math);
+    mockMath.random = () => 79 / 256; // floor(79/256 * 256) = 79 < 80 → crit
+    global.Math = mockMath;
+    expect(GEN_1.calcCritChance(geodudeAttacker, 2)).toBe(true);
+    global.Math = oldMath;
+  });
+
+  test('high-crit T is capped at 255', () => {
+    // Speed 255: T = 127, high-crit: T = min(255, 127*8=1016) = 255
+    const fastAttacker = { getBaseStats: () => ({ [STATS.SPEED]: 255 }), modifiers: { critical: 2 } };
+    let mockMath = Object.create(global.Math);
+    mockMath.random = () => 254 / 256; // floor(254/256 * 256) = 254 < 255 → crit
+    global.Math = mockMath;
+    expect(GEN_1.calcCritChance(fastAttacker, 2)).toBe(true);
+    global.Math = oldMath;
+  });
+
+  test('falls back to T=0 when getBaseStats is unavailable (never crits)', () => {
+    const noStatsMon = { getBaseStats: () => null, modifiers: { critical: 1 } };
+    let mockMath = Object.create(global.Math);
+    mockMath.random = () => 0; // floor(0 * 256) = 0, not < 0 → no crit
+    global.Math = mockMath;
+    expect(GEN_1.calcCritChance(noStatsMon, 1)).toBe(false);
+    global.Math = oldMath;
   });
 });
 

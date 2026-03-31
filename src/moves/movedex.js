@@ -1,4 +1,4 @@
-import * as TYPES from '../moves/definitions';
+import * as TYPES from './definitions';
 import { getMovesByGen, getMovesByGameId } from '../moves/index';
 
 

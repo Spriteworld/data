@@ -1,4 +1,4 @@
-import { GENDERS, STATS } from '../index';
+import { GENDERS, STATS, COLORS } from '../index';
 import { GROWTH } from '../pokemon/index';
 import * as TYPES from '../types/definitions';
 
@@ -11,8 +11,22 @@ export const POKEDEX = {
             TYPES.GRASS,
             TYPES.POISON
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 87
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 12
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "OVERGROW"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 45,
@@ -22,15 +36,26 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 65,
             [STATS.SPEED]: 45
         },
+        "color": COLORS.GREEN,
         "happiness": 70,
         "height": 0.7,
         "weight": 6.9,
         "base_exp_yield": 64,
         "growth": GROWTH.MEDIUM_SLOW,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "monster",
+            "grass"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "16",
+                "species": "IVYSAUR"
+            }
+        ]
     },
     IVYSAUR: {
         "id": 1,
@@ -40,8 +65,22 @@ export const POKEDEX = {
             TYPES.GRASS,
             TYPES.POISON
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 87
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 12
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "OVERGROW"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 60,
@@ -51,15 +90,26 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 80,
             [STATS.SPEED]: 60
         },
+        "color": COLORS.GREEN,
         "happiness": 70,
         "height": 1,
         "weight": 13,
-        "base_exp_yield": 142,
+        "base_exp_yield": 141,
         "growth": GROWTH.MEDIUM_SLOW,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "monster",
+            "grass"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "32",
+                "species": "VENUSAUR"
+            }
+        ]
     },
     VENUSAUR: {
         "id": 2,
@@ -69,8 +119,22 @@ export const POKEDEX = {
             TYPES.GRASS,
             TYPES.POISON
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 87
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 12
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "OVERGROW"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 80,
@@ -80,15 +144,20 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 100,
             [STATS.SPEED]: 80
         },
+        "color": COLORS.GREEN,
         "happiness": 70,
         "height": 2,
         "weight": 100,
-        "base_exp_yield": 236,
+        "base_exp_yield": 208,
         "growth": GROWTH.MEDIUM_SLOW,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "monster",
+            "grass"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     CHARMANDER: {
         "id": 3,
@@ -97,8 +166,22 @@ export const POKEDEX = {
         "types": [
             TYPES.FIRE
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 87
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 12
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "BLAZE"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 39,
@@ -108,15 +191,26 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 50,
             [STATS.SPEED]: 65
         },
+        "color": COLORS.RED,
         "happiness": 70,
         "height": 0.6,
         "weight": 90.5,
-        "base_exp_yield": 62,
+        "base_exp_yield": 65,
         "growth": GROWTH.MEDIUM_SLOW,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "monster",
+            "dragon"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "16",
+                "species": "CHARMELEON"
+            }
+        ]
     },
     CHARMELEON: {
         "id": 4,
@@ -125,8 +219,22 @@ export const POKEDEX = {
         "types": [
             TYPES.FIRE
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 87
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 12
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "BLAZE"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 58,
@@ -136,15 +244,26 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 65,
             [STATS.SPEED]: 80
         },
+        "color": COLORS.RED,
         "happiness": 70,
         "height": 1.1,
         "weight": 19,
         "base_exp_yield": 142,
         "growth": GROWTH.MEDIUM_SLOW,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "monster",
+            "dragon"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "36",
+                "species": "CHARIZARD"
+            }
+        ]
     },
     CHARIZARD: {
         "id": 5,
@@ -154,8 +273,22 @@ export const POKEDEX = {
             TYPES.FIRE,
             TYPES.FLYING
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 87
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 12
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "BLAZE"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 78,
@@ -165,15 +298,20 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 85,
             [STATS.SPEED]: 100
         },
+        "color": COLORS.RED,
         "happiness": 70,
         "height": 1.7,
         "weight": 90.5,
-        "base_exp_yield": 240,
+        "base_exp_yield": 209,
         "growth": GROWTH.MEDIUM_SLOW,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "monster",
+            "dragon"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     SQUIRTLE: {
         "id": 6,
@@ -182,8 +320,22 @@ export const POKEDEX = {
         "types": [
             TYPES.WATER
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 87
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 12
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "TORRENT"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 44,
@@ -193,15 +345,26 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 64,
             [STATS.SPEED]: 43
         },
+        "color": COLORS.BLUE,
         "happiness": 70,
         "height": 0.5,
         "weight": 9,
-        "base_exp_yield": 63,
+        "base_exp_yield": 66,
         "growth": GROWTH.MEDIUM_SLOW,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "monster",
+            "water_1"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "16",
+                "species": "WARTORTLE"
+            }
+        ]
     },
     WARTORTLE: {
         "id": 7,
@@ -210,8 +373,22 @@ export const POKEDEX = {
         "types": [
             TYPES.WATER
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 87
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 12
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "TORRENT"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 59,
@@ -221,15 +398,26 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 80,
             [STATS.SPEED]: 58
         },
+        "color": COLORS.BLUE,
         "happiness": 70,
         "height": 1,
         "weight": 22.5,
-        "base_exp_yield": 142,
+        "base_exp_yield": 143,
         "growth": GROWTH.MEDIUM_SLOW,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "monster",
+            "water_1"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "36",
+                "species": "BLASTOISE"
+            }
+        ]
     },
     BLASTOISE: {
         "id": 8,
@@ -238,8 +426,22 @@ export const POKEDEX = {
         "types": [
             TYPES.WATER
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 87
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 12
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "TORRENT"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 79,
@@ -249,15 +451,20 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 105,
             [STATS.SPEED]: 78
         },
+        "color": COLORS.BLUE,
         "happiness": 70,
         "height": 1.6,
         "weight": 85.5,
-        "base_exp_yield": 239,
+        "base_exp_yield": 210,
         "growth": GROWTH.MEDIUM_SLOW,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "monster",
+            "water_1"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     CATERPIE: {
         "id": 9,
@@ -266,8 +473,22 @@ export const POKEDEX = {
         "types": [
             TYPES.BUG
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "SHIELD_DUST"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 45,
@@ -277,15 +498,25 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 20,
             [STATS.SPEED]: 45
         },
+        "color": COLORS.GREEN,
         "happiness": 70,
         "height": 0.3,
         "weight": 2.9,
-        "base_exp_yield": 39,
+        "base_exp_yield": 53,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 255,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 3840,
+        "egg_groups": [
+            "bug"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "7",
+                "species": "METAPOD"
+            }
+        ]
     },
     METAPOD: {
         "id": 10,
@@ -294,8 +525,22 @@ export const POKEDEX = {
         "types": [
             TYPES.BUG
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "SHED_SKIN"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 50,
@@ -305,15 +550,25 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 25,
             [STATS.SPEED]: 30
         },
+        "color": COLORS.GREEN,
         "happiness": 70,
         "height": 0.7,
         "weight": 9.9,
         "base_exp_yield": 72,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 120,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 3840,
+        "egg_groups": [
+            "bug"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "10",
+                "species": "BUTTERFREE"
+            }
+        ]
     },
     BUTTERFREE: {
         "id": 11,
@@ -323,8 +578,22 @@ export const POKEDEX = {
             TYPES.BUG,
             TYPES.FLYING
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "COMPOUND_EYES"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 60,
@@ -334,15 +603,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 80,
             [STATS.SPEED]: 70
         },
+        "color": COLORS.WHITE,
         "happiness": 70,
         "height": 1.1,
         "weight": 32,
-        "base_exp_yield": 178,
+        "base_exp_yield": 160,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 3840,
+        "egg_groups": [
+            "bug"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     WEEDLE: {
         "id": 12,
@@ -351,8 +624,22 @@ export const POKEDEX = {
         "types": [
             TYPES.BUG
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "SHIELD_DUST"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 40,
@@ -362,15 +649,25 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 20,
             [STATS.SPEED]: 50
         },
+        "color": COLORS.BROWN,
         "happiness": 70,
         "height": 0.3,
         "weight": 3.2,
-        "base_exp_yield": 39,
+        "base_exp_yield": 52,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 255,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 3840,
+        "egg_groups": [
+            "bug"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "7",
+                "species": "KAKUNA"
+            }
+        ]
     },
     KAKUNA: {
         "id": 13,
@@ -379,8 +676,22 @@ export const POKEDEX = {
         "types": [
             TYPES.BUG
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "SHED_SKIN"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 45,
@@ -390,15 +701,25 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 25,
             [STATS.SPEED]: 35
         },
+        "color": COLORS.YELLOW,
         "happiness": 70,
         "height": 0.6,
         "weight": 10,
-        "base_exp_yield": 72,
+        "base_exp_yield": 71,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 120,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 3840,
+        "egg_groups": [
+            "bug"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "10",
+                "species": "BEEDRILL"
+            }
+        ]
     },
     BEEDRILL: {
         "id": 14,
@@ -408,8 +729,22 @@ export const POKEDEX = {
             TYPES.BUG,
             TYPES.FLYING
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "SWARM"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 65,
@@ -419,15 +754,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 80,
             [STATS.SPEED]: 75
         },
+        "color": COLORS.YELLOW,
         "happiness": 70,
         "height": 1,
         "weight": 29.5,
-        "base_exp_yield": 178,
+        "base_exp_yield": 159,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 3840,
+        "egg_groups": [
+            "bug"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     PIDGEY: {
         "id": 15,
@@ -437,8 +776,22 @@ export const POKEDEX = {
             TYPES.NORMAL,
             TYPES.FLYING
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "KEEN_EYE"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 40,
@@ -448,15 +801,25 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 35,
             [STATS.SPEED]: 56
         },
+        "color": COLORS.BROWN,
         "happiness": 70,
         "height": 0.3,
         "weight": 1.8,
-        "base_exp_yield": 50,
+        "base_exp_yield": 55,
         "growth": GROWTH.MEDIUM_SLOW,
         "capture_rate": 255,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 3840,
+        "egg_groups": [
+            "flying"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "18",
+                "species": "PIDGEOTTO"
+            }
+        ]
     },
     PIDGEOTTO: {
         "id": 16,
@@ -466,8 +829,22 @@ export const POKEDEX = {
             TYPES.NORMAL,
             TYPES.FLYING
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "KEEN_EYE"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 63,
@@ -477,15 +854,25 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 50,
             [STATS.SPEED]: 71
         },
+        "color": COLORS.BROWN,
         "happiness": 70,
         "height": 1.1,
         "weight": 30,
-        "base_exp_yield": 122,
+        "base_exp_yield": 113,
         "growth": GROWTH.MEDIUM_SLOW,
         "capture_rate": 120,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 3840,
+        "egg_groups": [
+            "flying"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "36",
+                "species": "PIDGEOT"
+            }
+        ]
     },
     PIDGEOT: {
         "id": 17,
@@ -495,8 +882,22 @@ export const POKEDEX = {
             TYPES.NORMAL,
             TYPES.FLYING
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "KEEN_EYE"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 83,
@@ -506,15 +907,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 70,
             [STATS.SPEED]: 91
         },
+        "color": COLORS.BROWN,
         "happiness": 70,
         "height": 1.5,
         "weight": 39.5,
-        "base_exp_yield": 216,
+        "base_exp_yield": 172,
         "growth": GROWTH.MEDIUM_SLOW,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 3840,
+        "egg_groups": [
+            "flying"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     RATTATA: {
         "id": 18,
@@ -523,8 +928,26 @@ export const POKEDEX = {
         "types": [
             TYPES.NORMAL
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "RUN_AWAY"
+            },
+            {
+                "hidden": false,
+                "name": "GUTS"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 30,
@@ -534,15 +957,25 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 35,
             [STATS.SPEED]: 72
         },
+        "color": COLORS.PURPLE,
         "happiness": 70,
         "height": 0.3,
         "weight": 3.5,
-        "base_exp_yield": 51,
+        "base_exp_yield": 57,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 255,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 3840,
+        "egg_groups": [
+            "field"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "20",
+                "species": "RATICATE"
+            }
+        ]
     },
     RATICATE: {
         "id": 19,
@@ -551,8 +984,26 @@ export const POKEDEX = {
         "types": [
             TYPES.NORMAL
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "RUN_AWAY"
+            },
+            {
+                "hidden": false,
+                "name": "GUTS"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 55,
@@ -562,15 +1013,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 70,
             [STATS.SPEED]: 97
         },
+        "color": COLORS.BROWN,
         "happiness": 70,
         "height": 0.7,
         "weight": 18.5,
-        "base_exp_yield": 145,
+        "base_exp_yield": 116,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 127,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 3840,
+        "egg_groups": [
+            "field"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     SPEAROW: {
         "id": 20,
@@ -580,8 +1035,22 @@ export const POKEDEX = {
             TYPES.NORMAL,
             TYPES.FLYING
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "KEEN_EYE"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 40,
@@ -591,15 +1060,25 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 31,
             [STATS.SPEED]: 70
         },
+        "color": COLORS.BROWN,
         "happiness": 70,
         "height": 0.3,
         "weight": 2,
-        "base_exp_yield": 52,
+        "base_exp_yield": 58,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 255,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 3840,
+        "egg_groups": [
+            "flying"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "20",
+                "species": "FEAROW"
+            }
+        ]
     },
     FEAROW: {
         "id": 21,
@@ -609,8 +1088,22 @@ export const POKEDEX = {
             TYPES.NORMAL,
             TYPES.FLYING
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "KEEN_EYE"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 65,
@@ -620,15 +1113,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 61,
             [STATS.SPEED]: 100
         },
+        "color": COLORS.BROWN,
         "happiness": 70,
         "height": 1.2,
         "weight": 38,
-        "base_exp_yield": 155,
+        "base_exp_yield": 162,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 90,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 3840,
+        "egg_groups": [
+            "flying"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     EKANS: {
         "id": 22,
@@ -637,8 +1134,26 @@ export const POKEDEX = {
         "types": [
             TYPES.POISON
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "SHED_SKIN"
+            },
+            {
+                "hidden": false,
+                "name": "INTIMIDATE"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 35,
@@ -648,15 +1163,26 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 54,
             [STATS.SPEED]: 55
         },
+        "color": COLORS.PURPLE,
         "happiness": 70,
         "height": 2,
         "weight": 6.9,
-        "base_exp_yield": 58,
+        "base_exp_yield": 62,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 255,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "field",
+            "dragon"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "22",
+                "species": "ARBOK"
+            }
+        ]
     },
     ARBOK: {
         "id": 23,
@@ -665,8 +1191,26 @@ export const POKEDEX = {
         "types": [
             TYPES.POISON
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "SHED_SKIN"
+            },
+            {
+                "hidden": false,
+                "name": "INTIMIDATE"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 60,
@@ -676,15 +1220,20 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 79,
             [STATS.SPEED]: 80
         },
+        "color": COLORS.PURPLE,
         "happiness": 70,
         "height": 3.5,
         "weight": 65,
-        "base_exp_yield": 157,
+        "base_exp_yield": 143,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 90,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "field",
+            "dragon"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     PIKACHU: {
         "id": 24,
@@ -693,8 +1242,22 @@ export const POKEDEX = {
         "types": [
             TYPES.ELECTRIC
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "STATIC"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 35,
@@ -704,15 +1267,26 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 40,
             [STATS.SPEED]: 90
         },
+        "color": COLORS.YELLOW,
         "happiness": 70,
         "height": 0.4,
         "weight": 6,
-        "base_exp_yield": 112,
+        "base_exp_yield": 82,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 190,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 2560,
+        "egg_groups": [
+            "field",
+            "fairy"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "ITEM",
+                "value": "THUNDER_STONE",
+                "species": "RAICHU"
+            }
+        ]
     },
     RAICHU: {
         "id": 25,
@@ -721,8 +1295,22 @@ export const POKEDEX = {
         "types": [
             TYPES.ELECTRIC
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "STATIC"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 60,
@@ -732,15 +1320,20 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 80,
             [STATS.SPEED]: 100
         },
+        "color": COLORS.YELLOW,
         "happiness": 70,
         "height": 0.8,
         "weight": 30,
-        "base_exp_yield": 218,
+        "base_exp_yield": 122,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 75,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 2560,
+        "egg_groups": [
+            "field",
+            "fairy"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     SANDSHREW: {
         "id": 26,
@@ -749,8 +1342,22 @@ export const POKEDEX = {
         "types": [
             TYPES.GROUND
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "SAND_VEIL"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 50,
@@ -760,15 +1367,25 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 30,
             [STATS.SPEED]: 40
         },
+        "color": COLORS.YELLOW,
         "happiness": 70,
         "height": 0.6,
         "weight": 12,
-        "base_exp_yield": 60,
+        "base_exp_yield": 93,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 255,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "field"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "22",
+                "species": "SANDSLASH"
+            }
+        ]
     },
     SANDSLASH: {
         "id": 27,
@@ -777,8 +1394,22 @@ export const POKEDEX = {
         "types": [
             TYPES.GROUND
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "SAND_VEIL"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 75,
@@ -788,15 +1419,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 55,
             [STATS.SPEED]: 65
         },
+        "color": COLORS.YELLOW,
         "happiness": 70,
         "height": 1,
         "weight": 29.5,
-        "base_exp_yield": 158,
+        "base_exp_yield": 163,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 90,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "field"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     NIDORAN_F: {
         "id": 28,
@@ -805,8 +1440,18 @@ export const POKEDEX = {
         "types": [
             TYPES.POISON
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 100
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "POISON_POINT"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 55,
@@ -816,15 +1461,26 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 40,
             [STATS.SPEED]: 41
         },
+        "color": COLORS.BLUE,
         "happiness": 70,
         "height": 0.4,
         "weight": 7,
-        "base_exp_yield": 55,
+        "base_exp_yield": 59,
         "growth": GROWTH.MEDIUM_SLOW,
         "capture_rate": 235,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "monster",
+            "field"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "16",
+                "species": "NIDORINA"
+            }
+        ]
     },
     NIDORINA: {
         "id": 29,
@@ -833,8 +1489,18 @@ export const POKEDEX = {
         "types": [
             TYPES.POISON
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 100
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "POISON_POINT"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 70,
@@ -844,15 +1510,26 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 55,
             [STATS.SPEED]: 56
         },
+        "color": COLORS.BLUE,
         "happiness": 70,
         "height": 0.8,
         "weight": 20,
-        "base_exp_yield": 128,
+        "base_exp_yield": 117,
         "growth": GROWTH.MEDIUM_SLOW,
         "capture_rate": 120,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "monster",
+            "field"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "ITEM",
+                "value": "MOON_STONE",
+                "species": "NIDOQUEEN"
+            }
+        ]
     },
     NIDOQUEEN: {
         "id": 30,
@@ -862,8 +1539,18 @@ export const POKEDEX = {
             TYPES.POISON,
             TYPES.GROUND
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 100
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "POISON_POINT"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 90,
@@ -873,15 +1560,20 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 85,
             [STATS.SPEED]: 76
         },
+        "color": COLORS.BLUE,
         "happiness": 70,
         "height": 1.3,
         "weight": 60,
-        "base_exp_yield": 227,
+        "base_exp_yield": 194,
         "growth": GROWTH.MEDIUM_SLOW,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "monster",
+            "field"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     NIDORAN_M: {
         "id": 31,
@@ -890,8 +1582,18 @@ export const POKEDEX = {
         "types": [
             TYPES.POISON
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 100
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "POISON_POINT"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 46,
@@ -901,15 +1603,26 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 40,
             [STATS.SPEED]: 50
         },
+        "color": COLORS.PURPLE,
         "happiness": 70,
         "height": 0.5,
         "weight": 9,
-        "base_exp_yield": 55,
+        "base_exp_yield": 60,
         "growth": GROWTH.MEDIUM_SLOW,
         "capture_rate": 235,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "monster",
+            "field"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": null,
+                "species": "NIDORINO"
+            }
+        ]
     },
     NIDORINO: {
         "id": 32,
@@ -918,8 +1631,18 @@ export const POKEDEX = {
         "types": [
             TYPES.POISON
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 100
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "POISON_POINT"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 61,
@@ -929,15 +1652,26 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 55,
             [STATS.SPEED]: 65
         },
+        "color": COLORS.PURPLE,
         "happiness": 70,
         "height": 0.9,
         "weight": 19.5,
-        "base_exp_yield": 128,
+        "base_exp_yield": 118,
         "growth": GROWTH.MEDIUM_SLOW,
         "capture_rate": 120,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "monster",
+            "field"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "ITEM",
+                "value": "MOON_STONE",
+                "species": "NIDOKING"
+            }
+        ]
     },
     NIDOKING: {
         "id": 33,
@@ -947,8 +1681,18 @@ export const POKEDEX = {
             TYPES.POISON,
             TYPES.GROUND
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 100
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "POISON_POINT"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 81,
@@ -958,15 +1702,20 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 75,
             [STATS.SPEED]: 85
         },
+        "color": COLORS.PURPLE,
         "happiness": 70,
         "height": 1.4,
         "weight": 62,
-        "base_exp_yield": 227,
+        "base_exp_yield": 195,
         "growth": GROWTH.MEDIUM_SLOW,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "monster",
+            "field"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     CLEFAIRY: {
         "id": 34,
@@ -975,8 +1724,22 @@ export const POKEDEX = {
         "types": [
             TYPES.NORMAL
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 25
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 75
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "CUTE_CHARM"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 70,
@@ -986,15 +1749,25 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 65,
             [STATS.SPEED]: 35
         },
+        "color": COLORS.PINK,
         "happiness": 140,
         "height": 0.6,
         "weight": 7.5,
-        "base_exp_yield": 113,
+        "base_exp_yield": 68,
         "growth": GROWTH.FAST,
         "capture_rate": 150,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 2560,
+        "egg_groups": [
+            "fairy"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "ITEM",
+                "value": "MOON_STONE",
+                "species": "CLEFABLE"
+            }
+        ]
     },
     CLEFABLE: {
         "id": 35,
@@ -1003,8 +1776,22 @@ export const POKEDEX = {
         "types": [
             TYPES.NORMAL
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 25
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 75
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "CUTE_CHARM"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 95,
@@ -1014,15 +1801,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 90,
             [STATS.SPEED]: 60
         },
+        "color": COLORS.PINK,
         "happiness": 140,
         "height": 1.3,
         "weight": 40,
-        "base_exp_yield": 217,
+        "base_exp_yield": 129,
         "growth": GROWTH.FAST,
         "capture_rate": 25,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 2560,
+        "egg_groups": [
+            "fairy"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     VULPIX: {
         "id": 36,
@@ -1031,8 +1822,22 @@ export const POKEDEX = {
         "types": [
             TYPES.FIRE
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 25
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 75
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "FLASH_FIRE"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 38,
@@ -1042,15 +1847,25 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 65,
             [STATS.SPEED]: 65
         },
+        "color": COLORS.BROWN,
         "happiness": 70,
         "height": 0.6,
         "weight": 9.9,
-        "base_exp_yield": 60,
+        "base_exp_yield": 63,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 190,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "field"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "ITEM",
+                "value": "FIRE_STONE",
+                "species": "NINETALES"
+            }
+        ]
     },
     NINETALES: {
         "id": 37,
@@ -1059,8 +1874,22 @@ export const POKEDEX = {
         "types": [
             TYPES.FIRE
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 25
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 75
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "FLASH_FIRE"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 73,
@@ -1070,15 +1899,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 100,
             [STATS.SPEED]: 100
         },
+        "color": COLORS.YELLOW,
         "happiness": 70,
         "height": 1.1,
         "weight": 19.9,
-        "base_exp_yield": 177,
+        "base_exp_yield": 178,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 75,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "field"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     JIGGLYPUFF: {
         "id": 38,
@@ -1087,8 +1920,22 @@ export const POKEDEX = {
         "types": [
             TYPES.NORMAL
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 25
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 75
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "CUTE_CHARM"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 115,
@@ -1098,15 +1945,25 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 25,
             [STATS.SPEED]: 20
         },
+        "color": COLORS.PINK,
         "happiness": 70,
         "height": 0.5,
         "weight": 5.5,
-        "base_exp_yield": 95,
+        "base_exp_yield": 76,
         "growth": GROWTH.FAST,
         "capture_rate": 170,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 2560,
+        "egg_groups": [
+            "fairy"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "ITEM",
+                "value": "MOON_STONE",
+                "species": "WIGGLYTUFF"
+            }
+        ]
     },
     WIGGLYTUFF: {
         "id": 39,
@@ -1115,8 +1972,22 @@ export const POKEDEX = {
         "types": [
             TYPES.NORMAL
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 25
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 75
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "CUTE_CHARM"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 140,
@@ -1126,15 +1997,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 50,
             [STATS.SPEED]: 45
         },
+        "color": COLORS.PINK,
         "happiness": 70,
         "height": 1,
         "weight": 12,
-        "base_exp_yield": 196,
+        "base_exp_yield": 109,
         "growth": GROWTH.FAST,
         "capture_rate": 50,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 2560,
+        "egg_groups": [
+            "fairy"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     ZUBAT: {
         "id": 40,
@@ -1144,8 +2019,22 @@ export const POKEDEX = {
             TYPES.POISON,
             TYPES.FLYING
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "INNER_FOCUS"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 40,
@@ -1155,15 +2044,25 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 40,
             [STATS.SPEED]: 55
         },
+        "color": COLORS.PURPLE,
         "happiness": 70,
         "height": 0.8,
         "weight": 7.5,
-        "base_exp_yield": 49,
+        "base_exp_yield": 54,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 255,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 3840,
+        "egg_groups": [
+            "flying"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "22",
+                "species": "GOLBAT"
+            }
+        ]
     },
     GOLBAT: {
         "id": 41,
@@ -1173,8 +2072,22 @@ export const POKEDEX = {
             TYPES.POISON,
             TYPES.FLYING
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "INNER_FOCUS"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 75,
@@ -1184,15 +2097,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 75,
             [STATS.SPEED]: 90
         },
+        "color": COLORS.PURPLE,
         "happiness": 70,
         "height": 1.6,
         "weight": 55,
-        "base_exp_yield": 159,
+        "base_exp_yield": 171,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 90,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 3840,
+        "egg_groups": [
+            "flying"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     ODDISH: {
         "id": 42,
@@ -1202,8 +2119,22 @@ export const POKEDEX = {
             TYPES.GRASS,
             TYPES.POISON
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "CHLOROPHYLL"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 45,
@@ -1213,15 +2144,25 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 65,
             [STATS.SPEED]: 30
         },
+        "color": COLORS.BLUE,
         "happiness": 70,
         "height": 0.5,
         "weight": 5.4,
-        "base_exp_yield": 64,
+        "base_exp_yield": 78,
         "growth": GROWTH.MEDIUM_SLOW,
         "capture_rate": 255,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "grass"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "21",
+                "species": "GLOOM"
+            }
+        ]
     },
     GLOOM: {
         "id": 43,
@@ -1231,8 +2172,22 @@ export const POKEDEX = {
             TYPES.GRASS,
             TYPES.POISON
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "CHLOROPHYLL"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 60,
@@ -1242,15 +2197,25 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 75,
             [STATS.SPEED]: 40
         },
+        "color": COLORS.BLUE,
         "happiness": 70,
         "height": 0.8,
         "weight": 8.6,
-        "base_exp_yield": 138,
+        "base_exp_yield": 132,
         "growth": GROWTH.MEDIUM_SLOW,
         "capture_rate": 120,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "grass"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "ITEM",
+                "value": "LEAF_STONE",
+                "species": "VILEPLUME"
+            }
+        ]
     },
     VILEPLUME: {
         "id": 44,
@@ -1260,8 +2225,22 @@ export const POKEDEX = {
             TYPES.GRASS,
             TYPES.POISON
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "CHLOROPHYLL"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 75,
@@ -1271,15 +2250,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 90,
             [STATS.SPEED]: 50
         },
+        "color": COLORS.RED,
         "happiness": 70,
         "height": 1.2,
         "weight": 18.6,
-        "base_exp_yield": 221,
+        "base_exp_yield": 184,
         "growth": GROWTH.MEDIUM_SLOW,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "grass"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     PARAS: {
         "id": 45,
@@ -1289,8 +2272,22 @@ export const POKEDEX = {
             TYPES.BUG,
             TYPES.GRASS
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "EFFECT_SPORE"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 35,
@@ -1300,15 +2297,26 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 55,
             [STATS.SPEED]: 25
         },
+        "color": COLORS.RED,
         "happiness": 70,
         "height": 0.3,
         "weight": 5.4,
-        "base_exp_yield": 57,
+        "base_exp_yield": 70,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 190,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "bug",
+            "grass"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "24",
+                "species": "PARASECT"
+            }
+        ]
     },
     PARASECT: {
         "id": 46,
@@ -1318,8 +2326,22 @@ export const POKEDEX = {
             TYPES.BUG,
             TYPES.GRASS
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "EFFECT_SPORE"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 60,
@@ -1329,15 +2351,20 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 80,
             [STATS.SPEED]: 30
         },
+        "color": COLORS.RED,
         "happiness": 70,
         "height": 1,
         "weight": 29.5,
-        "base_exp_yield": 142,
+        "base_exp_yield": 128,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 75,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "bug",
+            "grass"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     VENONAT: {
         "id": 47,
@@ -1347,8 +2374,22 @@ export const POKEDEX = {
             TYPES.BUG,
             TYPES.POISON
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "COMPOUND_EYES"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 60,
@@ -1358,15 +2399,25 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 55,
             [STATS.SPEED]: 45
         },
+        "color": COLORS.PURPLE,
         "happiness": 70,
         "height": 1,
         "weight": 30,
-        "base_exp_yield": 61,
+        "base_exp_yield": 75,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 190,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "bug"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "31",
+                "species": "VENOMOTH"
+            }
+        ]
     },
     VENOMOTH: {
         "id": 48,
@@ -1376,8 +2427,22 @@ export const POKEDEX = {
             TYPES.BUG,
             TYPES.POISON
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "SHIELD_DUST"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 70,
@@ -1387,15 +2452,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 75,
             [STATS.SPEED]: 90
         },
+        "color": COLORS.PURPLE,
         "happiness": 70,
         "height": 1.5,
         "weight": 12.5,
-        "base_exp_yield": 158,
+        "base_exp_yield": 138,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 75,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "bug"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     DIGLETT: {
         "id": 49,
@@ -1404,8 +2473,26 @@ export const POKEDEX = {
         "types": [
             TYPES.GROUND
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "SAND_VEIL"
+            },
+            {
+                "hidden": false,
+                "name": "ARENA_TRAP"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 10,
@@ -1415,15 +2502,25 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 45,
             [STATS.SPEED]: 95
         },
+        "color": COLORS.BROWN,
         "happiness": 70,
         "height": 0.2,
         "weight": 0.8,
-        "base_exp_yield": 53,
+        "base_exp_yield": 81,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 255,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "field"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "26",
+                "species": "DUGTRIO"
+            }
+        ]
     },
     DUGTRIO: {
         "id": 50,
@@ -1432,8 +2529,26 @@ export const POKEDEX = {
         "types": [
             TYPES.GROUND
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "SAND_VEIL"
+            },
+            {
+                "hidden": false,
+                "name": "ARENA_TRAP"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 35,
@@ -1443,15 +2558,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 70,
             [STATS.SPEED]: 120
         },
+        "color": COLORS.BROWN,
         "happiness": 70,
         "height": 0.7,
         "weight": 33.3,
-        "base_exp_yield": 149,
+        "base_exp_yield": 153,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 50,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "field"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     MEOWTH: {
         "id": 51,
@@ -1460,8 +2579,22 @@ export const POKEDEX = {
         "types": [
             TYPES.NORMAL
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "PICKUP"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 40,
@@ -1471,15 +2604,25 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 40,
             [STATS.SPEED]: 90
         },
+        "color": COLORS.YELLOW,
         "happiness": 70,
         "height": 0.4,
         "weight": 4.2,
-        "base_exp_yield": 58,
+        "base_exp_yield": 69,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 255,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "field"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "28",
+                "species": "PERSIAN"
+            }
+        ]
     },
     PERSIAN: {
         "id": 52,
@@ -1488,8 +2631,22 @@ export const POKEDEX = {
         "types": [
             TYPES.NORMAL
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "LIMBER"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 65,
@@ -1499,15 +2656,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 65,
             [STATS.SPEED]: 115
         },
+        "color": COLORS.YELLOW,
         "happiness": 70,
         "height": 1,
         "weight": 32,
-        "base_exp_yield": 154,
+        "base_exp_yield": 148,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 90,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "field"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     PSYDUCK: {
         "id": 53,
@@ -1516,8 +2677,26 @@ export const POKEDEX = {
         "types": [
             TYPES.WATER
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "DAMP"
+            },
+            {
+                "hidden": false,
+                "name": "CLOUD_NINE"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 50,
@@ -1527,15 +2706,26 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 50,
             [STATS.SPEED]: 55
         },
+        "color": COLORS.YELLOW,
         "happiness": 70,
         "height": 0.8,
         "weight": 19.6,
-        "base_exp_yield": 64,
+        "base_exp_yield": 80,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 190,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "water_1",
+            "field"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "33",
+                "species": "GOLDUCK"
+            }
+        ]
     },
     GOLDUCK: {
         "id": 54,
@@ -1544,8 +2734,26 @@ export const POKEDEX = {
         "types": [
             TYPES.WATER
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "DAMP"
+            },
+            {
+                "hidden": false,
+                "name": "CLOUD_NINE"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 80,
@@ -1555,15 +2763,20 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 80,
             [STATS.SPEED]: 85
         },
+        "color": COLORS.BLUE,
         "happiness": 70,
         "height": 1.7,
         "weight": 76.6,
-        "base_exp_yield": 175,
+        "base_exp_yield": 174,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 75,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "water_1",
+            "field"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     MANKEY: {
         "id": 55,
@@ -1572,8 +2785,22 @@ export const POKEDEX = {
         "types": [
             TYPES.FIGHTING
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "VITAL_SPIRIT"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 40,
@@ -1583,15 +2810,25 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 45,
             [STATS.SPEED]: 70
         },
+        "color": COLORS.BROWN,
         "happiness": 70,
         "height": 0.5,
         "weight": 28,
-        "base_exp_yield": 61,
+        "base_exp_yield": 74,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 190,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "field"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "28",
+                "species": "PRIMEAPE"
+            }
+        ]
     },
     PRIMEAPE: {
         "id": 56,
@@ -1600,8 +2837,22 @@ export const POKEDEX = {
         "types": [
             TYPES.FIGHTING
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "VITAL_SPIRIT"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 65,
@@ -1611,15 +2862,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 70,
             [STATS.SPEED]: 95
         },
+        "color": COLORS.BROWN,
         "happiness": 70,
         "height": 1,
         "weight": 32,
-        "base_exp_yield": 159,
+        "base_exp_yield": 149,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 75,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "field"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     GROWLITHE: {
         "id": 57,
@@ -1628,8 +2883,26 @@ export const POKEDEX = {
         "types": [
             TYPES.FIRE
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 75
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 25
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "INTIMIDATE"
+            },
+            {
+                "hidden": false,
+                "name": "FLASH_FIRE"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 55,
@@ -1639,15 +2912,25 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 50,
             [STATS.SPEED]: 60
         },
+        "color": COLORS.BROWN,
         "happiness": 70,
         "height": 0.7,
         "weight": 19,
-        "base_exp_yield": 70,
+        "base_exp_yield": 91,
         "growth": GROWTH.SLOW,
         "capture_rate": 190,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "field"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "ITEM",
+                "value": "FIRE_STONE",
+                "species": "ARCANINE"
+            }
+        ]
     },
     ARCANINE: {
         "id": 58,
@@ -1656,8 +2939,26 @@ export const POKEDEX = {
         "types": [
             TYPES.FIRE
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 75
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 25
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "INTIMIDATE"
+            },
+            {
+                "hidden": false,
+                "name": "FLASH_FIRE"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 90,
@@ -1667,15 +2968,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 80,
             [STATS.SPEED]: 95
         },
+        "color": COLORS.BROWN,
         "happiness": 70,
         "height": 1.9,
         "weight": 155,
-        "base_exp_yield": 194,
+        "base_exp_yield": 213,
         "growth": GROWTH.SLOW,
         "capture_rate": 75,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "field"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     POLIWAG: {
         "id": 59,
@@ -1684,8 +2989,26 @@ export const POKEDEX = {
         "types": [
             TYPES.WATER
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "DAMP"
+            },
+            {
+                "hidden": false,
+                "name": "WATER_ABSORB"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 40,
@@ -1695,15 +3018,25 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 40,
             [STATS.SPEED]: 90
         },
+        "color": COLORS.BLUE,
         "happiness": 70,
         "height": 0.6,
         "weight": 12.4,
-        "base_exp_yield": 60,
+        "base_exp_yield": 77,
         "growth": GROWTH.MEDIUM_SLOW,
         "capture_rate": 255,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "water_1"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "25",
+                "species": "POLIWHIRL"
+            }
+        ]
     },
     POLIWHIRL: {
         "id": 60,
@@ -1712,8 +3045,26 @@ export const POKEDEX = {
         "types": [
             TYPES.WATER
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "DAMP"
+            },
+            {
+                "hidden": false,
+                "name": "WATER_ABSORB"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 65,
@@ -1723,15 +3074,25 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 50,
             [STATS.SPEED]: 90
         },
+        "color": COLORS.BLUE,
         "happiness": 70,
         "height": 1,
         "weight": 20,
-        "base_exp_yield": 135,
+        "base_exp_yield": 131,
         "growth": GROWTH.MEDIUM_SLOW,
         "capture_rate": 120,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "water_1"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "ITEM",
+                "value": "WATER_STONE",
+                "species": "POLIWRATH"
+            }
+        ]
     },
     POLIWRATH: {
         "id": 61,
@@ -1741,8 +3102,26 @@ export const POKEDEX = {
             TYPES.WATER,
             TYPES.FIGHTING
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "DAMP"
+            },
+            {
+                "hidden": false,
+                "name": "WATER_ABSORB"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 90,
@@ -1752,15 +3131,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 90,
             [STATS.SPEED]: 70
         },
+        "color": COLORS.BLUE,
         "happiness": 70,
         "height": 1.3,
         "weight": 54,
-        "base_exp_yield": 230,
+        "base_exp_yield": 185,
         "growth": GROWTH.MEDIUM_SLOW,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "water_1"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     ABRA: {
         "id": 62,
@@ -1769,8 +3152,26 @@ export const POKEDEX = {
         "types": [
             TYPES.PSYCHIC
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 75
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 25
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "SYNCHRONIZE"
+            },
+            {
+                "hidden": false,
+                "name": "INNER_FOCUS"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 25,
@@ -1780,15 +3181,25 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 55,
             [STATS.SPEED]: 90
         },
+        "color": COLORS.BROWN,
         "happiness": 70,
         "height": 0.9,
         "weight": 19.5,
-        "base_exp_yield": 62,
+        "base_exp_yield": 73,
         "growth": GROWTH.MEDIUM_SLOW,
         "capture_rate": 200,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "human_like"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "16",
+                "species": "KADABRA"
+            }
+        ]
     },
     KADABRA: {
         "id": 63,
@@ -1797,8 +3208,26 @@ export const POKEDEX = {
         "types": [
             TYPES.PSYCHIC
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 75
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 25
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "SYNCHRONIZE"
+            },
+            {
+                "hidden": false,
+                "name": "INNER_FOCUS"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 40,
@@ -1808,15 +3237,25 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 70,
             [STATS.SPEED]: 105
         },
+        "color": COLORS.BROWN,
         "happiness": 70,
         "height": 1.3,
         "weight": 56.5,
-        "base_exp_yield": 140,
+        "base_exp_yield": 145,
         "growth": GROWTH.MEDIUM_SLOW,
         "capture_rate": 100,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "human_like"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "TRADE",
+                "value": null,
+                "species": "ALAKAZAM"
+            }
+        ]
     },
     ALAKAZAM: {
         "id": 64,
@@ -1825,8 +3264,26 @@ export const POKEDEX = {
         "types": [
             TYPES.PSYCHIC
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 75
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 25
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "SYNCHRONIZE"
+            },
+            {
+                "hidden": false,
+                "name": "INNER_FOCUS"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 55,
@@ -1836,15 +3293,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 85,
             [STATS.SPEED]: 120
         },
+        "color": COLORS.BROWN,
         "happiness": 70,
         "height": 1.5,
         "weight": 48,
-        "base_exp_yield": 225,
+        "base_exp_yield": 186,
         "growth": GROWTH.MEDIUM_SLOW,
         "capture_rate": 50,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "human_like"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     MACHOP: {
         "id": 65,
@@ -1853,8 +3314,22 @@ export const POKEDEX = {
         "types": [
             TYPES.FIGHTING
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 75
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 25
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "GUTS"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 70,
@@ -1864,15 +3339,25 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 35,
             [STATS.SPEED]: 35
         },
+        "color": COLORS.GRAY,
         "happiness": 70,
         "height": 0.8,
         "weight": 19.5,
-        "base_exp_yield": 61,
+        "base_exp_yield": 88,
         "growth": GROWTH.MEDIUM_SLOW,
         "capture_rate": 180,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "human_like"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "28",
+                "species": "MACHOKE"
+            }
+        ]
     },
     MACHOKE: {
         "id": 66,
@@ -1881,8 +3366,22 @@ export const POKEDEX = {
         "types": [
             TYPES.FIGHTING
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 75
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 25
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "GUTS"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 80,
@@ -1892,15 +3391,25 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 60,
             [STATS.SPEED]: 45
         },
+        "color": COLORS.GRAY,
         "happiness": 70,
         "height": 1.5,
         "weight": 70.5,
-        "base_exp_yield": 142,
+        "base_exp_yield": 146,
         "growth": GROWTH.MEDIUM_SLOW,
         "capture_rate": 90,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "human_like"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "TRADE",
+                "value": null,
+                "species": "MACHAMP"
+            }
+        ]
     },
     MACHAMP: {
         "id": 67,
@@ -1909,8 +3418,22 @@ export const POKEDEX = {
         "types": [
             TYPES.FIGHTING
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 75
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 25
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "GUTS"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 90,
@@ -1920,15 +3443,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 85,
             [STATS.SPEED]: 55
         },
+        "color": COLORS.GRAY,
         "happiness": 70,
         "height": 1.6,
         "weight": 130,
-        "base_exp_yield": 227,
+        "base_exp_yield": 193,
         "growth": GROWTH.MEDIUM_SLOW,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "human_like"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     BELLSPROUT: {
         "id": 68,
@@ -1938,8 +3465,22 @@ export const POKEDEX = {
             TYPES.GRASS,
             TYPES.POISON
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "CHLOROPHYLL"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 50,
@@ -1949,15 +3490,25 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 30,
             [STATS.SPEED]: 40
         },
+        "color": COLORS.GREEN,
         "happiness": 70,
         "height": 0.7,
         "weight": 4,
-        "base_exp_yield": 60,
+        "base_exp_yield": 84,
         "growth": GROWTH.MEDIUM_SLOW,
         "capture_rate": 255,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "grass"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "21",
+                "species": "WEEPINBELL"
+            }
+        ]
     },
     WEEPINBELL: {
         "id": 69,
@@ -1967,8 +3518,22 @@ export const POKEDEX = {
             TYPES.GRASS,
             TYPES.POISON
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "CHLOROPHYLL"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 65,
@@ -1978,15 +3543,25 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 45,
             [STATS.SPEED]: 55
         },
+        "color": COLORS.GREEN,
         "happiness": 70,
         "height": 1,
         "weight": 6.4,
-        "base_exp_yield": 137,
+        "base_exp_yield": 151,
         "growth": GROWTH.MEDIUM_SLOW,
         "capture_rate": 120,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "grass"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "ITEM",
+                "value": "LEAF_STONE",
+                "species": "VICTREEBEL"
+            }
+        ]
     },
     VICTREEBEL: {
         "id": 70,
@@ -1996,8 +3571,22 @@ export const POKEDEX = {
             TYPES.GRASS,
             TYPES.POISON
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "CHLOROPHYLL"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 80,
@@ -2007,15 +3596,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 60,
             [STATS.SPEED]: 70
         },
+        "color": COLORS.GREEN,
         "happiness": 70,
         "height": 1.7,
         "weight": 15.5,
-        "base_exp_yield": 221,
+        "base_exp_yield": 191,
         "growth": GROWTH.MEDIUM_SLOW,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "grass"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     TENTACOOL: {
         "id": 71,
@@ -2025,8 +3618,26 @@ export const POKEDEX = {
             TYPES.WATER,
             TYPES.POISON
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "CLEAR_BODY"
+            },
+            {
+                "hidden": false,
+                "name": "LIQUID_OOZE"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 40,
@@ -2036,15 +3647,25 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 100,
             [STATS.SPEED]: 70
         },
+        "color": COLORS.BLUE,
         "happiness": 70,
         "height": 0.9,
         "weight": 45.5,
-        "base_exp_yield": 67,
+        "base_exp_yield": 105,
         "growth": GROWTH.SLOW,
         "capture_rate": 190,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "water_3"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "30",
+                "species": "TENTACRUEL"
+            }
+        ]
     },
     TENTACRUEL: {
         "id": 72,
@@ -2054,8 +3675,26 @@ export const POKEDEX = {
             TYPES.WATER,
             TYPES.POISON
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "CLEAR_BODY"
+            },
+            {
+                "hidden": false,
+                "name": "LIQUID_OOZE"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 80,
@@ -2065,15 +3704,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 120,
             [STATS.SPEED]: 100
         },
+        "color": COLORS.BLUE,
         "happiness": 70,
         "height": 1.6,
         "weight": 55,
-        "base_exp_yield": 180,
+        "base_exp_yield": 205,
         "growth": GROWTH.SLOW,
         "capture_rate": 60,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "water_3"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     GEODUDE: {
         "id": 73,
@@ -2082,8 +3725,26 @@ export const POKEDEX = {
         "types": [
             TYPES.GROUND
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "ROCK_HEAD"
+            },
+            {
+                "hidden": false,
+                "name": "STURDY"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 40,
@@ -2093,15 +3754,25 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 30,
             [STATS.SPEED]: 20
         },
+        "color": COLORS.BROWN,
         "happiness": 70,
         "height": 0.4,
         "weight": 20,
-        "base_exp_yield": 60,
+        "base_exp_yield": 86,
         "growth": GROWTH.MEDIUM_SLOW,
         "capture_rate": 255,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 3840,
+        "egg_groups": [
+            "mineral"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "25",
+                "species": "GRAVELER"
+            }
+        ]
     },
     GRAVELER: {
         "id": 74,
@@ -2110,8 +3781,26 @@ export const POKEDEX = {
         "types": [
             TYPES.GROUND
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "ROCK_HEAD"
+            },
+            {
+                "hidden": false,
+                "name": "STURDY"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 55,
@@ -2121,15 +3810,25 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 45,
             [STATS.SPEED]: 35
         },
+        "color": COLORS.BROWN,
         "happiness": 70,
         "height": 1,
         "weight": 105,
-        "base_exp_yield": 137,
+        "base_exp_yield": 134,
         "growth": GROWTH.MEDIUM_SLOW,
         "capture_rate": 120,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 3840,
+        "egg_groups": [
+            "mineral"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "TRADE",
+                "value": null,
+                "species": "GOLEM"
+            }
+        ]
     },
     GOLEM: {
         "id": 75,
@@ -2138,8 +3837,26 @@ export const POKEDEX = {
         "types": [
             TYPES.GROUND
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "ROCK_HEAD"
+            },
+            {
+                "hidden": false,
+                "name": "STURDY"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 80,
@@ -2149,15 +3866,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 65,
             [STATS.SPEED]: 45
         },
+        "color": COLORS.BROWN,
         "happiness": 70,
         "height": 1.4,
         "weight": 300,
-        "base_exp_yield": 223,
+        "base_exp_yield": 117,
         "growth": GROWTH.MEDIUM_SLOW,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 3840,
+        "egg_groups": [
+            "mineral"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     PONYTA: {
         "id": 76,
@@ -2166,8 +3887,26 @@ export const POKEDEX = {
         "types": [
             TYPES.FIRE
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "RUN_AWAY"
+            },
+            {
+                "hidden": false,
+                "name": "FLASH_FIRE"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 50,
@@ -2177,15 +3916,25 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 65,
             [STATS.SPEED]: 90
         },
+        "color": COLORS.YELLOW,
         "happiness": 70,
         "height": 1,
         "weight": 30,
-        "base_exp_yield": 82,
+        "base_exp_yield": 152,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 190,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "field"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "40",
+                "species": "RAPIDASH"
+            }
+        ]
     },
     RAPIDASH: {
         "id": 77,
@@ -2194,8 +3943,26 @@ export const POKEDEX = {
         "types": [
             TYPES.FIRE
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "RUN_AWAY"
+            },
+            {
+                "hidden": false,
+                "name": "FLASH_FIRE"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 65,
@@ -2205,15 +3972,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 80,
             [STATS.SPEED]: 105
         },
+        "color": COLORS.YELLOW,
         "happiness": 70,
         "height": 1.7,
         "weight": 95,
-        "base_exp_yield": 175,
+        "base_exp_yield": 192,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 60,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "field"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     SLOWPOKE: {
         "id": 78,
@@ -2223,8 +3994,26 @@ export const POKEDEX = {
             TYPES.WATER,
             TYPES.PSYCHIC
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "OBLIVIOUS"
+            },
+            {
+                "hidden": false,
+                "name": "OWN_TEMPO"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 90,
@@ -2234,15 +4023,26 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 40,
             [STATS.SPEED]: 15
         },
+        "color": COLORS.PINK,
         "happiness": 70,
         "height": 1.2,
         "weight": 36,
-        "base_exp_yield": 63,
+        "base_exp_yield": 99,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 190,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "monster",
+            "water_1"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "37",
+                "species": "SLOWBRO"
+            }
+        ]
     },
     SLOWBRO: {
         "id": 79,
@@ -2252,8 +4052,26 @@ export const POKEDEX = {
             TYPES.WATER,
             TYPES.PSYCHIC
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "OBLIVIOUS"
+            },
+            {
+                "hidden": false,
+                "name": "OWN_TEMPO"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 95,
@@ -2263,15 +4081,20 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 80,
             [STATS.SPEED]: 30
         },
+        "color": COLORS.PINK,
         "happiness": 70,
         "height": 1.6,
         "weight": 78.5,
-        "base_exp_yield": 172,
+        "base_exp_yield": 164,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 75,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "monster",
+            "water_1"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     MAGNEMITE: {
         "id": 80,
@@ -2280,8 +4103,22 @@ export const POKEDEX = {
         "types": [
             TYPES.ELECTRIC
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.GENDERLESS,
+                "ratio": 100
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "MAGNET_PULL"
+            },
+            {
+                "hidden": false,
+                "name": "STURDY"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 25,
@@ -2291,15 +4128,25 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 55,
             [STATS.SPEED]: 45
         },
+        "color": COLORS.GRAY,
         "happiness": 70,
         "height": 0.3,
         "weight": 6,
-        "base_exp_yield": 65,
+        "base_exp_yield": 89,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 190,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "mineral"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "30",
+                "species": "MAGNETON"
+            }
+        ]
     },
     MAGNETON: {
         "id": 81,
@@ -2308,8 +4155,22 @@ export const POKEDEX = {
         "types": [
             TYPES.ELECTRIC
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.GENDERLESS,
+                "ratio": 100
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "MAGNET_PULL"
+            },
+            {
+                "hidden": false,
+                "name": "STURDY"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 50,
@@ -2319,15 +4180,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 70,
             [STATS.SPEED]: 70
         },
+        "color": COLORS.GRAY,
         "happiness": 70,
         "height": 1,
         "weight": 60,
-        "base_exp_yield": 163,
+        "base_exp_yield": 161,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 60,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "mineral"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     FARFETCHD: {
         "id": 82,
@@ -2337,8 +4202,26 @@ export const POKEDEX = {
             TYPES.NORMAL,
             TYPES.FLYING
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "KEEN_EYE"
+            },
+            {
+                "hidden": false,
+                "name": "INNER_FOCUS"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 52,
@@ -2348,15 +4231,20 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 62,
             [STATS.SPEED]: 60
         },
+        "color": COLORS.BROWN,
         "happiness": 70,
         "height": 0.8,
         "weight": 15,
-        "base_exp_yield": 132,
+        "base_exp_yield": 94,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "flying",
+            "field"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     DODUO: {
         "id": 83,
@@ -2366,8 +4254,26 @@ export const POKEDEX = {
             TYPES.NORMAL,
             TYPES.FLYING
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "RUN_AWAY"
+            },
+            {
+                "hidden": false,
+                "name": "EARLY_BIRD"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 35,
@@ -2377,15 +4283,25 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 35,
             [STATS.SPEED]: 75
         },
+        "color": COLORS.BROWN,
         "happiness": 70,
         "height": 1.4,
         "weight": 39.2,
-        "base_exp_yield": 62,
+        "base_exp_yield": 96,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 190,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "flying"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "31",
+                "species": "DODRIO"
+            }
+        ]
     },
     DODRIO: {
         "id": 84,
@@ -2395,8 +4311,26 @@ export const POKEDEX = {
             TYPES.NORMAL,
             TYPES.FLYING
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "RUN_AWAY"
+            },
+            {
+                "hidden": false,
+                "name": "EARLY_BIRD"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 60,
@@ -2406,15 +4340,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 60,
             [STATS.SPEED]: 100
         },
+        "color": COLORS.BROWN,
         "happiness": 70,
         "height": 1.8,
         "weight": 85.2,
-        "base_exp_yield": 165,
+        "base_exp_yield": 158,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "flying"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     SEEL: {
         "id": 85,
@@ -2423,8 +4361,22 @@ export const POKEDEX = {
         "types": [
             TYPES.WATER
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "THICK_FAT"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 65,
@@ -2434,15 +4386,26 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 70,
             [STATS.SPEED]: 45
         },
+        "color": COLORS.WHITE,
         "happiness": 70,
         "height": 1.1,
         "weight": 90,
-        "base_exp_yield": 65,
+        "base_exp_yield": 100,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 190,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "water_1",
+            "field"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "34",
+                "species": "DEWGONG"
+            }
+        ]
     },
     DEWGONG: {
         "id": 86,
@@ -2452,8 +4415,22 @@ export const POKEDEX = {
             TYPES.WATER,
             TYPES.ICE
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "THICK_FAT"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 90,
@@ -2463,15 +4440,20 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 95,
             [STATS.SPEED]: 70
         },
+        "color": COLORS.WHITE,
         "happiness": 70,
         "height": 1.7,
         "weight": 120,
-        "base_exp_yield": 166,
+        "base_exp_yield": 176,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 75,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "water_1",
+            "field"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     GRIMER: {
         "id": 87,
@@ -2480,8 +4462,26 @@ export const POKEDEX = {
         "types": [
             TYPES.POISON
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "STENCH"
+            },
+            {
+                "hidden": false,
+                "name": "STICKY_HOLD"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 80,
@@ -2491,15 +4491,25 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 50,
             [STATS.SPEED]: 25
         },
+        "color": COLORS.PURPLE,
         "happiness": 70,
         "height": 0.9,
         "weight": 30,
-        "base_exp_yield": 65,
+        "base_exp_yield": 90,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 190,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "amorphous"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "38",
+                "species": "MUK"
+            }
+        ]
     },
     MUK: {
         "id": 88,
@@ -2508,8 +4518,26 @@ export const POKEDEX = {
         "types": [
             TYPES.POISON
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "STENCH"
+            },
+            {
+                "hidden": false,
+                "name": "STICKY_HOLD"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 105,
@@ -2519,15 +4547,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 100,
             [STATS.SPEED]: 50
         },
+        "color": COLORS.PURPLE,
         "happiness": 70,
         "height": 1.2,
         "weight": 30,
-        "base_exp_yield": 175,
+        "base_exp_yield": 157,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 75,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "amorphous"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     SHELLDER: {
         "id": 89,
@@ -2536,8 +4568,22 @@ export const POKEDEX = {
         "types": [
             TYPES.WATER
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "SHELL_ARMOR"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 30,
@@ -2547,15 +4593,25 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 25,
             [STATS.SPEED]: 40
         },
+        "color": COLORS.PURPLE,
         "happiness": 70,
         "height": 0.3,
         "weight": 4,
-        "base_exp_yield": 61,
+        "base_exp_yield": 97,
         "growth": GROWTH.SLOW,
         "capture_rate": 190,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "water_3"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "ITEM",
+                "value": "WATER_STONE",
+                "species": "CLOYSTER"
+            }
+        ]
     },
     CLOYSTER: {
         "id": 90,
@@ -2565,8 +4621,22 @@ export const POKEDEX = {
             TYPES.WATER,
             TYPES.ICE
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "SHELL_ARMOR"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 50,
@@ -2576,15 +4646,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 45,
             [STATS.SPEED]: 70
         },
+        "color": COLORS.PURPLE,
         "happiness": 70,
         "height": 1.5,
         "weight": 132.5,
-        "base_exp_yield": 184,
+        "base_exp_yield": 203,
         "growth": GROWTH.SLOW,
         "capture_rate": 60,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "water_3"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     GASTLY: {
         "id": 91,
@@ -2594,8 +4668,22 @@ export const POKEDEX = {
             TYPES.GHOST,
             TYPES.POISON
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "LEVITATE"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 30,
@@ -2605,15 +4693,25 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 35,
             [STATS.SPEED]: 80
         },
+        "color": COLORS.PURPLE,
         "happiness": 70,
         "height": 1.3,
         "weight": 0.1,
-        "base_exp_yield": 62,
+        "base_exp_yield": 95,
         "growth": GROWTH.MEDIUM_SLOW,
         "capture_rate": 190,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "amorphous"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "25",
+                "species": "HAUNTER"
+            }
+        ]
     },
     HAUNTER: {
         "id": 92,
@@ -2623,8 +4721,22 @@ export const POKEDEX = {
             TYPES.GHOST,
             TYPES.POISON
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "LEVITATE"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 45,
@@ -2634,15 +4746,25 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 55,
             [STATS.SPEED]: 95
         },
+        "color": COLORS.PURPLE,
         "happiness": 70,
         "height": 1.6,
         "weight": 0.1,
-        "base_exp_yield": 142,
+        "base_exp_yield": 126,
         "growth": GROWTH.MEDIUM_SLOW,
         "capture_rate": 90,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "amorphous"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "TRADE",
+                "value": null,
+                "species": "GENGAR"
+            }
+        ]
     },
     GENGAR: {
         "id": 93,
@@ -2652,8 +4774,22 @@ export const POKEDEX = {
             TYPES.GHOST,
             TYPES.POISON
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "LEVITATE"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 60,
@@ -2663,15 +4799,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 75,
             [STATS.SPEED]: 110
         },
+        "color": COLORS.PURPLE,
         "happiness": 70,
         "height": 1.5,
         "weight": 40.5,
-        "base_exp_yield": 225,
+        "base_exp_yield": 190,
         "growth": GROWTH.MEDIUM_SLOW,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "amorphous"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     ONIX: {
         "id": 94,
@@ -2681,8 +4821,26 @@ export const POKEDEX = {
             TYPES.ROCK,
             TYPES.GROUND
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "ROCK_HEAD"
+            },
+            {
+                "hidden": false,
+                "name": "STURDY"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 35,
@@ -2692,15 +4850,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 45,
             [STATS.SPEED]: 70
         },
+        "color": COLORS.GRAY,
         "happiness": 70,
         "height": 8.8,
         "weight": 210,
-        "base_exp_yield": 77,
+        "base_exp_yield": 108,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 6400,
+        "egg_groups": [
+            "mineral"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     DROWZEE: {
         "id": 95,
@@ -2709,8 +4871,22 @@ export const POKEDEX = {
         "types": [
             TYPES.PSYCHIC
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "INSOMNIA"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 60,
@@ -2720,15 +4896,25 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 90,
             [STATS.SPEED]: 42
         },
+        "color": COLORS.YELLOW,
         "happiness": 70,
         "height": 1,
         "weight": 32.4,
-        "base_exp_yield": 66,
+        "base_exp_yield": 102,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 190,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "human_like"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "26",
+                "species": "HYPNO"
+            }
+        ]
     },
     HYPNO: {
         "id": 96,
@@ -2737,8 +4923,22 @@ export const POKEDEX = {
         "types": [
             TYPES.PSYCHIC
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "INSOMNIA"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 85,
@@ -2748,15 +4948,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 115,
             [STATS.SPEED]: 67
         },
+        "color": COLORS.YELLOW,
         "happiness": 70,
         "height": 1.6,
         "weight": 75.6,
-        "base_exp_yield": 169,
+        "base_exp_yield": 165,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 75,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "human_like"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     KRABBY: {
         "id": 97,
@@ -2765,8 +4969,26 @@ export const POKEDEX = {
         "types": [
             TYPES.WATER
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "HPYER_CUTTER"
+            },
+            {
+                "hidden": false,
+                "name": "SHELL_ARMOR"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 30,
@@ -2776,15 +4998,25 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 25,
             [STATS.SPEED]: 50
         },
+        "color": COLORS.RED,
         "happiness": 70,
         "height": 0.4,
         "weight": 6.5,
-        "base_exp_yield": 65,
+        "base_exp_yield": 115,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 225,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "water_3"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "28",
+                "species": "KINGLER"
+            }
+        ]
     },
     KINGLER: {
         "id": 98,
@@ -2793,8 +5025,26 @@ export const POKEDEX = {
         "types": [
             TYPES.WATER
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "HPYER_CUTTER"
+            },
+            {
+                "hidden": false,
+                "name": "SHELL_ARMOR"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 55,
@@ -2804,15 +5054,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 50,
             [STATS.SPEED]: 75
         },
+        "color": COLORS.RED,
         "happiness": 70,
         "height": 1.3,
         "weight": 60,
-        "base_exp_yield": 166,
+        "base_exp_yield": 206,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 60,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "water_3"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     VOLTORB: {
         "id": 99,
@@ -2821,8 +5075,22 @@ export const POKEDEX = {
         "types": [
             TYPES.ELECTRIC
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.GENDERLESS,
+                "ratio": 100
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "SOUNDPROOF"
+            },
+            {
+                "hidden": false,
+                "name": "STATIC"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 40,
@@ -2832,15 +5100,25 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 55,
             [STATS.SPEED]: 100
         },
+        "color": COLORS.RED,
         "happiness": 70,
         "height": 0.5,
         "weight": 10.4,
-        "base_exp_yield": 66,
+        "base_exp_yield": 103,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 190,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "mineral"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "30",
+                "species": "ELECTRODE"
+            }
+        ]
     },
     ELECTRODE: {
         "id": 100,
@@ -2849,8 +5127,22 @@ export const POKEDEX = {
         "types": [
             TYPES.ELECTRIC
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.GENDERLESS,
+                "ratio": 100
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "SOUNDPROOF"
+            },
+            {
+                "hidden": false,
+                "name": "STATIC"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 60,
@@ -2860,15 +5152,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 80,
             [STATS.SPEED]: 140
         },
+        "color": COLORS.RED,
         "happiness": 70,
         "height": 1.2,
         "weight": 66.6,
-        "base_exp_yield": 172,
+        "base_exp_yield": 150,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 60,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "mineral"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     EXEGGCUTE: {
         "id": 101,
@@ -2878,8 +5174,22 @@ export const POKEDEX = {
             TYPES.GRASS,
             TYPES.PSYCHIC
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "CHLOROPHYLL"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 60,
@@ -2889,15 +5199,25 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 45,
             [STATS.SPEED]: 40
         },
+        "color": COLORS.PINK,
         "happiness": 70,
         "height": 0.4,
         "weight": 2.5,
-        "base_exp_yield": 65,
+        "base_exp_yield": 98,
         "growth": GROWTH.SLOW,
         "capture_rate": 90,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "grass"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "ITEM",
+                "value": "LEAF_STONE",
+                "species": "EXEGGUTOR"
+            }
+        ]
     },
     EXEGGUTOR: {
         "id": 102,
@@ -2907,8 +5227,22 @@ export const POKEDEX = {
             TYPES.GRASS,
             TYPES.PSYCHIC
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "CHLOROPHYLL"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 95,
@@ -2918,15 +5252,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 65,
             [STATS.SPEED]: 55
         },
+        "color": COLORS.YELLOW,
         "happiness": 70,
         "height": 2,
         "weight": 120,
-        "base_exp_yield": 186,
+        "base_exp_yield": 212,
         "growth": GROWTH.SLOW,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "grass"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     CUBONE: {
         "id": 103,
@@ -2935,8 +5273,26 @@ export const POKEDEX = {
         "types": [
             TYPES.GROUND
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "ROCK_HEAD"
+            },
+            {
+                "hidden": false,
+                "name": "LIGHTNING_ROD"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 50,
@@ -2946,15 +5302,25 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 50,
             [STATS.SPEED]: 35
         },
+        "color": COLORS.BROWN,
         "happiness": 70,
         "height": 0.4,
         "weight": 6.5,
-        "base_exp_yield": 64,
+        "base_exp_yield": 87,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 190,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "monster"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "28",
+                "species": "MAROWAK"
+            }
+        ]
     },
     MAROWAK: {
         "id": 104,
@@ -2963,8 +5329,26 @@ export const POKEDEX = {
         "types": [
             TYPES.GROUND
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "ROCK_HEAD"
+            },
+            {
+                "hidden": false,
+                "name": "LIGHTNING_ROD"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 60,
@@ -2974,15 +5358,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 80,
             [STATS.SPEED]: 45
         },
+        "color": COLORS.BROWN,
         "happiness": 70,
         "height": 1,
         "weight": 45,
-        "base_exp_yield": 149,
+        "base_exp_yield": 124,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 75,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "monster"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     HITMONLEE: {
         "id": 105,
@@ -2991,8 +5379,18 @@ export const POKEDEX = {
         "types": [
             TYPES.FIGHTING
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 100
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "LIMBER"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 50,
@@ -3002,15 +5400,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 110,
             [STATS.SPEED]: 87
         },
+        "color": COLORS.BROWN,
         "happiness": 70,
         "height": 1.5,
         "weight": 49.8,
-        "base_exp_yield": 159,
+        "base_exp_yield": 139,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 6400,
+        "egg_groups": [
+            "human_like"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     HITMONCHAN: {
         "id": 106,
@@ -3019,8 +5421,18 @@ export const POKEDEX = {
         "types": [
             TYPES.FIGHTING
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 100
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "KEEN_EYE"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 50,
@@ -3030,15 +5442,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 110,
             [STATS.SPEED]: 76
         },
+        "color": COLORS.BROWN,
         "happiness": 70,
         "height": 1.4,
         "weight": 50.2,
-        "base_exp_yield": 159,
+        "base_exp_yield": 140,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 6400,
+        "egg_groups": [
+            "human_like"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     LICKITUNG: {
         "id": 107,
@@ -3047,8 +5463,26 @@ export const POKEDEX = {
         "types": [
             TYPES.NORMAL
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "OBLIVIOUS"
+            },
+            {
+                "hidden": false,
+                "name": "OWN_TEMPO"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 90,
@@ -3058,15 +5492,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 75,
             [STATS.SPEED]: 30
         },
+        "color": COLORS.PINK,
         "happiness": 70,
         "height": 1.2,
         "weight": 65.5,
-        "base_exp_yield": 77,
+        "base_exp_yield": 127,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "monster"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     KOFFING: {
         "id": 108,
@@ -3075,8 +5513,22 @@ export const POKEDEX = {
         "types": [
             TYPES.POISON
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "LEVITATE"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 40,
@@ -3086,15 +5538,25 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 45,
             [STATS.SPEED]: 35
         },
+        "color": COLORS.PURPLE,
         "happiness": 70,
         "height": 0.6,
         "weight": 1,
-        "base_exp_yield": 68,
+        "base_exp_yield": 114,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 190,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "amorphous"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "35",
+                "species": "WEEZING"
+            }
+        ]
     },
     WEEZING: {
         "id": 109,
@@ -3103,8 +5565,22 @@ export const POKEDEX = {
         "types": [
             TYPES.POISON
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "LEVITATE"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 65,
@@ -3114,15 +5590,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 70,
             [STATS.SPEED]: 60
         },
+        "color": COLORS.PURPLE,
         "happiness": 70,
         "height": 1.2,
         "weight": 9.5,
-        "base_exp_yield": 172,
+        "base_exp_yield": 173,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 60,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "amorphous"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     RHYHORN: {
         "id": 110,
@@ -3132,8 +5612,26 @@ export const POKEDEX = {
             TYPES.GROUND,
             TYPES.ROCK
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "ROCK_HEAD"
+            },
+            {
+                "hidden": false,
+                "name": "LIGHTNING_ROD"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 80,
@@ -3143,15 +5641,26 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 30,
             [STATS.SPEED]: 25
         },
+        "color": COLORS.GRAY,
         "happiness": 70,
         "height": 1,
         "weight": 115,
-        "base_exp_yield": 69,
+        "base_exp_yield": 135,
         "growth": GROWTH.SLOW,
         "capture_rate": 120,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "monster",
+            "field"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "42",
+                "species": "RHYDON"
+            }
+        ]
     },
     RHYDON: {
         "id": 111,
@@ -3161,8 +5670,26 @@ export const POKEDEX = {
             TYPES.GROUND,
             TYPES.ROCK
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "ROCK_HEAD"
+            },
+            {
+                "hidden": false,
+                "name": "LIGHTNING_ROD"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 105,
@@ -3172,15 +5699,20 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 45,
             [STATS.SPEED]: 40
         },
+        "color": COLORS.GRAY,
         "happiness": 70,
         "height": 1.9,
         "weight": 120,
-        "base_exp_yield": 170,
+        "base_exp_yield": 204,
         "growth": GROWTH.SLOW,
         "capture_rate": 60,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "monster",
+            "field"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     CHANSEY: {
         "id": 112,
@@ -3189,8 +5721,22 @@ export const POKEDEX = {
         "types": [
             TYPES.NORMAL
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 100
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "NATURAL_CURE"
+            },
+            {
+                "hidden": false,
+                "name": "SERENE_GRACE"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 250,
@@ -3200,15 +5746,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 105,
             [STATS.SPEED]: 50
         },
+        "color": COLORS.PINK,
         "happiness": 140,
         "height": 1.1,
         "weight": 34.6,
-        "base_exp_yield": 395,
+        "base_exp_yield": 255,
         "growth": GROWTH.FAST,
         "capture_rate": 30,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 10240,
+        "egg_groups": [
+            "fairy"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     TANGELA: {
         "id": 113,
@@ -3217,8 +5767,22 @@ export const POKEDEX = {
         "types": [
             TYPES.GRASS
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "CHLOROPHYLL"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 65,
@@ -3228,15 +5792,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 40,
             [STATS.SPEED]: 60
         },
+        "color": COLORS.BLUE,
         "happiness": 70,
         "height": 1,
         "weight": 35,
-        "base_exp_yield": 87,
+        "base_exp_yield": 166,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "grass"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     KANGASKHAN: {
         "id": 114,
@@ -3245,8 +5813,18 @@ export const POKEDEX = {
         "types": [
             TYPES.NORMAL
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 100
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "EARLY_BIRD"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 105,
@@ -3256,15 +5834,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 80,
             [STATS.SPEED]: 90
         },
+        "color": COLORS.BROWN,
         "happiness": 70,
         "height": 2.2,
         "weight": 80,
-        "base_exp_yield": 172,
+        "base_exp_yield": 175,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "monster"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     HORSEA: {
         "id": 115,
@@ -3273,8 +5855,22 @@ export const POKEDEX = {
         "types": [
             TYPES.WATER
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "SWIFT_SWIM"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 30,
@@ -3284,15 +5880,26 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 25,
             [STATS.SPEED]: 60
         },
+        "color": COLORS.BLUE,
         "happiness": 70,
         "height": 0.4,
         "weight": 8,
-        "base_exp_yield": 59,
+        "base_exp_yield": 83,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 225,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "water_1",
+            "dragon"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "32",
+                "species": "SEADRA"
+            }
+        ]
     },
     SEADRA: {
         "id": 116,
@@ -3301,8 +5908,22 @@ export const POKEDEX = {
         "types": [
             TYPES.WATER
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "POISON_POINT"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 55,
@@ -3312,15 +5933,20 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 45,
             [STATS.SPEED]: 85
         },
+        "color": COLORS.BLUE,
         "happiness": 70,
         "height": 1.2,
         "weight": 25,
-        "base_exp_yield": 154,
+        "base_exp_yield": 155,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 75,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "water_1",
+            "dragon"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     GOLDEEN: {
         "id": 117,
@@ -3329,8 +5955,26 @@ export const POKEDEX = {
         "types": [
             TYPES.WATER
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "SWIFT_SWIM"
+            },
+            {
+                "hidden": false,
+                "name": "WATER_VEIL"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 45,
@@ -3340,15 +5984,25 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 50,
             [STATS.SPEED]: 63
         },
+        "color": COLORS.RED,
         "happiness": 70,
         "height": 0.6,
         "weight": 15,
-        "base_exp_yield": 64,
+        "base_exp_yield": 111,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 225,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "water_2"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "33",
+                "species": "SEAKING"
+            }
+        ]
     },
     SEAKING: {
         "id": 118,
@@ -3357,8 +6011,26 @@ export const POKEDEX = {
         "types": [
             TYPES.WATER
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "SWIFT_SWIM"
+            },
+            {
+                "hidden": false,
+                "name": "WATER_VEIL"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 80,
@@ -3368,15 +6040,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 80,
             [STATS.SPEED]: 68
         },
+        "color": COLORS.RED,
         "happiness": 70,
         "height": 1.3,
         "weight": 39,
-        "base_exp_yield": 158,
+        "base_exp_yield": 170,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 60,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "water_2"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     STARYU: {
         "id": 119,
@@ -3385,8 +6061,22 @@ export const POKEDEX = {
         "types": [
             TYPES.WATER
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.GENDERLESS,
+                "ratio": 100
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "ILLUMINATE"
+            },
+            {
+                "hidden": false,
+                "name": "NATURAL_CURE"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 30,
@@ -3396,15 +6086,25 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 55,
             [STATS.SPEED]: 85
         },
+        "color": COLORS.BROWN,
         "happiness": 70,
         "height": 0.8,
         "weight": 34.5,
-        "base_exp_yield": 68,
+        "base_exp_yield": 106,
         "growth": GROWTH.SLOW,
         "capture_rate": 225,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "water_3"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "ITEM",
+                "value": "WATER_STONE",
+                "species": "STARMIE"
+            }
+        ]
     },
     STARMIE: {
         "id": 120,
@@ -3414,8 +6114,22 @@ export const POKEDEX = {
             TYPES.WATER,
             TYPES.PSYCHIC
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.GENDERLESS,
+                "ratio": 100
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "ILLUMINATE"
+            },
+            {
+                "hidden": false,
+                "name": "NATURAL_CURE"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 60,
@@ -3425,15 +6139,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 85,
             [STATS.SPEED]: 115
         },
+        "color": COLORS.PURPLE,
         "happiness": 70,
         "height": 1.1,
         "weight": 80,
-        "base_exp_yield": 182,
+        "base_exp_yield": 207,
         "growth": GROWTH.SLOW,
         "capture_rate": 60,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "water_3"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     MRMIME: {
         "id": 121,
@@ -3442,8 +6160,22 @@ export const POKEDEX = {
         "types": [
             TYPES.PSYCHIC
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "SOUNDPROOF"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 40,
@@ -3453,15 +6185,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 120,
             [STATS.SPEED]: 90
         },
+        "color": COLORS.PINK,
         "happiness": 70,
         "height": 1.3,
         "weight": 54.5,
-        "base_exp_yield": 161,
+        "base_exp_yield": 136,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 6400,
+        "egg_groups": [
+            "human_like"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     SCYTHER: {
         "id": 122,
@@ -3471,8 +6207,22 @@ export const POKEDEX = {
             TYPES.BUG,
             TYPES.FLYING
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "SWARM"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 70,
@@ -3482,15 +6232,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 80,
             [STATS.SPEED]: 105
         },
+        "color": COLORS.GREEN,
         "happiness": 70,
         "height": 1.5,
         "weight": 56,
-        "base_exp_yield": 100,
+        "base_exp_yield": 187,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 6400,
+        "egg_groups": [
+            "bug"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     JYNX: {
         "id": 123,
@@ -3500,8 +6254,18 @@ export const POKEDEX = {
             TYPES.ICE,
             TYPES.PSYCHIC
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 100
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "OBLIVIOUS"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 65,
@@ -3511,15 +6275,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 95,
             [STATS.SPEED]: 95
         },
+        "color": COLORS.RED,
         "happiness": 70,
         "height": 1.4,
         "weight": 40.6,
-        "base_exp_yield": 159,
+        "base_exp_yield": 137,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 6400,
+        "egg_groups": [
+            "human_like"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     ELECTABUZZ: {
         "id": 124,
@@ -3528,8 +6296,22 @@ export const POKEDEX = {
         "types": [
             TYPES.ELECTRIC
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 75
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 25
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "STATIC"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 65,
@@ -3539,15 +6321,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 85,
             [STATS.SPEED]: 105
         },
+        "color": COLORS.YELLOW,
         "happiness": 70,
         "height": 1.1,
         "weight": 30,
-        "base_exp_yield": 172,
+        "base_exp_yield": 156,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 6400,
+        "egg_groups": [
+            "human_like"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     MAGMAR: {
         "id": 125,
@@ -3556,8 +6342,22 @@ export const POKEDEX = {
         "types": [
             TYPES.FIRE
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 75
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 25
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "FLAME_BODY"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 65,
@@ -3567,15 +6367,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 85,
             [STATS.SPEED]: 93
         },
+        "color": COLORS.RED,
         "happiness": 70,
         "height": 1.3,
         "weight": 44.5,
-        "base_exp_yield": 173,
+        "base_exp_yield": 167,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 6400,
+        "egg_groups": [
+            "human_like"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     PINSIR: {
         "id": 126,
@@ -3584,8 +6388,22 @@ export const POKEDEX = {
         "types": [
             TYPES.BUG
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "HYPER_CUTTER"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 65,
@@ -3595,15 +6413,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 70,
             [STATS.SPEED]: 85
         },
+        "color": COLORS.BROWN,
         "happiness": 70,
         "height": 1.5,
         "weight": 55,
-        "base_exp_yield": 175,
+        "base_exp_yield": 200,
         "growth": GROWTH.SLOW,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 6400,
+        "egg_groups": [
+            "bug"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     TAUROS: {
         "id": 127,
@@ -3612,8 +6434,18 @@ export const POKEDEX = {
         "types": [
             TYPES.NORMAL
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 100
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "INTIMIDATE"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 75,
@@ -3623,15 +6455,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 70,
             [STATS.SPEED]: 110
         },
+        "color": COLORS.BROWN,
         "happiness": 70,
         "height": 1.4,
         "weight": 88.4,
-        "base_exp_yield": 172,
+        "base_exp_yield": 211,
         "growth": GROWTH.SLOW,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "field"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     MAGIKARP: {
         "id": 128,
@@ -3640,8 +6476,22 @@ export const POKEDEX = {
         "types": [
             TYPES.WATER
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "SWIFT_SWIM"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 20,
@@ -3651,15 +6501,26 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 20,
             [STATS.SPEED]: 80
         },
+        "color": COLORS.RED,
         "happiness": 70,
         "height": 0.9,
         "weight": 10,
-        "base_exp_yield": 40,
+        "base_exp_yield": 20,
         "growth": GROWTH.SLOW,
         "capture_rate": 255,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 1280,
+        "egg_groups": [
+            "water_2",
+            "dragon"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "20",
+                "species": "GYARADOS"
+            }
+        ]
     },
     GYARADOS: {
         "id": 129,
@@ -3669,8 +6530,22 @@ export const POKEDEX = {
             TYPES.WATER,
             TYPES.FLYING
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "INTIMIDATE"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 95,
@@ -3680,15 +6555,20 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 100,
             [STATS.SPEED]: 81
         },
+        "color": COLORS.BLUE,
         "happiness": 70,
         "height": 6.5,
         "weight": 235,
-        "base_exp_yield": 189,
+        "base_exp_yield": 214,
         "growth": GROWTH.SLOW,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 1280,
+        "egg_groups": [
+            "water_3",
+            "dragon"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     LAPRAS: {
         "id": 130,
@@ -3698,8 +6578,26 @@ export const POKEDEX = {
             TYPES.WATER,
             TYPES.ICE
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "WATER_ABSORB"
+            },
+            {
+                "hidden": false,
+                "name": "SHELL_ARMOR"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 130,
@@ -3709,15 +6607,20 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 95,
             [STATS.SPEED]: 60
         },
+        "color": COLORS.BLUE,
         "happiness": 70,
         "height": 2.5,
         "weight": 220,
-        "base_exp_yield": 187,
+        "base_exp_yield": 219,
         "growth": GROWTH.SLOW,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 10240,
+        "egg_groups": [
+            "monster",
+            "water_1"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     DITTO: {
         "id": 131,
@@ -3726,8 +6629,18 @@ export const POKEDEX = {
         "types": [
             TYPES.NORMAL
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.GENDERLESS,
+                "ratio": 100
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "LIMBER"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 48,
@@ -3737,15 +6650,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 48,
             [STATS.SPEED]: 48
         },
+        "color": COLORS.PURPLE,
         "happiness": 70,
         "height": 0.3,
         "weight": 4,
-        "base_exp_yield": 101,
+        "base_exp_yield": 61,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 35,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "ditto"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     EEVEE: {
         "id": 132,
@@ -3754,8 +6671,22 @@ export const POKEDEX = {
         "types": [
             TYPES.NORMAL
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 87
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 12
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "RUN_AWAY"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 55,
@@ -3765,15 +6696,35 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 65,
             [STATS.SPEED]: 55
         },
+        "color": COLORS.BROWN,
         "happiness": 70,
         "height": 0.3,
         "weight": 6.5,
-        "base_exp_yield": 65,
+        "base_exp_yield": 92,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 8960,
+        "egg_groups": [
+            "field"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "ITEM",
+                "value": "WATER_STONE",
+                "species": "VAPOREON"
+            },
+            {
+                "type": "ITEM",
+                "value": "THUNDER_STONE",
+                "species": "JOLTEON"
+            },
+            {
+                "type": "ITEM",
+                "value": "FIRE_STONE",
+                "species": "FLAREON"
+            }
+        ]
     },
     VAPOREON: {
         "id": 133,
@@ -3782,8 +6733,22 @@ export const POKEDEX = {
         "types": [
             TYPES.WATER
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 87
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 12
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "WATER_ABSORB"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 130,
@@ -3793,15 +6758,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 95,
             [STATS.SPEED]: 65
         },
+        "color": COLORS.BLUE,
         "happiness": 70,
         "height": 1,
         "weight": 29,
-        "base_exp_yield": 184,
+        "base_exp_yield": 196,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 8960,
+        "egg_groups": [
+            "field"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     JOLTEON: {
         "id": 134,
@@ -3810,8 +6779,22 @@ export const POKEDEX = {
         "types": [
             TYPES.ELECTRIC
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 87
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 12
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "VOLT_ABSORB"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 65,
@@ -3821,15 +6804,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 95,
             [STATS.SPEED]: 130
         },
+        "color": COLORS.YELLOW,
         "happiness": 70,
         "height": 0.8,
         "weight": 24.5,
-        "base_exp_yield": 184,
+        "base_exp_yield": 197,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 8960,
+        "egg_groups": [
+            "field"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     FLAREON: {
         "id": 135,
@@ -3838,8 +6825,22 @@ export const POKEDEX = {
         "types": [
             TYPES.FIRE
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 87
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 12
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "FLASH_FIRE"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 65,
@@ -3849,15 +6850,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 110,
             [STATS.SPEED]: 65
         },
+        "color": COLORS.RED,
         "happiness": 70,
         "height": 0.9,
         "weight": 25,
-        "base_exp_yield": 184,
+        "base_exp_yield": 198,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 8960,
+        "egg_groups": [
+            "field"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     PORYGON: {
         "id": 136,
@@ -3866,8 +6871,18 @@ export const POKEDEX = {
         "types": [
             TYPES.NORMAL
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.GENDERLESS,
+                "ratio": 100
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "TRACE"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 65,
@@ -3877,15 +6892,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 75,
             [STATS.SPEED]: 40
         },
+        "color": COLORS.PINK,
         "happiness": 70,
         "height": 0.8,
         "weight": 36.5,
-        "base_exp_yield": 79,
+        "base_exp_yield": 130,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 5120,
+        "egg_groups": [
+            "mineral"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     OMANYTE: {
         "id": 137,
@@ -3894,8 +6913,26 @@ export const POKEDEX = {
         "types": [
             TYPES.WATER
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 87
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 12
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "SWIFT_SWIM"
+            },
+            {
+                "hidden": false,
+                "name": "SHELL_ARMOR"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 35,
@@ -3905,15 +6942,26 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 55,
             [STATS.SPEED]: 35
         },
+        "color": COLORS.BLUE,
         "happiness": 70,
         "height": 0.4,
         "weight": 7.5,
-        "base_exp_yield": 71,
+        "base_exp_yield": 120,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 7680,
+        "egg_groups": [
+            "water_1",
+            "water_3"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "40",
+                "species": "OMASTAR"
+            }
+        ]
     },
     OMASTAR: {
         "id": 138,
@@ -3922,8 +6970,26 @@ export const POKEDEX = {
         "types": [
             TYPES.WATER
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 87
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 12
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "SWIFT_SWIM"
+            },
+            {
+                "hidden": false,
+                "name": "SHELL_ARMOR"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 70,
@@ -3933,15 +6999,20 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 70,
             [STATS.SPEED]: 55
         },
+        "color": COLORS.BLUE,
         "happiness": 70,
         "height": 1,
         "weight": 35,
-        "base_exp_yield": 173,
+        "base_exp_yield": 199,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 7680,
+        "egg_groups": [
+            "water_1",
+            "water_3"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     KABUTO: {
         "id": 139,
@@ -3951,8 +7022,26 @@ export const POKEDEX = {
             TYPES.ROCK,
             TYPES.WATER
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 87
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 12
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "SWIFT_SWIM"
+            },
+            {
+                "hidden": false,
+                "name": "BATTLE_ARMOR"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 30,
@@ -3962,15 +7051,26 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 45,
             [STATS.SPEED]: 55
         },
+        "color": COLORS.BROWN,
         "happiness": 70,
         "height": 0.5,
         "weight": 11.5,
-        "base_exp_yield": 71,
+        "base_exp_yield": 119,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 7680,
+        "egg_groups": [
+            "water_1",
+            "water_3"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "40",
+                "species": "KABUTOPS"
+            }
+        ]
     },
     KABUTOPS: {
         "id": 140,
@@ -3980,8 +7080,26 @@ export const POKEDEX = {
             TYPES.ROCK,
             TYPES.WATER
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 87
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 12
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "SWIFT_SWIM"
+            },
+            {
+                "hidden": false,
+                "name": "BATTLE_ARMOR"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 60,
@@ -3991,15 +7109,20 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 70,
             [STATS.SPEED]: 80
         },
+        "color": COLORS.BROWN,
         "happiness": 70,
         "height": 1.3,
         "weight": 40.5,
-        "base_exp_yield": 173,
+        "base_exp_yield": 201,
         "growth": GROWTH.MEDIUM_FAST,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 7680,
+        "egg_groups": [
+            "water_1",
+            "water_3"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     AERODACTYL: {
         "id": 141,
@@ -4009,8 +7132,26 @@ export const POKEDEX = {
             TYPES.ROCK,
             TYPES.FLYING
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 87
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 12
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "ROCK_HEAD"
+            },
+            {
+                "hidden": false,
+                "name": "PRESSURE"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 80,
@@ -4020,15 +7161,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 75,
             [STATS.SPEED]: 130
         },
+        "color": COLORS.PURPLE,
         "happiness": 70,
         "height": 1.8,
         "weight": 59,
-        "base_exp_yield": 180,
+        "base_exp_yield": 202,
         "growth": GROWTH.SLOW,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 8960,
+        "egg_groups": [
+            "flying"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     SNORLAX: {
         "id": 142,
@@ -4037,8 +7182,26 @@ export const POKEDEX = {
         "types": [
             TYPES.NORMAL
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 87
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 12
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "IMMUNITY"
+            },
+            {
+                "hidden": false,
+                "name": "THICK_FAT"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 160,
@@ -4048,15 +7211,19 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 110,
             [STATS.SPEED]: 30
         },
+        "color": COLORS.BLACK,
         "happiness": 70,
         "height": 2.1,
         "weight": 460,
-        "base_exp_yield": 189,
+        "base_exp_yield": 154,
         "growth": GROWTH.SLOW,
         "capture_rate": 25,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 10240,
+        "egg_groups": [
+            "monster"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     ARTICUNO: {
         "id": 143,
@@ -4066,8 +7233,18 @@ export const POKEDEX = {
             TYPES.ICE,
             TYPES.FLYING
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.GENDERLESS,
+                "ratio": 100
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "PRESSURE"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 90,
@@ -4077,15 +7254,17 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 125,
             [STATS.SPEED]: 85
         },
+        "color": COLORS.BLUE,
         "happiness": 35,
         "height": 1.7,
         "weight": 55.4,
-        "base_exp_yield": 261,
+        "base_exp_yield": 215,
         "growth": GROWTH.SLOW,
         "capture_rate": 3,
-        "base_egg_steps": 0,
+        "base_egg_steps": 20480,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     ZAPDOS: {
         "id": 144,
@@ -4095,8 +7274,18 @@ export const POKEDEX = {
             TYPES.ELECTRIC,
             TYPES.FLYING
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.GENDERLESS,
+                "ratio": 100
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "PRESSURE"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 90,
@@ -4106,15 +7295,17 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 90,
             [STATS.SPEED]: 100
         },
+        "color": COLORS.YELLOW,
         "happiness": 35,
         "height": 1.6,
         "weight": 52.6,
-        "base_exp_yield": 261,
+        "base_exp_yield": 216,
         "growth": GROWTH.SLOW,
         "capture_rate": 3,
-        "base_egg_steps": 0,
+        "base_egg_steps": 20480,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     MOLTRES: {
         "id": 145,
@@ -4124,8 +7315,18 @@ export const POKEDEX = {
             TYPES.FIRE,
             TYPES.FLYING
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.GENDERLESS,
+                "ratio": 100
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "PRESSURE"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 90,
@@ -4135,15 +7336,17 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 85,
             [STATS.SPEED]: 90
         },
+        "color": COLORS.YELLOW,
         "happiness": 35,
         "height": 2,
         "weight": 60,
-        "base_exp_yield": 261,
+        "base_exp_yield": 217,
         "growth": GROWTH.SLOW,
         "capture_rate": 3,
-        "base_egg_steps": 0,
+        "base_egg_steps": 20480,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     DRATINI: {
         "id": 146,
@@ -4152,8 +7355,22 @@ export const POKEDEX = {
         "types": [
             TYPES.DRAGON
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "SHED_SKIN"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 41,
@@ -4163,15 +7380,26 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 50,
             [STATS.SPEED]: 50
         },
+        "color": COLORS.BLUE,
         "happiness": 35,
         "height": 1.8,
         "weight": 3.3,
-        "base_exp_yield": 60,
+        "base_exp_yield": 67,
         "growth": GROWTH.SLOW,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 10240,
+        "egg_groups": [
+            "water_1",
+            "dragon"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "30",
+                "species": "DRAGONAIR"
+            }
+        ]
     },
     DRAGONAIR: {
         "id": 147,
@@ -4180,8 +7408,22 @@ export const POKEDEX = {
         "types": [
             TYPES.DRAGON
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "SHED_SKIN"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 61,
@@ -4191,15 +7433,26 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 70,
             [STATS.SPEED]: 70
         },
+        "color": COLORS.BLUE,
         "happiness": 35,
         "height": 4,
         "weight": 16.5,
-        "base_exp_yield": 147,
+        "base_exp_yield": 144,
         "growth": GROWTH.SLOW,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 10240,
+        "egg_groups": [
+            "water_1",
+            "dragon"
+        ],
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "55",
+                "species": "DRAGONITE"
+            }
+        ]
     },
     DRAGONITE: {
         "id": 148,
@@ -4209,8 +7462,22 @@ export const POKEDEX = {
             TYPES.DRAGON,
             TYPES.FLYING
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.MALE,
+                "ratio": 50
+            },
+            {
+                "name": GENDERS.FEMALE,
+                "ratio": 50
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "INNER_FOCUS"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 91,
@@ -4220,15 +7487,20 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 100,
             [STATS.SPEED]: 80
         },
+        "color": COLORS.BROWN,
         "happiness": 35,
         "height": 2.2,
         "weight": 210,
-        "base_exp_yield": 270,
+        "base_exp_yield": 218,
         "growth": GROWTH.SLOW,
         "capture_rate": 45,
-        "base_egg_steps": 0,
-        "egg_groups": [],
-        "effort_yield": []
+        "base_egg_steps": 10240,
+        "egg_groups": [
+            "water_1",
+            "dragon"
+        ],
+        "effort_yield": [],
+        "evolutions": []
     },
     MEWTWO: {
         "id": 149,
@@ -4237,8 +7509,18 @@ export const POKEDEX = {
         "types": [
             TYPES.PSYCHIC
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.GENDERLESS,
+                "ratio": 100
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "PRESSURE"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 106,
@@ -4248,15 +7530,17 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 90,
             [STATS.SPEED]: 130
         },
+        "color": COLORS.PURPLE,
         "happiness": 0,
         "height": 2,
         "weight": 122,
-        "base_exp_yield": 306,
+        "base_exp_yield": 220,
         "growth": GROWTH.SLOW,
         "capture_rate": 3,
-        "base_egg_steps": 0,
+        "base_egg_steps": 30720,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     MEW: {
         "id": 150,
@@ -4265,8 +7549,18 @@ export const POKEDEX = {
         "types": [
             TYPES.PSYCHIC
         ],
-        "gender": [],
-        "abilities": [],
+        "gender": [
+            {
+                "name": GENDERS.GENDERLESS,
+                "ratio": 100
+            }
+        ],
+        "abilities": [
+            {
+                "hidden": false,
+                "name": "SYNCHRONIZE"
+            }
+        ],
         "form": "",
         "base_stats": {
             [STATS.HP]: 100,
@@ -4276,14 +7570,16 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 100,
             [STATS.SPEED]: 100
         },
+        "color": COLORS.PINK,
         "happiness": 100,
         "height": 0.4,
         "weight": 4,
-        "base_exp_yield": 270,
+        "base_exp_yield": 64,
         "growth": GROWTH.MEDIUM_SLOW,
         "capture_rate": 45,
-        "base_egg_steps": 0,
+        "base_egg_steps": 30720,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     }
 }

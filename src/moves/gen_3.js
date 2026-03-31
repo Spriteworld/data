@@ -1,3545 +1,713 @@
-import * as MOVE_TYPES from './definitions';
-import * as TYPES from '../types/definitions';
+import Pound from './moves/pound.js';
+import KarateChop from './moves/karate-chop.js';
+import DoubleSlap from './moves/double-slap.js';
+import CometPunch from './moves/comet-punch.js';
+import MegaPunch from './moves/mega-punch.js';
+import PayDay from './moves/pay-day.js';
+import FirePunch from './moves/fire-punch.js';
+import IcePunch from './moves/ice-punch.js';
+import ThunderPunch from './moves/thunder-punch.js';
+import Scratch from './moves/scratch.js';
+import ViseGrip from './moves/vise-grip.js';
+import Guillotine from './moves/guillotine.js';
+import RazorWind from './moves/razor-wind.js';
+import SwordsDance from './moves/swords-dance.js';
+import Cut from './moves/cut.js';
+import Gust from './moves/gust.js';
+import WingAttack from './moves/wing-attack.js';
+import Whirlwind from './moves/whirlwind.js';
+import Fly from './moves/fly.js';
+import Bind from './moves/bind.js';
+import Slam from './moves/slam.js';
+import VineWhip from './moves/vine-whip.js';
+import Stomp from './moves/stomp.js';
+import DoubleKick from './moves/double-kick.js';
+import MegaKick from './moves/mega-kick.js';
+import JumpKick from './moves/jump-kick.js';
+import RollingKick from './moves/rolling-kick.js';
+import SandAttack from './moves/sand-attack.js';
+import Headbutt from './moves/headbutt.js';
+import HornAttack from './moves/horn-attack.js';
+import FuryAttack from './moves/fury-attack.js';
+import HornDrill from './moves/horn-drill.js';
+import Tackle from './moves/tackle.js';
+import BodySlam from './moves/body-slam.js';
+import Wrap from './moves/wrap.js';
+import TakeDown from './moves/take-down.js';
+import Thrash from './moves/thrash.js';
+import DoubleEdge from './moves/double-edge.js';
+import TailWhip from './moves/tail-whip.js';
+import PoisonSting from './moves/poison-sting.js';
+import Twineedle from './moves/twineedle.js';
+import PinMissile from './moves/pin-missile.js';
+import Leer from './moves/leer.js';
+import Bite from './moves/bite.js';
+import Growl from './moves/growl.js';
+import Roar from './moves/roar.js';
+import Sing from './moves/sing.js';
+import Supersonic from './moves/supersonic.js';
+import SonicBoom from './moves/sonic-boom.js';
+import Disable from './moves/disable.js';
+import Acid from './moves/acid.js';
+import Ember from './moves/ember.js';
+import Flamethrower from './moves/flamethrower.js';
+import Mist from './moves/mist.js';
+import WaterGun from './moves/water-gun.js';
+import HydroPump from './moves/hydro-pump.js';
+import Surf from './moves/surf.js';
+import IceBeam from './moves/ice-beam.js';
+import Blizzard from './moves/blizzard.js';
+import Psybeam from './moves/psybeam.js';
+import BubbleBeam from './moves/bubble-beam.js';
+import AuroraBeam from './moves/aurora-beam.js';
+import HyperBeam from './moves/hyper-beam.js';
+import Peck from './moves/peck.js';
+import DrillPeck from './moves/drill-peck.js';
+import Submission from './moves/submission.js';
+import LowKick from './moves/low-kick.js';
+import Counter from './moves/counter.js';
+import SeismicToss from './moves/seismic-toss.js';
+import Strength from './moves/strength.js';
+import Absorb from './moves/absorb.js';
+import MegaDrain from './moves/mega-drain.js';
+import LeechSeed from './moves/leech-seed.js';
+import Growth from './moves/growth.js';
+import RazorLeaf from './moves/razor-leaf.js';
+import SolarBeam from './moves/solar-beam.js';
+import PoisonPowder from './moves/poison-powder.js';
+import StunSpore from './moves/stun-spore.js';
+import SleepPowder from './moves/sleep-powder.js';
+import PetalDance from './moves/petal-dance.js';
+import StringShot from './moves/string-shot.js';
+import DragonRage from './moves/dragon-rage.js';
+import FireSpin from './moves/fire-spin.js';
+import ThunderShock from './moves/thunder-shock.js';
+import Thunderbolt from './moves/thunderbolt.js';
+import ThunderWave from './moves/thunder-wave.js';
+import Thunder from './moves/thunder.js';
+import RockThrow from './moves/rock-throw.js';
+import Earthquake from './moves/earthquake.js';
+import Fissure from './moves/fissure.js';
+import Dig from './moves/dig.js';
+import Toxic from './moves/toxic.js';
+import Confusion from './moves/confusion.js';
+import Psychic from './moves/psychic.js';
+import Hypnosis from './moves/hypnosis.js';
+import Meditate from './moves/meditate.js';
+import Agility from './moves/agility.js';
+import QuickAttack from './moves/quick-attack.js';
+import Rage from './moves/rage.js';
+import Teleport from './moves/teleport.js';
+import NightShade from './moves/night-shade.js';
+import Mimic from './moves/mimic.js';
+import Screech from './moves/screech.js';
+import DoubleTeam from './moves/double-team.js';
+import Recover from './moves/recover.js';
+import Harden from './moves/harden.js';
+import Minimize from './moves/minimize.js';
+import Smokescreen from './moves/smokescreen.js';
+import ConfuseRay from './moves/confuse-ray.js';
+import Withdraw from './moves/withdraw.js';
+import DefenseCurl from './moves/defense-curl.js';
+import Barrier from './moves/barrier.js';
+import LightScreen from './moves/light-screen.js';
+import Haze from './moves/haze.js';
+import Reflect from './moves/reflect.js';
+import FocusEnergy from './moves/focus-energy.js';
+import Bide from './moves/bide.js';
+import Metronome from './moves/metronome.js';
+import MirrorMove from './moves/mirror-move.js';
+import SelfDestruct from './moves/self-destruct.js';
+import EggBomb from './moves/egg-bomb.js';
+import Lick from './moves/lick.js';
+import Smog from './moves/smog.js';
+import Sludge from './moves/sludge.js';
+import BoneClub from './moves/bone-club.js';
+import FireBlast from './moves/fire-blast.js';
+import Waterfall from './moves/waterfall.js';
+import Clamp from './moves/clamp.js';
+import Swift from './moves/swift.js';
+import SkullBash from './moves/skull-bash.js';
+import SpikeCannon from './moves/spike-cannon.js';
+import Constrict from './moves/constrict.js';
+import Amnesia from './moves/amnesia.js';
+import Kinesis from './moves/kinesis.js';
+import SoftBoiled from './moves/soft-boiled.js';
+import HighJumpKick from './moves/high-jump-kick.js';
+import Glare from './moves/glare.js';
+import DreamEater from './moves/dream-eater.js';
+import PoisonGas from './moves/poison-gas.js';
+import Barrage from './moves/barrage.js';
+import LeechLife from './moves/leech-life.js';
+import LovelyKiss from './moves/lovely-kiss.js';
+import SkyAttack from './moves/sky-attack.js';
+import Transform from './moves/transform.js';
+import Bubble from './moves/bubble.js';
+import DizzyPunch from './moves/dizzy-punch.js';
+import Spore from './moves/spore.js';
+import Flash from './moves/flash.js';
+import Psywave from './moves/psywave.js';
+import Splash from './moves/splash.js';
+import AcidArmor from './moves/acid-armor.js';
+import Crabhammer from './moves/crabhammer.js';
+import Explosion from './moves/explosion.js';
+import FurySwipes from './moves/fury-swipes.js';
+import Bonemerang from './moves/bonemerang.js';
+import Rest from './moves/rest.js';
+import RockSlide from './moves/rock-slide.js';
+import HyperFang from './moves/hyper-fang.js';
+import Sharpen from './moves/sharpen.js';
+import Conversion from './moves/conversion.js';
+import TriAttack from './moves/tri-attack.js';
+import SuperFang from './moves/super-fang.js';
+import Slash from './moves/slash.js';
+import Substitute from './moves/substitute.js';
+import Struggle from './moves/struggle.js';
+import Sketch from './moves/sketch.js';
+import TripleKick from './moves/triple-kick.js';
+import Thief from './moves/thief.js';
+import SpiderWeb from './moves/spider-web.js';
+import MindReader from './moves/mind-reader.js';
+import Nightmare from './moves/nightmare.js';
+import FlameWheel from './moves/flame-wheel.js';
+import Snore from './moves/snore.js';
+import Curse from './moves/curse.js';
+import Flail from './moves/flail.js';
+import Conversion2 from './moves/conversion-2.js';
+import Aeroblast from './moves/aeroblast.js';
+import CottonSpore from './moves/cotton-spore.js';
+import Reversal from './moves/reversal.js';
+import Spite from './moves/spite.js';
+import PowderSnow from './moves/powder-snow.js';
+import Protect from './moves/protect.js';
+import MachPunch from './moves/mach-punch.js';
+import ScaryFace from './moves/scary-face.js';
+import FeintAttack from './moves/feint-attack.js';
+import SweetKiss from './moves/sweet-kiss.js';
+import BellyDrum from './moves/belly-drum.js';
+import SludgeBomb from './moves/sludge-bomb.js';
+import MudSlap from './moves/mud-slap.js';
+import Octazooka from './moves/octazooka.js';
+import Spikes from './moves/spikes.js';
+import ZapCannon from './moves/zap-cannon.js';
+import Foresight from './moves/foresight.js';
+import DestinyBond from './moves/destiny-bond.js';
+import PerishSong from './moves/perish-song.js';
+import IcyWind from './moves/icy-wind.js';
+import Detect from './moves/detect.js';
+import BoneRush from './moves/bone-rush.js';
+import LockOn from './moves/lock-on.js';
+import Outrage from './moves/outrage.js';
+import Sandstorm from './moves/sandstorm.js';
+import GigaDrain from './moves/giga-drain.js';
+import Endure from './moves/endure.js';
+import Charm from './moves/charm.js';
+import Rollout from './moves/rollout.js';
+import FalseSwipe from './moves/false-swipe.js';
+import Swagger from './moves/swagger.js';
+import MilkDrink from './moves/milk-drink.js';
+import Spark from './moves/spark.js';
+import FuryCutter from './moves/fury-cutter.js';
+import SteelWing from './moves/steel-wing.js';
+import MeanLook from './moves/mean-look.js';
+import Attract from './moves/attract.js';
+import SleepTalk from './moves/sleep-talk.js';
+import HealBell from './moves/heal-bell.js';
+import Return from './moves/return.js';
+import Present from './moves/present.js';
+import Frustration from './moves/frustration.js';
+import Safeguard from './moves/safeguard.js';
+import PainSplit from './moves/pain-split.js';
+import SacredFire from './moves/sacred-fire.js';
+import Magnitude from './moves/magnitude.js';
+import DynamicPunch from './moves/dynamic-punch.js';
+import Megahorn from './moves/megahorn.js';
+import DragonBreath from './moves/dragon-breath.js';
+import BatonPass from './moves/baton-pass.js';
+import Encore from './moves/encore.js';
+import Pursuit from './moves/pursuit.js';
+import RapidSpin from './moves/rapid-spin.js';
+import SweetScent from './moves/sweet-scent.js';
+import IronTail from './moves/iron-tail.js';
+import MetalClaw from './moves/metal-claw.js';
+import VitalThrow from './moves/vital-throw.js';
+import MorningSun from './moves/morning-sun.js';
+import Synthesis from './moves/synthesis.js';
+import Moonlight from './moves/moonlight.js';
+import HiddenPower from './moves/hidden-power.js';
+import CrossChop from './moves/cross-chop.js';
+import Twister from './moves/twister.js';
+import RainDance from './moves/rain-dance.js';
+import SunnyDay from './moves/sunny-day.js';
+import Crunch from './moves/crunch.js';
+import MirrorCoat from './moves/mirror-coat.js';
+import PsychUp from './moves/psych-up.js';
+import ExtremeSpeed from './moves/extreme-speed.js';
+import AncientPower from './moves/ancient-power.js';
+import ShadowBall from './moves/shadow-ball.js';
+import FutureSight from './moves/future-sight.js';
+import RockSmash from './moves/rock-smash.js';
+import Whirlpool from './moves/whirlpool.js';
+import BeatUp from './moves/beat-up.js';
+import FakeOut from './moves/fake-out.js';
+import Uproar from './moves/uproar.js';
+import Stockpile from './moves/stockpile.js';
+import SpitUp from './moves/spit-up.js';
+import Swallow from './moves/swallow.js';
+import HeatWave from './moves/heat-wave.js';
+import Hail from './moves/hail.js';
+import Torment from './moves/torment.js';
+import Flatter from './moves/flatter.js';
+import WillOWisp from './moves/will-o-wisp.js';
+import Memento from './moves/memento.js';
+import Facade from './moves/facade.js';
+import FocusPunch from './moves/focus-punch.js';
+import SmellingSalts from './moves/smelling-salts.js';
+import FollowMe from './moves/follow-me.js';
+import NaturePower from './moves/nature-power.js';
+import Charge from './moves/charge.js';
+import Taunt from './moves/taunt.js';
+import HelpingHand from './moves/helping-hand.js';
+import Trick from './moves/trick.js';
+import RolePlay from './moves/role-play.js';
+import Wish from './moves/wish.js';
+import Assist from './moves/assist.js';
+import Ingrain from './moves/ingrain.js';
+import Superpower from './moves/superpower.js';
+import MagicCoat from './moves/magic-coat.js';
+import Recycle from './moves/recycle.js';
+import Revenge from './moves/revenge.js';
+import BrickBreak from './moves/brick-break.js';
+import Yawn from './moves/yawn.js';
+import KnockOff from './moves/knock-off.js';
+import Endeavor from './moves/endeavor.js';
+import Eruption from './moves/eruption.js';
+import SkillSwap from './moves/skill-swap.js';
+import Imprison from './moves/imprison.js';
+import Refresh from './moves/refresh.js';
+import Grudge from './moves/grudge.js';
+import Snatch from './moves/snatch.js';
+import SecretPower from './moves/secret-power.js';
+import Dive from './moves/dive.js';
+import ArmThrust from './moves/arm-thrust.js';
+import Camouflage from './moves/camouflage.js';
+import TailGlow from './moves/tail-glow.js';
+import LusterPurge from './moves/luster-purge.js';
+import MistBall from './moves/mist-ball.js';
+import FeatherDance from './moves/feather-dance.js';
+import TeeterDance from './moves/teeter-dance.js';
+import BlazeKick from './moves/blaze-kick.js';
+import MudSport from './moves/mud-sport.js';
+import IceBall from './moves/ice-ball.js';
+import NeedleArm from './moves/needle-arm.js';
+import SlackOff from './moves/slack-off.js';
+import HyperVoice from './moves/hyper-voice.js';
+import PoisonFang from './moves/poison-fang.js';
+import CrushClaw from './moves/crush-claw.js';
+import BlastBurn from './moves/blast-burn.js';
+import HydroCannon from './moves/hydro-cannon.js';
+import MeteorMash from './moves/meteor-mash.js';
+import Astonish from './moves/astonish.js';
+import WeatherBall from './moves/weather-ball.js';
+import Aromatherapy from './moves/aromatherapy.js';
+import FakeTears from './moves/fake-tears.js';
+import AirCutter from './moves/air-cutter.js';
+import Overheat from './moves/overheat.js';
+import OdorSleuth from './moves/odor-sleuth.js';
+import RockTomb from './moves/rock-tomb.js';
+import SilverWind from './moves/silver-wind.js';
+import MetalSound from './moves/metal-sound.js';
+import GrassWhistle from './moves/grass-whistle.js';
+import Tickle from './moves/tickle.js';
+import CosmicPower from './moves/cosmic-power.js';
+import WaterSpout from './moves/water-spout.js';
+import SignalBeam from './moves/signal-beam.js';
+import ShadowPunch from './moves/shadow-punch.js';
+import Extrasensory from './moves/extrasensory.js';
+import SkyUppercut from './moves/sky-uppercut.js';
+import SandTomb from './moves/sand-tomb.js';
+import SheerCold from './moves/sheer-cold.js';
+import MuddyWater from './moves/muddy-water.js';
+import BulletSeed from './moves/bullet-seed.js';
+import AerialAce from './moves/aerial-ace.js';
+import IcicleSpear from './moves/icicle-spear.js';
+import IronDefense from './moves/iron-defense.js';
+import Block from './moves/block.js';
+import Howl from './moves/howl.js';
+import DragonClaw from './moves/dragon-claw.js';
+import FrenzyPlant from './moves/frenzy-plant.js';
+import BulkUp from './moves/bulk-up.js';
+import Bounce from './moves/bounce.js';
+import MudShot from './moves/mud-shot.js';
+import PoisonTail from './moves/poison-tail.js';
+import Covet from './moves/covet.js';
+import VoltTackle from './moves/volt-tackle.js';
+import MagicalLeaf from './moves/magical-leaf.js';
+import WaterSport from './moves/water-sport.js';
+import CalmMind from './moves/calm-mind.js';
+import LeafBlade from './moves/leaf-blade.js';
+import DragonDance from './moves/dragon-dance.js';
+import RockBlast from './moves/rock-blast.js';
+import ShockWave from './moves/shock-wave.js';
+import WaterPulse from './moves/water-pulse.js';
+import DoomDesire from './moves/doom-desire.js';
+import PsychoBoost from './moves/psycho-boost.js';
+import { NORMAL } from '../types/definitions.js';
+import { PHYSICAL, SPECIAL } from './definitions.js';
 
 export const MOVES = [
-  {
-    "id": 1,
-    "name": "pound",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 35,
-    "power": 40,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 2,
-    "name": "karate chop",
-    "type": TYPES.FIGHTING,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 25,
-    "power": 50,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 3,
-    "name": "double slap",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 10,
-    "power": 15,
-    "accuracy": 85,
-    "gen": 1
-  },
-  {
-    "id": 4,
-    "name": "comet punch",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 15,
-    "power": 18,
-    "accuracy": 85,
-    "gen": 1
-  },
-  {
-    "id": 5,
-    "name": "mega punch",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 20,
-    "power": 80,
-    "accuracy": 85,
-    "gen": 1
-  },
-  {
-    "id": 6,
-    "name": "pay day",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 20,
-    "power": 40,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 7,
-    "name": "fire punch",
-    "type": TYPES.FIRE,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 15,
-    "power": 75,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 8,
-    "name": "ice punch",
-    "type": TYPES.ICE,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 15,
-    "power": 75,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 9,
-    "name": "thunder punch",
-    "type": TYPES.ELECTRIC,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 15,
-    "power": 75,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 10,
-    "name": "scratch",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 35,
-    "power": 40,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 11,
-    "name": "vise grip",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 30,
-    "power": 55,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 12,
-    "name": "guillotine",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 5,
-    "power": null,
-    "accuracy": 30,
-    "gen": 1
-  },
-  {
-    "id": 13,
-    "name": "razor wind",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 10,
-    "power": 80,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 14,
-    "name": "swords dance",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 30,
-    "power": 0,
-    "accuracy": 0,
-    "gen": 1
-  },
-  {
-    "id": 15,
-    "name": "cut",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 30,
-    "power": 50,
-    "accuracy": 95,
-    "gen": 1
-  },
-  {
-    "id": 16,
-    "name": "gust",
-    "type": TYPES.FLYING,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 35,
-    "power": 40,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 17,
-    "name": "wing attack",
-    "type": TYPES.FLYING,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 35,
-    "power": 60,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 18,
-    "name": "whirlwind",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 20,
-    "power": 0,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 19,
-    "name": "fly",
-    "type": TYPES.FLYING,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 15,
-    "power": 70,
-    "accuracy": 95,
-    "gen": 1
-  },
-  {
-    "id": 20,
-    "name": "bind",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 20,
-    "power": 15,
-    "accuracy": 75,
-    "gen": 1
-  },
-  {
-    "id": 21,
-    "name": "slam",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 20,
-    "power": 80,
-    "accuracy": 75,
-    "gen": 1
-  },
-  {
-    "id": 22,
-    "name": "vine whip",
-    "type": TYPES.GRASS,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 10,
-    "power": 35,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 23,
-    "name": "stomp",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 20,
-    "power": 65,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 24,
-    "name": "double kick",
-    "type": TYPES.FIGHTING,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 30,
-    "power": 30,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 25,
-    "name": "mega kick",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 5,
-    "power": 120,
-    "accuracy": 75,
-    "gen": 1
-  },
-  {
-    "id": 26,
-    "name": "jump kick",
-    "type": TYPES.FIGHTING,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 25,
-    "power": 70,
-    "accuracy": 95,
-    "gen": 1
-  },
-  {
-    "id": 27,
-    "name": "rolling kick",
-    "type": TYPES.FIGHTING,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 15,
-    "power": 60,
-    "accuracy": 85,
-    "gen": 1
-  },
-  {
-    "id": 28,
-    "name": "sand attack",
-    "type": TYPES.GROUND,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 15,
-    "power": 0,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 29,
-    "name": "headbutt",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 15,
-    "power": 70,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 30,
-    "name": "horn attack",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 25,
-    "power": 65,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 31,
-    "name": "fury attack",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 20,
-    "power": 15,
-    "accuracy": 85,
-    "gen": 1
-  },
-  {
-    "id": 32,
-    "name": "horn drill",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 5,
-    "power": null,
-    "accuracy": 30,
-    "gen": 1
-  },
-  {
-    "id": 33,
-    "name": "tackle",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 35,
-    "power": 35,
-    "accuracy": 95,
-    "gen": 1
-  },
-  {
-    "id": 34,
-    "name": "body slam",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 15,
-    "power": 85,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 35,
-    "name": "wrap",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 20,
-    "power": 15,
-    "accuracy": 85,
-    "gen": 1
-  },
-  {
-    "id": 36,
-    "name": "take down",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 20,
-    "power": 90,
-    "accuracy": 85,
-    "gen": 1
-  },
-  {
-    "id": 37,
-    "name": "thrash",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 20,
-    "power": 90,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 38,
-    "name": "double-edge",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 15,
-    "power": 120,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 39,
-    "name": "tail whip",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 30,
-    "power": 0,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 40,
-    "name": "poison sting",
-    "type": TYPES.POISON,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 35,
-    "power": 15,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 41,
-    "name": "twineedle",
-    "type": TYPES.BUG,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 20,
-    "power": 25,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 42,
-    "name": "pin missile",
-    "type": TYPES.BUG,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 20,
-    "power": 14,
-    "accuracy": 85,
-    "gen": 1
-  },
-  {
-    "id": 43,
-    "name": "leer",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 30,
-    "power": 0,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 44,
-    "name": "bite",
-    "type": TYPES.DARK,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 25,
-    "power": 60,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 45,
-    "name": "growl",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 40,
-    "power": 0,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 46,
-    "name": "roar",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 20,
-    "power": 0,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 47,
-    "name": "sing",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 15,
-    "power": 0,
-    "accuracy": 55,
-    "gen": 1
-  },
-  {
-    "id": 48,
-    "name": "supersonic",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 20,
-    "power": 0,
-    "accuracy": 55,
-    "gen": 1
-  },
-  {
-    "id": 49,
-    "name": "sonic boom",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 20,
-    "power": null,
-    "accuracy": 90,
-    "gen": 1
-  },
-  {
-    "id": 50,
-    "name": "disable",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 20,
-    "power": 0,
-    "accuracy": 55,
-    "gen": 1
-  },
-  {
-    "id": 51,
-    "name": "acid",
-    "type": TYPES.POISON,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 30,
-    "power": 40,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 52,
-    "name": "ember",
-    "type": TYPES.FIRE,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 25,
-    "power": 40,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 53,
-    "name": "flamethrower",
-    "type": TYPES.FIRE,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 15,
-    "power": 95,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 54,
-    "name": "mist",
-    "type": TYPES.ICE,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 30,
-    "power": 0,
-    "accuracy": null,
-    "gen": 1
-  },
-  {
-    "id": 55,
-    "name": "water gun",
-    "type": TYPES.WATER,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 25,
-    "power": 40,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 56,
-    "name": "hydro pump",
-    "type": TYPES.WATER,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 5,
-    "power": 120,
-    "accuracy": 80,
-    "gen": 1
-  },
-  {
-    "id": 57,
-    "name": "surf",
-    "type": TYPES.WATER,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 15,
-    "power": 95,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 58,
-    "name": "ice beam",
-    "type": TYPES.ICE,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 10,
-    "power": 95,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 59,
-    "name": "blizzard",
-    "type": TYPES.ICE,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 5,
-    "power": 120,
-    "accuracy": 70,
-    "gen": 1
-  },
-  {
-    "id": 60,
-    "name": "psybeam",
-    "type": TYPES.PSYCHIC,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 20,
-    "power": 65,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 61,
-    "name": "bubble beam",
-    "type": TYPES.WATER,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 20,
-    "power": 65,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 62,
-    "name": "aurora beam",
-    "type": TYPES.ICE,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 20,
-    "power": 65,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 63,
-    "name": "hyper beam",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 5,
-    "power": 150,
-    "accuracy": 90,
-    "gen": 1
-  },
-  {
-    "id": 64,
-    "name": "peck",
-    "type": TYPES.FLYING,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 35,
-    "power": 35,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 65,
-    "name": "drill peck",
-    "type": TYPES.FLYING,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 20,
-    "power": 80,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 66,
-    "name": "submission",
-    "type": TYPES.FIGHTING,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 25,
-    "power": 80,
-    "accuracy": 80,
-    "gen": 1
-  },
-  {
-    "id": 67,
-    "name": "low kick",
-    "type": TYPES.FIGHTING,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 20,
-    "power": null,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 68,
-    "name": "counter",
-    "type": TYPES.FIGHTING,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 20,
-    "power": null,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 69,
-    "name": "seismic toss",
-    "type": TYPES.FIGHTING,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 20,
-    "power": null,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 70,
-    "name": "strength",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 15,
-    "power": 80,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 71,
-    "name": "absorb",
-    "type": TYPES.GRASS,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 20,
-    "power": 20,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 72,
-    "name": "mega drain",
-    "type": TYPES.GRASS,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 10,
-    "power": 40,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 73,
-    "name": "leech seed",
-    "type": TYPES.GRASS,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 10,
-    "power": 0,
-    "accuracy": 90,
-    "gen": 1
-  },
-  {
-    "id": 74,
-    "name": "growth",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 40,
-    "power": 0,
-    "accuracy": 0,
-    "gen": 1
-  },
-  {
-    "id": 75,
-    "name": "razor leaf",
-    "type": TYPES.GRASS,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 25,
-    "power": 55,
-    "accuracy": 95,
-    "gen": 1
-  },
-  {
-    "id": 76,
-    "name": "solar beam",
-    "type": TYPES.GRASS,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 10,
-    "power": 120,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 77,
-    "name": "poison powder",
-    "type": TYPES.POISON,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 35,
-    "power": 0,
-    "accuracy": 75,
-    "gen": 1
-  },
-  {
-    "id": 78,
-    "name": "stun spore",
-    "type": TYPES.GRASS,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 30,
-    "power": 0,
-    "accuracy": 75,
-    "gen": 1
-  },
-  {
-    "id": 79,
-    "name": "sleep powder",
-    "type": TYPES.GRASS,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 15,
-    "power": 0,
-    "accuracy": 75,
-    "gen": 1
-  },
-  {
-    "id": 80,
-    "name": "petal dance",
-    "type": TYPES.GRASS,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 20,
-    "power": 70,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 81,
-    "name": "string shot",
-    "type": TYPES.BUG,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 40,
-    "power": 0,
-    "accuracy": 95,
-    "gen": 1
-  },
-  {
-    "id": 82,
-    "name": "dragon rage",
-    "type": TYPES.DRAGON,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 10,
-    "power": null,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 83,
-    "name": "fire spin",
-    "type": TYPES.FIRE,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 15,
-    "power": 15,
-    "accuracy": 70,
-    "gen": 1
-  },
-  {
-    "id": 84,
-    "name": "thunder shock",
-    "type": TYPES.ELECTRIC,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 30,
-    "power": 40,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 85,
-    "name": "thunderbolt",
-    "type": TYPES.ELECTRIC,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 15,
-    "power": 95,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 86,
-    "name": "thunder wave",
-    "type": TYPES.ELECTRIC,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 20,
-    "power": 0,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 87,
-    "name": "thunder",
-    "type": TYPES.ELECTRIC,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 10,
-    "power": 120,
-    "accuracy": 70,
-    "gen": 1
-  },
-  {
-    "id": 88,
-    "name": "rock throw",
-    "type": TYPES.ROCK,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 15,
-    "power": 50,
-    "accuracy": 90,
-    "gen": 1
-  },
-  {
-    "id": 89,
-    "name": "earthquake",
-    "type": TYPES.GROUND,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 10,
-    "power": 100,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 90,
-    "name": "fissure",
-    "type": TYPES.GROUND,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 5,
-    "power": null,
-    "accuracy": 30,
-    "gen": 1
-  },
-  {
-    "id": 91,
-    "name": "dig",
-    "type": TYPES.GROUND,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 10,
-    "power": 60,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 92,
-    "name": "toxic",
-    "type": TYPES.POISON,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 10,
-    "power": 0,
-    "accuracy": 85,
-    "gen": 1
-  },
-  {
-    "id": 93,
-    "name": "confusion",
-    "type": TYPES.PSYCHIC,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 25,
-    "power": 50,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 94,
-    "name": "psychic",
-    "type": TYPES.PSYCHIC,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 10,
-    "power": 90,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 95,
-    "name": "hypnosis",
-    "type": TYPES.PSYCHIC,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 20,
-    "power": 0,
-    "accuracy": 60,
-    "gen": 1
-  },
-  {
-    "id": 96,
-    "name": "meditate",
-    "type": TYPES.PSYCHIC,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 40,
-    "power": 0,
-    "accuracy": null,
-    "gen": 1
-  },
-  {
-    "id": 97,
-    "name": "agility",
-    "type": TYPES.PSYCHIC,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 30,
-    "power": 0,
-    "accuracy": null,
-    "gen": 1
-  },
-  {
-    "id": 98,
-    "name": "quick attack",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 30,
-    "power": 40,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 99,
-    "name": "rage",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 20,
-    "power": 20,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 100,
-    "name": "teleport",
-    "type": TYPES.PSYCHIC,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 20,
-    "power": 0,
-    "accuracy": null,
-    "gen": 1
-  },
-  {
-    "id": 101,
-    "name": "night shade",
-    "type": TYPES.GHOST,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 15,
-    "power": null,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 102,
-    "name": "mimic",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 10,
-    "power": 0,
-    "accuracy": null,
-    "gen": 1
-  },
-  {
-    "id": 103,
-    "name": "screech",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 40,
-    "power": 0,
-    "accuracy": 85,
-    "gen": 1
-  },
-  {
-    "id": 104,
-    "name": "double team",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 15,
-    "power": 0,
-    "accuracy": null,
-    "gen": 1
-  },
-  {
-    "id": 105,
-    "name": "recover",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 20,
-    "power": 0,
-    "accuracy": null,
-    "gen": 1
-  },
-  {
-    "id": 106,
-    "name": "harden",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 30,
-    "power": 0,
-    "accuracy": null,
-    "gen": 1
-  },
-  {
-    "id": 107,
-    "name": "minimize",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 20,
-    "power": 0,
-    "accuracy": null,
-    "gen": 1
-  },
-  {
-    "id": 108,
-    "name": "smokescreen",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 20,
-    "power": 0,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 109,
-    "name": "confuse ray",
-    "type": TYPES.GHOST,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 10,
-    "power": 0,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 110,
-    "name": "withdraw",
-    "type": TYPES.WATER,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 40,
-    "power": 0,
-    "accuracy": null,
-    "gen": 1
-  },
-  {
-    "id": 111,
-    "name": "defense curl",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 40,
-    "power": 0,
-    "accuracy": null,
-    "gen": 1
-  },
-  {
-    "id": 112,
-    "name": "barrier",
-    "type": TYPES.PSYCHIC,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 30,
-    "power": 0,
-    "accuracy": null,
-    "gen": 1
-  },
-  {
-    "id": 113,
-    "name": "light screen",
-    "type": TYPES.PSYCHIC,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 30,
-    "power": 0,
-    "accuracy": null,
-    "gen": 1
-  },
-  {
-    "id": 114,
-    "name": "haze",
-    "type": TYPES.ICE,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 30,
-    "power": 0,
-    "accuracy": null,
-    "gen": 1
-  },
-  {
-    "id": 115,
-    "name": "reflect",
-    "type": TYPES.PSYCHIC,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 20,
-    "power": 0,
-    "accuracy": null,
-    "gen": 1
-  },
-  {
-    "id": 116,
-    "name": "focus energy",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 30,
-    "power": 0,
-    "accuracy": null,
-    "gen": 1
-  },
-  {
-    "id": 117,
-    "name": "bide",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 10,
-    "power": 0,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 118,
-    "name": "metronome",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 10,
-    "power": 0,
-    "accuracy": null,
-    "gen": 1
-  },
-  {
-    "id": 119,
-    "name": "mirror move",
-    "type": TYPES.FLYING,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 20,
-    "power": 0,
-    "accuracy": null,
-    "gen": 1
-  },
-  {
-    "id": 120,
-    "name": "self-destruct",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 5,
-    "power": 200,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 121,
-    "name": "egg bomb",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 10,
-    "power": 100,
-    "accuracy": 75,
-    "gen": 1
-  },
-  {
-    "id": 122,
-    "name": "lick",
-    "type": TYPES.GHOST,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 30,
-    "power": 20,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 123,
-    "name": "smog",
-    "type": TYPES.POISON,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 20,
-    "power": 20,
-    "accuracy": 70,
-    "gen": 1
-  },
-  {
-    "id": 124,
-    "name": "sludge",
-    "type": TYPES.POISON,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 20,
-    "power": 65,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 125,
-    "name": "bone club",
-    "type": TYPES.GROUND,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 20,
-    "power": 65,
-    "accuracy": 85,
-    "gen": 1
-  },
-  {
-    "id": 126,
-    "name": "fire blast",
-    "type": TYPES.FIRE,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 5,
-    "power": 120,
-    "accuracy": 85,
-    "gen": 1
-  },
-  {
-    "id": 127,
-    "name": "waterfall",
-    "type": TYPES.WATER,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 15,
-    "power": 80,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 128,
-    "name": "clamp",
-    "type": TYPES.WATER,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 10,
-    "power": 35,
-    "accuracy": 75,
-    "gen": 1
-  },
-  {
-    "id": 129,
-    "name": "swift",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 20,
-    "power": 60,
-    "accuracy": null,
-    "gen": 1
-  },
-  {
-    "id": 130,
-    "name": "skull bash",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 15,
-    "power": 100,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 131,
-    "name": "spike cannon",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 15,
-    "power": 20,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 132,
-    "name": "constrict",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 35,
-    "power": 10,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 133,
-    "name": "amnesia",
-    "type": TYPES.PSYCHIC,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 20,
-    "power": 0,
-    "accuracy": null,
-    "gen": 1
-  },
-  {
-    "id": 134,
-    "name": "kinesis",
-    "type": TYPES.PSYCHIC,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 15,
-    "power": 0,
-    "accuracy": 80,
-    "gen": 1
-  },
-  {
-    "id": 135,
-    "name": "soft-boiled",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 10,
-    "power": 0,
-    "accuracy": null,
-    "gen": 1
-  },
-  {
-    "id": 136,
-    "name": "high jump kick",
-    "type": TYPES.FIGHTING,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 20,
-    "power": 85,
-    "accuracy": 90,
-    "gen": 1
-  },
-  {
-    "id": 137,
-    "name": "glare",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 30,
-    "power": 0,
-    "accuracy": 75,
-    "gen": 1
-  },
-  {
-    "id": 138,
-    "name": "dream eater",
-    "type": TYPES.PSYCHIC,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 15,
-    "power": 100,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 139,
-    "name": "poison gas",
-    "type": TYPES.POISON,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 40,
-    "power": 0,
-    "accuracy": 55,
-    "gen": 1
-  },
-  {
-    "id": 140,
-    "name": "barrage",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 20,
-    "power": 15,
-    "accuracy": 85,
-    "gen": 1
-  },
-  {
-    "id": 141,
-    "name": "leech life",
-    "type": TYPES.BUG,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 15,
-    "power": 20,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 142,
-    "name": "lovely kiss",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 10,
-    "power": 0,
-    "accuracy": 75,
-    "gen": 1
-  },
-  {
-    "id": 143,
-    "name": "sky attack",
-    "type": TYPES.FLYING,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 5,
-    "power": 140,
-    "accuracy": 90,
-    "gen": 1
-  },
-  {
-    "id": 144,
-    "name": "transform",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 10,
-    "power": 0,
-    "accuracy": null,
-    "gen": 1
-  },
-  {
-    "id": 145,
-    "name": "bubble",
-    "type": TYPES.WATER,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 30,
-    "power": 20,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 146,
-    "name": "dizzy punch",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 10,
-    "power": 70,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 147,
-    "name": "spore",
-    "type": TYPES.GRASS,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 15,
-    "power": 0,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 148,
-    "name": "flash",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 20,
-    "power": 0,
-    "accuracy": 70,
-    "gen": 1
-  },
-  {
-    "id": 149,
-    "name": "psywave",
-    "type": TYPES.PSYCHIC,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 15,
-    "power": 0,
-    "accuracy": 80,
-    "gen": 1
-  },
-  {
-    "id": 150,
-    "name": "splash",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 40,
-    "power": 0,
-    "accuracy": null,
-    "gen": 1
-  },
-  {
-    "id": 151,
-    "name": "acid armor",
-    "type": TYPES.POISON,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 40,
-    "power": 0,
-    "accuracy": null,
-    "gen": 1
-  },
-  {
-    "id": 152,
-    "name": "crabhammer",
-    "type": TYPES.WATER,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 10,
-    "power": 90,
-    "accuracy": 85,
-    "gen": 1
-  },
-  {
-    "id": 153,
-    "name": "explosion",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 5,
-    "power": 250,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 154,
-    "name": "fury swipes",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 15,
-    "power": 18,
-    "accuracy": 80,
-    "gen": 1
-  },
-  {
-    "id": 155,
-    "name": "bonemerang",
-    "type": TYPES.GROUND,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 10,
-    "power": 50,
-    "accuracy": 90,
-    "gen": 1
-  },
-  {
-    "id": 156,
-    "name": "rest",
-    "type": TYPES.PSYCHIC,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 10,
-    "power": 0,
-    "accuracy": null,
-    "gen": 1
-  },
-  {
-    "id": 157,
-    "name": "rock slide",
-    "type": TYPES.ROCK,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 10,
-    "power": 75,
-    "accuracy": 90,
-    "gen": 1
-  },
-  {
-    "id": 158,
-    "name": "hyper fang",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 15,
-    "power": 80,
-    "accuracy": 90,
-    "gen": 1
-  },
-  {
-    "id": 159,
-    "name": "sharpen",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 30,
-    "power": 0,
-    "accuracy": null,
-    "gen": 1
-  },
-  {
-    "id": 160,
-    "name": "conversion",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 30,
-    "power": 0,
-    "accuracy": null,
-    "gen": 1
-  },
-  {
-    "id": 161,
-    "name": "tri attack",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 10,
-    "power": 80,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 162,
-    "name": "super fang",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 10,
-    "power": 0,
-    "accuracy": 90,
-    "gen": 1
-  },
-  {
-    "id": 163,
-    "name": "slash",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 20,
-    "power": 70,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 164,
-    "name": "substitute",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 10,
-    "power": 0,
-    "accuracy": null,
-    "gen": 1
-  },
-  {
-    "id": 165,
-    "name": "struggle",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 1,
-    "power": 50,
-    "accuracy": 100,
-    "gen": 1
-  },
-  {
-    "id": 166,
-    "name": "sketch",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 1,
-    "power": 0,
-    "accuracy": null,
-    "gen": 2
-  },
-  {
-    "id": 167,
-    "name": "triple kick",
-    "type": TYPES.FIGHTING,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 10,
-    "power": 10,
-    "accuracy": 90,
-    "gen": 2
-  },
-  {
-    "id": 168,
-    "name": "thief",
-    "type": TYPES.DARK,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 10,
-    "power": 40,
-    "accuracy": 100,
-    "gen": 2
-  },
-  {
-    "id": 169,
-    "name": "spider web",
-    "type": TYPES.BUG,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 10,
-    "power": 0,
-    "accuracy": null,
-    "gen": 2
-  },
-  {
-    "id": 170,
-    "name": "mind reader",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 5,
-    "power": 0,
-    "accuracy": 100,
-    "gen": 2
-  },
-  {
-    "id": 171,
-    "name": "nightmare",
-    "type": TYPES.GHOST,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 15,
-    "power": 0,
-    "accuracy": 100,
-    "gen": 2
-  },
-  {
-    "id": 172,
-    "name": "flame wheel",
-    "type": TYPES.FIRE,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 25,
-    "power": 60,
-    "accuracy": 100,
-    "gen": 2
-  },
-  {
-    "id": 173,
-    "name": "snore",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 15,
-    "power": 40,
-    "accuracy": 100,
-    "gen": 2
-  },
-  {
-    "id": 174,
-    "name": "curse",
-    "type": TYPES.GHOST,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 10,
-    "power": 0,
-    "accuracy": null,
-    "gen": 2
-  },
-  {
-    "id": 175,
-    "name": "flail",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 15,
-    "power": 0,
-    "accuracy": 100,
-    "gen": 2
-  },
-  {
-    "id": 176,
-    "name": "conversion 2",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 30,
-    "power": 0,
-    "accuracy": null,
-    "gen": 2
-  },
-  {
-    "id": 177,
-    "name": "aeroblast",
-    "type": TYPES.FLYING,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 5,
-    "power": 100,
-    "accuracy": 95,
-    "gen": 2
-  },
-  {
-    "id": 178,
-    "name": "cotton spore",
-    "type": TYPES.GRASS,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 40,
-    "power": 0,
-    "accuracy": 85,
-    "gen": 2
-  },
-  {
-    "id": 179,
-    "name": "reversal",
-    "type": TYPES.FIGHTING,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 15,
-    "power": 0,
-    "accuracy": 100,
-    "gen": 2
-  },
-  {
-    "id": 180,
-    "name": "spite",
-    "type": TYPES.GHOST,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 10,
-    "power": 0,
-    "accuracy": 100,
-    "gen": 2
-  },
-  {
-    "id": 181,
-    "name": "powder snow",
-    "type": TYPES.ICE,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 25,
-    "power": 40,
-    "accuracy": 100,
-    "gen": 2
-  },
-  {
-    "id": 182,
-    "name": "protect",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 10,
-    "power": 0,
-    "accuracy": null,
-    "gen": 2
-  },
-  {
-    "id": 183,
-    "name": "mach punch",
-    "type": TYPES.FIGHTING,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 30,
-    "power": 40,
-    "accuracy": 100,
-    "gen": 2
-  },
-  {
-    "id": 184,
-    "name": "scary face",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 10,
-    "power": 0,
-    "accuracy": 90,
-    "gen": 2
-  },
-  {
-    "id": 185,
-    "name": "feint attack",
-    "type": TYPES.DARK,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 20,
-    "power": 60,
-    "accuracy": null,
-    "gen": 2
-  },
-  {
-    "id": 186,
-    "name": "sweet kiss",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 10,
-    "power": 0,
-    "accuracy": 75,
-    "gen": 2
-  },
-  {
-    "id": 187,
-    "name": "belly drum",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 10,
-    "power": 0,
-    "accuracy": null,
-    "gen": 2
-  },
-  {
-    "id": 188,
-    "name": "sludge bomb",
-    "type": TYPES.POISON,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 10,
-    "power": 90,
-    "accuracy": 100,
-    "gen": 2
-  },
-  {
-    "id": 189,
-    "name": "mud-slap",
-    "type": TYPES.GROUND,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 10,
-    "power": 20,
-    "accuracy": 100,
-    "gen": 2
-  },
-  {
-    "id": 190,
-    "name": "octazooka",
-    "type": TYPES.WATER,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 10,
-    "power": 65,
-    "accuracy": 85,
-    "gen": 2
-  },
-  {
-    "id": 191,
-    "name": "spikes",
-    "type": TYPES.GROUND,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 20,
-    "power": 0,
-    "accuracy": null,
-    "gen": 2
-  },
-  {
-    "id": 192,
-    "name": "zap cannon",
-    "type": TYPES.ELECTRIC,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 5,
-    "power": 100,
-    "accuracy": 50,
-    "gen": 2
-  },
-  {
-    "id": 193,
-    "name": "foresight",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 40,
-    "power": 0,
-    "accuracy": 100,
-    "gen": 2
-  },
-  {
-    "id": 194,
-    "name": "destiny bond",
-    "type": TYPES.GHOST,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 5,
-    "power": 0,
-    "accuracy": null,
-    "gen": 2
-  },
-  {
-    "id": 195,
-    "name": "perish song",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 5,
-    "power": 0,
-    "accuracy": null,
-    "gen": 2
-  },
-  {
-    "id": 196,
-    "name": "icy wind",
-    "type": TYPES.ICE,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 15,
-    "power": 55,
-    "accuracy": 95,
-    "gen": 2
-  },
-  {
-    "id": 197,
-    "name": "detect",
-    "type": TYPES.FIGHTING,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 5,
-    "power": 0,
-    "accuracy": null,
-    "gen": 2
-  },
-  {
-    "id": 198,
-    "name": "bone rush",
-    "type": TYPES.GROUND,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 10,
-    "power": 25,
-    "accuracy": 80,
-    "gen": 2
-  },
-  {
-    "id": 199,
-    "name": "lock-on",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 5,
-    "power": 0,
-    "accuracy": 100,
-    "gen": 2
-  },
-  {
-    "id": 200,
-    "name": "outrage",
-    "type": TYPES.DRAGON,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 15,
-    "power": 90,
-    "accuracy": 100,
-    "gen": 2
-  },
-  {
-    "id": 201,
-    "name": "sandstorm",
-    "type": TYPES.ROCK,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 10,
-    "power": 0,
-    "accuracy": null,
-    "gen": 2
-  },
-  {
-    "id": 202,
-    "name": "giga drain",
-    "type": TYPES.GRASS,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 5,
-    "power": 60,
-    "accuracy": 100,
-    "gen": 2
-  },
-  {
-    "id": 203,
-    "name": "endure",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 10,
-    "power": 0,
-    "accuracy": null,
-    "gen": 2
-  },
-  {
-    "id": 204,
-    "name": "charm",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 20,
-    "power": 0,
-    "accuracy": 100,
-    "gen": 2
-  },
-  {
-    "id": 205,
-    "name": "rollout",
-    "type": TYPES.ROCK,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 20,
-    "power": 30,
-    "accuracy": 90,
-    "gen": 2
-  },
-  {
-    "id": 206,
-    "name": "false swipe",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 40,
-    "power": 40,
-    "accuracy": 100,
-    "gen": 2
-  },
-  {
-    "id": 207,
-    "name": "swagger",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 15,
-    "power": 0,
-    "accuracy": 90,
-    "gen": 2
-  },
-  {
-    "id": 208,
-    "name": "milk drink",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 10,
-    "power": 0,
-    "accuracy": null,
-    "gen": 2
-  },
-  {
-    "id": 209,
-    "name": "spark",
-    "type": TYPES.ELECTRIC,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 20,
-    "power": 65,
-    "accuracy": 100,
-    "gen": 2
-  },
-  {
-    "id": 210,
-    "name": "fury cutter",
-    "type": TYPES.BUG,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 20,
-    "power": 10,
-    "accuracy": 95,
-    "gen": 2
-  },
-  {
-    "id": 211,
-    "name": "steel wing",
-    "type": TYPES.STEEL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 25,
-    "power": 70,
-    "accuracy": 90,
-    "gen": 2
-  },
-  {
-    "id": 212,
-    "name": "mean look",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 5,
-    "power": 0,
-    "accuracy": null,
-    "gen": 2
-  },
-  {
-    "id": 213,
-    "name": "attract",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 15,
-    "power": 0,
-    "accuracy": 100,
-    "gen": 2
-  },
-  {
-    "id": 214,
-    "name": "sleep talk",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 10,
-    "power": 0,
-    "accuracy": null,
-    "gen": 2
-  },
-  {
-    "id": 215,
-    "name": "heal bell",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 5,
-    "power": 0,
-    "accuracy": null,
-    "gen": 2
-  },
-  {
-    "id": 216,
-    "name": "return",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 20,
-    "power": 0,
-    "accuracy": 100,
-    "gen": 2
-  },
-  {
-    "id": 217,
-    "name": "present",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 15,
-    "power": 0,
-    "accuracy": 90,
-    "gen": 2
-  },
-  {
-    "id": 218,
-    "name": "frustration",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 20,
-    "power": 0,
-    "accuracy": 100,
-    "gen": 2
-  },
-  {
-    "id": 219,
-    "name": "safeguard",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 25,
-    "power": 0,
-    "accuracy": null,
-    "gen": 2
-  },
-  {
-    "id": 220,
-    "name": "pain split",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 20,
-    "power": 0,
-    "accuracy": null,
-    "gen": 2
-  },
-  {
-    "id": 221,
-    "name": "sacred fire",
-    "type": TYPES.FIRE,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 5,
-    "power": 100,
-    "accuracy": 95,
-    "gen": 2
-  },
-  {
-    "id": 222,
-    "name": "magnitude",
-    "type": TYPES.GROUND,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 30,
-    "power": null,
-    "accuracy": 100,
-    "gen": 2
-  },
-  {
-    "id": 223,
-    "name": "dynamic punch",
-    "type": TYPES.FIGHTING,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 5,
-    "power": 100,
-    "accuracy": 50,
-    "gen": 2
-  },
-  {
-    "id": 224,
-    "name": "megahorn",
-    "type": TYPES.BUG,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 10,
-    "power": 120,
-    "accuracy": 85,
-    "gen": 2
-  },
-  {
-    "id": 225,
-    "name": "dragon breath",
-    "type": TYPES.DRAGON,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 20,
-    "power": 60,
-    "accuracy": 100,
-    "gen": 2
-  },
-  {
-    "id": 226,
-    "name": "baton pass",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 40,
-    "power": 0,
-    "accuracy": null,
-    "gen": 2
-  },
-  {
-    "id": 227,
-    "name": "encore",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 5,
-    "power": 0,
-    "accuracy": 100,
-    "gen": 2
-  },
-  {
-    "id": 228,
-    "name": "pursuit",
-    "type": TYPES.DARK,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 20,
-    "power": 40,
-    "accuracy": 100,
-    "gen": 2
-  },
-  {
-    "id": 229,
-    "name": "rapid spin",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 40,
-    "power": 20,
-    "accuracy": 100,
-    "gen": 2
-  },
-  {
-    "id": 230,
-    "name": "sweet scent",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 20,
-    "power": 0,
-    "accuracy": 100,
-    "gen": 2
-  },
-  {
-    "id": 231,
-    "name": "iron tail",
-    "type": TYPES.STEEL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 15,
-    "power": 100,
-    "accuracy": 75,
-    "gen": 2
-  },
-  {
-    "id": 232,
-    "name": "metal claw",
-    "type": TYPES.STEEL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 35,
-    "power": 50,
-    "accuracy": 95,
-    "gen": 2
-  },
-  {
-    "id": 233,
-    "name": "vital throw",
-    "type": TYPES.FIGHTING,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 10,
-    "power": 70,
-    "accuracy": null,
-    "gen": 2
-  },
-  {
-    "id": 234,
-    "name": "morning sun",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 5,
-    "power": 0,
-    "accuracy": null,
-    "gen": 2
-  },
-  {
-    "id": 235,
-    "name": "synthesis",
-    "type": TYPES.GRASS,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 5,
-    "power": 0,
-    "accuracy": null,
-    "gen": 2
-  },
-  {
-    "id": 236,
-    "name": "moonlight",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 5,
-    "power": 0,
-    "accuracy": null,
-    "gen": 2
-  },
-  {
-    "id": 237,
-    "name": "hidden power",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 15,
-    "power": null,
-    "accuracy": 100,
-    "gen": 2
-  },
-  {
-    "id": 238,
-    "name": "cross chop",
-    "type": TYPES.FIGHTING,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 5,
-    "power": 100,
-    "accuracy": 80,
-    "gen": 2
-  },
-  {
-    "id": 239,
-    "name": "twister",
-    "type": TYPES.DRAGON,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 20,
-    "power": 40,
-    "accuracy": 100,
-    "gen": 2
-  },
-  {
-    "id": 240,
-    "name": "rain dance",
-    "type": TYPES.WATER,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 5,
-    "power": 0,
-    "accuracy": null,
-    "gen": 2
-  },
-  {
-    "id": 241,
-    "name": "sunny day",
-    "type": TYPES.FIRE,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 5,
-    "power": 0,
-    "accuracy": null,
-    "gen": 2
-  },
-  {
-    "id": 242,
-    "name": "crunch",
-    "type": TYPES.DARK,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 15,
-    "power": 80,
-    "accuracy": 100,
-    "gen": 2
-  },
-  {
-    "id": 243,
-    "name": "mirror coat",
-    "type": TYPES.PSYCHIC,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 20,
-    "power": 0,
-    "accuracy": 100,
-    "gen": 2
-  },
-  {
-    "id": 244,
-    "name": "psych up",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 10,
-    "power": 0,
-    "accuracy": null,
-    "gen": 2
-  },
-  {
-    "id": 245,
-    "name": "extreme speed",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 5,
-    "power": 80,
-    "accuracy": 100,
-    "gen": 2
-  },
-  {
-    "id": 246,
-    "name": "ancient power",
-    "type": TYPES.ROCK,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 5,
-    "power": 60,
-    "accuracy": 100,
-    "gen": 2
-  },
-  {
-    "id": 247,
-    "name": "shadow ball",
-    "type": TYPES.GHOST,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 15,
-    "power": 80,
-    "accuracy": 100,
-    "gen": 2
-  },
-  {
-    "id": 248,
-    "name": "future sight",
-    "type": TYPES.PSYCHIC,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 15,
-    "power": 80,
-    "accuracy": 90,
-    "gen": 2
-  },
-  {
-    "id": 249,
-    "name": "rock smash",
-    "type": TYPES.FIGHTING,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 15,
-    "power": 20,
-    "accuracy": 100,
-    "gen": 2
-  },
-  {
-    "id": 250,
-    "name": "whirlpool",
-    "type": TYPES.WATER,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 15,
-    "power": 15,
-    "accuracy": 70,
-    "gen": 2
-  },
-  {
-    "id": 251,
-    "name": "beat up",
-    "type": TYPES.DARK,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 10,
-    "power": 10,
-    "accuracy": 100,
-    "gen": 2
-  },
-  {
-    "id": 252,
-    "name": "fake out",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 10,
-    "power": 40,
-    "accuracy": 100,
-    "gen": 3
-  },
-  {
-    "id": 253,
-    "name": "uproar",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 10,
-    "power": 50,
-    "accuracy": 100,
-    "gen": 3
-  },
-  {
-    "id": 254,
-    "name": "stockpile",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 20,
-    "power": 0,
-    "accuracy": null,
-    "gen": 3
-  },
-  {
-    "id": 255,
-    "name": "spit up",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 10,
-    "power": 0,
-    "accuracy": 100,
-    "gen": 3
-  },
-  {
-    "id": 256,
-    "name": "swallow",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 10,
-    "power": 0,
-    "accuracy": null,
-    "gen": 3
-  },
-  {
-    "id": 257,
-    "name": "heat wave",
-    "type": TYPES.FIRE,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 10,
-    "power": 100,
-    "accuracy": 90,
-    "gen": 3
-  },
-  {
-    "id": 258,
-    "name": "hail",
-    "type": TYPES.ICE,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 10,
-    "power": 0,
-    "accuracy": null,
-    "gen": 3
-  },
-  {
-    "id": 259,
-    "name": "torment",
-    "type": TYPES.DARK,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 15,
-    "power": 0,
-    "accuracy": 100,
-    "gen": 3
-  },
-  {
-    "id": 260,
-    "name": "flatter",
-    "type": TYPES.DARK,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 15,
-    "power": 0,
-    "accuracy": 100,
-    "gen": 3
-  },
-  {
-    "id": 261,
-    "name": "will-o-wisp",
-    "type": TYPES.FIRE,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 15,
-    "power": 0,
-    "accuracy": 75,
-    "gen": 3
-  },
-  {
-    "id": 262,
-    "name": "memento",
-    "type": TYPES.DARK,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 10,
-    "power": 0,
-    "accuracy": 100,
-    "gen": 3
-  },
-  {
-    "id": 263,
-    "name": "facade",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 20,
-    "power": 70,
-    "accuracy": 100,
-    "gen": 3
-  },
-  {
-    "id": 264,
-    "name": "focus punch",
-    "type": TYPES.FIGHTING,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 20,
-    "power": 150,
-    "accuracy": 100,
-    "gen": 3
-  },
-  {
-    "id": 265,
-    "name": "smelling salts",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 10,
-    "power": 60,
-    "accuracy": 100,
-    "gen": 3
-  },
-  {
-    "id": 266,
-    "name": "follow me",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 20,
-    "power": 0,
-    "accuracy": null,
-    "gen": 3
-  },
-  {
-    "id": 267,
-    "name": "nature power",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 20,
-    "power": 0,
-    "accuracy": null,
-    "gen": 3
-  },
-  {
-    "id": 268,
-    "name": "charge",
-    "type": TYPES.ELECTRIC,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 20,
-    "power": 0,
-    "accuracy": null,
-    "gen": 3
-  },
-  {
-    "id": 269,
-    "name": "taunt",
-    "type": TYPES.DARK,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 20,
-    "power": 0,
-    "accuracy": 100,
-    "gen": 3
-  },
-  {
-    "id": 270,
-    "name": "helping hand",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 20,
-    "power": 0,
-    "accuracy": null,
-    "gen": 3
-  },
-  {
-    "id": 271,
-    "name": "trick",
-    "type": TYPES.PSYCHIC,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 10,
-    "power": 0,
-    "accuracy": 100,
-    "gen": 3
-  },
-  {
-    "id": 272,
-    "name": "role play",
-    "type": TYPES.PSYCHIC,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 10,
-    "power": 0,
-    "accuracy": null,
-    "gen": 3
-  },
-  {
-    "id": 273,
-    "name": "wish",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 10,
-    "power": 0,
-    "accuracy": null,
-    "gen": 3
-  },
-  {
-    "id": 274,
-    "name": "assist",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 20,
-    "power": 0,
-    "accuracy": null,
-    "gen": 3
-  },
-  {
-    "id": 275,
-    "name": "ingrain",
-    "type": TYPES.GRASS,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 20,
-    "power": 0,
-    "accuracy": null,
-    "gen": 3
-  },
-  {
-    "id": 276,
-    "name": "superpower",
-    "type": TYPES.FIGHTING,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 5,
-    "power": 120,
-    "accuracy": 100,
-    "gen": 3
-  },
-  {
-    "id": 277,
-    "name": "magic coat",
-    "type": TYPES.PSYCHIC,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 15,
-    "power": 0,
-    "accuracy": null,
-    "gen": 3
-  },
-  {
-    "id": 278,
-    "name": "recycle",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 10,
-    "power": 0,
-    "accuracy": null,
-    "gen": 3
-  },
-  {
-    "id": 279,
-    "name": "revenge",
-    "type": TYPES.FIGHTING,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 10,
-    "power": 60,
-    "accuracy": 100,
-    "gen": 3
-  },
-  {
-    "id": 280,
-    "name": "brick break",
-    "type": TYPES.FIGHTING,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 15,
-    "power": 75,
-    "accuracy": 100,
-    "gen": 3
-  },
-  {
-    "id": 281,
-    "name": "yawn",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 10,
-    "power": 0,
-    "accuracy": null,
-    "gen": 3
-  },
-  {
-    "id": 282,
-    "name": "knock off",
-    "type": TYPES.DARK,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 20,
-    "power": 20,
-    "accuracy": 100,
-    "gen": 3
-  },
-  {
-    "id": 283,
-    "name": "endeavor",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 5,
-    "power": null,
-    "accuracy": 100,
-    "gen": 3
-  },
-  {
-    "id": 284,
-    "name": "eruption",
-    "type": TYPES.FIRE,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 5,
-    "power": 150,
-    "accuracy": 100,
-    "gen": 3
-  },
-  {
-    "id": 285,
-    "name": "skill swap",
-    "type": TYPES.PSYCHIC,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 10,
-    "power": 0,
-    "accuracy": null,
-    "gen": 3
-  },
-  {
-    "id": 286,
-    "name": "imprison",
-    "type": TYPES.PSYCHIC,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 10,
-    "power": 0,
-    "accuracy": null,
-    "gen": 3
-  },
-  {
-    "id": 287,
-    "name": "refresh",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 20,
-    "power": 0,
-    "accuracy": null,
-    "gen": 3
-  },
-  {
-    "id": 288,
-    "name": "grudge",
-    "type": TYPES.GHOST,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 5,
-    "power": 0,
-    "accuracy": null,
-    "gen": 3
-  },
-  {
-    "id": 289,
-    "name": "snatch",
-    "type": TYPES.DARK,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 10,
-    "power": 0,
-    "accuracy": null,
-    "gen": 3
-  },
-  {
-    "id": 290,
-    "name": "secret power",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 20,
-    "power": 70,
-    "accuracy": 100,
-    "gen": 3
-  },
-  {
-    "id": 291,
-    "name": "dive",
-    "type": TYPES.WATER,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 10,
-    "power": 60,
-    "accuracy": 100,
-    "gen": 3
-  },
-  {
-    "id": 292,
-    "name": "arm thrust",
-    "type": TYPES.FIGHTING,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 20,
-    "power": 15,
-    "accuracy": 100,
-    "gen": 3
-  },
-  {
-    "id": 293,
-    "name": "camouflage",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 20,
-    "power": 0,
-    "accuracy": null,
-    "gen": 3
-  },
-  {
-    "id": 294,
-    "name": "tail glow",
-    "type": TYPES.BUG,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 20,
-    "power": 0,
-    "accuracy": null,
-    "gen": 3
-  },
-  {
-    "id": 295,
-    "name": "luster purge",
-    "type": TYPES.PSYCHIC,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 5,
-    "power": 70,
-    "accuracy": 100,
-    "gen": 3
-  },
-  {
-    "id": 296,
-    "name": "mist ball",
-    "type": TYPES.PSYCHIC,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 5,
-    "power": 70,
-    "accuracy": 100,
-    "gen": 3
-  },
-  {
-    "id": 297,
-    "name": "feather dance",
-    "type": TYPES.FLYING,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 15,
-    "power": 0,
-    "accuracy": 100,
-    "gen": 3
-  },
-  {
-    "id": 298,
-    "name": "teeter dance",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 20,
-    "power": 0,
-    "accuracy": 100,
-    "gen": 3
-  },
-  {
-    "id": 299,
-    "name": "blaze kick",
-    "type": TYPES.FIRE,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 10,
-    "power": 85,
-    "accuracy": 90,
-    "gen": 3
-  },
-  {
-    "id": 300,
-    "name": "mud sport",
-    "type": TYPES.GROUND,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 15,
-    "power": 0,
-    "accuracy": null,
-    "gen": 3
-  },
-  {
-    "id": 301,
-    "name": "ice ball",
-    "type": TYPES.ICE,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 20,
-    "power": 30,
-    "accuracy": 90,
-    "gen": 3
-  },
-  {
-    "id": 302,
-    "name": "needle arm",
-    "type": TYPES.GRASS,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 15,
-    "power": 60,
-    "accuracy": 100,
-    "gen": 3
-  },
-  {
-    "id": 303,
-    "name": "slack off",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 10,
-    "power": 0,
-    "accuracy": null,
-    "gen": 3
-  },
-  {
-    "id": 304,
-    "name": "hyper voice",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 10,
-    "power": 90,
-    "accuracy": 100,
-    "gen": 3
-  },
-  {
-    "id": 305,
-    "name": "poison fang",
-    "type": TYPES.POISON,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 15,
-    "power": 50,
-    "accuracy": 100,
-    "gen": 3
-  },
-  {
-    "id": 306,
-    "name": "crush claw",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 10,
-    "power": 75,
-    "accuracy": 95,
-    "gen": 3
-  },
-  {
-    "id": 307,
-    "name": "blast burn",
-    "type": TYPES.FIRE,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 5,
-    "power": 150,
-    "accuracy": 90,
-    "gen": 3
-  },
-  {
-    "id": 308,
-    "name": "hydro cannon",
-    "type": TYPES.WATER,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 5,
-    "power": 150,
-    "accuracy": 90,
-    "gen": 3
-  },
-  {
-    "id": 309,
-    "name": "meteor mash",
-    "type": TYPES.STEEL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 10,
-    "power": 100,
-    "accuracy": 85,
-    "gen": 3
-  },
-  {
-    "id": 310,
-    "name": "astonish",
-    "type": TYPES.GHOST,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 15,
-    "power": 30,
-    "accuracy": 100,
-    "gen": 3
-  },
-  {
-    "id": 311,
-    "name": "weather ball",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 10,
-    "power": 50,
-    "accuracy": 100,
-    "gen": 3
-  },
-  {
-    "id": 312,
-    "name": "aromatherapy",
-    "type": TYPES.GRASS,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 5,
-    "power": 0,
-    "accuracy": null,
-    "gen": 3
-  },
-  {
-    "id": 313,
-    "name": "fake tears",
-    "type": TYPES.DARK,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 20,
-    "power": 0,
-    "accuracy": 100,
-    "gen": 3
-  },
-  {
-    "id": 314,
-    "name": "air cutter",
-    "type": TYPES.FLYING,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 25,
-    "power": 55,
-    "accuracy": 95,
-    "gen": 3
-  },
-  {
-    "id": 315,
-    "name": "overheat",
-    "type": TYPES.FIRE,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 5,
-    "power": 140,
-    "accuracy": 90,
-    "gen": 3
-  },
-  {
-    "id": 316,
-    "name": "odor sleuth",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 40,
-    "power": 0,
-    "accuracy": 100,
-    "gen": 3
-  },
-  {
-    "id": 317,
-    "name": "rock tomb",
-    "type": TYPES.ROCK,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 10,
-    "power": 50,
-    "accuracy": 80,
-    "gen": 3
-  },
-  {
-    "id": 318,
-    "name": "silver wind",
-    "type": TYPES.BUG,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 5,
-    "power": 60,
-    "accuracy": 100,
-    "gen": 3
-  },
-  {
-    "id": 319,
-    "name": "metal sound",
-    "type": TYPES.STEEL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 40,
-    "power": 0,
-    "accuracy": 85,
-    "gen": 3
-  },
-  {
-    "id": 320,
-    "name": "grass whistle",
-    "type": TYPES.GRASS,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 15,
-    "power": 0,
-    "accuracy": 55,
-    "gen": 3
-  },
-  {
-    "id": 321,
-    "name": "tickle",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 20,
-    "power": 0,
-    "accuracy": 100,
-    "gen": 3
-  },
-  {
-    "id": 322,
-    "name": "cosmic power",
-    "type": TYPES.PSYCHIC,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 20,
-    "power": 0,
-    "accuracy": null,
-    "gen": 3
-  },
-  {
-    "id": 323,
-    "name": "water spout",
-    "type": TYPES.WATER,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 5,
-    "power": 150,
-    "accuracy": 100,
-    "gen": 3
-  },
-  {
-    "id": 324,
-    "name": "signal beam",
-    "type": TYPES.BUG,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 15,
-    "power": 75,
-    "accuracy": 100,
-    "gen": 3
-  },
-  {
-    "id": 325,
-    "name": "shadow punch",
-    "type": TYPES.GHOST,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 20,
-    "power": 60,
-    "accuracy": null,
-    "gen": 3
-  },
-  {
-    "id": 326,
-    "name": "extrasensory",
-    "type": TYPES.PSYCHIC,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 30,
-    "power": 80,
-    "accuracy": 100,
-    "gen": 3
-  },
-  {
-    "id": 327,
-    "name": "sky uppercut",
-    "type": TYPES.FIGHTING,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 15,
-    "power": 85,
-    "accuracy": 90,
-    "gen": 3
-  },
-  {
-    "id": 328,
-    "name": "sand tomb",
-    "type": TYPES.GROUND,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 15,
-    "power": 15,
-    "accuracy": 70,
-    "gen": 3
-  },
-  {
-    "id": 329,
-    "name": "sheer cold",
-    "type": TYPES.ICE,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 5,
-    "power": null,
-    "accuracy": 30,
-    "gen": 3
-  },
-  {
-    "id": 330,
-    "name": "muddy water",
-    "type": TYPES.WATER,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 10,
-    "power": 95,
-    "accuracy": 85,
-    "gen": 3
-  },
-  {
-    "id": 331,
-    "name": "bullet seed",
-    "type": TYPES.GRASS,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 30,
-    "power": 10,
-    "accuracy": 100,
-    "gen": 3
-  },
-  {
-    "id": 332,
-    "name": "aerial ace",
-    "type": TYPES.FLYING,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 20,
-    "power": 60,
-    "accuracy": null,
-    "gen": 3
-  },
-  {
-    "id": 333,
-    "name": "icicle spear",
-    "type": TYPES.ICE,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 30,
-    "power": 10,
-    "accuracy": 100,
-    "gen": 3
-  },
-  {
-    "id": 334,
-    "name": "iron defense",
-    "type": TYPES.STEEL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 15,
-    "power": 0,
-    "accuracy": null,
-    "gen": 3
-  },
-  {
-    "id": 335,
-    "name": "block",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 5,
-    "power": 0,
-    "accuracy": null,
-    "gen": 3
-  },
-  {
-    "id": 336,
-    "name": "howl",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 40,
-    "power": 0,
-    "accuracy": null,
-    "gen": 3
-  },
-  {
-    "id": 337,
-    "name": "dragon claw",
-    "type": TYPES.DRAGON,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 15,
-    "power": 80,
-    "accuracy": 100,
-    "gen": 3
-  },
-  {
-    "id": 338,
-    "name": "frenzy plant",
-    "type": TYPES.GRASS,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 5,
-    "power": 150,
-    "accuracy": 90,
-    "gen": 3
-  },
-  {
-    "id": 339,
-    "name": "bulk up",
-    "type": TYPES.FIGHTING,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 20,
-    "power": 0,
-    "accuracy": null,
-    "gen": 3
-  },
-  {
-    "id": 340,
-    "name": "bounce",
-    "type": TYPES.FLYING,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 5,
-    "power": 85,
-    "accuracy": 85,
-    "gen": 3
-  },
-  {
-    "id": 341,
-    "name": "mud shot",
-    "type": TYPES.GROUND,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 15,
-    "power": 55,
-    "accuracy": 95,
-    "gen": 3
-  },
-  {
-    "id": 342,
-    "name": "poison tail",
-    "type": TYPES.POISON,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 25,
-    "power": 50,
-    "accuracy": 100,
-    "gen": 3
-  },
-  {
-    "id": 343,
-    "name": "covet",
-    "type": TYPES.NORMAL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 40,
-    "power": 40,
-    "accuracy": 100,
-    "gen": 3
-  },
-  {
-    "id": 344,
-    "name": "volt tackle",
-    "type": TYPES.ELECTRIC,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 15,
-    "power": 120,
-    "accuracy": 100,
-    "gen": 3
-  },
-  {
-    "id": 345,
-    "name": "magical leaf",
-    "type": TYPES.GRASS,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 20,
-    "power": 60,
-    "accuracy": null,
-    "gen": 3
-  },
-  {
-    "id": 346,
-    "name": "water sport",
-    "type": TYPES.WATER,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 15,
-    "power": 0,
-    "accuracy": null,
-    "gen": 3
-  },
-  {
-    "id": 347,
-    "name": "calm mind",
-    "type": TYPES.PSYCHIC,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 20,
-    "power": 0,
-    "accuracy": null,
-    "gen": 3
-  },
-  {
-    "id": 348,
-    "name": "leaf blade",
-    "type": TYPES.GRASS,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 15,
-    "power": 70,
-    "accuracy": 100,
-    "gen": 3
-  },
-  {
-    "id": 349,
-    "name": "dragon dance",
-    "type": TYPES.DRAGON,
-    "category": MOVE_TYPES.STATUS,
-    "pp": 20,
-    "power": 0,
-    "accuracy": null,
-    "gen": 3
-  },
-  {
-    "id": 350,
-    "name": "rock blast",
-    "type": TYPES.ROCK,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 10,
-    "power": 25,
-    "accuracy": 80,
-    "gen": 3
-  },
-  {
-    "id": 351,
-    "name": "shock wave",
-    "type": TYPES.ELECTRIC,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 20,
-    "power": 60,
-    "accuracy": null,
-    "gen": 3
-  },
-  {
-    "id": 352,
-    "name": "water pulse",
-    "type": TYPES.WATER,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 20,
-    "power": 60,
-    "accuracy": 100,
-    "gen": 3
-  },
-  {
-    "id": 353,
-    "name": "doom desire",
-    "type": TYPES.STEEL,
-    "category": MOVE_TYPES.PHYSICAL,
-    "pp": 5,
-    "power": 120,
-    "accuracy": 85,
-    "gen": 3
-  },
-  {
-    "id": 354,
-    "name": "psycho boost",
-    "type": TYPES.PSYCHIC,
-    "category": MOVE_TYPES.SPECIAL,
-    "pp": 5,
-    "power": 140,
-    "accuracy": 90,
-    "gen": 3
-  }
+  new Pound(),
+  new KarateChop(),
+  new DoubleSlap(),
+  new CometPunch(),
+  new MegaPunch(),
+  new PayDay(),
+  new FirePunch({ category: SPECIAL }),
+  new IcePunch({ category: SPECIAL }),
+  new ThunderPunch({ category: SPECIAL }),
+  new Scratch(),
+  new ViseGrip(),
+  new Guillotine(),
+  new RazorWind({ category: PHYSICAL }),
+  new SwordsDance({ pp: 30 }),
+  new Cut(),
+  new Gust({ category: PHYSICAL }),
+  new WingAttack(),
+  new Whirlwind({ accuracy: 100 }),
+  new Fly({ power: 70 }),
+  new Bind({ accuracy: 75 }),
+  new Slam(),
+  new VineWhip({ category: SPECIAL, pp: 10, power: 35 }),
+  new Stomp(),
+  new DoubleKick(),
+  new MegaKick(),
+  new JumpKick({ pp: 25, power: 70 }),
+  new RollingKick(),
+  new SandAttack(),
+  new Headbutt(),
+  new HornAttack(),
+  new FuryAttack(),
+  new HornDrill(),
+  new Tackle({ power: 35, accuracy: 95 }),
+  new BodySlam(),
+  new Wrap({ accuracy: 85 }),
+  new TakeDown(),
+  new Thrash({ pp: 20, power: 90 }),
+  new DoubleEdge(),
+  new TailWhip(),
+  new PoisonSting(),
+  new Twineedle(),
+  new PinMissile({ power: 14, accuracy: 85 }),
+  new Leer(),
+  new Bite({ category: SPECIAL }),
+  new Growl(),
+  new Roar({ accuracy: 100 }),
+  new Sing(),
+  new Supersonic(),
+  new SonicBoom({ category: PHYSICAL }),
+  new Disable({ accuracy: 55 }),
+  new Acid({ category: PHYSICAL }),
+  new Ember(),
+  new Flamethrower({ power: 95 }),
+  new Mist(),
+  new WaterGun(),
+  new HydroPump({ power: 120 }),
+  new Surf({ power: 95 }),
+  new IceBeam({ power: 95 }),
+  new Blizzard({ power: 120 }),
+  new Psybeam(),
+  new BubbleBeam(),
+  new AuroraBeam(),
+  new HyperBeam({ category: PHYSICAL }),
+  new Peck(),
+  new DrillPeck(),
+  new Submission({ pp: 25 }),
+  new LowKick(),
+  new Counter(),
+  new SeismicToss(),
+  new Strength(),
+  new Absorb({ pp: 20 }),
+  new MegaDrain({ pp: 10 }),
+  new LeechSeed(),
+  new Growth({ pp: 40 }),
+  new RazorLeaf({ category: SPECIAL }),
+  new SolarBeam(),
+  new PoisonPowder(),
+  new StunSpore(),
+  new SleepPowder(),
+  new PetalDance({ pp: 20, power: 70 }),
+  new StringShot(),
+  new DragonRage(),
+  new FireSpin({ power: 15, accuracy: 70 }),
+  new ThunderShock(),
+  new Thunderbolt({ power: 95 }),
+  new ThunderWave({ accuracy: 100 }),
+  new Thunder({ power: 120 }),
+  new RockThrow(),
+  new Earthquake(),
+  new Fissure(),
+  new Dig({ power: 60 }),
+  new Toxic({ accuracy: 85 }),
+  new Confusion(),
+  new Psychic(),
+  new Hypnosis(),
+  new Meditate(),
+  new Agility(),
+  new QuickAttack(),
+  new Rage(),
+  new Teleport(),
+  new NightShade({ category: PHYSICAL }),
+  new Mimic(),
+  new Screech(),
+  new DoubleTeam(),
+  new Recover({ pp: 20 }),
+  new Harden(),
+  new Minimize({ pp: 20 }),
+  new Smokescreen(),
+  new ConfuseRay(),
+  new Withdraw(),
+  new DefenseCurl(),
+  new Barrier({ pp: 30 }),
+  new LightScreen(),
+  new Haze(),
+  new Reflect(),
+  new FocusEnergy(),
+  new Bide({ accuracy: 100 }),
+  new Metronome(),
+  new MirrorMove(),
+  new SelfDestruct(),
+  new EggBomb(),
+  new Lick({ power: 20 }),
+  new Smog({ category: PHYSICAL, power: 20 }),
+  new Sludge({ category: PHYSICAL }),
+  new BoneClub(),
+  new FireBlast({ power: 120 }),
+  new Waterfall({ category: SPECIAL }),
+  new Clamp({ category: SPECIAL, pp: 10, accuracy: 75 }),
+  new Swift({ category: PHYSICAL }),
+  new SkullBash({ pp: 15, power: 100 }),
+  new SpikeCannon(),
+  new Constrict(),
+  new Amnesia(),
+  new Kinesis(),
+  new SoftBoiled(),
+  new HighJumpKick({ pp: 20, power: 85 }),
+  new Glare({ accuracy: 75 }),
+  new DreamEater(),
+  new PoisonGas({ accuracy: 55 }),
+  new Barrage(),
+  new LeechLife({ pp: 15, power: 20 }),
+  new LovelyKiss(),
+  new SkyAttack(),
+  new Transform(),
+  new Bubble({ power: 20 }),
+  new DizzyPunch(),
+  new Spore(),
+  new Flash({ accuracy: 70 }),
+  new Psywave({ accuracy: 80 }),
+  new Splash(),
+  new AcidArmor({ pp: 40 }),
+  new Crabhammer({ category: SPECIAL, power: 90, accuracy: 85 }),
+  new Explosion(),
+  new FurySwipes(),
+  new Bonemerang(),
+  new Rest(),
+  new RockSlide(),
+  new HyperFang(),
+  new Sharpen(),
+  new Conversion(),
+  new TriAttack({ category: PHYSICAL }),
+  new SuperFang(),
+  new Slash(),
+  new Substitute(),
+  new Struggle({ accuracy: 100 }),
+  new Sketch(),
+  new TripleKick(),
+  new Thief({ category: SPECIAL, pp: 10, power: 40 }),
+  new SpiderWeb(),
+  new MindReader({ accuracy: 100 }),
+  new Nightmare(),
+  new FlameWheel({ category: SPECIAL }),
+  new Snore({ category: PHYSICAL, power: 40 }),
+  new Curse(),
+  new Flail(),
+  new Conversion2(),
+  new Aeroblast({ category: PHYSICAL }),
+  new CottonSpore({ accuracy: 85 }),
+  new Reversal(),
+  new Spite(),
+  new PowderSnow(),
+  new Protect(),
+  new MachPunch(),
+  new ScaryFace({ accuracy: 90 }),
+  new FeintAttack({ category: SPECIAL }),
+  new SweetKiss({ type: NORMAL }),
+  new BellyDrum(),
+  new SludgeBomb({ category: PHYSICAL }),
+  new MudSlap({ category: PHYSICAL }),
+  new Octazooka(),
+  new Spikes(),
+  new ZapCannon({ power: 100 }),
+  new Foresight({ accuracy: 100 }),
+  new DestinyBond(),
+  new PerishSong(),
+  new IcyWind(),
+  new Detect(),
+  new BoneRush({ accuracy: 80 }),
+  new LockOn({ accuracy: 100 }),
+  new Outrage({ category: SPECIAL, pp: 15, power: 90 }),
+  new Sandstorm(),
+  new GigaDrain({ pp: 5, power: 60 }),
+  new Endure(),
+  new Charm({ type: NORMAL }),
+  new Rollout(),
+  new FalseSwipe(),
+  new Swagger({ accuracy: 90 }),
+  new MilkDrink(),
+  new Spark({ category: SPECIAL }),
+  new FuryCutter({ power: 10 }),
+  new SteelWing(),
+  new MeanLook(),
+  new Attract(),
+  new SleepTalk(),
+  new HealBell(),
+  new Return(),
+  new Present(),
+  new Frustration(),
+  new Safeguard(),
+  new PainSplit(),
+  new SacredFire({ category: SPECIAL }),
+  new Magnitude(),
+  new DynamicPunch(),
+  new Megahorn(),
+  new DragonBreath(),
+  new BatonPass(),
+  new Encore(),
+  new Pursuit({ category: SPECIAL }),
+  new RapidSpin({ power: 20 }),
+  new SweetScent(),
+  new IronTail(),
+  new MetalClaw(),
+  new VitalThrow(),
+  new MorningSun(),
+  new Synthesis(),
+  new Moonlight({ type: NORMAL }),
+  new HiddenPower({ category: PHYSICAL, power: null }),
+  new CrossChop(),
+  new Twister(),
+  new RainDance(),
+  new SunnyDay(),
+  new Crunch({ category: SPECIAL }),
+  new MirrorCoat(),
+  new PsychUp(),
+  new ExtremeSpeed(),
+  new AncientPower({ category: PHYSICAL }),
+  new ShadowBall({ category: PHYSICAL }),
+  new FutureSight({ pp: 15, power: 80, accuracy: 90 }),
+  new RockSmash({ power: 20 }),
+  new Whirlpool({ power: 15, accuracy: 70 }),
+  new BeatUp({ category: SPECIAL, power: 10 }),
+  new FakeOut(),
+  new Uproar({ category: PHYSICAL, power: 50 }),
+  new Stockpile(),
+  new SpitUp({ category: PHYSICAL }),
+  new Swallow(),
+  new HeatWave({ power: 100 }),
+  new Hail(),
+  new Torment(),
+  new Flatter(),
+  new WillOWisp({ accuracy: 75 }),
+  new Memento(),
+  new Facade(),
+  new FocusPunch(),
+  new SmellingSalts({ power: 60 }),
+  new FollowMe(),
+  new NaturePower(),
+  new Charge(),
+  new Taunt(),
+  new HelpingHand(),
+  new Trick(),
+  new RolePlay(),
+  new Wish(),
+  new Assist(),
+  new Ingrain(),
+  new Superpower(),
+  new MagicCoat(),
+  new Recycle(),
+  new Revenge(),
+  new BrickBreak(),
+  new Yawn(),
+  new KnockOff({ category: SPECIAL, power: 20 }),
+  new Endeavor(),
+  new Eruption(),
+  new SkillSwap(),
+  new Imprison(),
+  new Refresh(),
+  new Grudge(),
+  new Snatch(),
+  new SecretPower(),
+  new Dive({ category: SPECIAL, power: 60 }),
+  new ArmThrust(),
+  new Camouflage(),
+  new TailGlow(),
+  new LusterPurge(),
+  new MistBall(),
+  new FeatherDance(),
+  new TeeterDance(),
+  new BlazeKick({ category: SPECIAL }),
+  new MudSport(),
+  new IceBall({ category: SPECIAL }),
+  new NeedleArm({ category: SPECIAL }),
+  new SlackOff(),
+  new HyperVoice({ category: PHYSICAL }),
+  new PoisonFang(),
+  new CrushClaw(),
+  new BlastBurn(),
+  new HydroCannon(),
+  new MeteorMash({ power: 100, accuracy: 85 }),
+  new Astonish(),
+  new WeatherBall({ category: PHYSICAL }),
+  new Aromatherapy(),
+  new FakeTears(),
+  new AirCutter({ category: PHYSICAL, power: 55 }),
+  new Overheat({ power: 140 }),
+  new OdorSleuth({ accuracy: 100 }),
+  new RockTomb({ pp: 10, power: 50, accuracy: 80 }),
+  new SilverWind({ category: PHYSICAL }),
+  new MetalSound(),
+  new GrassWhistle(),
+  new Tickle(),
+  new CosmicPower(),
+  new WaterSpout(),
+  new SignalBeam({ category: PHYSICAL }),
+  new ShadowPunch(),
+  new Extrasensory({ pp: 30 }),
+  new SkyUppercut(),
+  new SandTomb({ power: 15, accuracy: 70 }),
+  new SheerCold(),
+  new MuddyWater({ power: 95 }),
+  new BulletSeed({ category: SPECIAL, power: 10 }),
+  new AerialAce(),
+  new IcicleSpear({ category: SPECIAL, power: 10 }),
+  new IronDefense(),
+  new Block(),
+  new Howl(),
+  new DragonClaw({ category: SPECIAL }),
+  new FrenzyPlant(),
+  new BulkUp(),
+  new Bounce(),
+  new MudShot({ category: PHYSICAL }),
+  new PoisonTail(),
+  new Covet({ pp: 40, power: 40 }),
+  new VoltTackle({ category: SPECIAL }),
+  new MagicalLeaf(),
+  new WaterSport(),
+  new CalmMind(),
+  new LeafBlade({ category: SPECIAL, power: 70 }),
+  new DragonDance(),
+  new RockBlast({ accuracy: 80 }),
+  new ShockWave(),
+  new WaterPulse(),
+  new DoomDesire({ category: PHYSICAL, power: 120, accuracy: 85 }),
+  new PsychoBoost(),
 ];

@@ -17,3 +17,8 @@ export const DARK = 'DARK';
 export const STEEL = 'STEEL';
 export const FAIRY = 'FAIRY';
 export const NONE = '???';
+
+export const TYPES = {
+  NORMAL, FIRE, WATER, ELECTRIC, GRASS, ICE, FIGHTING, POISON, GROUND,
+  FLYING, PSYCHIC, BUG, ROCK, GHOST, DRAGON, DARK, STEEL, FAIRY, NONE,
+};

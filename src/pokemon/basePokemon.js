@@ -2,7 +2,7 @@ import { validate } from '../utilities/validate';
 import { statValidation } from './utilities/statValidation';
 import { NATURES, calcStats } from './index';
 import { STATS, GAMES, STATUS } from '../index';
-import { Pokedex } from '../pokedex/pokedex';
+import { Pokedex } from '../pokedex';
 import { Movedex } from '../moves/movedex';
 
 export class BasePokemon {
@@ -16,6 +16,8 @@ export class BasePokemon {
     level,
     nature,
     ability,
+    form,
+    gender,
     ivs,
     evs,
     moves,
@@ -36,10 +38,15 @@ export class BasePokemon {
       ...(parseInt(level) && {level}),
       ...(nature && {nature}),
       ...(ability && {ability}),
+      ...(form && {form}),
+      ...(gender && {gender}),
       ...(typeof ivs === 'object' && {ivs}),
       ...(typeof evs === 'object' && {evs}),
       ...(typeof moves === 'object' && {moves}),
     });
+    if (typeof this.species === 'undefined') {
+      throw new Error('Species is required to create a Pokemon');
+    }
 
     // if we have no game, use latest
     if (typeof this.game === 'undefined') {
@@ -50,6 +57,7 @@ export class BasePokemon {
     let pokedex = new Pokedex(this.game);
     if (typeof this.species === 'number') {
       this.pokemon = pokedex.getPokemonById(this.species);
+      this.species = this.pokemon.species;
     }
     if (typeof this.species === 'string') {
       this.pokemon = pokedex.getPokemonBySpecies(this.species);
@@ -76,15 +84,27 @@ export class BasePokemon {
       this.moves = [];
     }
 
+    // forms
+    if (typeof this.form === 'undefined') {
+      this.form = this.pokemon.form || null;
+    }
+
     // calc the base stats
     this.stats = calcStats(this);
-    this.currentHp = this.stats?.HP;
+    this.maxHp = this.getMaxHp();
+    this.currentHp = this.maxHp;
+    if (this.currentHp > this.maxHp) {
+      this.currentHp = this.maxHp;
+    }
+
     this.pokerus = 0;
 
-    if (ability) {
-      this.ability = {
-        name: ability,
-      };
+    if (ability && typeof ability === 'object') {
+      this.ability = ability;
+    }
+    if (ability && typeof ability === 'string') {
+      this.ability = {};
+      this.ability.name = ability;
     }
 
     // in battle modifiers
@@ -198,6 +218,20 @@ export class BasePokemon {
 
   getCaptureRate() {
     return this.pokemon?.capture_rate;
+  }
+
+  getMaxHp() {
+    if (this.species.toLowerCase() === 'shedinja') {
+      return 1; // Shedinja has a fixed HP of 1
+    }
+
+    return Math.floor(
+      (
+        ((2 * this.getBaseStats()[STATS.HP] + this.ivs[STATS.HP]) + (Math.floor(this.evs[STATS.HP] / 4)) * this.level) / 100
+      )
+      + this.level 
+      + 10
+    );
   }
 
 }

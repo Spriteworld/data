@@ -1,4 +1,4 @@
-import { GENDERS, STATS } from '../index';
+import { GENDERS, STATS, COLORS } from '../index';
 import { GROWTH } from '../pokemon/index';
 import * as TYPES from '../types/definitions';
 
@@ -22,6 +22,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 65,
             [STATS.SPEED]: 45
         },
+        "color": "",
         "happiness": 0,
         "height": 0.7,
         "weight": 6.9,
@@ -30,7 +31,14 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "16",
+                "species": "IVYSAUR"
+            }
+        ]
     },
     IVYSAUR: {
         "id": 1,
@@ -51,6 +59,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 80,
             [STATS.SPEED]: 60
         },
+        "color": "",
         "happiness": 0,
         "height": 1,
         "weight": 13,
@@ -59,7 +68,14 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "32",
+                "species": "VENUSAUR"
+            }
+        ]
     },
     VENUSAUR: {
         "id": 2,
@@ -80,6 +96,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 100,
             [STATS.SPEED]: 80
         },
+        "color": "",
         "happiness": 0,
         "height": 2,
         "weight": 100,
@@ -88,7 +105,8 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     CHARMANDER: {
         "id": 3,
@@ -108,6 +126,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 50,
             [STATS.SPEED]: 65
         },
+        "color": "",
         "happiness": 0,
         "height": 0.6,
         "weight": 90.5,
@@ -116,7 +135,14 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "16",
+                "species": "CHARMELEON"
+            }
+        ]
     },
     CHARMELEON: {
         "id": 4,
@@ -136,6 +162,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 65,
             [STATS.SPEED]: 80
         },
+        "color": "",
         "happiness": 0,
         "height": 1.1,
         "weight": 19,
@@ -144,7 +171,14 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "36",
+                "species": "CHARIZARD"
+            }
+        ]
     },
     CHARIZARD: {
         "id": 5,
@@ -165,6 +199,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 85,
             [STATS.SPEED]: 100
         },
+        "color": "",
         "happiness": 0,
         "height": 1.7,
         "weight": 90.5,
@@ -173,7 +208,8 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     SQUIRTLE: {
         "id": 6,
@@ -193,6 +229,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 50,
             [STATS.SPEED]: 43
         },
+        "color": "",
         "happiness": 0,
         "height": 0.5,
         "weight": 9,
@@ -201,7 +238,14 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "16",
+                "species": "WARTORTLE"
+            }
+        ]
     },
     WARTORTLE: {
         "id": 7,
@@ -221,6 +265,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 65,
             [STATS.SPEED]: 58
         },
+        "color": "",
         "happiness": 0,
         "height": 1,
         "weight": 22.5,
@@ -229,7 +274,14 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "36",
+                "species": "BLASTOISE"
+            }
+        ]
     },
     BLASTOISE: {
         "id": 8,
@@ -249,6 +301,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 85,
             [STATS.SPEED]: 78
         },
+        "color": "",
         "happiness": 0,
         "height": 1.6,
         "weight": 85.5,
@@ -257,7 +310,8 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     CATERPIE: {
         "id": 9,
@@ -277,6 +331,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 20,
             [STATS.SPEED]: 45
         },
+        "color": "",
         "happiness": 0,
         "height": 0.3,
         "weight": 2.9,
@@ -285,7 +340,14 @@ export const POKEDEX = {
         "capture_rate": 255,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "7",
+                "species": "METAPOD"
+            }
+        ]
     },
     METAPOD: {
         "id": 10,
@@ -305,6 +367,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 25,
             [STATS.SPEED]: 30
         },
+        "color": "",
         "happiness": 0,
         "height": 0.7,
         "weight": 9.9,
@@ -313,7 +376,14 @@ export const POKEDEX = {
         "capture_rate": 120,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "10",
+                "species": "BUTTERFREE"
+            }
+        ]
     },
     BUTTERFREE: {
         "id": 11,
@@ -334,6 +404,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 80,
             [STATS.SPEED]: 70
         },
+        "color": "",
         "happiness": 0,
         "height": 1.1,
         "weight": 32,
@@ -342,7 +413,8 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     WEEDLE: {
         "id": 12,
@@ -362,6 +434,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 20,
             [STATS.SPEED]: 50
         },
+        "color": "",
         "happiness": 0,
         "height": 0.3,
         "weight": 3.2,
@@ -370,7 +443,14 @@ export const POKEDEX = {
         "capture_rate": 255,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "7",
+                "species": "KAKUNA"
+            }
+        ]
     },
     KAKUNA: {
         "id": 13,
@@ -390,6 +470,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 25,
             [STATS.SPEED]: 35
         },
+        "color": "",
         "happiness": 0,
         "height": 0.6,
         "weight": 10,
@@ -398,7 +479,14 @@ export const POKEDEX = {
         "capture_rate": 120,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "10",
+                "species": "BEEDRILL"
+            }
+        ]
     },
     BEEDRILL: {
         "id": 14,
@@ -419,6 +507,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 45,
             [STATS.SPEED]: 75
         },
+        "color": "",
         "happiness": 0,
         "height": 1,
         "weight": 29.5,
@@ -427,7 +516,8 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     PIDGEY: {
         "id": 15,
@@ -448,6 +538,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 35,
             [STATS.SPEED]: 56
         },
+        "color": "",
         "happiness": 0,
         "height": 0.3,
         "weight": 1.8,
@@ -456,7 +547,14 @@ export const POKEDEX = {
         "capture_rate": 255,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "18",
+                "species": "PIDGEOTTO"
+            }
+        ]
     },
     PIDGEOTTO: {
         "id": 16,
@@ -477,6 +575,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 50,
             [STATS.SPEED]: 71
         },
+        "color": "",
         "happiness": 0,
         "height": 1.1,
         "weight": 30,
@@ -485,7 +584,14 @@ export const POKEDEX = {
         "capture_rate": 120,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "36",
+                "species": "PIDGEOT"
+            }
+        ]
     },
     PIDGEOT: {
         "id": 17,
@@ -506,6 +612,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 70,
             [STATS.SPEED]: 91
         },
+        "color": "",
         "happiness": 0,
         "height": 1.5,
         "weight": 39.5,
@@ -514,7 +621,8 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     RATTATA: {
         "id": 18,
@@ -534,6 +642,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 25,
             [STATS.SPEED]: 72
         },
+        "color": "",
         "happiness": 0,
         "height": 0.3,
         "weight": 3.5,
@@ -542,7 +651,14 @@ export const POKEDEX = {
         "capture_rate": 255,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "20",
+                "species": "RATICATE"
+            }
+        ]
     },
     RATICATE: {
         "id": 19,
@@ -562,6 +678,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 50,
             [STATS.SPEED]: 97
         },
+        "color": "",
         "happiness": 0,
         "height": 0.7,
         "weight": 18.5,
@@ -570,7 +687,8 @@ export const POKEDEX = {
         "capture_rate": 127,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     SPEAROW: {
         "id": 20,
@@ -591,6 +709,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 31,
             [STATS.SPEED]: 70
         },
+        "color": "",
         "happiness": 0,
         "height": 0.3,
         "weight": 2,
@@ -599,7 +718,14 @@ export const POKEDEX = {
         "capture_rate": 255,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "20",
+                "species": "FEAROW"
+            }
+        ]
     },
     FEAROW: {
         "id": 21,
@@ -620,6 +746,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 61,
             [STATS.SPEED]: 100
         },
+        "color": "",
         "happiness": 0,
         "height": 1.2,
         "weight": 38,
@@ -628,7 +755,8 @@ export const POKEDEX = {
         "capture_rate": 90,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     EKANS: {
         "id": 22,
@@ -648,6 +776,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 40,
             [STATS.SPEED]: 55
         },
+        "color": "",
         "happiness": 0,
         "height": 2,
         "weight": 6.9,
@@ -656,7 +785,14 @@ export const POKEDEX = {
         "capture_rate": 255,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "22",
+                "species": "ARBOK"
+            }
+        ]
     },
     ARBOK: {
         "id": 23,
@@ -676,6 +812,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 65,
             [STATS.SPEED]: 80
         },
+        "color": "",
         "happiness": 0,
         "height": 3.5,
         "weight": 65,
@@ -684,7 +821,8 @@ export const POKEDEX = {
         "capture_rate": 90,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     PIKACHU: {
         "id": 24,
@@ -704,6 +842,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 50,
             [STATS.SPEED]: 90
         },
+        "color": "",
         "happiness": 0,
         "height": 0.4,
         "weight": 6,
@@ -712,7 +851,14 @@ export const POKEDEX = {
         "capture_rate": 190,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "ITEM",
+                "value": "THUNDER_STONE",
+                "species": "RAICHU"
+            }
+        ]
     },
     RAICHU: {
         "id": 25,
@@ -732,6 +878,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 90,
             [STATS.SPEED]: 100
         },
+        "color": "",
         "happiness": 0,
         "height": 0.8,
         "weight": 30,
@@ -740,7 +887,8 @@ export const POKEDEX = {
         "capture_rate": 75,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     SANDSHREW: {
         "id": 26,
@@ -760,6 +908,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 30,
             [STATS.SPEED]: 40
         },
+        "color": "",
         "happiness": 0,
         "height": 0.6,
         "weight": 12,
@@ -768,7 +917,14 @@ export const POKEDEX = {
         "capture_rate": 255,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "22",
+                "species": "SANDSLASH"
+            }
+        ]
     },
     SANDSLASH: {
         "id": 27,
@@ -788,6 +944,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 55,
             [STATS.SPEED]: 65
         },
+        "color": "",
         "happiness": 0,
         "height": 1,
         "weight": 29.5,
@@ -796,7 +953,8 @@ export const POKEDEX = {
         "capture_rate": 90,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     NIDORAN_F: {
         "id": 28,
@@ -816,6 +974,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 40,
             [STATS.SPEED]: 41
         },
+        "color": "",
         "happiness": 0,
         "height": 0.4,
         "weight": 7,
@@ -824,7 +983,14 @@ export const POKEDEX = {
         "capture_rate": 235,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "16",
+                "species": "NIDORINA"
+            }
+        ]
     },
     NIDORINA: {
         "id": 29,
@@ -844,6 +1010,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 55,
             [STATS.SPEED]: 56
         },
+        "color": "",
         "happiness": 0,
         "height": 0.8,
         "weight": 20,
@@ -852,7 +1019,14 @@ export const POKEDEX = {
         "capture_rate": 120,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "ITEM",
+                "value": "MOON_STONE",
+                "species": "NIDOQUEEN"
+            }
+        ]
     },
     NIDOQUEEN: {
         "id": 30,
@@ -873,6 +1047,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 75,
             [STATS.SPEED]: 76
         },
+        "color": "",
         "happiness": 0,
         "height": 1.3,
         "weight": 60,
@@ -881,7 +1056,8 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     NIDORAN_M: {
         "id": 31,
@@ -901,6 +1077,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 40,
             [STATS.SPEED]: 50
         },
+        "color": "",
         "happiness": 0,
         "height": 0.5,
         "weight": 9,
@@ -909,7 +1086,14 @@ export const POKEDEX = {
         "capture_rate": 235,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": null,
+                "species": "NIDORINO"
+            }
+        ]
     },
     NIDORINO: {
         "id": 32,
@@ -929,6 +1113,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 55,
             [STATS.SPEED]: 65
         },
+        "color": "",
         "happiness": 0,
         "height": 0.9,
         "weight": 19.5,
@@ -937,7 +1122,14 @@ export const POKEDEX = {
         "capture_rate": 120,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "ITEM",
+                "value": "MOON_STONE",
+                "species": "NIDOKING"
+            }
+        ]
     },
     NIDOKING: {
         "id": 33,
@@ -958,6 +1150,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 75,
             [STATS.SPEED]: 85
         },
+        "color": "",
         "happiness": 0,
         "height": 1.4,
         "weight": 62,
@@ -966,7 +1159,8 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     CLEFAIRY: {
         "id": 34,
@@ -986,6 +1180,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 60,
             [STATS.SPEED]: 35
         },
+        "color": "",
         "happiness": 0,
         "height": 0.6,
         "weight": 7.5,
@@ -994,7 +1189,14 @@ export const POKEDEX = {
         "capture_rate": 150,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "ITEM",
+                "value": "MOON_STONE",
+                "species": "CLEFABLE"
+            }
+        ]
     },
     CLEFABLE: {
         "id": 35,
@@ -1014,6 +1216,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 85,
             [STATS.SPEED]: 60
         },
+        "color": "",
         "happiness": 0,
         "height": 1.3,
         "weight": 40,
@@ -1022,7 +1225,8 @@ export const POKEDEX = {
         "capture_rate": 25,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     VULPIX: {
         "id": 36,
@@ -1042,6 +1246,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 65,
             [STATS.SPEED]: 65
         },
+        "color": "",
         "happiness": 0,
         "height": 0.6,
         "weight": 9.9,
@@ -1050,7 +1255,14 @@ export const POKEDEX = {
         "capture_rate": 190,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "ITEM",
+                "value": "FIRE_STONE",
+                "species": "NINETALES"
+            }
+        ]
     },
     NINETALES: {
         "id": 37,
@@ -1070,6 +1282,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 100,
             [STATS.SPEED]: 100
         },
+        "color": "",
         "happiness": 0,
         "height": 1.1,
         "weight": 19.9,
@@ -1078,7 +1291,8 @@ export const POKEDEX = {
         "capture_rate": 75,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     JIGGLYPUFF: {
         "id": 38,
@@ -1098,6 +1312,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 25,
             [STATS.SPEED]: 20
         },
+        "color": "",
         "happiness": 0,
         "height": 0.5,
         "weight": 5.5,
@@ -1106,7 +1321,14 @@ export const POKEDEX = {
         "capture_rate": 170,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "ITEM",
+                "value": "MOON_STONE",
+                "species": "WIGGLYTUFF"
+            }
+        ]
     },
     WIGGLYTUFF: {
         "id": 39,
@@ -1126,6 +1348,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 50,
             [STATS.SPEED]: 45
         },
+        "color": "",
         "happiness": 0,
         "height": 1,
         "weight": 12,
@@ -1134,7 +1357,8 @@ export const POKEDEX = {
         "capture_rate": 50,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     ZUBAT: {
         "id": 40,
@@ -1155,6 +1379,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 40,
             [STATS.SPEED]: 55
         },
+        "color": "",
         "happiness": 0,
         "height": 0.8,
         "weight": 7.5,
@@ -1163,7 +1388,14 @@ export const POKEDEX = {
         "capture_rate": 255,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "22",
+                "species": "GOLBAT"
+            }
+        ]
     },
     GOLBAT: {
         "id": 41,
@@ -1184,6 +1416,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 75,
             [STATS.SPEED]: 90
         },
+        "color": "",
         "happiness": 0,
         "height": 1.6,
         "weight": 55,
@@ -1192,7 +1425,8 @@ export const POKEDEX = {
         "capture_rate": 90,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     ODDISH: {
         "id": 42,
@@ -1213,6 +1447,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 75,
             [STATS.SPEED]: 30
         },
+        "color": "",
         "happiness": 0,
         "height": 0.5,
         "weight": 5.4,
@@ -1221,7 +1456,14 @@ export const POKEDEX = {
         "capture_rate": 255,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "21",
+                "species": "GLOOM"
+            }
+        ]
     },
     GLOOM: {
         "id": 43,
@@ -1242,6 +1484,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 85,
             [STATS.SPEED]: 40
         },
+        "color": "",
         "happiness": 0,
         "height": 0.8,
         "weight": 8.6,
@@ -1250,7 +1493,14 @@ export const POKEDEX = {
         "capture_rate": 120,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "ITEM",
+                "value": "LEAF_STONE",
+                "species": "VILEPLUME"
+            }
+        ]
     },
     VILEPLUME: {
         "id": 44,
@@ -1271,6 +1521,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 100,
             [STATS.SPEED]: 50
         },
+        "color": "",
         "happiness": 0,
         "height": 1.2,
         "weight": 18.6,
@@ -1279,7 +1530,8 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     PARAS: {
         "id": 45,
@@ -1300,6 +1552,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 55,
             [STATS.SPEED]: 25
         },
+        "color": "",
         "happiness": 0,
         "height": 0.3,
         "weight": 5.4,
@@ -1308,7 +1561,14 @@ export const POKEDEX = {
         "capture_rate": 190,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "24",
+                "species": "PARASECT"
+            }
+        ]
     },
     PARASECT: {
         "id": 46,
@@ -1329,6 +1589,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 80,
             [STATS.SPEED]: 30
         },
+        "color": "",
         "happiness": 0,
         "height": 1,
         "weight": 29.5,
@@ -1337,7 +1598,8 @@ export const POKEDEX = {
         "capture_rate": 75,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     VENONAT: {
         "id": 47,
@@ -1358,6 +1620,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 40,
             [STATS.SPEED]: 45
         },
+        "color": "",
         "happiness": 0,
         "height": 1,
         "weight": 30,
@@ -1366,7 +1629,14 @@ export const POKEDEX = {
         "capture_rate": 190,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "31",
+                "species": "VENOMOTH"
+            }
+        ]
     },
     VENOMOTH: {
         "id": 48,
@@ -1387,6 +1657,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 90,
             [STATS.SPEED]: 90
         },
+        "color": "",
         "happiness": 0,
         "height": 1.5,
         "weight": 12.5,
@@ -1395,7 +1666,8 @@ export const POKEDEX = {
         "capture_rate": 75,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     DIGLETT: {
         "id": 49,
@@ -1415,6 +1687,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 45,
             [STATS.SPEED]: 95
         },
+        "color": "",
         "happiness": 0,
         "height": 0.2,
         "weight": 0.8,
@@ -1423,7 +1696,14 @@ export const POKEDEX = {
         "capture_rate": 255,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "26",
+                "species": "DUGTRIO"
+            }
+        ]
     },
     DUGTRIO: {
         "id": 50,
@@ -1443,6 +1723,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 70,
             [STATS.SPEED]: 120
         },
+        "color": "",
         "happiness": 0,
         "height": 0.7,
         "weight": 33.3,
@@ -1451,7 +1732,8 @@ export const POKEDEX = {
         "capture_rate": 50,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     MEOWTH: {
         "id": 51,
@@ -1471,6 +1753,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 40,
             [STATS.SPEED]: 90
         },
+        "color": "",
         "happiness": 0,
         "height": 0.4,
         "weight": 4.2,
@@ -1479,7 +1762,14 @@ export const POKEDEX = {
         "capture_rate": 255,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "28",
+                "species": "PERSIAN"
+            }
+        ]
     },
     PERSIAN: {
         "id": 52,
@@ -1499,6 +1789,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 65,
             [STATS.SPEED]: 115
         },
+        "color": "",
         "happiness": 0,
         "height": 1,
         "weight": 32,
@@ -1507,7 +1798,8 @@ export const POKEDEX = {
         "capture_rate": 90,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     PSYDUCK: {
         "id": 53,
@@ -1527,6 +1819,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 50,
             [STATS.SPEED]: 55
         },
+        "color": "",
         "happiness": 0,
         "height": 0.8,
         "weight": 19.6,
@@ -1535,7 +1828,14 @@ export const POKEDEX = {
         "capture_rate": 190,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "33",
+                "species": "GOLDUCK"
+            }
+        ]
     },
     GOLDUCK: {
         "id": 54,
@@ -1555,6 +1855,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 80,
             [STATS.SPEED]: 85
         },
+        "color": "",
         "happiness": 0,
         "height": 1.7,
         "weight": 76.6,
@@ -1563,7 +1864,8 @@ export const POKEDEX = {
         "capture_rate": 75,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     MANKEY: {
         "id": 55,
@@ -1583,6 +1885,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 35,
             [STATS.SPEED]: 70
         },
+        "color": "",
         "happiness": 0,
         "height": 0.5,
         "weight": 28,
@@ -1591,7 +1894,14 @@ export const POKEDEX = {
         "capture_rate": 190,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "28",
+                "species": "PRIMEAPE"
+            }
+        ]
     },
     PRIMEAPE: {
         "id": 56,
@@ -1611,6 +1921,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 60,
             [STATS.SPEED]: 95
         },
+        "color": "",
         "happiness": 0,
         "height": 1,
         "weight": 32,
@@ -1619,7 +1930,8 @@ export const POKEDEX = {
         "capture_rate": 75,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     GROWLITHE: {
         "id": 57,
@@ -1639,6 +1951,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 50,
             [STATS.SPEED]: 60
         },
+        "color": "",
         "happiness": 0,
         "height": 0.7,
         "weight": 19,
@@ -1647,7 +1960,14 @@ export const POKEDEX = {
         "capture_rate": 190,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "ITEM",
+                "value": "FIRE_STONE",
+                "species": "ARCANINE"
+            }
+        ]
     },
     ARCANINE: {
         "id": 58,
@@ -1667,6 +1987,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 80,
             [STATS.SPEED]: 95
         },
+        "color": "",
         "happiness": 0,
         "height": 1.9,
         "weight": 155,
@@ -1675,7 +1996,8 @@ export const POKEDEX = {
         "capture_rate": 75,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     POLIWAG: {
         "id": 59,
@@ -1695,6 +2017,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 40,
             [STATS.SPEED]: 90
         },
+        "color": "",
         "happiness": 0,
         "height": 0.6,
         "weight": 12.4,
@@ -1703,7 +2026,14 @@ export const POKEDEX = {
         "capture_rate": 255,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "25",
+                "species": "POLIWHIRL"
+            }
+        ]
     },
     POLIWHIRL: {
         "id": 60,
@@ -1723,6 +2053,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 50,
             [STATS.SPEED]: 90
         },
+        "color": "",
         "happiness": 0,
         "height": 1,
         "weight": 20,
@@ -1731,7 +2062,14 @@ export const POKEDEX = {
         "capture_rate": 120,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "ITEM",
+                "value": "WATER_STONE",
+                "species": "POLIWRATH"
+            }
+        ]
     },
     POLIWRATH: {
         "id": 61,
@@ -1752,6 +2090,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 70,
             [STATS.SPEED]: 70
         },
+        "color": "",
         "happiness": 0,
         "height": 1.3,
         "weight": 54,
@@ -1760,7 +2099,8 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     ABRA: {
         "id": 62,
@@ -1780,6 +2120,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 105,
             [STATS.SPEED]: 90
         },
+        "color": "",
         "happiness": 0,
         "height": 0.9,
         "weight": 19.5,
@@ -1788,7 +2129,14 @@ export const POKEDEX = {
         "capture_rate": 200,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "16",
+                "species": "KADABRA"
+            }
+        ]
     },
     KADABRA: {
         "id": 63,
@@ -1808,6 +2156,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 120,
             [STATS.SPEED]: 105
         },
+        "color": "",
         "happiness": 0,
         "height": 1.3,
         "weight": 56.5,
@@ -1816,7 +2165,14 @@ export const POKEDEX = {
         "capture_rate": 100,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "TRADE",
+                "value": null,
+                "species": "ALAKAZAM"
+            }
+        ]
     },
     ALAKAZAM: {
         "id": 64,
@@ -1836,6 +2192,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 135,
             [STATS.SPEED]: 120
         },
+        "color": "",
         "happiness": 0,
         "height": 1.5,
         "weight": 48,
@@ -1844,7 +2201,8 @@ export const POKEDEX = {
         "capture_rate": 50,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     MACHOP: {
         "id": 65,
@@ -1864,6 +2222,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 35,
             [STATS.SPEED]: 35
         },
+        "color": "",
         "happiness": 0,
         "height": 0.8,
         "weight": 19.5,
@@ -1872,7 +2231,14 @@ export const POKEDEX = {
         "capture_rate": 180,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "28",
+                "species": "MACHOKE"
+            }
+        ]
     },
     MACHOKE: {
         "id": 66,
@@ -1892,6 +2258,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 50,
             [STATS.SPEED]: 45
         },
+        "color": "",
         "happiness": 0,
         "height": 1.5,
         "weight": 70.5,
@@ -1900,7 +2267,14 @@ export const POKEDEX = {
         "capture_rate": 90,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "TRADE",
+                "value": null,
+                "species": "MACHAMP"
+            }
+        ]
     },
     MACHAMP: {
         "id": 67,
@@ -1920,6 +2294,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 65,
             [STATS.SPEED]: 55
         },
+        "color": "",
         "happiness": 0,
         "height": 1.6,
         "weight": 130,
@@ -1928,7 +2303,8 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     BELLSPROUT: {
         "id": 68,
@@ -1949,6 +2325,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 70,
             [STATS.SPEED]: 40
         },
+        "color": "",
         "happiness": 0,
         "height": 0.7,
         "weight": 4,
@@ -1957,7 +2334,14 @@ export const POKEDEX = {
         "capture_rate": 255,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "21",
+                "species": "WEEPINBELL"
+            }
+        ]
     },
     WEEPINBELL: {
         "id": 69,
@@ -1978,6 +2362,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 85,
             [STATS.SPEED]: 55
         },
+        "color": "",
         "happiness": 0,
         "height": 1,
         "weight": 6.4,
@@ -1986,7 +2371,14 @@ export const POKEDEX = {
         "capture_rate": 120,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "ITEM",
+                "value": "LEAF_STONE",
+                "species": "VICTREEBEL"
+            }
+        ]
     },
     VICTREEBEL: {
         "id": 70,
@@ -2007,6 +2399,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 100,
             [STATS.SPEED]: 70
         },
+        "color": "",
         "happiness": 0,
         "height": 1.7,
         "weight": 15.5,
@@ -2015,7 +2408,8 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     TENTACOOL: {
         "id": 71,
@@ -2036,6 +2430,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 100,
             [STATS.SPEED]: 70
         },
+        "color": "",
         "happiness": 0,
         "height": 0.9,
         "weight": 45.5,
@@ -2044,7 +2439,14 @@ export const POKEDEX = {
         "capture_rate": 190,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "30",
+                "species": "TENTACRUEL"
+            }
+        ]
     },
     TENTACRUEL: {
         "id": 72,
@@ -2065,6 +2467,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 120,
             [STATS.SPEED]: 100
         },
+        "color": "",
         "happiness": 0,
         "height": 1.6,
         "weight": 55,
@@ -2073,7 +2476,8 @@ export const POKEDEX = {
         "capture_rate": 60,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     GEODUDE: {
         "id": 73,
@@ -2093,6 +2497,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 30,
             [STATS.SPEED]: 20
         },
+        "color": "",
         "happiness": 0,
         "height": 0.4,
         "weight": 20,
@@ -2101,7 +2506,14 @@ export const POKEDEX = {
         "capture_rate": 255,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "25",
+                "species": "GRAVELER"
+            }
+        ]
     },
     GRAVELER: {
         "id": 74,
@@ -2121,6 +2533,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 45,
             [STATS.SPEED]: 35
         },
+        "color": "",
         "happiness": 0,
         "height": 1,
         "weight": 105,
@@ -2129,7 +2542,14 @@ export const POKEDEX = {
         "capture_rate": 120,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "TRADE",
+                "value": null,
+                "species": "GOLEM"
+            }
+        ]
     },
     GOLEM: {
         "id": 75,
@@ -2149,6 +2569,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 55,
             [STATS.SPEED]: 45
         },
+        "color": "",
         "happiness": 0,
         "height": 1.4,
         "weight": 300,
@@ -2157,7 +2578,8 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     PONYTA: {
         "id": 76,
@@ -2177,6 +2599,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 65,
             [STATS.SPEED]: 90
         },
+        "color": "",
         "happiness": 0,
         "height": 1,
         "weight": 30,
@@ -2185,7 +2608,14 @@ export const POKEDEX = {
         "capture_rate": 190,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "40",
+                "species": "RAPIDASH"
+            }
+        ]
     },
     RAPIDASH: {
         "id": 77,
@@ -2205,6 +2635,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 80,
             [STATS.SPEED]: 105
         },
+        "color": "",
         "happiness": 0,
         "height": 1.7,
         "weight": 95,
@@ -2213,7 +2644,8 @@ export const POKEDEX = {
         "capture_rate": 60,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     SLOWPOKE: {
         "id": 78,
@@ -2234,6 +2666,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 40,
             [STATS.SPEED]: 15
         },
+        "color": "",
         "happiness": 0,
         "height": 1.2,
         "weight": 36,
@@ -2242,7 +2675,14 @@ export const POKEDEX = {
         "capture_rate": 190,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "37",
+                "species": "SLOWBRO"
+            }
+        ]
     },
     SLOWBRO: {
         "id": 79,
@@ -2263,6 +2703,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 80,
             [STATS.SPEED]: 30
         },
+        "color": "",
         "happiness": 0,
         "height": 1.6,
         "weight": 78.5,
@@ -2271,7 +2712,8 @@ export const POKEDEX = {
         "capture_rate": 75,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     MAGNEMITE: {
         "id": 80,
@@ -2291,6 +2733,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 95,
             [STATS.SPEED]: 45
         },
+        "color": "",
         "happiness": 0,
         "height": 0.3,
         "weight": 6,
@@ -2299,7 +2742,14 @@ export const POKEDEX = {
         "capture_rate": 190,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "30",
+                "species": "MAGNETON"
+            }
+        ]
     },
     MAGNETON: {
         "id": 81,
@@ -2319,6 +2769,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 120,
             [STATS.SPEED]: 70
         },
+        "color": "",
         "happiness": 0,
         "height": 1,
         "weight": 60,
@@ -2327,7 +2778,8 @@ export const POKEDEX = {
         "capture_rate": 60,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     FARFETCHD: {
         "id": 82,
@@ -2348,6 +2800,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 58,
             [STATS.SPEED]: 60
         },
+        "color": "",
         "happiness": 0,
         "height": 0.8,
         "weight": 15,
@@ -2356,7 +2809,8 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     DODUO: {
         "id": 83,
@@ -2377,6 +2831,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 35,
             [STATS.SPEED]: 75
         },
+        "color": "",
         "happiness": 0,
         "height": 1.4,
         "weight": 39.2,
@@ -2385,7 +2840,14 @@ export const POKEDEX = {
         "capture_rate": 190,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "31",
+                "species": "DODRIO"
+            }
+        ]
     },
     DODRIO: {
         "id": 84,
@@ -2406,6 +2868,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 60,
             [STATS.SPEED]: 100
         },
+        "color": "",
         "happiness": 0,
         "height": 1.8,
         "weight": 85.2,
@@ -2414,7 +2877,8 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     SEEL: {
         "id": 85,
@@ -2434,6 +2898,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 70,
             [STATS.SPEED]: 45
         },
+        "color": "",
         "happiness": 0,
         "height": 1.1,
         "weight": 90,
@@ -2442,7 +2907,14 @@ export const POKEDEX = {
         "capture_rate": 190,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "34",
+                "species": "DEWGONG"
+            }
+        ]
     },
     DEWGONG: {
         "id": 86,
@@ -2463,6 +2935,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 95,
             [STATS.SPEED]: 70
         },
+        "color": "",
         "happiness": 0,
         "height": 1.7,
         "weight": 120,
@@ -2471,7 +2944,8 @@ export const POKEDEX = {
         "capture_rate": 75,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     GRIMER: {
         "id": 87,
@@ -2491,6 +2965,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 40,
             [STATS.SPEED]: 25
         },
+        "color": "",
         "happiness": 0,
         "height": 0.9,
         "weight": 30,
@@ -2499,7 +2974,14 @@ export const POKEDEX = {
         "capture_rate": 190,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "38",
+                "species": "MUK"
+            }
+        ]
     },
     MUK: {
         "id": 88,
@@ -2519,6 +3001,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 65,
             [STATS.SPEED]: 50
         },
+        "color": "",
         "happiness": 0,
         "height": 1.2,
         "weight": 30,
@@ -2527,7 +3010,8 @@ export const POKEDEX = {
         "capture_rate": 75,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     SHELLDER: {
         "id": 89,
@@ -2547,6 +3031,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 45,
             [STATS.SPEED]: 40
         },
+        "color": "",
         "happiness": 0,
         "height": 0.3,
         "weight": 4,
@@ -2555,7 +3040,14 @@ export const POKEDEX = {
         "capture_rate": 190,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "ITEM",
+                "value": "WATER_STONE",
+                "species": "CLOYSTER"
+            }
+        ]
     },
     CLOYSTER: {
         "id": 90,
@@ -2576,6 +3068,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 85,
             [STATS.SPEED]: 70
         },
+        "color": "",
         "happiness": 0,
         "height": 1.5,
         "weight": 132.5,
@@ -2584,7 +3077,8 @@ export const POKEDEX = {
         "capture_rate": 60,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     GASTLY: {
         "id": 91,
@@ -2605,6 +3099,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 100,
             [STATS.SPEED]: 80
         },
+        "color": "",
         "happiness": 0,
         "height": 1.3,
         "weight": 0.1,
@@ -2613,7 +3108,14 @@ export const POKEDEX = {
         "capture_rate": 190,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "25",
+                "species": "HAUNTER"
+            }
+        ]
     },
     HAUNTER: {
         "id": 92,
@@ -2634,6 +3136,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 115,
             [STATS.SPEED]: 95
         },
+        "color": "",
         "happiness": 0,
         "height": 1.6,
         "weight": 0.1,
@@ -2642,7 +3145,14 @@ export const POKEDEX = {
         "capture_rate": 90,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "TRADE",
+                "value": null,
+                "species": "GENGAR"
+            }
+        ]
     },
     GENGAR: {
         "id": 93,
@@ -2663,6 +3173,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 130,
             [STATS.SPEED]: 110
         },
+        "color": "",
         "happiness": 0,
         "height": 1.5,
         "weight": 40.5,
@@ -2671,7 +3182,8 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     ONIX: {
         "id": 94,
@@ -2692,6 +3204,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 30,
             [STATS.SPEED]: 70
         },
+        "color": "",
         "happiness": 0,
         "height": 8.8,
         "weight": 210,
@@ -2700,7 +3213,8 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     DROWZEE: {
         "id": 95,
@@ -2720,6 +3234,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 90,
             [STATS.SPEED]: 42
         },
+        "color": "",
         "happiness": 0,
         "height": 1,
         "weight": 32.4,
@@ -2728,7 +3243,14 @@ export const POKEDEX = {
         "capture_rate": 190,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "26",
+                "species": "HYPNO"
+            }
+        ]
     },
     HYPNO: {
         "id": 96,
@@ -2748,6 +3270,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 115,
             [STATS.SPEED]: 67
         },
+        "color": "",
         "happiness": 0,
         "height": 1.6,
         "weight": 75.6,
@@ -2756,7 +3279,8 @@ export const POKEDEX = {
         "capture_rate": 75,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     KRABBY: {
         "id": 97,
@@ -2776,6 +3300,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 25,
             [STATS.SPEED]: 50
         },
+        "color": "",
         "happiness": 0,
         "height": 0.4,
         "weight": 6.5,
@@ -2784,7 +3309,14 @@ export const POKEDEX = {
         "capture_rate": 225,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "28",
+                "species": "KINGLER"
+            }
+        ]
     },
     KINGLER: {
         "id": 98,
@@ -2804,6 +3336,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 50,
             [STATS.SPEED]: 75
         },
+        "color": "",
         "happiness": 0,
         "height": 1.3,
         "weight": 60,
@@ -2812,7 +3345,8 @@ export const POKEDEX = {
         "capture_rate": 60,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     VOLTORB: {
         "id": 99,
@@ -2832,6 +3366,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 55,
             [STATS.SPEED]: 100
         },
+        "color": "",
         "happiness": 0,
         "height": 0.5,
         "weight": 10.4,
@@ -2840,7 +3375,14 @@ export const POKEDEX = {
         "capture_rate": 190,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "30",
+                "species": "ELECTRODE"
+            }
+        ]
     },
     ELECTRODE: {
         "id": 100,
@@ -2860,6 +3402,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 80,
             [STATS.SPEED]: 140
         },
+        "color": "",
         "happiness": 0,
         "height": 1.2,
         "weight": 66.6,
@@ -2868,7 +3411,8 @@ export const POKEDEX = {
         "capture_rate": 60,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     EXEGGCUTE: {
         "id": 101,
@@ -2889,6 +3433,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 60,
             [STATS.SPEED]: 40
         },
+        "color": "",
         "happiness": 0,
         "height": 0.4,
         "weight": 2.5,
@@ -2897,7 +3442,14 @@ export const POKEDEX = {
         "capture_rate": 90,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "ITEM",
+                "value": "LEAF_STONE",
+                "species": "EXEGGUTOR"
+            }
+        ]
     },
     EXEGGUTOR: {
         "id": 102,
@@ -2918,6 +3470,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 125,
             [STATS.SPEED]: 55
         },
+        "color": "",
         "happiness": 0,
         "height": 2,
         "weight": 120,
@@ -2926,7 +3479,8 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     CUBONE: {
         "id": 103,
@@ -2946,6 +3500,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 40,
             [STATS.SPEED]: 35
         },
+        "color": "",
         "happiness": 0,
         "height": 0.4,
         "weight": 6.5,
@@ -2954,7 +3509,14 @@ export const POKEDEX = {
         "capture_rate": 190,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "28",
+                "species": "MAROWAK"
+            }
+        ]
     },
     MAROWAK: {
         "id": 104,
@@ -2974,6 +3536,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 50,
             [STATS.SPEED]: 45
         },
+        "color": "",
         "happiness": 0,
         "height": 1,
         "weight": 45,
@@ -2982,7 +3545,8 @@ export const POKEDEX = {
         "capture_rate": 75,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     HITMONLEE: {
         "id": 105,
@@ -3002,6 +3566,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 35,
             [STATS.SPEED]: 87
         },
+        "color": "",
         "happiness": 0,
         "height": 1.5,
         "weight": 49.8,
@@ -3010,7 +3575,8 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     HITMONCHAN: {
         "id": 106,
@@ -3030,6 +3596,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 35,
             [STATS.SPEED]: 76
         },
+        "color": "",
         "happiness": 0,
         "height": 1.4,
         "weight": 50.2,
@@ -3038,7 +3605,8 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     LICKITUNG: {
         "id": 107,
@@ -3058,6 +3626,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 60,
             [STATS.SPEED]: 30
         },
+        "color": "",
         "happiness": 0,
         "height": 1.2,
         "weight": 65.5,
@@ -3066,7 +3635,8 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     KOFFING: {
         "id": 108,
@@ -3086,6 +3656,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 60,
             [STATS.SPEED]: 35
         },
+        "color": "",
         "happiness": 0,
         "height": 0.6,
         "weight": 1,
@@ -3094,7 +3665,14 @@ export const POKEDEX = {
         "capture_rate": 190,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "35",
+                "species": "WEEZING"
+            }
+        ]
     },
     WEEZING: {
         "id": 109,
@@ -3114,6 +3692,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 85,
             [STATS.SPEED]: 60
         },
+        "color": "",
         "happiness": 0,
         "height": 1.2,
         "weight": 9.5,
@@ -3122,7 +3701,8 @@ export const POKEDEX = {
         "capture_rate": 60,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     RHYHORN: {
         "id": 110,
@@ -3143,6 +3723,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 30,
             [STATS.SPEED]: 25
         },
+        "color": "",
         "happiness": 0,
         "height": 1,
         "weight": 115,
@@ -3151,7 +3732,14 @@ export const POKEDEX = {
         "capture_rate": 120,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "42",
+                "species": "RHYDON"
+            }
+        ]
     },
     RHYDON: {
         "id": 111,
@@ -3172,6 +3760,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 45,
             [STATS.SPEED]: 40
         },
+        "color": "",
         "happiness": 0,
         "height": 1.9,
         "weight": 120,
@@ -3180,7 +3769,8 @@ export const POKEDEX = {
         "capture_rate": 60,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     CHANSEY: {
         "id": 112,
@@ -3200,6 +3790,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 105,
             [STATS.SPEED]: 50
         },
+        "color": "",
         "happiness": 0,
         "height": 1.1,
         "weight": 34.6,
@@ -3208,7 +3799,8 @@ export const POKEDEX = {
         "capture_rate": 30,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     TANGELA: {
         "id": 113,
@@ -3228,6 +3820,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 100,
             [STATS.SPEED]: 60
         },
+        "color": "",
         "happiness": 0,
         "height": 1,
         "weight": 35,
@@ -3236,7 +3829,8 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     KANGASKHAN: {
         "id": 114,
@@ -3256,6 +3850,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 40,
             [STATS.SPEED]: 90
         },
+        "color": "",
         "happiness": 0,
         "height": 2.2,
         "weight": 80,
@@ -3264,7 +3859,8 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     HORSEA: {
         "id": 115,
@@ -3284,6 +3880,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 70,
             [STATS.SPEED]: 60
         },
+        "color": "",
         "happiness": 0,
         "height": 0.4,
         "weight": 8,
@@ -3292,7 +3889,14 @@ export const POKEDEX = {
         "capture_rate": 225,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "32",
+                "species": "SEADRA"
+            }
+        ]
     },
     SEADRA: {
         "id": 116,
@@ -3312,6 +3916,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 95,
             [STATS.SPEED]: 85
         },
+        "color": "",
         "happiness": 0,
         "height": 1.2,
         "weight": 25,
@@ -3320,7 +3925,8 @@ export const POKEDEX = {
         "capture_rate": 75,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     GOLDEEN: {
         "id": 117,
@@ -3340,6 +3946,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 50,
             [STATS.SPEED]: 63
         },
+        "color": "",
         "happiness": 0,
         "height": 0.6,
         "weight": 15,
@@ -3348,7 +3955,14 @@ export const POKEDEX = {
         "capture_rate": 225,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "33",
+                "species": "SEAKING"
+            }
+        ]
     },
     SEAKING: {
         "id": 118,
@@ -3368,6 +3982,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 80,
             [STATS.SPEED]: 68
         },
+        "color": "",
         "happiness": 0,
         "height": 1.3,
         "weight": 39,
@@ -3376,7 +3991,8 @@ export const POKEDEX = {
         "capture_rate": 60,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     STARYU: {
         "id": 119,
@@ -3396,6 +4012,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 70,
             [STATS.SPEED]: 85
         },
+        "color": "",
         "happiness": 0,
         "height": 0.8,
         "weight": 34.5,
@@ -3404,7 +4021,14 @@ export const POKEDEX = {
         "capture_rate": 225,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "ITEM",
+                "value": "WATER_STONE",
+                "species": "STARMIE"
+            }
+        ]
     },
     STARMIE: {
         "id": 120,
@@ -3425,6 +4049,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 100,
             [STATS.SPEED]: 115
         },
+        "color": "",
         "happiness": 0,
         "height": 1.1,
         "weight": 80,
@@ -3433,7 +4058,8 @@ export const POKEDEX = {
         "capture_rate": 60,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     MRMIME: {
         "id": 121,
@@ -3453,6 +4079,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 100,
             [STATS.SPEED]: 90
         },
+        "color": "",
         "happiness": 0,
         "height": 1.3,
         "weight": 54.5,
@@ -3461,7 +4088,8 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     SCYTHER: {
         "id": 122,
@@ -3482,6 +4110,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 55,
             [STATS.SPEED]: 105
         },
+        "color": "",
         "happiness": 0,
         "height": 1.5,
         "weight": 56,
@@ -3490,7 +4119,8 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     JYNX: {
         "id": 123,
@@ -3511,6 +4141,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 95,
             [STATS.SPEED]: 95
         },
+        "color": "",
         "happiness": 0,
         "height": 1.4,
         "weight": 40.6,
@@ -3519,7 +4150,8 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     ELECTABUZZ: {
         "id": 124,
@@ -3539,6 +4171,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 85,
             [STATS.SPEED]: 105
         },
+        "color": "",
         "happiness": 0,
         "height": 1.1,
         "weight": 30,
@@ -3547,7 +4180,8 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     MAGMAR: {
         "id": 125,
@@ -3567,6 +4201,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 85,
             [STATS.SPEED]: 93
         },
+        "color": "",
         "happiness": 0,
         "height": 1.3,
         "weight": 44.5,
@@ -3575,7 +4210,8 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     PINSIR: {
         "id": 126,
@@ -3595,6 +4231,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 55,
             [STATS.SPEED]: 85
         },
+        "color": "",
         "happiness": 0,
         "height": 1.5,
         "weight": 55,
@@ -3603,7 +4240,8 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     TAUROS: {
         "id": 127,
@@ -3623,6 +4261,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 70,
             [STATS.SPEED]: 110
         },
+        "color": "",
         "happiness": 0,
         "height": 1.4,
         "weight": 88.4,
@@ -3631,7 +4270,8 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     MAGIKARP: {
         "id": 128,
@@ -3651,6 +4291,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 20,
             [STATS.SPEED]: 80
         },
+        "color": "",
         "happiness": 0,
         "height": 0.9,
         "weight": 10,
@@ -3659,7 +4300,14 @@ export const POKEDEX = {
         "capture_rate": 255,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "20",
+                "species": "GYARADOS"
+            }
+        ]
     },
     GYARADOS: {
         "id": 129,
@@ -3680,6 +4328,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 100,
             [STATS.SPEED]: 81
         },
+        "color": "",
         "happiness": 0,
         "height": 6.5,
         "weight": 235,
@@ -3688,7 +4337,8 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     LAPRAS: {
         "id": 130,
@@ -3709,6 +4359,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 95,
             [STATS.SPEED]: 60
         },
+        "color": "",
         "happiness": 0,
         "height": 2.5,
         "weight": 220,
@@ -3717,7 +4368,8 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     DITTO: {
         "id": 131,
@@ -3737,6 +4389,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 48,
             [STATS.SPEED]: 48
         },
+        "color": "",
         "happiness": 0,
         "height": 0.3,
         "weight": 4,
@@ -3745,7 +4398,8 @@ export const POKEDEX = {
         "capture_rate": 35,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     EEVEE: {
         "id": 132,
@@ -3765,6 +4419,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 65,
             [STATS.SPEED]: 55
         },
+        "color": "",
         "happiness": 0,
         "height": 0.3,
         "weight": 6.5,
@@ -3773,7 +4428,24 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "ITEM",
+                "value": "WATER_STONE",
+                "species": "VAPOREON"
+            },
+            {
+                "type": "ITEM",
+                "value": "THUNDER_STONE",
+                "species": "JOLTEON"
+            },
+            {
+                "type": "ITEM",
+                "value": "FIRE_STONE",
+                "species": "FLAREON"
+            }
+        ]
     },
     VAPOREON: {
         "id": 133,
@@ -3793,6 +4465,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 110,
             [STATS.SPEED]: 65
         },
+        "color": "",
         "happiness": 0,
         "height": 1,
         "weight": 29,
@@ -3801,7 +4474,8 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     JOLTEON: {
         "id": 134,
@@ -3821,6 +4495,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 110,
             [STATS.SPEED]: 130
         },
+        "color": "",
         "happiness": 0,
         "height": 0.8,
         "weight": 24.5,
@@ -3829,7 +4504,8 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     FLAREON: {
         "id": 135,
@@ -3849,6 +4525,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 110,
             [STATS.SPEED]: 65
         },
+        "color": "",
         "happiness": 0,
         "height": 0.9,
         "weight": 25,
@@ -3857,7 +4534,8 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     PORYGON: {
         "id": 136,
@@ -3877,6 +4555,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 75,
             [STATS.SPEED]: 40
         },
+        "color": "",
         "happiness": 0,
         "height": 0.8,
         "weight": 36.5,
@@ -3885,7 +4564,8 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     OMANYTE: {
         "id": 137,
@@ -3905,6 +4585,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 90,
             [STATS.SPEED]: 35
         },
+        "color": "",
         "happiness": 0,
         "height": 0.4,
         "weight": 7.5,
@@ -3913,7 +4594,14 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "40",
+                "species": "OMASTAR"
+            }
+        ]
     },
     OMASTAR: {
         "id": 138,
@@ -3933,6 +4621,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 115,
             [STATS.SPEED]: 55
         },
+        "color": "",
         "happiness": 0,
         "height": 1,
         "weight": 35,
@@ -3941,7 +4630,8 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     KABUTO: {
         "id": 139,
@@ -3962,6 +4652,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 45,
             [STATS.SPEED]: 55
         },
+        "color": "",
         "happiness": 0,
         "height": 0.5,
         "weight": 11.5,
@@ -3970,7 +4661,14 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "40",
+                "species": "KABUTOPS"
+            }
+        ]
     },
     KABUTOPS: {
         "id": 140,
@@ -3991,6 +4689,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 70,
             [STATS.SPEED]: 80
         },
+        "color": "",
         "happiness": 0,
         "height": 1.3,
         "weight": 40.5,
@@ -3999,7 +4698,8 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     AERODACTYL: {
         "id": 141,
@@ -4020,6 +4720,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 60,
             [STATS.SPEED]: 130
         },
+        "color": "",
         "happiness": 0,
         "height": 1.8,
         "weight": 59,
@@ -4028,7 +4729,8 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     SNORLAX: {
         "id": 142,
@@ -4048,6 +4750,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 65,
             [STATS.SPEED]: 30
         },
+        "color": "",
         "happiness": 0,
         "height": 2.1,
         "weight": 460,
@@ -4056,7 +4759,8 @@ export const POKEDEX = {
         "capture_rate": 25,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     ARTICUNO: {
         "id": 143,
@@ -4077,6 +4781,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 125,
             [STATS.SPEED]: 85
         },
+        "color": "",
         "happiness": 0,
         "height": 1.7,
         "weight": 55.4,
@@ -4085,7 +4790,8 @@ export const POKEDEX = {
         "capture_rate": 3,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     ZAPDOS: {
         "id": 144,
@@ -4106,6 +4812,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 125,
             [STATS.SPEED]: 100
         },
+        "color": "",
         "happiness": 0,
         "height": 1.6,
         "weight": 52.6,
@@ -4114,7 +4821,8 @@ export const POKEDEX = {
         "capture_rate": 3,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     MOLTRES: {
         "id": 145,
@@ -4135,6 +4843,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 125,
             [STATS.SPEED]: 90
         },
+        "color": "",
         "happiness": 0,
         "height": 2,
         "weight": 60,
@@ -4143,7 +4852,8 @@ export const POKEDEX = {
         "capture_rate": 3,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     DRATINI: {
         "id": 146,
@@ -4163,6 +4873,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 50,
             [STATS.SPEED]: 50
         },
+        "color": "",
         "happiness": 0,
         "height": 1.8,
         "weight": 3.3,
@@ -4171,7 +4882,14 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "30",
+                "species": "DRAGONAIR"
+            }
+        ]
     },
     DRAGONAIR: {
         "id": 147,
@@ -4191,6 +4909,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 70,
             [STATS.SPEED]: 70
         },
+        "color": "",
         "happiness": 0,
         "height": 4,
         "weight": 16.5,
@@ -4199,7 +4918,14 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": [
+            {
+                "type": "LEVEL",
+                "value": "55",
+                "species": "DRAGONITE"
+            }
+        ]
     },
     DRAGONITE: {
         "id": 148,
@@ -4220,6 +4946,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 100,
             [STATS.SPEED]: 80
         },
+        "color": "",
         "happiness": 0,
         "height": 2.2,
         "weight": 210,
@@ -4228,7 +4955,8 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     MEWTWO: {
         "id": 149,
@@ -4248,6 +4976,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 154,
             [STATS.SPEED]: 130
         },
+        "color": "",
         "happiness": 0,
         "height": 2,
         "weight": 122,
@@ -4256,7 +4985,8 @@ export const POKEDEX = {
         "capture_rate": 3,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     },
     MEW: {
         "id": 150,
@@ -4276,6 +5006,7 @@ export const POKEDEX = {
             [STATS.SPECIAL_DEFENSE]: 100,
             [STATS.SPEED]: 100
         },
+        "color": "",
         "happiness": 0,
         "height": 0.4,
         "weight": 4,
@@ -4284,6 +5015,7 @@ export const POKEDEX = {
         "capture_rate": 45,
         "base_egg_steps": 0,
         "egg_groups": [],
-        "effort_yield": []
+        "effort_yield": [],
+        "evolutions": []
     }
 }
