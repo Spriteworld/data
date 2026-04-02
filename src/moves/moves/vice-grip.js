@@ -2,11 +2,11 @@ import Move from '../Move.js';
 import { NORMAL } from '../../types/definitions.js';
 import { PHYSICAL } from '../definitions.js';
 
-export default class ViseGrip extends Move {
+export default class ViceGrip extends Move {
   constructor() {
     super({
       id: 11,
-      name: 'vise grip',
+      name: 'vice grip',
       type: NORMAL,
       category: PHYSICAL,
       power: 55,

@@ -7,7 +7,8 @@
     "build": "babel src -d dist",
     "lint": "eslint . --ext .js,.jsx",
     "test": "jest --watchAll --bail",
-    "test:debug": "node --inspect ./node_modules/jest/bin/jest.js --runInBand --watch"
+    "test:debug": "node --inspect ./node_modules/jest/bin/jest.js --runInBand --watch",
+    "test:coverage": "jest --coverage"
   },
   "engines": {
     "node": "^12.20.0 || ^14.13.1 || >=16.0.0"

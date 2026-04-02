@@ -854,8 +854,8 @@ export function perishSong() {
     if (attacker.volatileStatus.perishSongCount > 0 && defender.volatileStatus.perishSongCount > 0) {
       return { message: 'But it failed!' };
     }
-    if (!attacker.volatileStatus.perishSongCount) attacker.volatileStatus.perishSongCount = 3;
-    if (!defender.volatileStatus.perishSongCount) defender.volatileStatus.perishSongCount = 3;
+    if (!attacker.volatileStatus.perishSongCount) attacker.volatileStatus.perishSongCount = 4;
+    if (!defender.volatileStatus.perishSongCount) defender.volatileStatus.perishSongCount = 4;
     return { message: 'Both Pokémon heard the perish song and will faint in 3 turns!' };
   };
 }

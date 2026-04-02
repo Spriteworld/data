@@ -15317,10 +15317,10 @@ export const POKEDEX = {
         "egg_groups": [],
         "effort_yield": []
     },
-    HO: {
+    HO_OH: {
         "id": 826,
         "nat_dex_id": 250,
-        "species": "ho",
+        "species": "ho-oh",
         "types": [],
         "gender": [],
         "abilities": [],

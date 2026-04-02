@@ -44,7 +44,14 @@ export default class CalcDamage {
           : this.calcCritChance(attkPokemon.modifiers.critical, generation)
       ) ? generation.critMultiplier : 1,
       stab: attkPokemon.types.includes(move.type) ? 1.5 : 1,
-      typeEffectiveness: calcTypeEffectiveness(move.type, enemyPokemon.types, generation.typeChart),
+      typeEffectiveness: (() => {
+        const chartKeys  = Object.keys(generation.typeChart?.TYPES ?? {});
+        if (!chartKeys.length || !chartKeys.includes(move.type)) return 1;
+        const defTypes   = (enemyPokemon.types ?? []).filter(t => chartKeys.includes(t));
+        return defTypes.length
+          ? calcTypeEffectiveness(move.type, defTypes, generation.typeChart)
+          : 1;
+      })(),
       burn: this.calcBurnPower(attkPokemon.modifiers.burn, attkPokemon.ability.name, category === MOVE_TYPES.PHYSICAL),
     }, ...vars};
 

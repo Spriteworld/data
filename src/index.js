@@ -23,6 +23,8 @@ import * as Abilities from './abilities';
 import { Pokedex, getPokedexByGameId, getPokedexByGeneration } from './pokedex/index.js';
 import * as Moves from './moves';
 import { FRLG_LEARNSETS } from './learnsets/frlg.js';
+import { RBY_LEARNSETS } from './learnsets/rby.js';
+import { GSC_LEARNSETS } from './learnsets/gsc.js';
 import { calcTypeEffectiveness } from './types';
 import Items, { BaseItem } from './items/index.js';
 
@@ -70,6 +72,8 @@ export {
   getPokedexByGeneration,
 
   FRLG_LEARNSETS,
+  RBY_LEARNSETS,
+  GSC_LEARNSETS,
 
   Items,
   BaseItem,

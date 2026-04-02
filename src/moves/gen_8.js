@@ -5,7 +5,7 @@ import FirePunch from './moves/fire-punch.js';
 import IcePunch from './moves/ice-punch.js';
 import ThunderPunch from './moves/thunder-punch.js';
 import Scratch from './moves/scratch.js';
-import ViseGrip from './moves/vise-grip.js';
+import ViceGrip from './moves/vice-grip.js';
 import Guillotine from './moves/guillotine.js';
 import SwordsDance from './moves/swords-dance.js';
 import Cut from './moves/cut.js';
@@ -670,7 +670,7 @@ export const MOVES = [
   new IcePunch(),
   new ThunderPunch(),
   new Scratch(),
-  new ViseGrip(),
+  new ViceGrip(),
   new Guillotine(),
   new SwordsDance(),
   new Cut(),

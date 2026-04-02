@@ -3239,9 +3239,9 @@ export const POKEDEX = {
     [STATS.SPEED]: 110,
     },
   },
-  HO: {
+  HO_OH: {
     nat_dex_id: 250,
-    species: 'ho',
+    species: 'ho-oh',
     types: [TYPES.FIRE, TYPES.FLYING],
     base_stats: {
     [STATS.HP]: 106,
