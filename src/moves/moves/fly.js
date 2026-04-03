@@ -13,7 +13,7 @@ export default class Fly extends Move {
       accuracy: 95,
       pp: 15,
       gen: 1,
-      multiTurn: {"chargeMessage":"{name} flew up high!","invulnerable":true},
+      multiTurn: {chargeMessage: '{name} flew up high!', invulnerable: true},
       description: 'Soars high on turn 1, then dives at the foe on turn 2.',
     });
   }

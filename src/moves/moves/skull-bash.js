@@ -14,7 +14,7 @@ export default class SkullBash extends Move {
       accuracy: 100,
       pp: pp,
       gen: 1,
-      multiTurn: {"chargeMessage":"{name} tucked in its head!","invulnerable":false},
+      multiTurn: {chargeMessage: '{name} tucked in its head!', invulnerable: false},
       description: 'Tucks in the head to boost Defense on turn 1, then charges on turn 2.',
     });
     this.onCharge = function onCharge(attacker) {

@@ -23,6 +23,10 @@ export {
   all,
 };
 
+/**
+ * Returns all moves across all generations.
+ * @returns {object} The full moves dictionary.
+ */
 export function getAllMoves() {
   return all.MOVES;
 }
@@ -34,6 +38,11 @@ export { MULTI_TURN_MOVES } from './multiTurn.js';
 export { MULTI_HIT_MOVES, rollHitCount } from './multiHit.js';
 export { STAT_STAGE_MULTIPLIERS, ACC_STAGE_MULTIPLIERS, STAT_DISPLAY_NAMES } from './statStages.js';
 
+/**
+ * Returns the moves available for a given generation number.
+ * @param {number} gen - The generation number (1–8).
+ * @returns {object} The moves dictionary for the specified generation.
+ */
 export function getMovesByGen(gen=8) {
   let moves = {};
   switch(gen) {
@@ -51,6 +60,11 @@ export function getMovesByGen(gen=8) {
   return moves;
 }
 
+/**
+ * Returns the moves available for a given game ID.
+ * @param {string} gameId - The game identifier from the GAMES enum.
+ * @returns {object} The moves dictionary for the specified game.
+ */
 export function getMovesByGameId(gameId) {
   switch(gameId) {
     case GAMES.POKEMON_BLUE:

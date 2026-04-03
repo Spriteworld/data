@@ -14,7 +14,7 @@ export default class SkyAttack extends Move {
       accuracy: 90,
       pp: 5,
       gen: 1,
-      multiTurn: {"chargeMessage":"{name} is glowing!","invulnerable":false},
+      multiTurn: {chargeMessage: '{name} is glowing!', invulnerable: false},
       description: 'Charges power on turn 1, then delivers a devastating strike on turn 2. May flinch.',
     });
     this.onEffect = flinch(30);

@@ -13,7 +13,7 @@ export default class Bounce extends Move {
       accuracy: 85,
       pp: 5,
       gen: 3,
-      multiTurn: {"chargeMessage":"{name} sprang up!","invulnerable":true},
+      multiTurn: {chargeMessage: '{name} sprang up!', invulnerable: true},
       description: 'Leaps up on turn 1, then slams the foe on turn 2. May paralyze.',
     });
   }

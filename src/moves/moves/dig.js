@@ -13,7 +13,7 @@ export default class Dig extends Move {
       accuracy: 100,
       pp: 10,
       gen: 1,
-      multiTurn: {"chargeMessage":"{name} dug a hole!","invulnerable":true},
+      multiTurn: {chargeMessage: '{name} dug a hole!', invulnerable: true},
       description: 'Burrows underground on turn 1, then strikes the foe on turn 2.',
     });
   }

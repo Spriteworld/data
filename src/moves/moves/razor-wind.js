@@ -13,7 +13,7 @@ export default class RazorWind extends Move {
       accuracy: accuracy,
       pp: 10,
       gen: 1,
-      multiTurn: {"chargeMessage":"{name} whipped up a whirlwind!","invulnerable":false},
+      multiTurn: {chargeMessage: '{name} whipped up a whirlwind!', invulnerable: false},
       description: 'Builds a whirlwind of blades on turn 1, then strikes on turn 2.',
     });
   }

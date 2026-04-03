@@ -11,8 +11,21 @@ export default class BaseItem {
     this.onUse       = onUse;
   }
 
-  getName()     { return this.name; }
-  getCategory() { return this.category; }
+  /**
+   * Returns the item's name.
+   * @returns {string} The item name.
+   */
+  getName() {
+    return this.name;
+  }
+
+  /**
+   * Returns the item's category.
+   * @returns {string} The item category.
+   */
+  getCategory() {
+    return this.category;
+  }
 
   use(target) {
     if (typeof this.onUse === 'function') {

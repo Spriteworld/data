@@ -13,7 +13,7 @@ export default class SolarBeam extends Move {
       accuracy: 100,
       pp: 10,
       gen: 1,
-      multiTurn: {"chargeMessage":"{name} absorbed light!","invulnerable":false},
+      multiTurn: {chargeMessage: '{name} absorbed light!', invulnerable: false},
       description: 'Gathers sunlight on turn 1, then fires a searing beam on turn 2.',
     });
   }

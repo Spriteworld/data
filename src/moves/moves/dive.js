@@ -13,7 +13,7 @@ export default class Dive extends Move {
       accuracy: 100,
       pp: 10,
       gen: 3,
-      multiTurn: {"chargeMessage":"{name} dove underwater!","invulnerable":true},
+      multiTurn: {chargeMessage: '{name} dove underwater!', invulnerable: true},
       description: 'Dives underwater on turn 1, then surges up to attack on turn 2.',
     });
   }

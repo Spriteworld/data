@@ -13,8 +13,8 @@ let encounterRates = {
 let baseEncounterRate = {
   external: 20,
   internal: 10,
-  safariZone: 25, 
-  route119: 15, 
+  safariZone: 25,
+  route119: 15,
   seaFloorCavern: 4,
   alteringCave: 7,
 };
@@ -26,9 +26,7 @@ export default class calcEncounter {
    * @return object Modifiers and Damage
    */
   static hasEncounter() {
-    
+
   }
-
-
 
 }
