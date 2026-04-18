@@ -14,6 +14,7 @@ export default class PayDay extends Move {
       pp: 20,
       gen: 1,
       description: 'Coins are hurled at the foe. Money is earned after battle.',
+      onEffect: () => ({ payDay: true }),
     });
   }
 }

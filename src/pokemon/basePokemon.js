@@ -154,7 +154,7 @@ export class BasePokemon {
 
 
   getName() {
-    return this.nickname || this.species;
+    return (this.nickname || this.species).toUpperCase();
   }
 
   getCalculatedStats() {
