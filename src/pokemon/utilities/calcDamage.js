@@ -1,7 +1,12 @@
 import * as MOVE_TYPES from '../../moves/definitions';
 import { calcTypeEffectiveness } from '../../types';
 import { STATS } from '../../stats';
-import { random, percentChance } from '../../utilities';
+// Import the leaf modules directly — going through `../../utilities` pulls in
+// `showdown.js` which imports the top-level index, creating a circular chain
+// through `moves/movedex` → `moves/gen_2` that leaves class defaults undefined
+// during test execution.
+import { random } from '../../utilities/random.js';
+import { percentChance } from '../../utilities/percentChance.js';
 import { GEN_3 } from '../../generations';
 
 export default class CalcDamage {

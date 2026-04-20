@@ -9467,7 +9467,7 @@ export const POKEDEX = {
         egg_groups: [],
         effort_yield: []
     },
-    MRMIME: {
+    MR_MIME: {
         id: 364,
         nat_dex_id: 122,
         species: 'mr mime',
@@ -9493,7 +9493,7 @@ export const POKEDEX = {
         egg_groups: [],
         effort_yield: []
     },
-    MRMIME_GALAR: {
+    MR_MIME_GALAR: {
         id: 365,
         nat_dex_id: 866,
         species: 'mr mime',
@@ -15320,7 +15320,7 @@ export const POKEDEX = {
     HO_OH: {
         id: 826,
         nat_dex_id: 250,
-        species: 'ho-oh',
+        species: 'ho_oh', displayName: 'Ho-Oh',
         types: [],
         gender: [],
         abilities: [],

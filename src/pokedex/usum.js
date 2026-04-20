@@ -2499,10 +2499,10 @@ export const POKEDEX = {
         "egg_groups": [],
         "effort_yield": []
     },
-    MRMIME: {
+    MR_MIME: {
         "id": 96,
         "nat_dex_id": 122,
-        "species": "mr. mime",
+        "species": "mr_mime", "displayName": "Mr. Mime",
         "types": [],
         "gender": [],
         "abilities": [],

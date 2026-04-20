@@ -803,7 +803,7 @@ export const POKEDEX = {
     NIDORAN_F: {
         id: 28,
         nat_dex_id: 29,
-        species: 'nidoran (f)',
+        species: 'nidoran_f', displayName: 'Nidoran', gender: GENDERS.FEMALE,
         types: [
             TYPES.POISON
         ],
@@ -888,7 +888,7 @@ export const POKEDEX = {
     NIDORAN_M: {
         id: 31,
         nat_dex_id: 32,
-        species: 'nidoran (m)',
+        species: 'nidoran_m', displayName: 'Nidoran', gender: GENDERS.MALE,
         types: [
             TYPES.POISON
         ],
@@ -3442,10 +3442,10 @@ export const POKEDEX = {
         egg_groups: [],
         effort_yield: []
     },
-    MRMIME: {
+    MR_MIME: {
         id: 121,
         nat_dex_id: 122,
-        species: 'mr. mime',
+        species: 'mr_mime', displayName: 'Mr. Mime',
         types: [
             TYPES.PSYCHIC
         ],
@@ -7085,7 +7085,7 @@ export const POKEDEX = {
     HO_OH: {
         id: 249,
         nat_dex_id: 250,
-        species: 'ho-oh',
+        species: 'ho_oh', displayName: 'Ho-Oh',
         types: [
             TYPES.FIRE,
             TYPES.FLYING

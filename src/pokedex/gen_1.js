@@ -1,4 +1,5 @@
 import * as TYPES from '../types/definitions.js';
+import { GENDERS } from '../index';
 import { STATS } from '../stats.js';
 
 export const POKEDEX = {
@@ -368,7 +369,7 @@ export const POKEDEX = {
   },
   NIDORAN_F: {
     nat_dex_id: 29,
-    species: 'nidoran (f)',
+    species: 'nidoran_f', displayName: 'Nidoran', gender: GENDERS.FEMALE,
     types: [TYPES.POISON],
     base_stats: {
     [STATS.HP]: 55,
@@ -407,7 +408,7 @@ export const POKEDEX = {
   },
   NIDORAN_M: {
     nat_dex_id: 32,
-    species: 'nidoran (m)',
+    species: 'nidoran_m', displayName: 'Nidoran', gender: GENDERS.MALE,
     types: [TYPES.POISON],
     base_stats: {
     [STATS.HP]: 46,
@@ -1577,7 +1578,7 @@ export const POKEDEX = {
   },
   MR_MIME: {
     nat_dex_id: 122,
-    species: 'mr. mime',
+    species: 'mr_mime', displayName: 'Mr. Mime',
     types: [TYPES.PSYCHIC],
     base_stats: {
     [STATS.HP]: 40,

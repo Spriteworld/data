@@ -14,7 +14,11 @@ import {
   GROWTH, NATURES, EXPERIENCE_TABLES,
 
   BasePokemon, CalcDamage,
-  calcLevel, calcStat, calcEscape
+  calcLevel, calcStat, calcEscape,
+
+  buildMon, buildMovePool, buildMovesFromLearnset, resolveSpecies,
+  STAT_KEYS, NATURE_LIST,
+  getSpeciesDisplayName,
 } from './pokemon';
 import * as Utilities from './utilities';
 import { RNG } from './utilities/rng.js';
@@ -80,4 +84,12 @@ export {
 
   parseTeam,
   parsePokemon,
+
+  buildMon,
+  buildMovePool,
+  buildMovesFromLearnset,
+  resolveSpecies,
+  STAT_KEYS,
+  NATURE_LIST,
+  getSpeciesDisplayName,
 };
