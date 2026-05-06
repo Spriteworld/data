@@ -41,11 +41,12 @@ export default class BallItem extends BaseItem {
    * @param {number} multiplier - Catch rate multiplier applied to the formula.
    * @param {boolean} [guaranteed=false] - If true the catch always succeeds.
    */
-  constructor({ name, description, multiplier, guaranteed = false }) {
+  constructor({ name, description, multiplier, price = 0, guaranteed = false }) {
     super({
       name,
       description,
       category: 'balls',
+      price,
       onUse: (target, action) => {
         if (!action.config.isWild) {
           return { success: false, message: 'You can\'t catch another trainer\'s Pokémon!' };

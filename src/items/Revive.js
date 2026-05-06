@@ -6,6 +6,7 @@ export default class Revive extends BaseItem {
     super({
       name: 'Revive',
       category: 'medicine',
+      price: 1500,
       description: 'Revives a fainted Pokémon to half its max HP.',
       onUse: (target, action) => {
         if (target.currentHp > 0) {

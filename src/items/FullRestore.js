@@ -6,6 +6,7 @@ export default class FullRestore extends BaseItem {
     super({
       name: 'Full Restore',
       category: 'medicine',
+      price: 3000,
       description: 'Fully restores the HP of a Pokémon and heals any status conditions.',
       onUse: (target, action) => {
         if (target.currentHp <= 0) {

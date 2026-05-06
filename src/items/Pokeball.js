@@ -5,6 +5,7 @@ export default class Pokeball extends BallItem {
     super({
       name: 'Poké Ball',
       description: 'A device for catching wild Pokémon.',
+      price: 200,
       multiplier: 1,
     });
   }

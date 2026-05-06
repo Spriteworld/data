@@ -5,6 +5,7 @@ export default class Potion extends BaseItem {
     super({
       name: 'Potion',
       category: 'medicine',
+      price: 300,
       description: 'Restores 20 HP to a Pokémon.',
       onUse: (target, action) => {
         if (target.currentHp <= 0) {

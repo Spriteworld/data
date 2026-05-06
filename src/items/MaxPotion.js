@@ -5,6 +5,7 @@ export default class MaxPotion extends BaseItem {
     super({
       name: 'Max Potion',
       category: 'medicine',
+      price: 2500,
       description: 'Fully restores the HP of a Pokémon.',
       onUse: (target, action) => {
         if (target.currentHp <= 0) {

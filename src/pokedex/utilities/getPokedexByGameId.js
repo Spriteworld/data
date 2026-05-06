@@ -15,7 +15,7 @@ import * as DEX_LGPE from '../lgpe.js';
 import * as DEX_SWSH from '../swsh.js';
 import * as DEX_SV from '../sv.js';
 import * as DEX_GEN9 from '../gen_9.js';
-import { GAMES } from '../../index.js';
+import * as GAMES from '../../games.js';
 import { GENERATION_RANGES } from '../../generations/index.js';
 
 /**

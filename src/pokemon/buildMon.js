@@ -61,6 +61,20 @@ function pickUnique(arr, n, rng) {
   return [...arr].sort(() => rng() - 0.5).slice(0, Math.min(n, arr.length));
 }
 
+function isDamaging(move) {
+  return move.category !== Moves.MOVE_CATEGORIES.STATUS;
+}
+
+function pickUniqueWithDamaging(pool, n, rng) {
+  const damagingPool = pool.filter(isDamaging);
+  if (n <= 0 || !damagingPool.length) return pickUnique(pool, n, rng);
+
+  const guaranteed = pick(damagingPool, rng);
+  const rest = pool.filter(m => m.name !== guaranteed.name);
+  const others = pickUnique(rest, n - 1, rng);
+  return [guaranteed, ...others];
+}
+
 /**
  * Resolve a species identifier to `{ id (natDex), name, entry }`. Accepts
  * either the numeric nat-dex id or the species name (case-insensitive).
@@ -105,7 +119,7 @@ export function buildMovesFromLearnset(speciesName, level, pool, learnsets = FRL
  *
  * Generation-only hints (read from overrides, stripped from output):
  *   - `rng`        — function returning [0,1) OR an object with `nextFloat()`
- *   - `movesMode`  — 'learnset' (default) or 'random'
+ *   - `movesMode`  — 'learnset' (default), 'random', or '4random'
  *   - `movePool`   — pre-built pool (otherwise derived from `game`)
  *   - `learnsets`  — learnset table (defaults to FRLG_LEARNSETS)
  *   - `maxIvs`     — when true, rolled IVs are all 31 (ignored if `ivs` override supplied)
@@ -133,9 +147,18 @@ export function buildMon(species, level, overrides = {}) {
 
   const pool = movePoolOpt ?? buildMovePool(game);
 
+  const toMoveSlot = m => ({ name: m.name, pp: { max: m.pp, current: m.pp } });
+
   const rollMoves = () => {
-    if (movesMode === 'random' || speciesName == null) {
-      return pickUnique(pool, 4, rng).map(m => ({ name: m.name, pp: { max: m.pp, current: m.pp } }));
+    if (movesMode === '4random' || speciesName == null) {
+      return pickUniqueWithDamaging(pool, 4, rng).map(toMoveSlot);
+    }
+    if (movesMode === 'random') {
+      const learnset = learnsets[speciesName?.toUpperCase()];
+      const count = learnset?.length
+        ? Math.min(4, learnset.filter(([lvl]) => lvl <= level).length)
+        : 4;
+      return pickUniqueWithDamaging(pool, count || 1, rng).map(toMoveSlot);
     }
     return buildMovesFromLearnset(speciesName, level, pool, learnsets, rng);
   };

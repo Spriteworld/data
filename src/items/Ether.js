@@ -6,6 +6,7 @@ export default class Ether extends BaseItem {
     super({
       name: 'Ether',
       category: 'medicine',
+      price: 1200,
       description: 'Restores the PP of one move by 10.',
       onUse: (target, action) => {
         const moves = target.getMoves ? target.getMoves() : [];

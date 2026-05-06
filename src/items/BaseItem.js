@@ -3,11 +3,13 @@ export default class BaseItem {
     name,
     description,
     category = 'other',
+    price = 0,
     onUse,
   }) {
     this.name        = name;
     this.description = description;
     this.category    = category;
+    this.price       = price;
     this.onUse       = onUse;
   }
 

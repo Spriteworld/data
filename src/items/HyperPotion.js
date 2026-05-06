@@ -5,6 +5,7 @@ export default class HyperPotion extends BaseItem {
     super({
       name: 'Hyper Potion',
       category: 'medicine',
+      price: 1200,
       description: 'Restores 200 HP to a Pokémon.',
       onUse: (target, action) => {
         if (target.currentHp <= 0) {
