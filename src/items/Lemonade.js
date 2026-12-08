@@ -5,6 +5,7 @@ export default class Lemonade extends BaseItem {
     super({
       name: 'Lemonade',
       category: 'medicine',
+      battleUsage: 'medicine',
       price: 350,
       description: 'Restores 80 HP to a Pokémon.',
       onUse: (target, action) => {

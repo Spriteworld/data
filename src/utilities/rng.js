@@ -59,6 +59,28 @@ export class RNG {
     return this.next() % denominator < numerator;
   }
 
+  // ─── Mechanics rng port ───────────────────────────────────────────────────
+  // data/src/mechanics/* accept any object with `int(n)` and `chance(num, den)`.
+
+  /**
+   * Uniform integer in [0, n). Mirrors the games' `Random() % n`.
+   * @param {number} n
+   * @returns {number}
+   */
+  int(n) {
+    return this.next() % n;
+  }
+
+  /**
+   * True with probability num / den.
+   * @param {number} num
+   * @param {number} [den=100]
+   * @returns {boolean}
+   */
+  chance(num, den = 100) {
+    return this.nextBool(num, den);
+  }
+
   /**
    * Current internal state — snapshot before a sequence to replay it later.
    * @type {number}

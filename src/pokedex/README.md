@@ -1,50 +1,43 @@
 # Pokedex
-Public JSON describing each generations Pokedex.
 
-| Game | Region | File |
+Species data is stored **once per generation**, by national dex id. Each game's regional dex holds only its own order and
+what differs from its generation.
+
+| File | Export | Holds |
+|------|--------|-------|
+| `gen_1.js` … `gen_9.js` | `POKEDEX` | National dex of each generation: every species up to #151 … #1025, with that generation's values (no Fairy before gen_6, stat changes from the gen that made them). gen_3 … gen_7 carry every field; gen_1 / gen_2 what those games have; gen_8 types and stats; gen_9 adds Scarlet / Violet's catch rate, base EXP, growth, friendship and size |
+| `rby.js` … `sv.js`, `champions.js` | `GAME_DEX` | A game's regional dex in regional order, one line per entry: the regional `id`, `nat_dex_id`, `form` (only when not `''`) and the fields where the game differs from its generation's national entry (a Mega or regional form's types / stats / abilities, Black / White's Gen 5 differences, …) |
+| `gameDexes.js` | `GAME_DEXES`, `NATIONAL_DEXES`, `mergeGameDex`, `GAME_DEX_GENERATION` | Merges each `GAME_DEX` over its generation's national file into the full per-game dex (`{ id, ...national, nat_dex_id, form, ...own }`, nested values copied). Everything else reads these |
+
+All of them are generated from the decomps (`scripts/gen-species-*.mjs`, table in `docs/BattleRules.md`), except `champions.js`, which has no decomp and comes from Pokémon Showdown's data (`gen-species-champions.mjs`). The generators
+write the national file first and then the game files, diffed against it, through `scripts/lib/dexFile.mjs`
+(`writeDex`, `thinGameEntry`; `loadDex` reads a game file back merged). Don't hand-edit them: change the generator, or
+for a field no decomp has, the national entry.
+
+`src/pokedex/gameDexes.test.js` checks that a game file stores nothing equal to its national value, and `dexData.test.js`
+that every merged entry is filled in.
+
+## Games
+
+`utilities/games.js` (`GAME_INFO`) maps each game id to its generation and dex:
+
+| Game | Region | Dex (game file → national file) |
 |------|--------|------|
-| BLUE | kanto | gen_1 |
-| RED | kanto | gen_1 |
-| GREEN | kanto | gen_1 |
-| YELLOW | kanto | gen_1 |
-|------|--------|------|
-| GOLD | johto | gen_2 |
-| SILVER | johto | gen_2 |
-| CRYSTAL | johto | gen_2 |
-|------|--------|------|
-| RUBY | hoenn | gen_3 |
-| SAPPHIRE | hoenn | gen_3 |
-| EMERALD | hoenn | gen_3 |
-| FIRE_RED | kanto | gen_3 |
-| LEAF_GREEN | kanto | gen_3 |
-|------|--------|------|
-| DIAMOND | sinnoh | gen_4 |
-| PEARL | sinnoh | gen_4 |
-| PLATINUM | sinnoh | gen_4_updated |
-|------|--------|------|
-| HEART_GOLD | johto | gen_2_updated |
-| SOUL_SILVER | johto | gen_2_updated |
-|------|--------|------|
-| BLACK | unova | gen_5 |
-| WHITE | unova | gen_5 |
-|------|--------|------|
-| BLACK_2 | unova | gen_5_updated |
-| WHITE_2 | unova | gen_5_updated |
-|------|--------|------|
-| X | kalos | gen_6 |
-| Y | kalos | gen_6 |
-|------|--------|------|
-| OMEGA_RUBY | hoenn | gen_3_updated |
-| ALPHA_SAPPHIRE | hoenn | gen_3_updated |
-|------|--------|------|
-| SUN | alola | gen_7 |
-| MOON | alola | gen_7 |
-|------|--------|------|
-| ULTRA_SUN | alola | gen_7_updated |
-| ULTRA_MOON | alola | gen_7_updated |
-|------|--------|------|
-| LETS_GO_PIKACHU | kanto | gen_1_updated |
-| LETS_GO_EEVEE | kanto | gen_1_updated |
-|------|--------|------|
-| SWORD | galar | gen_8 |
-| SHIELD | galar | gen_8 |
+| RED / BLUE / GREEN / YELLOW | kanto | rby → gen_1 |
+| GOLD / SILVER / CRYSTAL | johto | gsc → gen_2 |
+| RUBY / SAPPHIRE / EMERALD | hoenn | rse → gen_3 |
+| FIRE_RED / LEAF_GREEN | kanto | frlg → gen_3 |
+| DIAMOND / PEARL | sinnoh | dp → gen_4 |
+| PLATINUM | sinnoh | plat → gen_4 |
+| HEART_GOLD / SOUL_SILVER | johto | hgss → gen_4 |
+| BLACK / WHITE | unova | bw → gen_5 |
+| BLACK_2 / WHITE_2 | unova | b2w2 → gen_5 |
+| X / Y | kalos | xy → gen_6 |
+| OMEGA_RUBY / ALPHA_SAPPHIRE | hoenn | oras → gen_6 |
+| SUN / MOON | alola | sm → gen_7 |
+| ULTRA_SUN / ULTRA_MOON | alola | usum → gen_7 |
+| LETS_GO_PIKACHU / LETS_GO_EEVEE | kanto | lgpe → gen_7 |
+| SWORD / SHIELD | galar | swsh → gen_8 |
+| BRILLIANT_DIAMOND / SHINING_PEARL / LEGENDS_ARCEUS | sinnoh | plat → gen_4 (generation 8) |
+| SCARLET / VIOLET | paldea | sv → gen_9 |
+| CHAMPIONS | — | champions → gen_9 (the usable roster of the current regulation, Megas included; no regional numbers, so `id` is the position in national order) |

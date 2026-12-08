@@ -5,6 +5,7 @@ export default class BerryJuice extends BaseItem {
     super({
       name: 'Berry Juice',
       category: 'medicine',
+      battleUsage: 'medicine',
       price: 100,
       description: 'Restores 20 HP to a Pokémon.',
       onUse: (target, action) => {

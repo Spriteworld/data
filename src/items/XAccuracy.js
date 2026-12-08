@@ -5,6 +5,7 @@ export default class XAccuracy extends BaseItem {
     super({
       name: 'X Accuracy',
       category: 'battle',
+      battleUsage: 'other',
       price: 950,
       description: 'Raises Accuracy in battle. Wears off if switched out.',
     });

@@ -5,6 +5,7 @@ export default class FreshWater extends BaseItem {
     super({
       name: 'Fresh Water',
       category: 'medicine',
+      battleUsage: 'medicine',
       price: 200,
       description: 'Restores 50 HP to a Pokémon.',
       onUse: (target, action) => {

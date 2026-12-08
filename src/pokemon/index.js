@@ -2,19 +2,16 @@ export { NATURES } from './natures/definitions';
 export { GROWTH } from './experience/growth';
 export { EXPERIENCE_TABLES } from './experience/experienceTables';
 
-export { default as CalcDamage } from './utilities/calcDamage';
-export { calcLevel } from './utilities/calcLevel';
-export { calcEscape } from './utilities/calcEscape';
-export { calcStat, calcStats, getNatureWeighting } from './utilities/calcStat';
+export { calcStat } from './utilities/calcStat';
 export { getSpeciesDisplayName } from './utilities/getSpeciesDisplayName';
 
-export { BasePokemon } from './basePokemon';
-
 export {
-  buildMon,
+  buildStoredMon,
   buildMovePool,
-  buildMovesFromLearnset,
+  getMoveMaxPP,
   resolveSpecies,
-  STAT_KEYS,
-  NATURE_LIST,
 } from './buildMon';
+export { NATURE_ORDER, isShiny } from './personality.js';
+export { maxPp, toStoredMove } from './storedMon.js';
+export { storedStats } from './storedStats.js';
+export { VITAMIN_STATS, applyVitamin, applyPpUp } from './statItems.js';

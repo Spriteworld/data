@@ -5,6 +5,7 @@ export default class SuperPotion extends BaseItem {
     super({
       name: 'Super Potion',
       category: 'medicine',
+      battleUsage: 'medicine',
       price: 700,
       description: 'Restores 50 HP to a Pokémon.',
       onUse: (target, action) => {

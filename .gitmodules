@@ -1,0 +1,36 @@
+[submodule "decomps/pokered"]
+	path = decomps/pokered
+	url = https://github.com/pret/pokered.git
+	shallow = true
+[submodule "decomps/pokecrystal"]
+	path = decomps/pokecrystal
+	url = https://github.com/pret/pokecrystal.git
+	shallow = true
+[submodule "decomps/pokeemerald"]
+	path = decomps/pokeemerald
+	url = https://github.com/pret/pokeemerald.git
+	shallow = true
+[submodule "decomps/pokefirered"]
+	path = decomps/pokefirered
+	url = https://github.com/pret/pokefirered.git
+	shallow = true
+[submodule "decomps/pokeplatinum"]
+	path = decomps/pokeplatinum
+	url = https://github.com/pret/pokeplatinum.git
+	shallow = true
+[submodule "decomps/pokeheartgold"]
+	path = decomps/pokeheartgold
+	url = https://github.com/pret/pokeheartgold.git
+	shallow = true
+[submodule "decomps/pokebw2"]
+	path = decomps/pokebw2
+	url = https://github.com/fuddlesworth/pokebw2.git
+	shallow = true
+[submodule "decomps/pokeemerald-expansion"]
+	path = decomps/pokeemerald-expansion
+	url = https://github.com/rh-hideout/pokeemerald-expansion.git
+	shallow = true
+[submodule "decomps/pokemon-showdown"]
+	path = decomps/pokemon-showdown
+	url = https://github.com/smogon/pokemon-showdown.git
+	shallow = true

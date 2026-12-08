@@ -6,7 +6,8 @@
   "scripts": {
     "build": "babel src -d dist",
     "lint": "eslint . --ext .js,.jsx",
-    "test": "jest --watchAll --bail",
+    "test": "jest",
+    "test:watch": "jest --watchAll --bail",
     "test:debug": "node --inspect ./node_modules/jest/bin/jest.js --runInBand --watch",
     "test:coverage": "jest --coverage"
   },
@@ -29,11 +30,9 @@
     "@babel/preset-env": "^7.15.0",
     "babel-eslint": "^10.1.0",
     "babel-jest": "^27.2.4",
-    "babel-loader": "^8.2.2",
     "eslint": "^7.32.0",
     "eslint-plugin-jest": "^24.5.0",
     "jest": "^27.2.4",
-    "jest-extended": "^0.11.5",
-    "ts-jest": "^27.0.5"
+    "jest-extended": "^0.11.5"
   }
 }

@@ -33,6 +33,8 @@ import Iron         from './Iron.js';
 import Calcium      from './Calcium.js';
 import Zinc         from './Zinc.js';
 import Carbos       from './Carbos.js';
+import PPUp         from './PPUp.js';
+import PPMax        from './PPMax.js';
 
 // Balls
 import Pokeball     from './Pokeball.js';
@@ -77,10 +79,8 @@ import BerryJuice   from './BerryJuice.js';
 import RageCandyBar from './RageCandyBar.js';
 import SacredAsh    from './SacredAsh.js';
 import LavaCookie   from './LavaCookie.js';
-import ShoalSalt    from './ShoalSalt.js';
-import ShoalShell   from './ShoalShell.js';
 
-// Key items — Kanto
+// Key items — cross-region (story items live in character/worlds/<world>/items/)
 import Bicycle      from './Bicycle.js';
 import TownMap      from './TownMap.js';
 import VsSeeker     from './VsSeeker.js';
@@ -89,18 +89,10 @@ import GoodRod      from './GoodRod.js';
 import SuperRod     from './SuperRod.js';
 import Itemfinder   from './Itemfinder.js';
 import CoinCase     from './CoinCase.js';
-import SilphScope   from './SilphScope.js';
 import PokeFlute    from './PokeFlute.js';
-import SSTicket     from './SSTicket.js';
-import SecretKey    from './SecretKey.js';
-import BikeVoucher  from './BikeVoucher.js';
-import CardKey      from './CardKey.js';
-import LiftKey      from './LiftKey.js';
-import GoldTeeth    from './GoldTeeth.js';
 import HelixFossil  from './HelixFossil.js';
 import DomeFossil   from './DomeFossil.js';
 import OldAmber     from './OldAmber.js';
-import Tea          from './Tea.js';
 import HM01Cut      from './HM01Cut.js';
 import HM02Fly      from './HM02Fly.js';
 import HM03Surf     from './HM03Surf.js';
@@ -109,40 +101,10 @@ import HM05Flash    from './HM05Flash.js';
 import HM06RockSmash from './HM06RockSmash.js';
 import HM07Waterfall from './HM07Waterfall.js';
 
-// Key items — Johto
-import MysteryEgg      from './MysteryEgg.js';
-import RedScale        from './RedScale.js';
-import SecretPotion    from './SecretPotion.js';
-import SquirtBottle    from './SquirtBottle.js';
-import ClearBell       from './ClearBell.js';
-import TidalBell       from './TidalBell.js';
-import RainbowWing     from './RainbowWing.js';
-import SilverWing      from './SilverWing.js';
-import MachinePart     from './MachinePart.js';
-import LostItem        from './LostItem.js';
-import MagnetTrainPass from './MagnetTrainPass.js';
-import BasementKey     from './BasementKey.js';
-import BlueCard        from './BlueCard.js';
-
-// Key items — Hoenn
-import MachBike       from './MachBike.js';
-import AcroBike       from './AcroBike.js';
-import WailmerPail    from './WailmerPail.js';
-import DevonGoods     from './DevonGoods.js';
-import Letter         from './Letter.js';
-import GoGoggles      from './GoGoggles.js';
-import DevonScope     from './DevonScope.js';
-import Meteorite      from './Meteorite.js';
-import MagmaEmblem    from './MagmaEmblem.js';
-import ContestPass    from './ContestPass.js';
-import PokeblockCase  from './PokeblockCase.js';
-import Scanner        from './Scanner.js';
-import StorageKey     from './StorageKey.js';
-import RootFossil     from './RootFossil.js';
-import ClawFossil     from './ClawFossil.js';
-
 export { default as BaseItem } from './BaseItem.js';
 export { default as BallItem } from './BallItem.js';
+export { itemIdFromName } from './BaseItem.js';
+export { ITEM_IDS } from './itemIds.js';
 
 export default {
   // Medicine — HP
@@ -180,6 +142,8 @@ export default {
   Calcium,
   Zinc,
   Carbos,
+  PPUp,
+  PPMax,
 
   // Balls
   Pokeball,
@@ -224,10 +188,8 @@ export default {
   RageCandyBar,
   SacredAsh,
   LavaCookie,
-  ShoalSalt,
-  ShoalShell,
 
-  // Key items — Kanto
+  // Key items — cross-region (story items live in character/worlds/<world>/items/)
   Bicycle,
   TownMap,
   VsSeeker,
@@ -236,18 +198,10 @@ export default {
   SuperRod,
   Itemfinder,
   CoinCase,
-  SilphScope,
   PokeFlute,
-  SSTicket,
-  SecretKey,
-  BikeVoucher,
-  CardKey,
-  LiftKey,
-  GoldTeeth,
   HelixFossil,
   DomeFossil,
   OldAmber,
-  Tea,
   HM01Cut,
   HM02Fly,
   HM03Surf,
@@ -255,36 +209,4 @@ export default {
   HM05Flash,
   HM06RockSmash,
   HM07Waterfall,
-
-  // Key items — Johto
-  MysteryEgg,
-  RedScale,
-  SecretPotion,
-  SquirtBottle,
-  ClearBell,
-  TidalBell,
-  RainbowWing,
-  SilverWing,
-  MachinePart,
-  LostItem,
-  MagnetTrainPass,
-  BasementKey,
-  BlueCard,
-
-  // Key items — Hoenn
-  MachBike,
-  AcroBike,
-  WailmerPail,
-  DevonGoods,
-  Letter,
-  GoGoggles,
-  DevonScope,
-  Meteorite,
-  MagmaEmblem,
-  ContestPass,
-  PokeblockCase,
-  Scanner,
-  StorageKey,
-  RootFossil,
-  ClawFossil,
 };

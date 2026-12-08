@@ -1,7 +1,7 @@
 import { STATS } from '../../stats';
 
 export function statValidation(stats, key) {
-  if (typeof stats !== 'object') {
+  if (stats === null || typeof stats !== 'object') {
     console.debug(typeof stats);
     console.debug(key+' isnt an object');
     return false;

@@ -1,6 +1,7 @@
 /*eslint-env node, es6*/
 module.exports = {
   root: true,
+  ignorePatterns: ["decomps/", "dist/"],
   parser: "babel-eslint",
   plugins: ["jest"],
   parserOptions: {

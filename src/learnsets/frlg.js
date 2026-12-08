@@ -1,429 +1,159 @@
 /**
  * FireRed / LeafGreen level-up learnsets, keyed by uppercase species name.
- * Each entry is [level, moveName] where moveName is the authoritative name
- * string obtained from the move class.
+ * Each entry is [level, moveName]; moveName is the move's name as the move classes give it
+ * (lowercase, spaces: 'leech seed'). Plain data: no move-class imports.
+ *
+ * The battle engine and buildMon use the decomp learnsets (./levelUp); this table is only
+ * buildMon's fallback for a species they don't cover and the default `learnsets` table of buildMovesFromLearnset.
  */
-import Absorb from '../moves/moves/absorb.js';
-import Acid from '../moves/moves/acid.js';
-import AcidArmor from '../moves/moves/acid-armor.js';
-import Agility from '../moves/moves/agility.js';
-import AirCutter from '../moves/moves/air-cutter.js';
-import AirSlash from '../moves/moves/air-slash.js';
-import Amnesia from '../moves/moves/amnesia.js';
-import AncientPower from '../moves/moves/ancient-power.js';
-import AquaJet from '../moves/moves/aqua-jet.js';
-import AquaTail from '../moves/moves/aqua-tail.js';
-import Aromatherapy from '../moves/moves/aromatherapy.js';
-import Astonish from '../moves/moves/astonish.js';
-import AuroraBeam from '../moves/moves/aurora-beam.js';
-import Barrier from '../moves/moves/barrier.js';
-import BatonPass from '../moves/moves/baton-pass.js';
-import BellyDrum from '../moves/moves/belly-drum.js';
-import Bide from '../moves/moves/bide.js';
-import Bind from '../moves/moves/bind.js';
-import Bite from '../moves/moves/bite.js';
-import Blizzard from '../moves/moves/blizzard.js';
-import Block from '../moves/moves/block.js';
-import BodySlam from '../moves/moves/body-slam.js';
-import BoneClub from '../moves/moves/bone-club.js';
-import Bonemerang from '../moves/moves/bonemerang.js';
-import BoneRush from '../moves/moves/bone-rush.js';
-import Bounce from '../moves/moves/bounce.js';
-import Bubble from '../moves/moves/bubble.js';
-import BubbleBeam from '../moves/moves/bubble-beam.js';
-import BulletPunch from '../moves/moves/bullet-punch.js';
-import BulletSeed from '../moves/moves/bullet-seed.js';
-import Camouflage from '../moves/moves/camouflage.js';
-import Charge from '../moves/moves/charge.js';
-import Clamp from '../moves/moves/clamp.js';
-import CloseCombat from '../moves/moves/close-combat.js';
-import CometPunch from '../moves/moves/comet-punch.js';
-import ConfuseRay from '../moves/moves/confuse-ray.js';
-import Confusion from '../moves/moves/confusion.js';
-import Constrict from '../moves/moves/constrict.js';
-import Conversion from '../moves/moves/conversion.js';
-import CosmicPower from '../moves/moves/cosmic-power.js';
-import Counter from '../moves/moves/counter.js';
-import Crabhammer from '../moves/moves/crabhammer.js';
-import CrossChop from '../moves/moves/cross-chop.js';
-import Crunch from '../moves/moves/crunch.js';
-import Curse from '../moves/moves/curse.js';
-import Cut from '../moves/moves/cut.js';
-import DefenseCurl from '../moves/moves/defense-curl.js';
-import DestinyBond from '../moves/moves/destiny-bond.js';
-import Detect from '../moves/moves/detect.js';
-import Dig from '../moves/moves/dig.js';
-import Disable from '../moves/moves/disable.js';
-import DizzyPunch from '../moves/moves/dizzy-punch.js';
-import DoubleEdge from '../moves/moves/double-edge.js';
-import DoubleHit from '../moves/moves/double-hit.js';
-import DoubleKick from '../moves/moves/double-kick.js';
-import DoubleSlap from '../moves/moves/double-slap.js';
-import DoubleTeam from '../moves/moves/double-team.js';
-import DragonClaw from '../moves/moves/dragon-claw.js';
-import DragonDance from '../moves/moves/dragon-dance.js';
-import DragonRage from '../moves/moves/dragon-rage.js';
-import DragonTail from '../moves/moves/dragon-tail.js';
-import DreamEater from '../moves/moves/dream-eater.js';
-import DrillPeck from '../moves/moves/drill-peck.js';
-import DynamicPunch from '../moves/moves/dynamic-punch.js';
-import Earthquake from '../moves/moves/earthquake.js';
-import EggBomb from '../moves/moves/egg-bomb.js';
-import Ember from '../moves/moves/ember.js';
-import Encore from '../moves/moves/encore.js';
-import Endure from '../moves/moves/endure.js';
-import Explosion from '../moves/moves/explosion.js';
-import ExtremeSpeed from '../moves/moves/extreme-speed.js';
-import FakeOut from '../moves/moves/fake-out.js';
-import FakeTears from '../moves/moves/fake-tears.js';
-import FalseSwipe from '../moves/moves/false-swipe.js';
-import Feint from '../moves/moves/feint.js';
-import FeintAttack from '../moves/moves/feint-attack.js';
-import FireBlast from '../moves/moves/fire-blast.js';
-import FirePunch from '../moves/moves/fire-punch.js';
-import FireSpin from '../moves/moves/fire-spin.js';
-import Fissure from '../moves/moves/fissure.js';
-import Flail from '../moves/moves/flail.js';
-import Flamethrower from '../moves/moves/flamethrower.js';
-import FlameWheel from '../moves/moves/flame-wheel.js';
-import FocusEnergy from '../moves/moves/focus-energy.js';
-import FocusPunch from '../moves/moves/focus-punch.js';
-import Foresight from '../moves/moves/foresight.js';
-import FuryAttack from '../moves/moves/fury-attack.js';
-import FurySwipes from '../moves/moves/fury-swipes.js';
-import FutureSight from '../moves/moves/future-sight.js';
-import GigaDrain from '../moves/moves/giga-drain.js';
-import GigaImpact from '../moves/moves/giga-impact.js';
-import Glare from '../moves/moves/glare.js';
-import Growl from '../moves/moves/growl.js';
-import Growth from '../moves/moves/growth.js';
-import Guillotine from '../moves/moves/guillotine.js';
-import Gust from '../moves/moves/gust.js';
-import Hail from '../moves/moves/hail.js';
-import Harden from '../moves/moves/harden.js';
-import Haze from '../moves/moves/haze.js';
-import Headbutt from '../moves/moves/headbutt.js';
-import HelpingHand from '../moves/moves/helping-hand.js';
-import HighJumpKick from '../moves/moves/high-jump-kick.js';
-import HornAttack from '../moves/moves/horn-attack.js';
-import HornDrill from '../moves/moves/horn-drill.js';
-import HydroPump from '../moves/moves/hydro-pump.js';
-import HyperBeam from '../moves/moves/hyper-beam.js';
-import HyperFang from '../moves/moves/hyper-fang.js';
-import Hypnosis from '../moves/moves/hypnosis.js';
-import IceBeam from '../moves/moves/ice-beam.js';
-import IcePunch from '../moves/moves/ice-punch.js';
-import IceShard from '../moves/moves/ice-shard.js';
-import IcicleSpear from '../moves/moves/icicle-spear.js';
-import IcyWind from '../moves/moves/icy-wind.js';
-import Ingrain from '../moves/moves/ingrain.js';
-import IronTail from '../moves/moves/iron-tail.js';
-import JumpKick from '../moves/moves/jump-kick.js';
-import KarateChop from '../moves/moves/karate-chop.js';
-import Kinesis from '../moves/moves/kinesis.js';
-import KnockOff from '../moves/moves/knock-off.js';
-import LastResort from '../moves/moves/last-resort.js';
-import LeechLife from '../moves/moves/leech-life.js';
-import LeechSeed from '../moves/moves/leech-seed.js';
-import Leer from '../moves/moves/leer.js';
-import Lick from '../moves/moves/lick.js';
-import LightScreen from '../moves/moves/light-screen.js';
-import LockOn from '../moves/moves/lock-on.js';
-import LovelyKiss from '../moves/moves/lovely-kiss.js';
-import LowKick from '../moves/moves/low-kick.js';
-import LuckyChant from '../moves/moves/lucky-chant.js';
-import MachPunch from '../moves/moves/mach-punch.js';
-import Magnitude from '../moves/moves/magnitude.js';
-import MeanLook from '../moves/moves/mean-look.js';
-import Meditate from '../moves/moves/meditate.js';
-import MeFirst from '../moves/moves/me-first.js';
-import MegaDrain from '../moves/moves/mega-drain.js';
-import Megahorn from '../moves/moves/megahorn.js';
-import MegaKick from '../moves/moves/mega-kick.js';
-import MegaPunch from '../moves/moves/mega-punch.js';
-import Memento from '../moves/moves/memento.js';
-import MetalClaw from '../moves/moves/metal-claw.js';
-import MetalSound from '../moves/moves/metal-sound.js';
-import Metronome from '../moves/moves/metronome.js';
-import Mimic from '../moves/moves/mimic.js';
-import MindReader from '../moves/moves/mind-reader.js';
-import Minimize from '../moves/moves/minimize.js';
-import MirrorMove from '../moves/moves/mirror-move.js';
-import Mist from '../moves/moves/mist.js';
-import Moonlight from '../moves/moves/moonlight.js';
-import MudBomb from '../moves/moves/mud-bomb.js';
-import MudShot from '../moves/moves/mud-shot.js';
-import MudSlap from '../moves/moves/mud-slap.js';
-import NastyPlot from '../moves/moves/nasty-plot.js';
-import NaturalGift from '../moves/moves/natural-gift.js';
-import NaturePower from '../moves/moves/nature-power.js';
-import NightShade from '../moves/moves/night-shade.js';
-import Outrage from '../moves/moves/outrage.js';
-import PayDay from '../moves/moves/pay-day.js';
-import Peck from '../moves/moves/peck.js';
-import PerishSong from '../moves/moves/perish-song.js';
-import PetalDance from '../moves/moves/petal-dance.js';
-import PinMissile from '../moves/moves/pin-missile.js';
-import PoisonGas from '../moves/moves/poison-gas.js';
-import PoisonPowder from '../moves/moves/poison-powder.js';
-import PoisonSting from '../moves/moves/poison-sting.js';
-import Pound from '../moves/moves/pound.js';
-import PowderSnow from '../moves/moves/powder-snow.js';
-import PowerGem from '../moves/moves/power-gem.js';
-import Protect from '../moves/moves/protect.js';
-import Psybeam from '../moves/moves/psybeam.js';
-import Psychic from '../moves/moves/psychic.js';
-import PsychUp from '../moves/moves/psych-up.js';
-import Psywave from '../moves/moves/psywave.js';
-import Pursuit from '../moves/moves/pursuit.js';
-import QuickAttack from '../moves/moves/quick-attack.js';
-import Rage from '../moves/moves/rage.js';
-import RainDance from '../moves/moves/rain-dance.js';
-import RapidSpin from '../moves/moves/rapid-spin.js';
-import RazorLeaf from '../moves/moves/razor-leaf.js';
-import Recover from '../moves/moves/recover.js';
-import Reflect from '../moves/moves/reflect.js';
-import Refresh from '../moves/moves/refresh.js';
-import Rest from '../moves/moves/rest.js';
-import Revenge from '../moves/moves/revenge.js';
-import Roar from '../moves/moves/roar.js';
-import RockBlast from '../moves/moves/rock-blast.js';
-import RockSlide from '../moves/moves/rock-slide.js';
-import RockThrow from '../moves/moves/rock-throw.js';
-import RolePlay from '../moves/moves/role-play.js';
-import RollingKick from '../moves/moves/rolling-kick.js';
-import Rollout from '../moves/moves/rollout.js';
-import Safeguard from '../moves/moves/safeguard.js';
-import SandAttack from '../moves/moves/sand-attack.js';
-import SandTomb from '../moves/moves/sand-tomb.js';
-import ScaryFace from '../moves/moves/scary-face.js';
-import Scratch from '../moves/moves/scratch.js';
-import Screech from '../moves/moves/screech.js';
-import SeismicToss from '../moves/moves/seismic-toss.js';
-import SelfDestruct from '../moves/moves/self-destruct.js';
-import ShadowBall from '../moves/moves/shadow-ball.js';
-import Sharpen from '../moves/moves/sharpen.js';
-import ShockWave from '../moves/moves/shock-wave.js';
-import SignalBeam from '../moves/moves/signal-beam.js';
-import SilverWind from '../moves/moves/silver-wind.js';
-import Sing from '../moves/moves/sing.js';
-import SkullBash from '../moves/moves/skull-bash.js';
-import SlackOff from '../moves/moves/slack-off.js';
-import Slam from '../moves/moves/slam.js';
-import Slash from '../moves/moves/slash.js';
-import SleepPowder from '../moves/moves/sleep-powder.js';
-import SleepTalk from '../moves/moves/sleep-talk.js';
-import Sludge from '../moves/moves/sludge.js';
-import SludgeBomb from '../moves/moves/sludge-bomb.js';
-import Smog from '../moves/moves/smog.js';
-import Smokescreen from '../moves/moves/smokescreen.js';
-import Snore from '../moves/moves/snore.js';
-import Soak from '../moves/moves/soak.js';
-import SoftBoiled from '../moves/moves/soft-boiled.js';
-import SolarBeam from '../moves/moves/solar-beam.js';
-import SonicBoom from '../moves/moves/sonic-boom.js';
-import Spark from '../moves/moves/spark.js';
-import SpikeCannon from '../moves/moves/spike-cannon.js';
-import Spite from '../moves/moves/spite.js';
-import Splash from '../moves/moves/splash.js';
-import Stomp from '../moves/moves/stomp.js';
-import StormThrow from '../moves/moves/storm-throw.js';
-import StringShot from '../moves/moves/string-shot.js';
-import StunSpore from '../moves/moves/stun-spore.js';
-import Submission from '../moves/moves/submission.js';
-import Substitute from '../moves/moves/substitute.js';
-import SuckerPunch from '../moves/moves/sucker-punch.js';
-import SunnyDay from '../moves/moves/sunny-day.js';
-import SuperFang from '../moves/moves/super-fang.js';
-import Superpower from '../moves/moves/superpower.js';
-import Supersonic from '../moves/moves/supersonic.js';
-import Swagger from '../moves/moves/swagger.js';
-import SweetScent from '../moves/moves/sweet-scent.js';
-import Swift from '../moves/moves/swift.js';
-import SwordsDance from '../moves/moves/swords-dance.js';
-import Tackle from '../moves/moves/tackle.js';
-import TailWhip from '../moves/moves/tail-whip.js';
-import TakeDown from '../moves/moves/take-down.js';
-import Teleport from '../moves/moves/teleport.js';
-import Thrash from '../moves/moves/thrash.js';
-import Thunder from '../moves/moves/thunder.js';
-import Thunderbolt from '../moves/moves/thunderbolt.js';
-import ThunderPunch from '../moves/moves/thunder-punch.js';
-import ThunderShock from '../moves/moves/thunder-shock.js';
-import ThunderWave from '../moves/moves/thunder-wave.js';
-import ToxicSpikes from '../moves/moves/toxic-spikes.js';
-import Transform from '../moves/moves/transform.js';
-import TriAttack from '../moves/moves/tri-attack.js';
-import Trick from '../moves/moves/trick.js';
-import Twineedle from '../moves/moves/twineedle.js';
-import Uproar from '../moves/moves/uproar.js';
-import VacuumWave from '../moves/moves/vacuum-wave.js';
-import VineWhip from '../moves/moves/vine-whip.js';
-import ViceGrip from '../moves/moves/vice-grip.js';
-import VitalThrow from '../moves/moves/vital-throw.js';
-import WaterGun from '../moves/moves/water-gun.js';
-import WaterPulse from '../moves/moves/water-pulse.js';
-import WaterSport from '../moves/moves/water-sport.js';
-import Whirlpool from '../moves/moves/whirlpool.js';
-import Whirlwind from '../moves/moves/whirlwind.js';
-import WillOWisp from '../moves/moves/will-o-wisp.js';
-import WingAttack from '../moves/moves/wing-attack.js';
-import Withdraw from '../moves/moves/withdraw.js';
-import WorrySeed from '../moves/moves/worry-seed.js';
-import Wrap from '../moves/moves/wrap.js';
-import WringOut from '../moves/moves/wring-out.js';
-import Yawn from '../moves/moves/yawn.js';
-import ZapCannon from '../moves/moves/zap-cannon.js';
-import ZenHeadbutt from '../moves/moves/zen-headbutt.js';
-
 export const FRLG_LEARNSETS = {
-  BULBASAUR: [[1, new Tackle().name], [1, new Growl().name], [7, new LeechSeed().name], [13, new VineWhip().name], [20, new PoisonPowder().name], [22, new RazorLeaf().name], [29, new Growth().name], [38, new SleepPowder().name], [46, new SolarBeam().name]],
-  IVYSAUR: [[1, new Tackle().name], [1, new Growl().name], [1, new LeechSeed().name], [13, new VineWhip().name], [20, new PoisonPowder().name], [22, new RazorLeaf().name], [29, new Growth().name], [38, new SleepPowder().name], [46, new SolarBeam().name]],
-  VENUSAUR: [[1, new Tackle().name], [1, new Growl().name], [1, new LeechSeed().name], [1, new VineWhip().name], [22, new RazorLeaf().name], [29, new Growth().name], [38, new SleepPowder().name], [46, new SolarBeam().name]],
-  CHARMANDER: [[1, new Scratch().name], [1, new Growl().name], [7, new Ember().name], [13, new MetalClaw().name], [19, new Smokescreen().name], [25, new DragonRage().name], [31, new ScaryFace().name], [37, new Flamethrower().name], [43, new Slash().name]],
-  CHARMELEON: [[1, new Scratch().name], [1, new Growl().name], [1, new Ember().name], [1, new MetalClaw().name], [17, new Smokescreen().name], [23, new DragonRage().name], [29, new ScaryFace().name], [35, new Flamethrower().name], [41, new Slash().name], [47, new DragonClaw().name]],
-  CHARIZARD: [[1, new Scratch().name], [1, new Growl().name], [1, new Ember().name], [1, new MetalClaw().name], [1, new Smokescreen().name], [36, new ScaryFace().name], [44, new Slash().name], [54, new DragonClaw().name], [61, new FireSpin().name]],
-  SQUIRTLE: [[1, new Tackle().name], [1, new TailWhip().name], [7, new Bubble().name], [13, new Withdraw().name], [20, new WaterGun().name], [27, new Bite().name], [34, new RapidSpin().name], [41, new Protect().name], [48, new RainDance().name], [55, new SkullBash().name]],
-  WARTORTLE: [[1, new Tackle().name], [1, new TailWhip().name], [1, new Bubble().name], [13, new Withdraw().name], [20, new WaterGun().name], [27, new Bite().name], [34, new RapidSpin().name], [41, new Protect().name], [48, new RainDance().name], [55, new SkullBash().name]],
-  BLASTOISE: [[1, new Tackle().name], [1, new TailWhip().name], [1, new Bubble().name], [1, new Withdraw().name], [1, new WaterGun().name], [36, new Bite().name], [46, new Protect().name], [52, new RainDance().name], [58, new SkullBash().name], [68, new HydroPump().name]],
-  CATERPIE: [[1, new Tackle().name], [1, new StringShot().name]],
-  METAPOD: [[1, new Harden().name]],
-  BUTTERFREE: [[1, new Confusion().name], [12, new PoisonPowder().name], [15, new StunSpore().name], [16, new SleepPowder().name], [19, new Supersonic().name], [23, new Whirlwind().name], [28, new Psybeam().name], [34, new SilverWind().name]],
-  WEEDLE: [[1, new PoisonSting().name], [1, new StringShot().name]],
-  KAKUNA: [[1, new Harden().name]],
-  BEEDRILL: [[1, new FuryAttack().name], [20, new Twineedle().name], [25, new PinMissile().name], [30, new Agility().name], [35, new FocusEnergy().name], [40, new Rage().name]],
-  PIDGEY: [[1, new Tackle().name], [1, new SandAttack().name], [9, new Gust().name], [14, new QuickAttack().name], [20, new Whirlwind().name], [25, new WingAttack().name], [31, new Agility().name], [38, new MirrorMove().name]],
-  PIDGEOTTO: [[1, new Tackle().name], [1, new SandAttack().name], [1, new Gust().name], [9, new QuickAttack().name], [20, new Whirlwind().name], [27, new WingAttack().name], [34, new Agility().name], [42, new MirrorMove().name]],
-  PIDGEOT: [[1, new Tackle().name], [1, new SandAttack().name], [1, new Gust().name], [1, new QuickAttack().name], [1, new Whirlwind().name], [38, new WingAttack().name], [44, new Agility().name], [54, new MirrorMove().name]],
-  RATTATA: [[1, new Tackle().name], [1, new TailWhip().name], [7, new QuickAttack().name], [13, new HyperFang().name], [20, new FocusEnergy().name], [27, new SuperFang().name], [34, new Screech().name]],
-  RATICATE: [[1, new Tackle().name], [1, new TailWhip().name], [1, new QuickAttack().name], [1, new HyperFang().name], [21, new ScaryFace().name], [28, new SuperFang().name], [35, new Screech().name], [42, new HyperBeam().name]],
-  SPEAROW: [[1, new Peck().name], [1, new Growl().name], [9, new Leer().name], [15, new FuryAttack().name], [22, new MirrorMove().name], [29, new DrillPeck().name], [36, new Agility().name]],
-  FEAROW: [[1, new Peck().name], [1, new Growl().name], [1, new Leer().name], [1, new FuryAttack().name], [25, new MirrorMove().name], [34, new DrillPeck().name], [43, new Agility().name]],
-  EKANS: [[1, new Wrap().name], [1, new Leer().name], [9, new PoisonSting().name], [15, new Bite().name], [23, new Glare().name], [30, new Screech().name], [38, new Acid().name]],
-  ARBOK: [[1, new Wrap().name], [1, new Leer().name], [1, new PoisonSting().name], [1, new Bite().name], [22, new Glare().name], [27, new Screech().name], [36, new Acid().name], [40, new Earthquake().name]],
-  PIKACHU: [[1, new ThunderShock().name], [1, new Growl().name], [6, new TailWhip().name], [8, new ThunderWave().name], [11, new QuickAttack().name], [15, new DoubleTeam().name], [20, new Slam().name], [26, new Thunderbolt().name], [33, new Agility().name], [41, new Thunder().name], [50, new LightScreen().name]],
-  RAICHU: [[1, new ThunderShock().name], [1, new TailWhip().name], [1, new ThunderWave().name], [1, new QuickAttack().name], [1, new DoubleTeam().name], [26, new Slam().name], [26, new Thunderbolt().name], [33, new Agility().name], [41, new Thunder().name], [50, new LightScreen().name]],
-  SANDSHREW: [[1, new Scratch().name], [1, new DefenseCurl().name], [11, new SandAttack().name], [17, new PoisonSting().name], [23, new Slash().name], [31, new Swift().name], [38, new FurySwipes().name], [45, new SandTomb().name]],
-  SANDSLASH: [[1, new Scratch().name], [1, new DefenseCurl().name], [1, new SandAttack().name], [1, new PoisonSting().name], [27, new Slash().name], [36, new Swift().name], [43, new FurySwipes().name], [52, new SandTomb().name]],
-  NIDORAN_F: [[1, new Growl().name], [1, new Tackle().name], [1, new Scratch().name], [8, new TailWhip().name], [12, new DoubleKick().name], [17, new PoisonSting().name], [23, new FocusEnergy().name], [30, new Bite().name], [38, new FurySwipes().name], [44, new Scratch().name]],
-  NIDORINA: [[1, new Growl().name], [1, new Tackle().name], [1, new Scratch().name], [1, new TailWhip().name], [1, new DoubleKick().name], [1, new PoisonSting().name], [23, new FocusEnergy().name], [30, new Bite().name], [38, new FurySwipes().name], [44, new Scratch().name]],
-  NIDOQUEEN: [[1, new Tackle().name], [1, new Scratch().name], [1, new DoubleKick().name], [1, new PoisonSting().name], [1, new FocusEnergy().name], [38, new Bite().name], [44, new FurySwipes().name], [50, new HornDrill().name]],
-  NIDORAN_M: [[1, new Leer().name], [1, new Tackle().name], [1, new Scratch().name], [8, new FocusEnergy().name], [12, new DoubleKick().name], [17, new PoisonSting().name], [23, new Leer().name], [30, new Bite().name], [38, new FurySwipes().name], [44, new HornAttack().name]],
-  NIDORINO: [[1, new Leer().name], [1, new Tackle().name], [1, new Scratch().name], [1, new FocusEnergy().name], [1, new DoubleKick().name], [1, new PoisonSting().name], [23, new Leer().name], [30, new Bite().name], [38, new FurySwipes().name], [44, new HornAttack().name]],
-  NIDOKING: [[1, new Tackle().name], [1, new Scratch().name], [1, new DoubleKick().name], [1, new PoisonSting().name], [1, new FocusEnergy().name], [38, new Bite().name], [44, new FurySwipes().name], [50, new HornDrill().name]],
-  CLEFAIRY: [[1, new Pound().name], [1, new Growl().name], [5, new Encore().name], [9, new Sing().name], [13, new DoubleSlap().name], [17, new Minimize().name], [21, new Metronome().name], [25, new DefenseCurl().name], [29, new SoftBoiled().name], [33, new BodySlam().name], [37, new DoubleEdge().name]],
-  CLEFABLE: [[1, new Pound().name], [1, new Growl().name], [1, new Encore().name], [1, new Sing().name], [1, new DoubleSlap().name], [1, new Minimize().name], [1, new Metronome().name], [1, new DefenseCurl().name], [1, new SoftBoiled().name], [33, new BodySlam().name], [39, new DoubleEdge().name], [44, new HyperBeam().name]],
-  VULPIX: [[1, new Ember().name], [1, new TailWhip().name], [7, new Roar().name], [13, new QuickAttack().name], [19, new WillOWisp().name], [25, new ConfuseRay().name], [31, new FireSpin().name], [37, new Flamethrower().name]],
-  NINETALES: [[1, new Ember().name], [1, new TailWhip().name], [1, new Roar().name], [1, new QuickAttack().name], [1, new WillOWisp().name], [25, new ConfuseRay().name], [31, new FireSpin().name], [37, new Flamethrower().name]],
-  JIGGLYPUFF: [[1, new Sing().name], [1, new DefenseCurl().name], [4, new Pound().name], [9, new Disable().name], [14, new Rollout().name], [19, new DoubleSlap().name], [24, new Rest().name], [29, new BodySlam().name], [34, new DoubleEdge().name], [39, new Mimic().name]],
-  WIGGLYTUFF: [[1, new Sing().name], [1, new DefenseCurl().name], [1, new Pound().name], [1, new Disable().name], [1, new Rollout().name], [1, new DoubleSlap().name], [1, new Rest().name], [1, new BodySlam().name], [39, new DoubleEdge().name], [44, new Mimic().name], [49, new HyperBeam().name]],
-  ZUBAT: [[1, new LeechLife().name], [1, new Supersonic().name], [9, new Astonish().name], [15, new Bite().name], [21, new WingAttack().name], [28, new ConfuseRay().name], [35, new AirCutter().name], [42, new MeanLook().name], [50, new Haze().name]],
-  GOLBAT: [[1, new LeechLife().name], [1, new Supersonic().name], [1, new Astonish().name], [1, new Bite().name], [23, new WingAttack().name], [32, new ConfuseRay().name], [39, new AirCutter().name], [46, new MeanLook().name], [54, new Haze().name]],
-  ODDISH: [[1, new Absorb().name], [1, new SweetScent().name], [7, new Acid().name], [13, new PoisonPowder().name], [15, new StunSpore().name], [17, new SleepPowder().name], [21, new MegaDrain().name], [27, new LuckyChant().name], [33, new NaturalGift().name], [39, new Moonlight().name], [45, new PetalDance().name]],
-  GLOOM: [[1, new Absorb().name], [1, new SweetScent().name], [1, new Acid().name], [1, new PoisonPowder().name], [1, new StunSpore().name], [1, new SleepPowder().name], [1, new MegaDrain().name], [27, new LuckyChant().name], [33, new NaturalGift().name], [39, new Moonlight().name], [45, new PetalDance().name]],
-  VILEPLUME: [[1, new Absorb().name], [1, new SweetScent().name], [1, new Acid().name], [1, new PoisonPowder().name], [1, new StunSpore().name], [1, new SleepPowder().name], [1, new MegaDrain().name], [1, new PetalDance().name]],
-  PARAS: [[1, new Scratch().name], [1, new StunSpore().name], [7, new LeechLife().name], [17, new PoisonPowder().name], [22, new Slash().name], [27, new Growth().name], [32, new GigaDrain().name], [39, new Aromatherapy().name]],
-  PARASECT: [[1, new Scratch().name], [1, new StunSpore().name], [1, new LeechLife().name], [1, new PoisonPowder().name], [24, new Slash().name], [29, new Growth().name], [38, new GigaDrain().name], [45, new Aromatherapy().name]],
-  VENONAT: [[1, new Tackle().name], [1, new Disable().name], [1, new Foresight().name], [9, new Supersonic().name], [13, new Confusion().name], [17, new PoisonPowder().name], [21, new LeechLife().name], [25, new StunSpore().name], [29, new Psybeam().name], [33, new SleepPowder().name], [37, new SignalBeam().name], [41, new ZenHeadbutt().name]],
-  VENOMOTH: [[1, new Tackle().name], [1, new Disable().name], [1, new Foresight().name], [1, new Supersonic().name], [1, new Confusion().name], [1, new PoisonPowder().name], [1, new LeechLife().name], [1, new StunSpore().name], [31, new Psybeam().name], [35, new SleepPowder().name], [39, new SignalBeam().name], [43, new ZenHeadbutt().name]],
-  DIGLETT: [[1, new Scratch().name], [1, new Growl().name], [5, new Astonish().name], [9, new MudSlap().name], [17, new Magnitude().name], [25, new Dig().name], [33, new FeintAttack().name], [41, new SandTomb().name], [49, new Earthquake().name], [57, new Fissure().name]],
-  DUGTRIO: [[1, new Scratch().name], [1, new Growl().name], [1, new Astonish().name], [1, new MudSlap().name], [1, new Magnitude().name], [19, new Dig().name], [27, new FeintAttack().name], [35, new SandTomb().name], [43, new Earthquake().name], [55, new Fissure().name]],
-  MEOWTH: [[1, new Scratch().name], [1, new Growl().name], [7, new TailWhip().name], [13, new SandAttack().name], [19, new FurySwipes().name], [25, new Screech().name], [31, new Slash().name], [37, new PayDay().name], [43, new Bite().name]],
-  PERSIAN: [[1, new Scratch().name], [1, new Growl().name], [1, new TailWhip().name], [1, new SandAttack().name], [1, new FurySwipes().name], [1, new Screech().name], [31, new Slash().name], [37, new PayDay().name], [43, new Bite().name], [51, new HyperBeam().name]],
-  PSYDUCK: [[1, new WaterSport().name], [1, new Scratch().name], [1, new TailWhip().name], [5, new WaterGun().name], [11, new Disable().name], [16, new Confusion().name], [21, new WaterPulse().name], [27, new FurySwipes().name], [33, new Screech().name], [40, new PsychUp().name], [45, new Amnesia().name], [52, new Psychic().name], [58, new FutureSight().name]],
-  GOLDUCK: [[1, new WaterSport().name], [1, new Scratch().name], [1, new TailWhip().name], [1, new WaterGun().name], [1, new Disable().name], [1, new Confusion().name], [1, new WaterPulse().name], [28, new FurySwipes().name], [34, new Screech().name], [41, new PsychUp().name], [46, new Amnesia().name], [53, new Psychic().name], [59, new FutureSight().name]],
-  MANKEY: [[1, new Scratch().name], [1, new Leer().name], [1, new FocusEnergy().name], [7, new FurySwipes().name], [15, new KarateChop().name], [21, new SeismicToss().name], [27, new Screech().name], [33, new CrossChop().name], [40, new Swagger().name], [45, new Thrash().name]],
-  PRIMEAPE: [[1, new Scratch().name], [1, new Leer().name], [1, new FocusEnergy().name], [1, new FurySwipes().name], [1, new KarateChop().name], [1, new SeismicToss().name], [27, new Screech().name], [33, new CrossChop().name], [40, new Swagger().name], [45, new Thrash().name], [60, new HyperBeam().name]],
-  GROWLITHE: [[1, new Bite().name], [1, new Roar().name], [7, new Ember().name], [13, new Leer().name], [19, new TakeDown().name], [25, new FlameWheel().name], [31, new Agility().name], [39, new Flamethrower().name], [50, new FireBlast().name]],
-  ARCANINE: [[1, new Bite().name], [1, new Roar().name], [1, new Ember().name], [1, new Leer().name], [1, new TakeDown().name], [1, new FlameWheel().name], [1, new Agility().name], [39, new Flamethrower().name], [50, new FireBlast().name]],
-  POLIWAG: [[1, new WaterSport().name], [1, new WaterGun().name], [7, new Hypnosis().name], [16, new BubbleBeam().name], [19, new DoubleSlap().name], [24, new RainDance().name], [31, new BodySlam().name], [39, new Amnesia().name], [48, new HydroPump().name]],
-  POLIWHIRL: [[1, new WaterSport().name], [1, new WaterGun().name], [1, new Hypnosis().name], [1, new BubbleBeam().name], [1, new DoubleSlap().name], [1, new RainDance().name], [33, new BodySlam().name], [41, new Amnesia().name], [52, new HydroPump().name]],
-  POLIWRATH: [[1, new WaterSport().name], [1, new WaterGun().name], [1, new Hypnosis().name], [1, new BubbleBeam().name], [1, new DoubleSlap().name], [1, new RainDance().name], [1, new BodySlam().name], [1, new Amnesia().name], [1, new HydroPump().name]],
-  ABRA: [[1, new Teleport().name]],
-  KADABRA: [[1, new Teleport().name], [1, new Kinesis().name], [16, new Confusion().name], [20, new Disable().name], [27, new Psybeam().name], [31, new Recover().name], [38, new Psychic().name], [42, new Reflect().name], [48, new Trick().name]],
-  ALAKAZAM: [[1, new Teleport().name], [1, new Kinesis().name], [1, new Confusion().name], [1, new Disable().name], [1, new Psybeam().name], [1, new Recover().name], [1, new Psychic().name], [1, new Reflect().name], [1, new Trick().name]],
-  MACHOP: [[1, new LowKick().name], [1, new Leer().name], [7, new FocusEnergy().name], [13, new KarateChop().name], [19, new SeismicToss().name], [25, new Foresight().name], [31, new Revenge().name], [37, new VitalThrow().name], [43, new Submission().name], [49, new CrossChop().name], [55, new ScaryFace().name], [61, new DynamicPunch().name]],
-  MACHOKE: [[1, new LowKick().name], [1, new Leer().name], [1, new FocusEnergy().name], [1, new KarateChop().name], [1, new SeismicToss().name], [1, new Foresight().name], [28, new Revenge().name], [34, new VitalThrow().name], [40, new Submission().name], [46, new CrossChop().name], [52, new ScaryFace().name], [58, new DynamicPunch().name]],
-  MACHAMP: [[1, new LowKick().name], [1, new Leer().name], [1, new FocusEnergy().name], [1, new KarateChop().name], [1, new SeismicToss().name], [1, new Foresight().name], [1, new Revenge().name], [1, new VitalThrow().name], [1, new Submission().name], [1, new CrossChop().name], [1, new ScaryFace().name], [1, new DynamicPunch().name]],
-  BELLSPROUT: [[1, new VineWhip().name], [1, new Growth().name], [7, new Wrap().name], [13, new SleepPowder().name], [15, new PoisonPowder().name], [21, new StunSpore().name], [26, new Acid().name], [33, new KnockOff().name], [39, new SweetScent().name], [45, new RazorLeaf().name], [51, new Slam().name]],
-  WEEPINBELL: [[1, new VineWhip().name], [1, new Growth().name], [1, new Wrap().name], [1, new SleepPowder().name], [1, new PoisonPowder().name], [1, new StunSpore().name], [29, new Acid().name], [35, new KnockOff().name], [41, new SweetScent().name], [47, new RazorLeaf().name], [53, new Slam().name]],
-  VICTREEBEL: [[1, new VineWhip().name], [1, new Growth().name], [1, new Wrap().name], [1, new SleepPowder().name], [1, new PoisonPowder().name], [1, new StunSpore().name], [1, new Acid().name], [1, new KnockOff().name], [1, new SweetScent().name], [1, new RazorLeaf().name], [1, new Slam().name]],
-  TENTACOOL: [[1, new PoisonSting().name], [1, new Supersonic().name], [7, new Constrict().name], [13, new Acid().name], [19, new ToxicSpikes().name], [25, new WaterPulse().name], [30, new Wrap().name], [35, new BubbleBeam().name], [39, new Barrier().name], [44, new Screech().name], [48, new HydroPump().name], [54, new SludgeBomb().name]],
-  TENTACRUEL: [[1, new PoisonSting().name], [1, new Supersonic().name], [1, new Constrict().name], [1, new Acid().name], [1, new ToxicSpikes().name], [1, new WaterPulse().name], [1, new Wrap().name], [30, new BubbleBeam().name], [35, new Barrier().name], [40, new Screech().name], [47, new HydroPump().name], [56, new SludgeBomb().name]],
-  GEODUDE: [[1, new Tackle().name], [1, new DefenseCurl().name], [11, new RockThrow().name], [16, new Magnitude().name], [21, new SelfDestruct().name], [26, new RockSlide().name], [31, new Rollout().name], [36, new RockBlast().name], [41, new Earthquake().name], [46, new Explosion().name]],
-  GRAVELER: [[1, new Tackle().name], [1, new DefenseCurl().name], [1, new RockThrow().name], [1, new Magnitude().name], [1, new SelfDestruct().name], [26, new RockSlide().name], [31, new Rollout().name], [36, new RockBlast().name], [41, new Earthquake().name], [46, new Explosion().name]],
-  GOLEM: [[1, new Tackle().name], [1, new DefenseCurl().name], [1, new RockThrow().name], [1, new Magnitude().name], [1, new SelfDestruct().name], [1, new RockSlide().name], [1, new Rollout().name], [1, new Earthquake().name], [1, new Explosion().name]],
-  PONYTA: [[1, new Tackle().name], [1, new Growl().name], [7, new TailWhip().name], [13, new Ember().name], [19, new Stomp().name], [25, new FlameWheel().name], [31, new FireSpin().name], [38, new TakeDown().name], [45, new Agility().name], [51, new Bounce().name], [55, new Flamethrower().name], [60, new FireBlast().name]],
-  RAPIDASH: [[1, new Tackle().name], [1, new Growl().name], [1, new TailWhip().name], [1, new Ember().name], [1, new Stomp().name], [1, new FlameWheel().name], [1, new FireSpin().name], [38, new TakeDown().name], [45, new Agility().name], [51, new Bounce().name], [55, new Flamethrower().name], [62, new FireBlast().name]],
-  SLOWPOKE: [[1, new Curse().name], [1, new Yawn().name], [1, new Tackle().name], [5, new Growl().name], [15, new WaterGun().name], [17, new Confusion().name], [23, new Disable().name], [29, new Headbutt().name], [33, new WaterPulse().name], [37, new ZenHeadbutt().name], [43, new SlackOff().name], [50, new Amnesia().name], [55, new Psychic().name]],
-  SLOWBRO: [[1, new Curse().name], [1, new Yawn().name], [1, new Tackle().name], [1, new Growl().name], [1, new WaterGun().name], [1, new Confusion().name], [1, new Disable().name], [1, new Headbutt().name], [1, new WaterPulse().name], [1, new ZenHeadbutt().name], [1, new SlackOff().name], [1, new Amnesia().name], [1, new Psychic().name]],
-  MAGNEMITE: [[1, new MetalSound().name], [1, new Tackle().name], [6, new ThunderShock().name], [11, new Supersonic().name], [16, new SonicBoom().name], [21, new ThunderWave().name], [26, new Spark().name], [31, new LockOn().name], [36, new Swift().name], [41, new Screech().name], [46, new ZapCannon().name]],
-  MAGNETON: [[1, new MetalSound().name], [1, new Tackle().name], [1, new ThunderShock().name], [1, new Supersonic().name], [1, new SonicBoom().name], [1, new ThunderWave().name], [1, new Spark().name], [31, new LockOn().name], [36, new Swift().name], [41, new Screech().name], [46, new ZapCannon().name]],
-  FARFETCHD: [[1, new Peck().name], [1, new SandAttack().name], [7, new Leer().name], [13, new FuryAttack().name], [17, new SwordsDance().name], [25, new Cut().name], [31, new Slash().name], [39, new Agility().name], [44, new FalseSwipe().name]],
-  DODUO: [[1, new Peck().name], [1, new Growl().name], [13, new QuickAttack().name], [19, new Rage().name], [25, new FuryAttack().name], [31, new Pursuit().name], [37, new TriAttack().name], [43, new Agility().name], [48, new DrillPeck().name], [54, new HyperBeam().name]],
-  DODRIO: [[1, new Peck().name], [1, new Growl().name], [1, new QuickAttack().name], [1, new Rage().name], [1, new FuryAttack().name], [31, new Pursuit().name], [38, new TriAttack().name], [45, new Agility().name], [51, new DrillPeck().name], [58, new HyperBeam().name]],
-  SEEL: [[1, new Headbutt().name], [1, new Growl().name], [7, new WaterSport().name], [13, new IcyWind().name], [19, new Encore().name], [25, new IceShard().name], [31, new Rest().name], [37, new TakeDown().name], [44, new AuroraBeam().name], [50, new Safeguard().name], [57, new Hail().name]],
-  DEWGONG: [[1, new Headbutt().name], [1, new Growl().name], [1, new WaterSport().name], [1, new IcyWind().name], [1, new Encore().name], [1, new IceShard().name], [1, new Rest().name], [1, new TakeDown().name], [44, new AuroraBeam().name], [50, new Safeguard().name], [57, new Blizzard().name]],
-  GRIMER: [[1, new Pound().name], [1, new Harden().name], [1, new Disable().name], [6, new PoisonGas().name], [11, new Minimize().name], [16, new Sludge().name], [21, new Screech().name], [26, new MudBomb().name], [31, new AcidArmor().name], [36, new SludgeBomb().name], [41, new Memento().name]],
-  MUK: [[1, new Pound().name], [1, new Harden().name], [1, new Disable().name], [1, new PoisonGas().name], [1, new Minimize().name], [1, new Sludge().name], [1, new Screech().name], [1, new MudBomb().name], [1, new AcidArmor().name], [1, new SludgeBomb().name], [1, new Memento().name]],
-  SHELLDER: [[1, new Tackle().name], [1, new Withdraw().name], [9, new Supersonic().name], [14, new IcicleSpear().name], [19, new Protect().name], [24, new Leer().name], [29, new Clamp().name], [34, new AuroraBeam().name], [39, new Whirlpool().name], [44, new IceBeam().name], [49, new Blizzard().name]],
-  CLOYSTER: [[1, new Tackle().name], [1, new Withdraw().name], [1, new Supersonic().name], [1, new IcicleSpear().name], [1, new Protect().name], [1, new Leer().name], [1, new Clamp().name], [1, new AuroraBeam().name], [1, new Whirlpool().name], [1, new IceBeam().name], [1, new Blizzard().name], [1, new SpikeCannon().name]],
-  GASTLY: [[1, new Hypnosis().name], [1, new Lick().name], [1, new Spite().name], [8, new MeanLook().name], [11, new Curse().name], [15, new NightShade().name], [18, new ConfuseRay().name], [22, new SuckerPunch().name], [29, new ShadowBall().name], [36, new DreamEater().name], [43, new DestinyBond().name]],
-  HAUNTER: [[1, new Hypnosis().name], [1, new Lick().name], [1, new Spite().name], [1, new MeanLook().name], [1, new Curse().name], [1, new NightShade().name], [1, new ConfuseRay().name], [1, new SuckerPunch().name], [29, new ShadowBall().name], [36, new DreamEater().name], [43, new DestinyBond().name]],
-  GENGAR: [[1, new Hypnosis().name], [1, new Lick().name], [1, new Spite().name], [1, new MeanLook().name], [1, new Curse().name], [1, new NightShade().name], [1, new ConfuseRay().name], [1, new SuckerPunch().name], [1, new ShadowBall().name], [1, new DreamEater().name], [1, new DestinyBond().name]],
-  ONIX: [[1, new Tackle().name], [1, new Screech().name], [1, new Bind().name], [9, new RockThrow().name], [19, new Rage().name], [25, new Slam().name], [33, new RockSlide().name], [43, new Dig().name], [52, new IronTail().name]],
-  DROWZEE: [[1, new Pound().name], [1, new Hypnosis().name], [1, new Disable().name], [7, new Confusion().name], [11, new Headbutt().name], [17, new PoisonGas().name], [21, new Meditate().name], [27, new Psybeam().name], [31, new PsychUp().name], [37, new Psychic().name], [41, new FutureSight().name], [47, new NastyPlot().name]],
-  HYPNO: [[1, new Pound().name], [1, new Hypnosis().name], [1, new Disable().name], [1, new Confusion().name], [1, new Headbutt().name], [1, new PoisonGas().name], [1, new Meditate().name], [1, new Psybeam().name], [1, new PsychUp().name], [1, new Psychic().name], [1, new FutureSight().name], [1, new NastyPlot().name]],
-  KRABBY: [[1, new Bubble().name], [1, new Leer().name], [1, new ViceGrip().name], [5, new Harden().name], [12, new BubbleBeam().name], [18, new MudShot().name], [25, new Stomp().name], [31, new MetalClaw().name], [37, new Protect().name], [43, new Crabhammer().name], [50, new Guillotine().name]],
-  KINGLER: [[1, new Bubble().name], [1, new Leer().name], [1, new ViceGrip().name], [1, new Harden().name], [1, new BubbleBeam().name], [1, new MudShot().name], [1, new Stomp().name], [1, new MetalClaw().name], [1, new Protect().name], [1, new Crabhammer().name], [1, new Guillotine().name]],
-  VOLTORB: [[1, new Charge().name], [1, new Tackle().name], [1, new SonicBoom().name], [9, new Spark().name], [17, new Rollout().name], [21, new Screech().name], [27, new ThunderWave().name], [33, new LightScreen().name], [39, new Swift().name], [43, new SelfDestruct().name], [49, new Thunder().name], [55, new Explosion().name]],
-  ELECTRODE: [[1, new Charge().name], [1, new Tackle().name], [1, new SonicBoom().name], [1, new Spark().name], [1, new Rollout().name], [1, new Screech().name], [1, new ThunderWave().name], [1, new LightScreen().name], [1, new Swift().name], [1, new SelfDestruct().name], [1, new Thunder().name], [1, new Explosion().name]],
-  EXEGGCUTE: [[1, new Uproar().name], [1, new Hypnosis().name], [1, new Reflect().name], [7, new LeechSeed().name], [13, new BulletSeed().name], [19, new StunSpore().name], [25, new PoisonPowder().name], [31, new SleepPowder().name], [37, new SolarBeam().name], [43, new WorrySeed().name]],
-  EXEGGUTOR: [[1, new Uproar().name], [1, new Hypnosis().name], [1, new Reflect().name], [1, new LeechSeed().name], [1, new BulletSeed().name], [1, new StunSpore().name], [1, new PoisonPowder().name], [1, new SleepPowder().name], [1, new SolarBeam().name], [1, new WorrySeed().name], [1, new EggBomb().name]],
-  CUBONE: [[1, new Growl().name], [1, new TailWhip().name], [1, new BoneClub().name], [5, new Leer().name], [9, new Headbutt().name], [13, new FocusEnergy().name], [17, new Bonemerang().name], [21, new Rage().name], [25, new FalseSwipe().name], [33, new BoneRush().name], [41, new Thrash().name]],
-  MAROWAK: [[1, new Growl().name], [1, new TailWhip().name], [1, new BoneClub().name], [1, new Leer().name], [1, new Headbutt().name], [1, new FocusEnergy().name], [1, new Bonemerang().name], [1, new Rage().name], [1, new FalseSwipe().name], [33, new BoneRush().name], [41, new Thrash().name], [48, new DoubleEdge().name]],
-  HITMONLEE: [[1, new DoubleKick().name], [1, new Meditate().name], [1, new RollingKick().name], [6, new JumpKick().name], [11, new FocusEnergy().name], [16, new HighJumpKick().name], [26, new MindReader().name], [31, new Foresight().name], [36, new MegaKick().name], [41, new QuickAttack().name], [46, new CloseCombat().name]],
-  HITMONCHAN: [[1, new CometPunch().name], [1, new Leer().name], [6, new Bide().name], [11, new Counter().name], [16, new Agility().name], [21, new BulletPunch().name], [26, new Feint().name], [31, new MachPunch().name], [36, new Detect().name], [41, new FocusPunch().name], [46, new CloseCombat().name]],
-  LICKITUNG: [[1, new Lick().name], [1, new Growl().name], [7, new Supersonic().name], [13, new Disable().name], [25, new Slam().name], [31, new Rollout().name], [37, new Screech().name], [43, new DefenseCurl().name], [51, new Stomp().name], [59, new BodySlam().name]],
-  KOFFING: [[1, new Tackle().name], [1, new Smog().name], [1, new Smokescreen().name], [9, new Sludge().name], [17, new SelfDestruct().name], [21, new Haze().name], [27, new SludgeBomb().name], [33, new Explosion().name], [39, new DestinyBond().name], [45, new Memento().name]],
-  WEEZING: [[1, new Tackle().name], [1, new Smog().name], [1, new Smokescreen().name], [1, new Sludge().name], [1, new SelfDestruct().name], [1, new Haze().name], [1, new SludgeBomb().name], [1, new Explosion().name], [1, new DestinyBond().name], [1, new Memento().name]],
-  RHYHORN: [[1, new HornAttack().name], [1, new TailWhip().name], [1, new FuryAttack().name], [10, new ScaryFace().name], [20, new Stomp().name], [30, new RockBlast().name], [40, new HornDrill().name], [50, new TakeDown().name], [60, new Earthquake().name]],
-  RHYDON: [[1, new HornAttack().name], [1, new TailWhip().name], [1, new FuryAttack().name], [1, new ScaryFace().name], [1, new Stomp().name], [1, new RockBlast().name], [1, new HornDrill().name], [1, new TakeDown().name], [1, new Earthquake().name], [68, new Megahorn().name]],
-  CHANSEY: [[1, new Pound().name], [1, new Growl().name], [5, new TailWhip().name], [9, new Refresh().name], [13, new SoftBoiled().name], [17, new DoubleSlap().name], [23, new Minimize().name], [29, new Sing().name], [33, new EggBomb().name], [39, new DefenseCurl().name], [45, new LightScreen().name], [51, new DoubleEdge().name]],
-  TANGELA: [[1, new Ingrain().name], [1, new Constrict().name], [1, new Absorb().name], [7, new SleepPowder().name], [13, new VineWhip().name], [21, new Bind().name], [27, new MegaDrain().name], [33, new Slam().name], [42, new StunSpore().name], [48, new NaturePower().name], [54, new WringOut().name]],
-  KANGASKHAN: [[1, new CometPunch().name], [1, new Leer().name], [7, new FakeOut().name], [13, new TailWhip().name], [15, new Bite().name], [23, new DoubleHit().name], [31, new MegaPunch().name], [39, new Rage().name], [43, new DizzyPunch().name], [49, new Outrage().name], [59, new HyperBeam().name]],
-  HORSEA: [[1, new Bubble().name], [1, new Smokescreen().name], [8, new Leer().name], [15, new WaterGun().name], [22, new FocusEnergy().name], [29, new BubbleBeam().name], [36, new Agility().name], [43, new HydroPump().name], [50, new DragonDance().name]],
-  SEADRA: [[1, new Bubble().name], [1, new Smokescreen().name], [1, new Leer().name], [1, new WaterGun().name], [1, new FocusEnergy().name], [1, new BubbleBeam().name], [1, new Agility().name], [1, new HydroPump().name], [1, new DragonDance().name]],
-  GOLDEEN: [[1, new Peck().name], [1, new TailWhip().name], [1, new WaterSport().name], [7, new Supersonic().name], [17, new HornAttack().name], [24, new Flail().name], [31, new WaterPulse().name], [38, new Agility().name], [45, new Megahorn().name], [52, new Soak().name]],
-  SEAKING: [[1, new Peck().name], [1, new TailWhip().name], [1, new WaterSport().name], [1, new Supersonic().name], [1, new HornAttack().name], [1, new Flail().name], [1, new WaterPulse().name], [1, new Agility().name], [1, new Megahorn().name], [1, new Soak().name]],
-  STARYU: [[1, new Tackle().name], [1, new Harden().name], [6, new WaterGun().name], [10, new RapidSpin().name], [14, new Recover().name], [20, new Psywave().name], [25, new Swift().name], [30, new Camouflage().name], [35, new BubbleBeam().name], [40, new CosmicPower().name], [45, new PowerGem().name], [50, new HydroPump().name]],
-  STARMIE: [[1, new Tackle().name], [1, new Harden().name], [1, new WaterGun().name], [1, new RapidSpin().name], [1, new Recover().name], [1, new Psywave().name], [1, new Swift().name], [1, new Camouflage().name], [1, new BubbleBeam().name], [1, new CosmicPower().name], [1, new PowerGem().name], [1, new HydroPump().name], [1, new ConfuseRay().name]],
-  MR_MIME: [[1, new Confusion().name], [1, new Pound().name], [1, new Encore().name], [4, new Confusion().name], [8, new LightScreen().name], [11, new Meditate().name], [15, new DoubleSlap().name], [19, new Mimic().name], [22, new Psybeam().name], [26, new Reflect().name], [29, new PsychUp().name], [33, new Substitute().name], [36, new Psybeam().name], [40, new Trick().name], [43, new Psychic().name], [47, new RolePlay().name], [50, new BatonPass().name], [54, new Safeguard().name]],
-  SCYTHER: [[1, new VacuumWave().name], [1, new QuickAttack().name], [1, new Leer().name], [9, new FocusEnergy().name], [17, new Pursuit().name], [25, new FalseSwipe().name], [33, new Agility().name], [41, new WingAttack().name], [49, new Slash().name], [57, new SwordsDance().name], [65, new AirSlash().name]],
-  JYNX: [[1, new Pound().name], [1, new Lick().name], [1, new LovelyKiss().name], [9, new PowderSnow().name], [13, new DoubleSlap().name], [18, new IcePunch().name], [22, new MeanLook().name], [27, new FakeTears().name], [33, new Blizzard().name], [38, new PerishSong().name], [43, new Psychic().name]],
-  ELECTABUZZ: [[1, new QuickAttack().name], [1, new Leer().name], [9, new ThunderShock().name], [13, new LowKick().name], [18, new Swift().name], [22, new ShockWave().name], [27, new ThunderWave().name], [33, new ThunderPunch().name], [38, new LightScreen().name], [43, new Thunder().name], [48, new FirePunch().name]],
-  MAGMAR: [[1, new Ember().name], [1, new Leer().name], [1, new Smokescreen().name], [9, new Smog().name], [13, new FirePunch().name], [18, new ConfuseRay().name], [22, new FeintAttack().name], [27, new FlameWheel().name], [33, new SunnyDay().name], [38, new Flamethrower().name], [43, new FireBlast().name], [48, new IcePunch().name]],
-  PINSIR: [[1, new ViceGrip().name], [1, new FocusEnergy().name], [9, new Bind().name], [17, new SeismicToss().name], [21, new Harden().name], [25, new Revenge().name], [29, new Guillotine().name], [33, new StormThrow().name], [37, new Slash().name], [41, new Thrash().name], [45, new Superpower().name], [49, new SwordsDance().name]],
-  TAUROS: [[1, new Tackle().name], [1, new TailWhip().name], [1, new Rage().name], [1, new HornAttack().name], [21, new Stomp().name], [28, new Pursuit().name], [35, new ScaryFace().name], [44, new Rest().name], [51, new DoubleEdge().name], [58, new GigaImpact().name]],
-  MAGIKARP: [[1, new Splash().name], [15, new Tackle().name], [30, new Flail().name]],
-  GYARADOS: [[1, new Thrash().name], [1, new Splash().name], [1, new Bite().name], [1, new Leer().name], [20, new DragonRage().name], [25, new Leer().name], [30, new HyperBeam().name], [35, new Bite().name], [40, new DragonDance().name], [45, new AquaTail().name], [50, new Blizzard().name], [55, new HyperBeam().name]],
-  EEVEE: [[1, new Tackle().name], [1, new TailWhip().name], [8, new HelpingHand().name], [15, new SandAttack().name], [22, new Growl().name], [29, new QuickAttack().name], [36, new Bite().name], [43, new BatonPass().name], [50, new LastResort().name]],
-  VAPOREON: [[1, new Tackle().name], [1, new TailWhip().name], [1, new HelpingHand().name], [1, new WaterGun().name], [1, new QuickAttack().name], [1, new Bite().name], [36, new AuroraBeam().name], [44, new AcidArmor().name], [51, new HydroPump().name], [58, new Haze().name]],
-  JOLTEON: [[1, new Tackle().name], [1, new TailWhip().name], [1, new HelpingHand().name], [1, new ThunderShock().name], [1, new QuickAttack().name], [1, new Bite().name], [36, new PinMissile().name], [44, new Agility().name], [51, new Thunder().name], [58, new LightScreen().name]],
-  FLAREON: [[1, new Tackle().name], [1, new TailWhip().name], [1, new HelpingHand().name], [1, new Ember().name], [1, new QuickAttack().name], [1, new Bite().name], [36, new FireSpin().name], [44, new ScaryFace().name], [51, new Flamethrower().name], [58, new Smog().name]],
-  PORYGON: [[1, new Tackle().name], [1, new Conversion().name], [1, new Sharpen().name], [4, new Psybeam().name], [12, new Recover().name], [19, new Agility().name], [26, new TriAttack().name], [33, new ThunderWave().name], [40, new LockOn().name], [47, new ZapCannon().name]],
-  OMANYTE: [[1, new WaterGun().name], [1, new Withdraw().name], [13, new HornAttack().name], [19, new Leer().name], [28, new MudShot().name], [37, new Protect().name], [46, new AncientPower().name], [55, new RockBlast().name], [64, new HydroPump().name]],
-  OMASTAR: [[1, new WaterGun().name], [1, new Withdraw().name], [1, new HornAttack().name], [1, new Leer().name], [1, new MudShot().name], [1, new Protect().name], [1, new AncientPower().name], [1, new RockBlast().name], [1, new HydroPump().name]],
-  KABUTO: [[1, new Scratch().name], [1, new Harden().name], [13, new Absorb().name], [19, new Leer().name], [28, new MudShot().name], [37, new Protect().name], [46, new AncientPower().name], [55, new MegaDrain().name], [64, new AquaJet().name]],
-  KABUTOPS: [[1, new Scratch().name], [1, new Harden().name], [1, new Absorb().name], [1, new Leer().name], [1, new MudShot().name], [1, new Protect().name], [1, new AncientPower().name], [1, new MegaDrain().name], [1, new AquaJet().name]],
-  AERODACTYL: [[1, new WingAttack().name], [1, new Agility().name], [1, new Bite().name], [1, new ScaryFace().name], [25, new AncientPower().name], [33, new Crunch().name], [41, new TakeDown().name], [49, new Supersonic().name], [57, new HyperBeam().name]],
-  SNORLAX: [[1, new Tackle().name], [1, new Amnesia().name], [1, new DefenseCurl().name], [1, new Lick().name], [9, new Rest().name], [17, new Yawn().name], [25, new BodySlam().name], [33, new SleepTalk().name], [41, new BellyDrum().name], [49, new Snore().name], [57, new Block().name], [65, new HyperBeam().name]],
-  ARTICUNO: [[1, new Gust().name], [1, new PowderSnow().name], [1, new Mist().name], [1, new IceShard().name], [13, new MindReader().name], [25, new AncientPower().name], [37, new Agility().name], [49, new IceBeam().name], [61, new Reflect().name], [73, new Hail().name], [85, new Blizzard().name]],
-  ZAPDOS: [[1, new Peck().name], [1, new ThunderShock().name], [1, new ThunderWave().name], [1, new LightScreen().name], [13, new AncientPower().name], [25, new Charge().name], [37, new Agility().name], [49, new Thunderbolt().name], [61, new RainDance().name], [73, new DrillPeck().name], [85, new Thunder().name]],
-  MOLTRES: [[1, new WingAttack().name], [1, new Ember().name], [1, new FireSpin().name], [1, new Leer().name], [13, new AncientPower().name], [25, new Agility().name], [37, new Endure().name], [49, new Flamethrower().name], [61, new SunnyDay().name], [73, new AirSlash().name], [85, new FireBlast().name]],
-  DRATINI: [[1, new Wrap().name], [1, new Leer().name], [1, new ThunderWave().name], [11, new DragonRage().name], [20, new Slam().name], [30, new Agility().name], [40, new DragonTail().name], [50, new AquaTail().name], [60, new DragonDance().name]],
-  DRAGONAIR: [[1, new Wrap().name], [1, new Leer().name], [1, new ThunderWave().name], [1, new DragonRage().name], [20, new Slam().name], [30, new Agility().name], [40, new DragonTail().name], [50, new AquaTail().name], [60, new DragonDance().name], [70, new HyperBeam().name]],
-  DRAGONITE: [[1, new Wrap().name], [1, new Leer().name], [1, new ThunderWave().name], [1, new DragonRage().name], [1, new Slam().name], [1, new Agility().name], [1, new DragonTail().name], [1, new AquaTail().name], [1, new DragonDance().name], [55, new ExtremeSpeed().name], [70, new HyperBeam().name]],
-  MEWTWO: [[1, new Confusion().name], [1, new Disable().name], [1, new Mist().name], [1, new Safeguard().name], [11, new PsychUp().name], [11, new Swift().name], [21, new FutureSight().name], [21, new Amnesia().name], [31, new Recover().name], [31, new Barrier().name], [41, new Psychic().name], [41, new PsychUp().name], [51, new Mist().name], [51, new MeFirst().name], [61, new PsychUp().name], [61, new HyperBeam().name], [71, new Safeguard().name]],
-  MEW: [[1, new Pound().name], [10, new Transform().name], [20, new MegaPunch().name], [30, new Metronome().name], [40, new Psychic().name]],
+  BULBASAUR: [[1, 'tackle'], [1, 'growl'], [7, 'leech seed'], [13, 'vine whip'], [20, 'poison powder'], [22, 'razor leaf'], [29, 'growth'], [38, 'sleep powder'], [46, 'solar beam']],
+  IVYSAUR: [[1, 'tackle'], [1, 'growl'], [1, 'leech seed'], [13, 'vine whip'], [20, 'poison powder'], [22, 'razor leaf'], [29, 'growth'], [38, 'sleep powder'], [46, 'solar beam']],
+  VENUSAUR: [[1, 'tackle'], [1, 'growl'], [1, 'leech seed'], [1, 'vine whip'], [22, 'razor leaf'], [29, 'growth'], [38, 'sleep powder'], [46, 'solar beam']],
+  CHARMANDER: [[1, 'scratch'], [1, 'growl'], [7, 'ember'], [13, 'metal claw'], [19, 'smokescreen'], [25, 'dragon rage'], [31, 'scary face'], [37, 'flamethrower'], [43, 'slash']],
+  CHARMELEON: [[1, 'scratch'], [1, 'growl'], [1, 'ember'], [1, 'metal claw'], [17, 'smokescreen'], [23, 'dragon rage'], [29, 'scary face'], [35, 'flamethrower'], [41, 'slash'], [47, 'dragon claw']],
+  CHARIZARD: [[1, 'scratch'], [1, 'growl'], [1, 'ember'], [1, 'metal claw'], [1, 'smokescreen'], [36, 'scary face'], [44, 'slash'], [54, 'dragon claw'], [61, 'fire spin']],
+  SQUIRTLE: [[1, 'tackle'], [1, 'tail whip'], [7, 'bubble'], [13, 'withdraw'], [20, 'water gun'], [27, 'bite'], [34, 'rapid spin'], [41, 'protect'], [48, 'rain dance'], [55, 'skull bash']],
+  WARTORTLE: [[1, 'tackle'], [1, 'tail whip'], [1, 'bubble'], [13, 'withdraw'], [20, 'water gun'], [27, 'bite'], [34, 'rapid spin'], [41, 'protect'], [48, 'rain dance'], [55, 'skull bash']],
+  BLASTOISE: [[1, 'tackle'], [1, 'tail whip'], [1, 'bubble'], [1, 'withdraw'], [1, 'water gun'], [36, 'bite'], [46, 'protect'], [52, 'rain dance'], [58, 'skull bash'], [68, 'hydro pump']],
+  CATERPIE: [[1, 'tackle'], [1, 'string shot']],
+  METAPOD: [[1, 'harden']],
+  BUTTERFREE: [[1, 'confusion'], [12, 'poison powder'], [15, 'stun spore'], [16, 'sleep powder'], [19, 'supersonic'], [23, 'whirlwind'], [28, 'psybeam'], [34, 'silver wind']],
+  WEEDLE: [[1, 'poison sting'], [1, 'string shot']],
+  KAKUNA: [[1, 'harden']],
+  BEEDRILL: [[1, 'fury attack'], [20, 'twineedle'], [25, 'pin missile'], [30, 'agility'], [35, 'focus energy'], [40, 'rage']],
+  PIDGEY: [[1, 'tackle'], [1, 'sand attack'], [9, 'gust'], [14, 'quick attack'], [20, 'whirlwind'], [25, 'wing attack'], [31, 'agility'], [38, 'mirror move']],
+  PIDGEOTTO: [[1, 'tackle'], [1, 'sand attack'], [1, 'gust'], [9, 'quick attack'], [20, 'whirlwind'], [27, 'wing attack'], [34, 'agility'], [42, 'mirror move']],
+  PIDGEOT: [[1, 'tackle'], [1, 'sand attack'], [1, 'gust'], [1, 'quick attack'], [1, 'whirlwind'], [38, 'wing attack'], [44, 'agility'], [54, 'mirror move']],
+  RATTATA: [[1, 'tackle'], [1, 'tail whip'], [7, 'quick attack'], [13, 'hyper fang'], [20, 'focus energy'], [27, 'super fang'], [34, 'screech']],
+  RATICATE: [[1, 'tackle'], [1, 'tail whip'], [1, 'quick attack'], [1, 'hyper fang'], [21, 'scary face'], [28, 'super fang'], [35, 'screech'], [42, 'hyper beam']],
+  SPEAROW: [[1, 'peck'], [1, 'growl'], [9, 'leer'], [15, 'fury attack'], [22, 'mirror move'], [29, 'drill peck'], [36, 'agility']],
+  FEAROW: [[1, 'peck'], [1, 'growl'], [1, 'leer'], [1, 'fury attack'], [25, 'mirror move'], [34, 'drill peck'], [43, 'agility']],
+  EKANS: [[1, 'wrap'], [1, 'leer'], [9, 'poison sting'], [15, 'bite'], [23, 'glare'], [30, 'screech'], [38, 'acid']],
+  ARBOK: [[1, 'wrap'], [1, 'leer'], [1, 'poison sting'], [1, 'bite'], [22, 'glare'], [27, 'screech'], [36, 'acid'], [40, 'earthquake']],
+  PIKACHU: [[1, 'thunder shock'], [1, 'growl'], [6, 'tail whip'], [8, 'thunder wave'], [11, 'quick attack'], [15, 'double team'], [20, 'slam'], [26, 'thunderbolt'], [33, 'agility'], [41, 'thunder'], [50, 'light screen']],
+  RAICHU: [[1, 'thunder shock'], [1, 'tail whip'], [1, 'thunder wave'], [1, 'quick attack'], [1, 'double team'], [26, 'slam'], [26, 'thunderbolt'], [33, 'agility'], [41, 'thunder'], [50, 'light screen']],
+  SANDSHREW: [[1, 'scratch'], [1, 'defense curl'], [11, 'sand attack'], [17, 'poison sting'], [23, 'slash'], [31, 'swift'], [38, 'fury swipes'], [45, 'sand tomb']],
+  SANDSLASH: [[1, 'scratch'], [1, 'defense curl'], [1, 'sand attack'], [1, 'poison sting'], [27, 'slash'], [36, 'swift'], [43, 'fury swipes'], [52, 'sand tomb']],
+  NIDORAN_F: [[1, 'growl'], [1, 'tackle'], [1, 'scratch'], [8, 'tail whip'], [12, 'double kick'], [17, 'poison sting'], [23, 'focus energy'], [30, 'bite'], [38, 'fury swipes'], [44, 'scratch']],
+  NIDORINA: [[1, 'growl'], [1, 'tackle'], [1, 'scratch'], [1, 'tail whip'], [1, 'double kick'], [1, 'poison sting'], [23, 'focus energy'], [30, 'bite'], [38, 'fury swipes'], [44, 'scratch']],
+  NIDOQUEEN: [[1, 'tackle'], [1, 'scratch'], [1, 'double kick'], [1, 'poison sting'], [1, 'focus energy'], [38, 'bite'], [44, 'fury swipes'], [50, 'horn drill']],
+  NIDORAN_M: [[1, 'leer'], [1, 'tackle'], [1, 'scratch'], [8, 'focus energy'], [12, 'double kick'], [17, 'poison sting'], [23, 'leer'], [30, 'bite'], [38, 'fury swipes'], [44, 'horn attack']],
+  NIDORINO: [[1, 'leer'], [1, 'tackle'], [1, 'scratch'], [1, 'focus energy'], [1, 'double kick'], [1, 'poison sting'], [23, 'leer'], [30, 'bite'], [38, 'fury swipes'], [44, 'horn attack']],
+  NIDOKING: [[1, 'tackle'], [1, 'scratch'], [1, 'double kick'], [1, 'poison sting'], [1, 'focus energy'], [38, 'bite'], [44, 'fury swipes'], [50, 'horn drill']],
+  CLEFAIRY: [[1, 'pound'], [1, 'growl'], [5, 'encore'], [9, 'sing'], [13, 'double slap'], [17, 'minimize'], [21, 'metronome'], [25, 'defense curl'], [29, 'soft-boiled'], [33, 'body slam'], [37, 'double-edge']],
+  CLEFABLE: [[1, 'pound'], [1, 'growl'], [1, 'encore'], [1, 'sing'], [1, 'double slap'], [1, 'minimize'], [1, 'metronome'], [1, 'defense curl'], [1, 'soft-boiled'], [33, 'body slam'], [39, 'double-edge'], [44, 'hyper beam']],
+  VULPIX: [[1, 'ember'], [1, 'tail whip'], [7, 'roar'], [13, 'quick attack'], [19, 'will-o-wisp'], [25, 'confuse ray'], [31, 'fire spin'], [37, 'flamethrower']],
+  NINETALES: [[1, 'ember'], [1, 'tail whip'], [1, 'roar'], [1, 'quick attack'], [1, 'will-o-wisp'], [25, 'confuse ray'], [31, 'fire spin'], [37, 'flamethrower']],
+  JIGGLYPUFF: [[1, 'sing'], [1, 'defense curl'], [4, 'pound'], [9, 'disable'], [14, 'rollout'], [19, 'double slap'], [24, 'rest'], [29, 'body slam'], [34, 'double-edge'], [39, 'mimic']],
+  WIGGLYTUFF: [[1, 'sing'], [1, 'defense curl'], [1, 'pound'], [1, 'disable'], [1, 'rollout'], [1, 'double slap'], [1, 'rest'], [1, 'body slam'], [39, 'double-edge'], [44, 'mimic'], [49, 'hyper beam']],
+  ZUBAT: [[1, 'leech life'], [1, 'supersonic'], [9, 'astonish'], [15, 'bite'], [21, 'wing attack'], [28, 'confuse ray'], [35, 'air cutter'], [42, 'mean look'], [50, 'haze']],
+  GOLBAT: [[1, 'leech life'], [1, 'supersonic'], [1, 'astonish'], [1, 'bite'], [23, 'wing attack'], [32, 'confuse ray'], [39, 'air cutter'], [46, 'mean look'], [54, 'haze']],
+  ODDISH: [[1, 'absorb'], [1, 'sweet scent'], [7, 'acid'], [13, 'poison powder'], [15, 'stun spore'], [17, 'sleep powder'], [21, 'mega drain'], [27, 'lucky chant'], [33, 'natural gift'], [39, 'moonlight'], [45, 'petal dance']],
+  GLOOM: [[1, 'absorb'], [1, 'sweet scent'], [1, 'acid'], [1, 'poison powder'], [1, 'stun spore'], [1, 'sleep powder'], [1, 'mega drain'], [27, 'lucky chant'], [33, 'natural gift'], [39, 'moonlight'], [45, 'petal dance']],
+  VILEPLUME: [[1, 'absorb'], [1, 'sweet scent'], [1, 'acid'], [1, 'poison powder'], [1, 'stun spore'], [1, 'sleep powder'], [1, 'mega drain'], [1, 'petal dance']],
+  PARAS: [[1, 'scratch'], [1, 'stun spore'], [7, 'leech life'], [17, 'poison powder'], [22, 'slash'], [27, 'growth'], [32, 'giga drain'], [39, 'aromatherapy']],
+  PARASECT: [[1, 'scratch'], [1, 'stun spore'], [1, 'leech life'], [1, 'poison powder'], [24, 'slash'], [29, 'growth'], [38, 'giga drain'], [45, 'aromatherapy']],
+  VENONAT: [[1, 'tackle'], [1, 'disable'], [1, 'foresight'], [9, 'supersonic'], [13, 'confusion'], [17, 'poison powder'], [21, 'leech life'], [25, 'stun spore'], [29, 'psybeam'], [33, 'sleep powder'], [37, 'signal beam'], [41, 'zen headbutt']],
+  VENOMOTH: [[1, 'tackle'], [1, 'disable'], [1, 'foresight'], [1, 'supersonic'], [1, 'confusion'], [1, 'poison powder'], [1, 'leech life'], [1, 'stun spore'], [31, 'psybeam'], [35, 'sleep powder'], [39, 'signal beam'], [43, 'zen headbutt']],
+  DIGLETT: [[1, 'scratch'], [1, 'growl'], [5, 'astonish'], [9, 'mud-slap'], [17, 'magnitude'], [25, 'dig'], [33, 'feint attack'], [41, 'sand tomb'], [49, 'earthquake'], [57, 'fissure']],
+  DUGTRIO: [[1, 'scratch'], [1, 'growl'], [1, 'astonish'], [1, 'mud-slap'], [1, 'magnitude'], [19, 'dig'], [27, 'feint attack'], [35, 'sand tomb'], [43, 'earthquake'], [55, 'fissure']],
+  MEOWTH: [[1, 'scratch'], [1, 'growl'], [7, 'tail whip'], [13, 'sand attack'], [19, 'fury swipes'], [25, 'screech'], [31, 'slash'], [37, 'pay day'], [43, 'bite']],
+  PERSIAN: [[1, 'scratch'], [1, 'growl'], [1, 'tail whip'], [1, 'sand attack'], [1, 'fury swipes'], [1, 'screech'], [31, 'slash'], [37, 'pay day'], [43, 'bite'], [51, 'hyper beam']],
+  PSYDUCK: [[1, 'water sport'], [1, 'scratch'], [1, 'tail whip'], [5, 'water gun'], [11, 'disable'], [16, 'confusion'], [21, 'water pulse'], [27, 'fury swipes'], [33, 'screech'], [40, 'psych up'], [45, 'amnesia'], [52, 'psychic'], [58, 'future sight']],
+  GOLDUCK: [[1, 'water sport'], [1, 'scratch'], [1, 'tail whip'], [1, 'water gun'], [1, 'disable'], [1, 'confusion'], [1, 'water pulse'], [28, 'fury swipes'], [34, 'screech'], [41, 'psych up'], [46, 'amnesia'], [53, 'psychic'], [59, 'future sight']],
+  MANKEY: [[1, 'scratch'], [1, 'leer'], [1, 'focus energy'], [7, 'fury swipes'], [15, 'karate chop'], [21, 'seismic toss'], [27, 'screech'], [33, 'cross chop'], [40, 'swagger'], [45, 'thrash']],
+  PRIMEAPE: [[1, 'scratch'], [1, 'leer'], [1, 'focus energy'], [1, 'fury swipes'], [1, 'karate chop'], [1, 'seismic toss'], [27, 'screech'], [33, 'cross chop'], [40, 'swagger'], [45, 'thrash'], [60, 'hyper beam']],
+  GROWLITHE: [[1, 'bite'], [1, 'roar'], [7, 'ember'], [13, 'leer'], [19, 'take down'], [25, 'flame wheel'], [31, 'agility'], [39, 'flamethrower'], [50, 'fire blast']],
+  ARCANINE: [[1, 'bite'], [1, 'roar'], [1, 'ember'], [1, 'leer'], [1, 'take down'], [1, 'flame wheel'], [1, 'agility'], [39, 'flamethrower'], [50, 'fire blast']],
+  POLIWAG: [[1, 'water sport'], [1, 'water gun'], [7, 'hypnosis'], [16, 'bubble beam'], [19, 'double slap'], [24, 'rain dance'], [31, 'body slam'], [39, 'amnesia'], [48, 'hydro pump']],
+  POLIWHIRL: [[1, 'water sport'], [1, 'water gun'], [1, 'hypnosis'], [1, 'bubble beam'], [1, 'double slap'], [1, 'rain dance'], [33, 'body slam'], [41, 'amnesia'], [52, 'hydro pump']],
+  POLIWRATH: [[1, 'water sport'], [1, 'water gun'], [1, 'hypnosis'], [1, 'bubble beam'], [1, 'double slap'], [1, 'rain dance'], [1, 'body slam'], [1, 'amnesia'], [1, 'hydro pump']],
+  ABRA: [[1, 'teleport']],
+  KADABRA: [[1, 'teleport'], [1, 'kinesis'], [16, 'confusion'], [20, 'disable'], [27, 'psybeam'], [31, 'recover'], [38, 'psychic'], [42, 'reflect'], [48, 'trick']],
+  ALAKAZAM: [[1, 'teleport'], [1, 'kinesis'], [1, 'confusion'], [1, 'disable'], [1, 'psybeam'], [1, 'recover'], [1, 'psychic'], [1, 'reflect'], [1, 'trick']],
+  MACHOP: [[1, 'low kick'], [1, 'leer'], [7, 'focus energy'], [13, 'karate chop'], [19, 'seismic toss'], [25, 'foresight'], [31, 'revenge'], [37, 'vital throw'], [43, 'submission'], [49, 'cross chop'], [55, 'scary face'], [61, 'dynamic punch']],
+  MACHOKE: [[1, 'low kick'], [1, 'leer'], [1, 'focus energy'], [1, 'karate chop'], [1, 'seismic toss'], [1, 'foresight'], [28, 'revenge'], [34, 'vital throw'], [40, 'submission'], [46, 'cross chop'], [52, 'scary face'], [58, 'dynamic punch']],
+  MACHAMP: [[1, 'low kick'], [1, 'leer'], [1, 'focus energy'], [1, 'karate chop'], [1, 'seismic toss'], [1, 'foresight'], [1, 'revenge'], [1, 'vital throw'], [1, 'submission'], [1, 'cross chop'], [1, 'scary face'], [1, 'dynamic punch']],
+  BELLSPROUT: [[1, 'vine whip'], [1, 'growth'], [7, 'wrap'], [13, 'sleep powder'], [15, 'poison powder'], [21, 'stun spore'], [26, 'acid'], [33, 'knock off'], [39, 'sweet scent'], [45, 'razor leaf'], [51, 'slam']],
+  WEEPINBELL: [[1, 'vine whip'], [1, 'growth'], [1, 'wrap'], [1, 'sleep powder'], [1, 'poison powder'], [1, 'stun spore'], [29, 'acid'], [35, 'knock off'], [41, 'sweet scent'], [47, 'razor leaf'], [53, 'slam']],
+  VICTREEBEL: [[1, 'vine whip'], [1, 'growth'], [1, 'wrap'], [1, 'sleep powder'], [1, 'poison powder'], [1, 'stun spore'], [1, 'acid'], [1, 'knock off'], [1, 'sweet scent'], [1, 'razor leaf'], [1, 'slam']],
+  TENTACOOL: [[1, 'poison sting'], [1, 'supersonic'], [7, 'constrict'], [13, 'acid'], [19, 'toxic spikes'], [25, 'water pulse'], [30, 'wrap'], [35, 'bubble beam'], [39, 'barrier'], [44, 'screech'], [48, 'hydro pump'], [54, 'sludge bomb']],
+  TENTACRUEL: [[1, 'poison sting'], [1, 'supersonic'], [1, 'constrict'], [1, 'acid'], [1, 'toxic spikes'], [1, 'water pulse'], [1, 'wrap'], [30, 'bubble beam'], [35, 'barrier'], [40, 'screech'], [47, 'hydro pump'], [56, 'sludge bomb']],
+  GEODUDE: [[1, 'tackle'], [1, 'defense curl'], [11, 'rock throw'], [16, 'magnitude'], [21, 'self-destruct'], [26, 'rock slide'], [31, 'rollout'], [36, 'rock blast'], [41, 'earthquake'], [46, 'explosion']],
+  GRAVELER: [[1, 'tackle'], [1, 'defense curl'], [1, 'rock throw'], [1, 'magnitude'], [1, 'self-destruct'], [26, 'rock slide'], [31, 'rollout'], [36, 'rock blast'], [41, 'earthquake'], [46, 'explosion']],
+  GOLEM: [[1, 'tackle'], [1, 'defense curl'], [1, 'rock throw'], [1, 'magnitude'], [1, 'self-destruct'], [1, 'rock slide'], [1, 'rollout'], [1, 'earthquake'], [1, 'explosion']],
+  PONYTA: [[1, 'tackle'], [1, 'growl'], [7, 'tail whip'], [13, 'ember'], [19, 'stomp'], [25, 'flame wheel'], [31, 'fire spin'], [38, 'take down'], [45, 'agility'], [51, 'bounce'], [55, 'flamethrower'], [60, 'fire blast']],
+  RAPIDASH: [[1, 'tackle'], [1, 'growl'], [1, 'tail whip'], [1, 'ember'], [1, 'stomp'], [1, 'flame wheel'], [1, 'fire spin'], [38, 'take down'], [45, 'agility'], [51, 'bounce'], [55, 'flamethrower'], [62, 'fire blast']],
+  SLOWPOKE: [[1, 'curse'], [1, 'yawn'], [1, 'tackle'], [5, 'growl'], [15, 'water gun'], [17, 'confusion'], [23, 'disable'], [29, 'headbutt'], [33, 'water pulse'], [37, 'zen headbutt'], [43, 'slack off'], [50, 'amnesia'], [55, 'psychic']],
+  SLOWBRO: [[1, 'curse'], [1, 'yawn'], [1, 'tackle'], [1, 'growl'], [1, 'water gun'], [1, 'confusion'], [1, 'disable'], [1, 'headbutt'], [1, 'water pulse'], [1, 'zen headbutt'], [1, 'slack off'], [1, 'amnesia'], [1, 'psychic']],
+  MAGNEMITE: [[1, 'metal sound'], [1, 'tackle'], [6, 'thunder shock'], [11, 'supersonic'], [16, 'sonic boom'], [21, 'thunder wave'], [26, 'spark'], [31, 'lock-on'], [36, 'swift'], [41, 'screech'], [46, 'zap cannon']],
+  MAGNETON: [[1, 'metal sound'], [1, 'tackle'], [1, 'thunder shock'], [1, 'supersonic'], [1, 'sonic boom'], [1, 'thunder wave'], [1, 'spark'], [31, 'lock-on'], [36, 'swift'], [41, 'screech'], [46, 'zap cannon']],
+  FARFETCHD: [[1, 'peck'], [1, 'sand attack'], [7, 'leer'], [13, 'fury attack'], [17, 'swords dance'], [25, 'cut'], [31, 'slash'], [39, 'agility'], [44, 'false swipe']],
+  DODUO: [[1, 'peck'], [1, 'growl'], [13, 'quick attack'], [19, 'rage'], [25, 'fury attack'], [31, 'pursuit'], [37, 'tri attack'], [43, 'agility'], [48, 'drill peck'], [54, 'hyper beam']],
+  DODRIO: [[1, 'peck'], [1, 'growl'], [1, 'quick attack'], [1, 'rage'], [1, 'fury attack'], [31, 'pursuit'], [38, 'tri attack'], [45, 'agility'], [51, 'drill peck'], [58, 'hyper beam']],
+  SEEL: [[1, 'headbutt'], [1, 'growl'], [7, 'water sport'], [13, 'icy wind'], [19, 'encore'], [25, 'ice shard'], [31, 'rest'], [37, 'take down'], [44, 'aurora beam'], [50, 'safeguard'], [57, 'hail']],
+  DEWGONG: [[1, 'headbutt'], [1, 'growl'], [1, 'water sport'], [1, 'icy wind'], [1, 'encore'], [1, 'ice shard'], [1, 'rest'], [1, 'take down'], [44, 'aurora beam'], [50, 'safeguard'], [57, 'blizzard']],
+  GRIMER: [[1, 'pound'], [1, 'harden'], [1, 'disable'], [6, 'poison gas'], [11, 'minimize'], [16, 'sludge'], [21, 'screech'], [26, 'mud bomb'], [31, 'acid armor'], [36, 'sludge bomb'], [41, 'memento']],
+  MUK: [[1, 'pound'], [1, 'harden'], [1, 'disable'], [1, 'poison gas'], [1, 'minimize'], [1, 'sludge'], [1, 'screech'], [1, 'mud bomb'], [1, 'acid armor'], [1, 'sludge bomb'], [1, 'memento']],
+  SHELLDER: [[1, 'tackle'], [1, 'withdraw'], [9, 'supersonic'], [14, 'icicle spear'], [19, 'protect'], [24, 'leer'], [29, 'clamp'], [34, 'aurora beam'], [39, 'whirlpool'], [44, 'ice beam'], [49, 'blizzard']],
+  CLOYSTER: [[1, 'tackle'], [1, 'withdraw'], [1, 'supersonic'], [1, 'icicle spear'], [1, 'protect'], [1, 'leer'], [1, 'clamp'], [1, 'aurora beam'], [1, 'whirlpool'], [1, 'ice beam'], [1, 'blizzard'], [1, 'spike cannon']],
+  GASTLY: [[1, 'hypnosis'], [1, 'lick'], [1, 'spite'], [8, 'mean look'], [11, 'curse'], [15, 'night shade'], [18, 'confuse ray'], [22, 'sucker punch'], [29, 'shadow ball'], [36, 'dream eater'], [43, 'destiny bond']],
+  HAUNTER: [[1, 'hypnosis'], [1, 'lick'], [1, 'spite'], [1, 'mean look'], [1, 'curse'], [1, 'night shade'], [1, 'confuse ray'], [1, 'sucker punch'], [29, 'shadow ball'], [36, 'dream eater'], [43, 'destiny bond']],
+  GENGAR: [[1, 'hypnosis'], [1, 'lick'], [1, 'spite'], [1, 'mean look'], [1, 'curse'], [1, 'night shade'], [1, 'confuse ray'], [1, 'sucker punch'], [1, 'shadow ball'], [1, 'dream eater'], [1, 'destiny bond']],
+  ONIX: [[1, 'tackle'], [1, 'screech'], [1, 'bind'], [9, 'rock throw'], [19, 'rage'], [25, 'slam'], [33, 'rock slide'], [43, 'dig'], [52, 'iron tail']],
+  DROWZEE: [[1, 'pound'], [1, 'hypnosis'], [1, 'disable'], [7, 'confusion'], [11, 'headbutt'], [17, 'poison gas'], [21, 'meditate'], [27, 'psybeam'], [31, 'psych up'], [37, 'psychic'], [41, 'future sight'], [47, 'nasty plot']],
+  HYPNO: [[1, 'pound'], [1, 'hypnosis'], [1, 'disable'], [1, 'confusion'], [1, 'headbutt'], [1, 'poison gas'], [1, 'meditate'], [1, 'psybeam'], [1, 'psych up'], [1, 'psychic'], [1, 'future sight'], [1, 'nasty plot']],
+  KRABBY: [[1, 'bubble'], [1, 'leer'], [1, 'vice grip'], [5, 'harden'], [12, 'bubble beam'], [18, 'mud shot'], [25, 'stomp'], [31, 'metal claw'], [37, 'protect'], [43, 'crabhammer'], [50, 'guillotine']],
+  KINGLER: [[1, 'bubble'], [1, 'leer'], [1, 'vice grip'], [1, 'harden'], [1, 'bubble beam'], [1, 'mud shot'], [1, 'stomp'], [1, 'metal claw'], [1, 'protect'], [1, 'crabhammer'], [1, 'guillotine']],
+  VOLTORB: [[1, 'charge'], [1, 'tackle'], [1, 'sonic boom'], [9, 'spark'], [17, 'rollout'], [21, 'screech'], [27, 'thunder wave'], [33, 'light screen'], [39, 'swift'], [43, 'self-destruct'], [49, 'thunder'], [55, 'explosion']],
+  ELECTRODE: [[1, 'charge'], [1, 'tackle'], [1, 'sonic boom'], [1, 'spark'], [1, 'rollout'], [1, 'screech'], [1, 'thunder wave'], [1, 'light screen'], [1, 'swift'], [1, 'self-destruct'], [1, 'thunder'], [1, 'explosion']],
+  EXEGGCUTE: [[1, 'uproar'], [1, 'hypnosis'], [1, 'reflect'], [7, 'leech seed'], [13, 'bullet seed'], [19, 'stun spore'], [25, 'poison powder'], [31, 'sleep powder'], [37, 'solar beam'], [43, 'worry seed']],
+  EXEGGUTOR: [[1, 'uproar'], [1, 'hypnosis'], [1, 'reflect'], [1, 'leech seed'], [1, 'bullet seed'], [1, 'stun spore'], [1, 'poison powder'], [1, 'sleep powder'], [1, 'solar beam'], [1, 'worry seed'], [1, 'egg bomb']],
+  CUBONE: [[1, 'growl'], [1, 'tail whip'], [1, 'bone club'], [5, 'leer'], [9, 'headbutt'], [13, 'focus energy'], [17, 'bonemerang'], [21, 'rage'], [25, 'false swipe'], [33, 'bone rush'], [41, 'thrash']],
+  MAROWAK: [[1, 'growl'], [1, 'tail whip'], [1, 'bone club'], [1, 'leer'], [1, 'headbutt'], [1, 'focus energy'], [1, 'bonemerang'], [1, 'rage'], [1, 'false swipe'], [33, 'bone rush'], [41, 'thrash'], [48, 'double-edge']],
+  HITMONLEE: [[1, 'double kick'], [1, 'meditate'], [1, 'rolling kick'], [6, 'jump kick'], [11, 'focus energy'], [16, 'high jump kick'], [26, 'mind reader'], [31, 'foresight'], [36, 'mega kick'], [41, 'quick attack'], [46, 'close combat']],
+  HITMONCHAN: [[1, 'comet punch'], [1, 'leer'], [6, 'bide'], [11, 'counter'], [16, 'agility'], [21, 'bullet punch'], [26, 'feint'], [31, 'mach punch'], [36, 'detect'], [41, 'focus punch'], [46, 'close combat']],
+  LICKITUNG: [[1, 'lick'], [1, 'growl'], [7, 'supersonic'], [13, 'disable'], [25, 'slam'], [31, 'rollout'], [37, 'screech'], [43, 'defense curl'], [51, 'stomp'], [59, 'body slam']],
+  KOFFING: [[1, 'tackle'], [1, 'smog'], [1, 'smokescreen'], [9, 'sludge'], [17, 'self-destruct'], [21, 'haze'], [27, 'sludge bomb'], [33, 'explosion'], [39, 'destiny bond'], [45, 'memento']],
+  WEEZING: [[1, 'tackle'], [1, 'smog'], [1, 'smokescreen'], [1, 'sludge'], [1, 'self-destruct'], [1, 'haze'], [1, 'sludge bomb'], [1, 'explosion'], [1, 'destiny bond'], [1, 'memento']],
+  RHYHORN: [[1, 'horn attack'], [1, 'tail whip'], [1, 'fury attack'], [10, 'scary face'], [20, 'stomp'], [30, 'rock blast'], [40, 'horn drill'], [50, 'take down'], [60, 'earthquake']],
+  RHYDON: [[1, 'horn attack'], [1, 'tail whip'], [1, 'fury attack'], [1, 'scary face'], [1, 'stomp'], [1, 'rock blast'], [1, 'horn drill'], [1, 'take down'], [1, 'earthquake'], [68, 'megahorn']],
+  CHANSEY: [[1, 'pound'], [1, 'growl'], [5, 'tail whip'], [9, 'refresh'], [13, 'soft-boiled'], [17, 'double slap'], [23, 'minimize'], [29, 'sing'], [33, 'egg bomb'], [39, 'defense curl'], [45, 'light screen'], [51, 'double-edge']],
+  TANGELA: [[1, 'ingrain'], [1, 'constrict'], [1, 'absorb'], [7, 'sleep powder'], [13, 'vine whip'], [21, 'bind'], [27, 'mega drain'], [33, 'slam'], [42, 'stun spore'], [48, 'nature power'], [54, 'wring out']],
+  KANGASKHAN: [[1, 'comet punch'], [1, 'leer'], [7, 'fake out'], [13, 'tail whip'], [15, 'bite'], [23, 'double hit'], [31, 'mega punch'], [39, 'rage'], [43, 'dizzy punch'], [49, 'outrage'], [59, 'hyper beam']],
+  HORSEA: [[1, 'bubble'], [1, 'smokescreen'], [8, 'leer'], [15, 'water gun'], [22, 'focus energy'], [29, 'bubble beam'], [36, 'agility'], [43, 'hydro pump'], [50, 'dragon dance']],
+  SEADRA: [[1, 'bubble'], [1, 'smokescreen'], [1, 'leer'], [1, 'water gun'], [1, 'focus energy'], [1, 'bubble beam'], [1, 'agility'], [1, 'hydro pump'], [1, 'dragon dance']],
+  GOLDEEN: [[1, 'peck'], [1, 'tail whip'], [1, 'water sport'], [7, 'supersonic'], [17, 'horn attack'], [24, 'flail'], [31, 'water pulse'], [38, 'agility'], [45, 'megahorn'], [52, 'soak']],
+  SEAKING: [[1, 'peck'], [1, 'tail whip'], [1, 'water sport'], [1, 'supersonic'], [1, 'horn attack'], [1, 'flail'], [1, 'water pulse'], [1, 'agility'], [1, 'megahorn'], [1, 'soak']],
+  STARYU: [[1, 'tackle'], [1, 'harden'], [6, 'water gun'], [10, 'rapid spin'], [14, 'recover'], [20, 'psywave'], [25, 'swift'], [30, 'camouflage'], [35, 'bubble beam'], [40, 'cosmic power'], [45, 'power gem'], [50, 'hydro pump']],
+  STARMIE: [[1, 'tackle'], [1, 'harden'], [1, 'water gun'], [1, 'rapid spin'], [1, 'recover'], [1, 'psywave'], [1, 'swift'], [1, 'camouflage'], [1, 'bubble beam'], [1, 'cosmic power'], [1, 'power gem'], [1, 'hydro pump'], [1, 'confuse ray']],
+  MR_MIME: [[1, 'confusion'], [1, 'pound'], [1, 'encore'], [4, 'confusion'], [8, 'light screen'], [11, 'meditate'], [15, 'double slap'], [19, 'mimic'], [22, 'psybeam'], [26, 'reflect'], [29, 'psych up'], [33, 'substitute'], [36, 'psybeam'], [40, 'trick'], [43, 'psychic'], [47, 'role play'], [50, 'baton pass'], [54, 'safeguard']],
+  SCYTHER: [[1, 'vacuum wave'], [1, 'quick attack'], [1, 'leer'], [9, 'focus energy'], [17, 'pursuit'], [25, 'false swipe'], [33, 'agility'], [41, 'wing attack'], [49, 'slash'], [57, 'swords dance'], [65, 'air slash']],
+  JYNX: [[1, 'pound'], [1, 'lick'], [1, 'lovely kiss'], [9, 'powder snow'], [13, 'double slap'], [18, 'ice punch'], [22, 'mean look'], [27, 'fake tears'], [33, 'blizzard'], [38, 'perish song'], [43, 'psychic']],
+  ELECTABUZZ: [[1, 'quick attack'], [1, 'leer'], [9, 'thunder shock'], [13, 'low kick'], [18, 'swift'], [22, 'shock wave'], [27, 'thunder wave'], [33, 'thunder punch'], [38, 'light screen'], [43, 'thunder'], [48, 'fire punch']],
+  MAGMAR: [[1, 'ember'], [1, 'leer'], [1, 'smokescreen'], [9, 'smog'], [13, 'fire punch'], [18, 'confuse ray'], [22, 'feint attack'], [27, 'flame wheel'], [33, 'sunny day'], [38, 'flamethrower'], [43, 'fire blast'], [48, 'ice punch']],
+  PINSIR: [[1, 'vice grip'], [1, 'focus energy'], [9, 'bind'], [17, 'seismic toss'], [21, 'harden'], [25, 'revenge'], [29, 'guillotine'], [33, 'storm throw'], [37, 'slash'], [41, 'thrash'], [45, 'superpower'], [49, 'swords dance']],
+  TAUROS: [[1, 'tackle'], [1, 'tail whip'], [1, 'rage'], [1, 'horn attack'], [21, 'stomp'], [28, 'pursuit'], [35, 'scary face'], [44, 'rest'], [51, 'double-edge'], [58, 'giga impact']],
+  MAGIKARP: [[1, 'splash'], [15, 'tackle'], [30, 'flail']],
+  GYARADOS: [[1, 'thrash'], [1, 'splash'], [1, 'bite'], [1, 'leer'], [20, 'dragon rage'], [25, 'leer'], [30, 'hyper beam'], [35, 'bite'], [40, 'dragon dance'], [45, 'aqua tail'], [50, 'blizzard'], [55, 'hyper beam']],
+  EEVEE: [[1, 'tackle'], [1, 'tail whip'], [8, 'helping hand'], [15, 'sand attack'], [22, 'growl'], [29, 'quick attack'], [36, 'bite'], [43, 'baton pass'], [50, 'last resort']],
+  VAPOREON: [[1, 'tackle'], [1, 'tail whip'], [1, 'helping hand'], [1, 'water gun'], [1, 'quick attack'], [1, 'bite'], [36, 'aurora beam'], [44, 'acid armor'], [51, 'hydro pump'], [58, 'haze']],
+  JOLTEON: [[1, 'tackle'], [1, 'tail whip'], [1, 'helping hand'], [1, 'thunder shock'], [1, 'quick attack'], [1, 'bite'], [36, 'pin missile'], [44, 'agility'], [51, 'thunder'], [58, 'light screen']],
+  FLAREON: [[1, 'tackle'], [1, 'tail whip'], [1, 'helping hand'], [1, 'ember'], [1, 'quick attack'], [1, 'bite'], [36, 'fire spin'], [44, 'scary face'], [51, 'flamethrower'], [58, 'smog']],
+  PORYGON: [[1, 'tackle'], [1, 'conversion'], [1, 'sharpen'], [4, 'psybeam'], [12, 'recover'], [19, 'agility'], [26, 'tri attack'], [33, 'thunder wave'], [40, 'lock-on'], [47, 'zap cannon']],
+  OMANYTE: [[1, 'water gun'], [1, 'withdraw'], [13, 'horn attack'], [19, 'leer'], [28, 'mud shot'], [37, 'protect'], [46, 'ancient power'], [55, 'rock blast'], [64, 'hydro pump']],
+  OMASTAR: [[1, 'water gun'], [1, 'withdraw'], [1, 'horn attack'], [1, 'leer'], [1, 'mud shot'], [1, 'protect'], [1, 'ancient power'], [1, 'rock blast'], [1, 'hydro pump']],
+  KABUTO: [[1, 'scratch'], [1, 'harden'], [13, 'absorb'], [19, 'leer'], [28, 'mud shot'], [37, 'protect'], [46, 'ancient power'], [55, 'mega drain'], [64, 'aqua jet']],
+  KABUTOPS: [[1, 'scratch'], [1, 'harden'], [1, 'absorb'], [1, 'leer'], [1, 'mud shot'], [1, 'protect'], [1, 'ancient power'], [1, 'mega drain'], [1, 'aqua jet']],
+  AERODACTYL: [[1, 'wing attack'], [1, 'agility'], [1, 'bite'], [1, 'scary face'], [25, 'ancient power'], [33, 'crunch'], [41, 'take down'], [49, 'supersonic'], [57, 'hyper beam']],
+  SNORLAX: [[1, 'tackle'], [1, 'amnesia'], [1, 'defense curl'], [1, 'lick'], [9, 'rest'], [17, 'yawn'], [25, 'body slam'], [33, 'sleep talk'], [41, 'belly drum'], [49, 'snore'], [57, 'block'], [65, 'hyper beam']],
+  ARTICUNO: [[1, 'gust'], [1, 'powder snow'], [1, 'mist'], [1, 'ice shard'], [13, 'mind reader'], [25, 'ancient power'], [37, 'agility'], [49, 'ice beam'], [61, 'reflect'], [73, 'hail'], [85, 'blizzard']],
+  ZAPDOS: [[1, 'peck'], [1, 'thunder shock'], [1, 'thunder wave'], [1, 'light screen'], [13, 'ancient power'], [25, 'charge'], [37, 'agility'], [49, 'thunderbolt'], [61, 'rain dance'], [73, 'drill peck'], [85, 'thunder']],
+  MOLTRES: [[1, 'wing attack'], [1, 'ember'], [1, 'fire spin'], [1, 'leer'], [13, 'ancient power'], [25, 'agility'], [37, 'endure'], [49, 'flamethrower'], [61, 'sunny day'], [73, 'air slash'], [85, 'fire blast']],
+  DRATINI: [[1, 'wrap'], [1, 'leer'], [1, 'thunder wave'], [11, 'dragon rage'], [20, 'slam'], [30, 'agility'], [40, 'dragon tail'], [50, 'aqua tail'], [60, 'dragon dance']],
+  DRAGONAIR: [[1, 'wrap'], [1, 'leer'], [1, 'thunder wave'], [1, 'dragon rage'], [20, 'slam'], [30, 'agility'], [40, 'dragon tail'], [50, 'aqua tail'], [60, 'dragon dance'], [70, 'hyper beam']],
+  DRAGONITE: [[1, 'wrap'], [1, 'leer'], [1, 'thunder wave'], [1, 'dragon rage'], [1, 'slam'], [1, 'agility'], [1, 'dragon tail'], [1, 'aqua tail'], [1, 'dragon dance'], [55, 'extreme speed'], [70, 'hyper beam']],
+  MEWTWO: [[1, 'confusion'], [1, 'disable'], [1, 'mist'], [1, 'safeguard'], [11, 'psych up'], [11, 'swift'], [21, 'future sight'], [21, 'amnesia'], [31, 'recover'], [31, 'barrier'], [41, 'psychic'], [41, 'psych up'], [51, 'mist'], [51, 'me first'], [61, 'psych up'], [61, 'hyper beam'], [71, 'safeguard']],
+  MEW: [[1, 'pound'], [10, 'transform'], [20, 'mega punch'], [30, 'metronome'], [40, 'psychic']],
 };

@@ -1,32 +1,13 @@
 import * as gen_1 from './gen_1';
 import * as gen_2 from './gen_2';
-// import * as gen_3 from './gen_2';
+import * as gen_3 from './gen_3';
 // import * as gen_4 from './gen_4';
 // import * as gen_5 from './gen_4';
 import * as gen_6 from './gen_6';
 // import * as gen_7 from './gen_6';
 // import * as gen_8 from './gen_6';
 
-export { gen_1, gen_2, gen_6 };
-
-export function getTypesByGen(gen=8) {
-  switch(gen) {
-    case 1:
-      return gen_1.TYPES;
-    break;
-    case 2:
-    case 3:
-    case 4:
-    case 5:
-      return gen_2.TYPES;
-    break;
-    case 6:
-    case 7:
-    case 8:
-      return gen_6.TYPES;
-    break;
-  }
-}
+export { gen_1, gen_2, gen_3, gen_6 };
 
 /**
  * Calculates type effectiveness given 2 types and the generational
@@ -47,7 +28,7 @@ export function calcTypeEffectiveness(attkType, defTypes, types) {
   if (typeof types === 'undefined') {
     throw Error('Types are invalid!');
   }
-  if (Object.values(types).length != 4) {
+  if (!['TYPES', 'IMMUNITY', 'RESIST', 'STRENGTH'].every(k => types[k])) {
     throw Error('Types dont have enough values!');
   }
   if (!Object.keys(types.TYPES).includes(attkType)) {
@@ -70,22 +51,13 @@ export function calcTypeEffectiveness(attkType, defTypes, types) {
     } else if (types.RESIST[attkType].includes(type)) {
       effect *= 0.5;
     } else if (types.STRENGTH[attkType].includes(type)) {
-      if (effect <= 2) {
-        effect *= 2;
-      } else {
-        effect = 2;
-      }
+      effect *= 2;
     }
   });
 
   // defending pokemon is immune
   if (noEffect) {
     return 0;
-  }
-
-  // normal damage
-  if (effect === 0) {
-    return 1;
   }
 
   // otherwise return the multiplier

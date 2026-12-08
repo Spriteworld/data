@@ -5,6 +5,7 @@ export default class MaxEther extends BaseItem {
     super({
       name: 'Max Ether',
       category: 'medicine',
+      battleUsage: 'medicine',
       price: 2000,
       description: 'Fully restores the PP of one move.',
       onUse: (target, action) => {
@@ -19,8 +20,9 @@ export default class MaxEther extends BaseItem {
         const restored = move.pp.max - move.pp.current;
         move.pp.current = move.pp.max;
         return {
-          player:  action.player.getName(),
-          message: `${move.name}'s PP was fully restored!`,
+          player:     action.player.getName(),
+          restoredPp: restored,
+          message:    `${move.name}'s PP was fully restored!`,
         };
       },
     });

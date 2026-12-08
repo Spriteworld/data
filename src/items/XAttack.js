@@ -5,6 +5,7 @@ export default class XAttack extends BaseItem {
     super({
       name: 'X Attack',
       category: 'battle',
+      battleUsage: 'other',
       price: 500,
       description: 'Raises Attack in battle. Wears off if switched out.',
     });

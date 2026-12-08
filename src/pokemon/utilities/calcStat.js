@@ -1,40 +1,21 @@
 import { validate } from '../../utilities/validate';
+import { genNumber } from '../../mechanics/util.js';
 import { statValidation } from './statValidation';
-import { NATURES, GROWTH } from '../index';
-import { STATS } from '../../index';
+import { NATURES } from '../natures/definitions';
+import { STATS } from '../../stats';
 
 /**
- * Calculates all relevant pokemon stats
- * @param  object pokemon
- * @return object
+ * Calculates a pokemon stat.
+ * @param {string} stat - STATS key
+ * @param {number} level
+ * @param {string} nature - NATURES key
+ * @param {object} baseStats
+ * @param {object} ivs
+ * @param {object} evs
+ * @param {object} [generation] - GenerationConfig; when gen <= 2, uses the Gen 1-2 formula
+ * @return {number}
  */
-export function calcStats(pokemon) {
-  let stats = {};
-  Object.keys(STATS).forEach(stat => {
-    stats[stat] = calcStat(
-      stat,
-      pokemon.level,
-      pokemon.nature,
-      pokemon.pokemon?.base_stats,
-      pokemon.ivs,
-      pokemon.evs
-    );
-  });
-
-  return stats;
-}
-
-/**
- * Calculates a pokemon stat
- * @param  string stat STATS
- * @param  int level level of pokemon
- * @param  string nature NATURES
- * @param  object baseStats
- * @param  object ivs
- * @param  object evs
- * @return int
- */
-export function calcStat(stat, level, nature, baseStats, ivs, evs) {
+export function calcStat(stat, level, nature, baseStats, ivs, evs, generation) {
   stat = stat.toUpperCase();
   const errors = validate({stat, level, nature, baseStats, ivs, evs}, {
     'stat': {
@@ -65,6 +46,13 @@ export function calcStat(stat, level, nature, baseStats, ivs, evs) {
   if (level > 100) {
     level = 100;
   }
+
+  const gen = genNumber(generation);
+
+  if (gen <= 2) {
+    return calcStatGen1(stat, level, baseStats, ivs, evs);
+  }
+
   let baseIvEv = Math.floor(
     2 * parseInt(baseStats[stat])
     + parseInt(ivs[stat])
@@ -78,6 +66,31 @@ export function calcStat(stat, level, nature, baseStats, ivs, evs) {
   }
 
   return Math.floor(Math.floor(baseIvEv * level / 100 + 5) * natureCalc);
+}
+
+/**
+ * Gen 1-2 stat formula. Uses DVs (0-15) instead of IVs (0-31),
+ * stat experience instead of EVs, and no natures.
+ * IVs are treated as DVs (clamped to 0-15), EVs as stat experience.
+ * @param {string} stat
+ * @param {number} level
+ * @param {object} baseStats
+ * @param {object} ivs - treated as DVs (0-15)
+ * @param {object} evs - treated as stat experience (0-65535)
+ * @return {number}
+ */
+function calcStatGen1(stat, level, baseStats, ivs, evs) {
+  const base = parseInt(baseStats[stat]) || 0;
+  const dv = Math.min(15, parseInt(ivs[stat]) || 0);
+  const statExp = parseInt(evs[stat]) || 0;
+  // pokered CalcStat: ceil(sqrt(statExp)) capped at 255, then / 4.
+  const statExpBonus = Math.floor(Math.min(255, Math.ceil(Math.sqrt(statExp))) / 4);
+
+  if (stat === STATS.HP) {
+    return Math.floor(((base + dv) * 2 + statExpBonus) * level / 100) + level + 10;
+  }
+
+  return Math.floor(((base + dv) * 2 + statExpBonus) * level / 100) + 5;
 }
 
 /**

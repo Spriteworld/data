@@ -5,6 +5,7 @@ export default class PokeFlute extends BaseItem {
     super({
       name: 'Poké Flute',
       category: 'key',
+      aliases: ['PokeFlute'],
       description: 'A flute that awakens sleeping Pokémon.',
     });
   }

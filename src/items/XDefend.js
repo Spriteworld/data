@@ -5,6 +5,7 @@ export default class XDefend extends BaseItem {
     super({
       name: 'X Defend',
       category: 'battle',
+      battleUsage: 'other',
       price: 550,
       description: 'Raises Defense in battle. Wears off if switched out.',
     });

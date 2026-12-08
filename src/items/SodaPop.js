@@ -5,6 +5,7 @@ export default class SodaPop extends BaseItem {
     super({
       name: 'Soda Pop',
       category: 'medicine',
+      battleUsage: 'medicine',
       price: 300,
       description: 'Restores 60 HP to a Pokémon.',
       onUse: (target, action) => {

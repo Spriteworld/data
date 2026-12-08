@@ -5,6 +5,7 @@ export default class MaxElixir extends BaseItem {
     super({
       name: 'Max Elixir',
       category: 'medicine',
+      battleUsage: 'medicine',
       price: 4500,
       description: 'Fully restores the PP of all moves.',
       onUse: (target, action) => {

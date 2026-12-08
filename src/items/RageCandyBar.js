@@ -3,8 +3,10 @@ import BaseItem from './BaseItem.js';
 export default class RageCandyBar extends BaseItem {
   constructor() {
     super({
+      id: 'rage_candy_bar',
       name: 'RageCandyBar',
       category: 'medicine',
+      battleUsage: 'medicine',
       price: 300,
       description: 'A famous candy bar in Mahogany Town. Restores 20 HP.',
       onUse: (target, action) => {

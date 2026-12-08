@@ -7,6 +7,7 @@ export default class Pokeball extends BallItem {
       description: 'A device for catching wild Pokémon.',
       price: 200,
       multiplier: 1,
+      aliases: ['Pokeball'],
     });
   }
 }

@@ -1,45 +1,56 @@
-import { COLORS } from './colors';
-import { GENERATIONS, GENERATION_RANGES, GEN_1, GEN_2, GEN_3, GEN_4, GEN_5, GEN_6 } from './generations';
-import { EVOLUTION_METHOD, Evolution } from './evolution';
-import { GEN_1_EVOLUTIONS, GEN_2_EVOLUTIONS, GEN_3_EVOLUTIONS } from './pokemon/evolutions/index.js';
-import { FORMS } from './forms';
+import { GEN_3, PHYSICAL_TYPES_GEN1_3 } from './pokedex/generations.js';
+import { EVOLUTION_METHOD } from './evolution';
+import { getEvolutions, getLevelUpEvolution } from './pokemon/evolutions/index.js';
 import * as GAMES from './games';
 import { GENDERS } from './genders';
 import { STATS } from './stats';
 import { STATUS } from './status';
 import { WEATHER } from './weather';
 
-import * as TYPES from './types/definitions';
 import {
   GROWTH, NATURES, EXPERIENCE_TABLES,
-
-  BasePokemon, CalcDamage,
-  calcLevel, calcStat, calcEscape,
-
-  buildMon, buildMovePool, buildMovesFromLearnset, resolveSpecies,
-  STAT_KEYS, NATURE_LIST,
+  calcStat,
+  buildStoredMon, buildMovePool, resolveSpecies, getMoveMaxPP,
   getSpeciesDisplayName,
+  isShiny, NATURE_ORDER, toStoredMove, maxPp, applyVitamin, applyPpUp, VITAMIN_STATS,
+  storedStats,
 } from './pokemon';
-import * as Utilities from './utilities';
 import { RNG } from './utilities/rng.js';
-import { parseTeam, parsePokemon } from './utilities/showdown.js';
 import * as Abilities from './abilities';
-import { Pokedex, getPokedexByGameId, getPokedexByGeneration } from './pokedex/index.js';
+import { Pokedex } from './pokedex/pokedex.js';
 import * as Moves from './moves';
-import { FRLG_LEARNSETS } from './learnsets/frlg.js';
-import { RBY_LEARNSETS } from './learnsets/rby.js';
-import { GSC_LEARNSETS } from './learnsets/gsc.js';
-import { calcTypeEffectiveness } from './types';
-import Items, { BaseItem } from './items/index.js';
+import { getLevelUpMoves } from './learnsets/levelUp/index.js';
+import { isHmMove } from './moves/hmMoves.js';
+import Items, { BaseItem, ITEM_IDS, itemIdFromName } from './items/index.js';
+import { getBattleItemEffect, battleItemOutcome, battleItemFails, bagItemName } from './items/battle/battleEffects.js';
+import { getBall, ballIds } from './items/battle/balls.js';
+import { getHeldItem, normalizeItemId, holdEffectOf, heldItemName, heldItemRunsOn, applyHeldItem } from './items/held/index.js';
+import * as Mechanics from './mechanics/index.js';
+import { generationForGame } from './pokedex/utilities/games.js';
+import { hadPokerus, pokerusState, givePokerusRandomly, spreadPokerus, pokerusDayTick } from './mechanics/pokerus.js';
+import { blackoutMoneyLoss } from './mechanics/blackout.js';
+import { calcMoveDamage, rollDamageRandom, applyDamageRandom } from './pokemon/utilities/calcDamage.js';
+import { getMoveDef, getAllMoveDefs, normalizeMoveKey } from './moves/moveDefs.js';
+import { GEN_DIFFERENCES } from './moves/genDifferences.js';
+import { substituteBlock } from './moves/substitute.js';
+import { MOVE_TARGET } from './moves/targets.js';
+import { MOVE_FLAG, hasFlag } from './moves/flags.js';
+import { applyMoveAttrs, PROTECT_STREAK, metronomeMoves, escapeBlocker } from './moves/attrs/index.js';
+import { VOLATILE } from './volatile.js';
+import { SIDE_CONDITION } from './sideConditions.js';
+import { BATTLE_TERRAIN } from './terrain.js';
+import {
+  FORMAT_LAYOUT, formatLayout, SIDE,
+  battlerIndexOf, sideOfIndex, slotOfIndex, positionOf, compareFieldIndex, isAdjacentIndex,
+} from './battleEnums.js';
+import { getBattleSpecies } from './pokedex/battleSpecies.js';
+import { getSpeciesPassive } from './pokedex/passives.js';
+import { createDex } from './dex/dex.js';
 
 export {
-  COLORS,
   EVOLUTION_METHOD,
-  Evolution,
-  GEN_1_EVOLUTIONS,
-  GEN_2_EVOLUTIONS,
-  GEN_3_EVOLUTIONS,
-  FORMS,
+  getEvolutions,
+  getLevelUpEvolution,
   GAMES,
   GENDERS,
   GROWTH,
@@ -48,48 +59,87 @@ export {
   STATUS,
   WEATHER,
   EXPERIENCE_TABLES,
-  TYPES,
 
-  BasePokemon,
-  Utilities,
   RNG,
   Abilities,
-  Pokedex, 
+  Pokedex,
   Moves,
 
-  CalcDamage,
-  calcLevel,
-  calcEscape,
   calcStat,
-  calcTypeEffectiveness,
 
-  GENERATIONS,
-  GENERATION_RANGES,
-  GEN_1,
-  GEN_2,
   GEN_3,
-  GEN_4,
-  GEN_5,
-  GEN_6,
+  PHYSICAL_TYPES_GEN1_3,
 
-  getPokedexByGameId,
-  getPokedexByGeneration,
-
-  FRLG_LEARNSETS,
-  RBY_LEARNSETS,
-  GSC_LEARNSETS,
+  getLevelUpMoves,
+  isHmMove,
 
   Items,
   BaseItem,
+  ITEM_IDS,
+  itemIdFromName,
+  getHeldItem,
+  getBattleItemEffect,
+  battleItemOutcome,
+  battleItemFails,
+  bagItemName,
+  getBall,
+  ballIds,
+  normalizeItemId,
+  holdEffectOf,
+  heldItemName,
+  heldItemRunsOn,
+  applyHeldItem,
 
-  parseTeam,
-  parsePokemon,
-
-  buildMon,
+  buildStoredMon,
   buildMovePool,
-  buildMovesFromLearnset,
+  getMoveMaxPP,
   resolveSpecies,
-  STAT_KEYS,
-  NATURE_LIST,
   getSpeciesDisplayName,
+  isShiny,
+  NATURE_ORDER,
+  toStoredMove,
+  maxPp,
+  applyVitamin,
+  applyPpUp,
+  VITAMIN_STATS,
+  hadPokerus,
+  pokerusState,
+  givePokerusRandomly,
+  blackoutMoneyLoss,
+  spreadPokerus,
+  pokerusDayTick,
+  generationForGame,
+  storedStats,
+
+  Mechanics,
+  calcMoveDamage,
+  rollDamageRandom,
+  applyDamageRandom,
+  getMoveDef,
+  getAllMoveDefs,
+  normalizeMoveKey,
+  GEN_DIFFERENCES,
+  substituteBlock,
+  MOVE_TARGET,
+  MOVE_FLAG,
+  hasFlag,
+  applyMoveAttrs,
+  PROTECT_STREAK,
+  metronomeMoves,
+  escapeBlocker,
+  VOLATILE,
+  SIDE_CONDITION,
+  BATTLE_TERRAIN,
+  FORMAT_LAYOUT,
+  formatLayout,
+  SIDE,
+  battlerIndexOf,
+  sideOfIndex,
+  slotOfIndex,
+  positionOf,
+  compareFieldIndex,
+  isAdjacentIndex,
+  getBattleSpecies,
+  getSpeciesPassive,
+  createDex,
 };

@@ -5,6 +5,7 @@ export default class MoomooMilk extends BaseItem {
     super({
       name: 'Moomoo Milk',
       category: 'medicine',
+      battleUsage: 'medicine',
       price: 500,
       description: 'Restores 100 HP to a Pokémon.',
       onUse: (target, action) => {

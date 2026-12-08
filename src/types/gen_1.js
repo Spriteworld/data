@@ -1,4 +1,5 @@
 import * as definitions from './definitions';
+import { chartFromMatchups } from './chartFromMatchups.js';
 
 export const TYPES = {
   [definitions.NORMAL]: definitions.NORMAL,
@@ -18,59 +19,102 @@ export const TYPES = {
   [definitions.DRAGON]: definitions.DRAGON
 };
 
+// <generated> by scripts/gen-type-matchups.mjs from pokered data/types/type_matchups.asm — do not edit by hand.
+/** Type matchups in the order the game applies them: [attackingType, defendingType, multiplier×10]. */
+export const MATCHUPS = [
+  ['WATER', 'FIRE', 20],
+  ['FIRE', 'GRASS', 20],
+  ['FIRE', 'ICE', 20],
+  ['GRASS', 'WATER', 20],
+  ['ELECTRIC', 'WATER', 20],
+  ['WATER', 'ROCK', 20],
+  ['GROUND', 'FLYING', 0],
+  ['WATER', 'WATER', 5],
+  ['FIRE', 'FIRE', 5],
+  ['ELECTRIC', 'ELECTRIC', 5],
+  ['ICE', 'ICE', 5],
+  ['GRASS', 'GRASS', 5],
+  ['PSYCHIC', 'PSYCHIC', 5],
+  ['FIRE', 'WATER', 5],
+  ['GRASS', 'FIRE', 5],
+  ['WATER', 'GRASS', 5],
+  ['ELECTRIC', 'GRASS', 5],
+  ['NORMAL', 'ROCK', 5],
+  ['NORMAL', 'GHOST', 0],
+  ['GHOST', 'GHOST', 20],
+  ['FIRE', 'BUG', 20],
+  ['FIRE', 'ROCK', 5],
+  ['WATER', 'GROUND', 20],
+  ['ELECTRIC', 'GROUND', 0],
+  ['ELECTRIC', 'FLYING', 20],
+  ['GRASS', 'GROUND', 20],
+  ['GRASS', 'BUG', 5],
+  ['GRASS', 'POISON', 5],
+  ['GRASS', 'ROCK', 20],
+  ['GRASS', 'FLYING', 5],
+  ['ICE', 'WATER', 5],
+  ['ICE', 'GRASS', 20],
+  ['ICE', 'GROUND', 20],
+  ['ICE', 'FLYING', 20],
+  ['FIGHTING', 'NORMAL', 20],
+  ['FIGHTING', 'POISON', 5],
+  ['FIGHTING', 'FLYING', 5],
+  ['FIGHTING', 'PSYCHIC', 5],
+  ['FIGHTING', 'BUG', 5],
+  ['FIGHTING', 'ROCK', 20],
+  ['FIGHTING', 'ICE', 20],
+  ['FIGHTING', 'GHOST', 0],
+  ['POISON', 'GRASS', 20],
+  ['POISON', 'POISON', 5],
+  ['POISON', 'GROUND', 5],
+  ['POISON', 'BUG', 20],
+  ['POISON', 'ROCK', 5],
+  ['POISON', 'GHOST', 5],
+  ['GROUND', 'FIRE', 20],
+  ['GROUND', 'ELECTRIC', 20],
+  ['GROUND', 'GRASS', 5],
+  ['GROUND', 'BUG', 5],
+  ['GROUND', 'ROCK', 20],
+  ['GROUND', 'POISON', 20],
+  ['FLYING', 'ELECTRIC', 5],
+  ['FLYING', 'FIGHTING', 20],
+  ['FLYING', 'BUG', 20],
+  ['FLYING', 'GRASS', 20],
+  ['FLYING', 'ROCK', 5],
+  ['PSYCHIC', 'FIGHTING', 20],
+  ['PSYCHIC', 'POISON', 20],
+  ['BUG', 'FIRE', 5],
+  ['BUG', 'GRASS', 20],
+  ['BUG', 'FIGHTING', 5],
+  ['BUG', 'FLYING', 5],
+  ['BUG', 'PSYCHIC', 20],
+  ['BUG', 'GHOST', 5],
+  ['BUG', 'POISON', 20],
+  ['ROCK', 'FIRE', 20],
+  ['ROCK', 'FIGHTING', 5],
+  ['ROCK', 'GROUND', 5],
+  ['ROCK', 'FLYING', 20],
+  ['ROCK', 'BUG', 20],
+  ['ROCK', 'ICE', 20],
+  ['GHOST', 'NORMAL', 0],
+  ['GHOST', 'PSYCHIC', 0],
+  ['FIRE', 'DRAGON', 5],
+  ['WATER', 'DRAGON', 5],
+  ['ELECTRIC', 'DRAGON', 5],
+  ['GRASS', 'DRAGON', 5],
+  ['ICE', 'DRAGON', 20],
+  ['DRAGON', 'DRAGON', 20],
+];
+
+/** Index of the first row ignored under Foresight (rows.length when none). */
+export const FORESIGHT_INDEX = 82;
+// </generated>
+
+const chart = chartFromMatchups(TYPES, MATCHUPS);
+
 // [TYPE] has no effect on [TYPE(S)] (x0)
-export const IMMUNITY = {
-  [definitions.NORMAL]: [definitions.GHOST],
-  [definitions.FIRE]: [],
-  [definitions.WATER]: [],
-  [definitions.ELECTRIC]: [definitions.GROUND],
-  [definitions.GRASS]: [],
-  [definitions.ICE]: [],
-  [definitions.FIGHTING]: [definitions.GHOST],
-  [definitions.POISON]: [],
-  [definitions.GROUND]: [definitions.FLYING],
-  [definitions.FLYING]: [],
-  [definitions.PSYCHIC]: [],
-  [definitions.BUG]: [],
-  [definitions.ROCK]: [],
-  [definitions.GHOST]: [definitions.NORMAL, definitions.PSYCHIC],
-  [definitions.DRAGON]: []
-};
-
-// [TYPE] resists [TYPE(S)] (x0.5)
-export const RESIST = {
-  [definitions.NORMAL]: [definitions.ROCK],
-  [definitions.FIRE]: [definitions.FIRE, definitions.WATER, definitions.ROCK, definitions.DRAGON],
-  [definitions.WATER]: [definitions.WATER, definitions.GRASS, definitions.DRAGON],
-  [definitions.ELECTRIC]: [definitions.ELECTRIC, definitions.GRASS, definitions.DRAGON],
-  [definitions.GRASS]: [definitions.FIRE, definitions.GRASS, definitions.POISON, definitions.FLYING, definitions.BUG, definitions.DRAGON],
-  [definitions.ICE]: [definitions.WATER, definitions.ICE],
-  [definitions.FIGHTING]: [definitions.POISON, definitions.FLYING, definitions.PSYCHIC, definitions.BUG],
-  [definitions.POISON]: [definitions.POISON, definitions.GROUND, definitions.ROCK, definitions.GHOST],
-  [definitions.GROUND]: [definitions.GRASS, definitions.BUG],
-  [definitions.FLYING]: [definitions.ELECTRIC, definitions.ROCK],
-  [definitions.PSYCHIC]: [definitions.PSYCHIC],
-  [definitions.BUG]: [definitions.FIRE, definitions.FIGHTING, definitions.FLYING, definitions.GHOST],
-  [definitions.ROCK]: [definitions.FIGHTING, definitions.GROUND],
-  [definitions.GHOST]: [],
-  [definitions.DRAGON]: []
-};
-
-// [TYPE] is strong against [TYPE(S)] (x2)
-export const STRENGTH = {
-  [definitions.NORMAL]: [],
-  [definitions.FIRE]: [definitions.GRASS, definitions.ICE, definitions.BUG],
-  [definitions.WATER]: [definitions.FIRE, definitions.GROUND, definitions.ROCK],
-  [definitions.ELECTRIC]: [definitions.WATER, definitions.FLYING],
-  [definitions.GRASS]: [definitions.WATER, definitions.GROUND, definitions.ROCK],
-  [definitions.ICE]: [definitions.GRASS, definitions.GROUND, definitions.FLYING, definitions.DRAGON],
-  [definitions.FIGHTING]: [definitions.NORMAL, definitions.ICE, definitions.ROCK],
-  [definitions.POISON]: [definitions.GRASS, definitions.BUG],
-  [definitions.GROUND]: [definitions.FIRE, definitions.ELECTRIC, definitions.POISON, definitions.ROCK],
-  [definitions.FLYING]: [definitions.GRASS, definitions.FIGHTING, definitions.BUG],
-  [definitions.PSYCHIC]: [definitions.FIGHTING, definitions.POISON],
-  [definitions.BUG]: [definitions.GRASS, definitions.POISON, definitions.PSYCHIC],
-  [definitions.ROCK]: [definitions.FIRE, definitions.ICE, definitions.FLYING, definitions.BUG],
-  [definitions.GHOST]: [definitions.GHOST],
-  [definitions.DRAGON]: [definitions.DRAGON]
-};
+export const IMMUNITY = chart.IMMUNITY;
+// [TYPE] is not very effective against [TYPE(S)] (x0.5)
+export const RESIST = chart.RESIST;
+// [TYPE] is super effective against [TYPE(S)] (x2)
+export const STRENGTH = chart.STRENGTH;
