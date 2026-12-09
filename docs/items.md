@@ -1,0 +1,53 @@
+# Items
+
+Bag items are classes in `src/items/`, exported together as `Items` (`Items.Potion`, `Items.Pokeball`, …). Held items live separately in `src/items/held/` (`getHeldItem`, the per-generation `HELD_ITEMS_GEN2` / `HELD_ITEMS_GEN3` / `HELD_ITEMS_LATER` tables).
+
+## String ids
+
+Every item has a **unique, stable string id** in snake_case. Use it whenever code needs to refer to an item: bag entries, mart stock, script commands, save data. Don't use a numeric id or the display name.
+
+```js
+import { Items, ITEM_IDS } from '@spriteworld/pokemon-data';
+
+ITEM_IDS.POTION        // 'potion'
+new Items.Potion().id  // 'potion'
+new Items.Potion().getId()
+```
+
+- **Derived by default.** `BaseItem` builds the id from `name` with `itemIdFromName()`: it strips accents and punctuation, lowercases, and joins words with `_`. So `'Poké Ball'` → `'poke_ball'`, `'S.S. Ticket'` → `'ss_ticket'`, `"Oak's Parcel"` → `'oaks_parcel'`.
+- **Explicit when needed.** Pass `id` to `super({ id, name, … })` when the derived id would be awkward, e.g. `'Cut (HM01)'` → `id: 'hm01_cut'` and `'RageCandyBar'` → `id: 'rage_candy_bar'`. `BallItem` passes `id` through.
+- **Never change an id once it's in use.** Saves store bag contents by id. Renaming an item's display name is safe only if its id stays the same, so set `id` explicitly before renaming.
+
+## `ITEM_IDS`
+
+`src/items/itemIds.js` is a static, frozen map from the upper-cased id to the id (`POTION: 'potion'`). It's a literal rather than computed, so it's greppable. `src/items/itemIds.test.js` fails if:
+
+- two items share an id,
+- an id isn't snake_case,
+- an item has no matching `ITEM_IDS` entry (or vice versa).
+
+When you add an item, add its class to `src/items/index.js` and its entry to `itemIds.js`.
+
+## In and out of battle
+
+This follows the Gen 3 decomps (pokeemerald `src/data/items.h`, `src/item_use.c`):
+
+- **One bag.** The player has one inventory, used in the overworld and in battle. The battle bag is the same bag opened in a battle mode; there's no separate battle inventory.
+- **`battleUsage` is just a flag.** It says whether an item can be chosen from the bag in battle, and how it's targeted. It doesn't hold an effect.
+  - `'medicine'`: opens the party menu (pokeemerald `ITEM_B_USE_MEDICINE`): potions, status heals, revives, ethers, drinks.
+  - `'other'`: acts straight away on the active battler or the battle (`ITEM_B_USE_OTHER`): X items, Guard Spec., Dire Hit, Poké Doll, Fluffy Tail, and every ball (via `BallItem`).
+  - `false` (the default): can't be used in battle; key items, vitamins, Rare Candy, stones, etc.
+
+  `item.getBattleUsage()` returns the flag and `item.isBattleUsable()` tests it.
+- **One effect per item.** What an item does is one entry per generation in `src/items/battle/battleEffects.js` (from pokeemerald `item_effects.h`, pokecrystal and pokered). Like `gItemEffectTable`, that entry applies wherever the item is used. Get it with `item.getEffect(generation)` or `getBattleItemEffect(id, generation)`. Balls are the exception: their catch logic lives in `BallItem`. `src/items/battleUsage.test.js` keeps the flag and the table in step: an item has a battle effect in some generation if and only if it's flagged (balls aside), and `'medicine'` items have `medicine`/`pp` effects while `'other'` items have `stat`/`escape` effects.
+- **Used up immediately.** An item used in battle is gone from the bag; running away or losing doesn't refund it.
+- **Held items** belong to the Pokémon, not the bag. A held item consumed or stolen in a Gen 3 battle is gone for good: the battle writes the change back to the party Pokémon.
+- **Enemy trainers** have no bag. Their items are a list in the trainer data (`gTrainers[].items`), each spent once.
+- **Vitamins and PP items** (HP Up … Carbos, PP Up, PP Max) aren't battle items. Their effect on a Pokémon is
+  `applyVitamin` / `applyPpUp` in `src/pokemon/statItems.js`, per generation; see `docs/StoredMon.md`.
+
+## What belongs here
+
+Only **generic** items belong in this package: things that show up across games and regions, like medicine, balls, vitamins, battle items, evolution stones, TMs/HMs, rods, the Bicycle and the Kanto fossils (Dome Fossil, Helix Fossil, Old Amber).
+
+**World- or story-specific** items (Oak's Parcel, S.S. Ticket, Silph Scope, Devon Goods, Magma Emblem, Red Scale, …) live with the world that uses them, in `character/worlds/<world>/items/`. They subclass `BaseItem` from this package and set an explicit `id`, which must not clash with any id in `ITEM_IDS`. See `character/docs/worlds.md`.

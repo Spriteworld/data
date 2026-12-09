@@ -1,0 +1,65 @@
+/**
+ * Volatile (battler-tag) conditions. These clear on switch-out unless Baton Passed.
+ * Names follow PokeRogue's BattlerTagType where one exists.
+ */
+export const VOLATILE = Object.freeze({
+  CONFUSED: 'CONFUSED',
+  FLINCHED: 'FLINCHED',
+  INFATUATED: 'INFATUATED',
+  SEEDED: 'SEEDED',
+  NIGHTMARE: 'NIGHTMARE',
+  CURSED: 'CURSED',
+  TRAPPED: 'TRAPPED',            // Mean Look / Block / Spider Web
+  BOUND: 'BOUND',                // Wrap / Bind / Fire Spin / Clamp / Whirlpool / Sand Tomb
+  BINDING: 'BINDING',            // Gen 1: the user of a partial-trapping move (locked in; the foe can't move)
+  RECHARGING: 'RECHARGING',
+  CHARGING: 'CHARGING',          // two-turn move first turn
+  SEMI_INVULNERABLE: 'SEMI_INVULNERABLE', // Fly / Dig / Dive / Bounce
+  RAMPAGE: 'RAMPAGE',            // Thrash / Petal Dance / Outrage
+  RAGE: 'RAGE',
+  BIDE: 'BIDE',
+  UPROAR: 'UPROAR',
+  ROLLOUT: 'ROLLOUT',
+  FURY_CUTTER: 'FURY_CUTTER',    // consecutive-use counter
+  SUBSTITUTE: 'SUBSTITUTE',
+  PROTECTED: 'PROTECTED',
+  ENDURING: 'ENDURING',
+  FOCUS_ENERGY: 'FOCUS_ENERGY',
+  DISABLED: 'DISABLED',
+  ENCORE: 'ENCORE',
+  TAUNT: 'TAUNT',
+  TORMENT: 'TORMENT',
+  IMPRISON: 'IMPRISON',
+  PERISH_SONG: 'PERISH_SONG',
+  LOCK_ON: 'LOCK_ON',            // Lock-On / Mind Reader
+  FORESIGHT: 'FORESIGHT',        // Foresight / Odor Sleuth
+  DESTINY_BOND: 'DESTINY_BOND',
+  GRUDGE: 'GRUDGE',
+  INGRAIN: 'INGRAIN',
+  CHARGED: 'CHARGED',            // Charge
+  DEFENSE_CURL: 'DEFENSE_CURL',
+  MINIMIZED: 'MINIMIZED',
+  TRANSFORMED: 'TRANSFORMED',
+  MIMIC: 'MIMIC',
+  CONVERSION: 'CONVERSION',
+  STOCKPILE: 'STOCKPILE',
+  YAWN: 'DROWSY',
+  MAGIC_COAT: 'MAGIC_COAT',
+  SNATCH: 'SNATCH',
+  HELPING_HAND: 'HELPING_HAND',
+  FOLLOW_ME: 'CENTER_OF_ATTENTION',
+  MUD_SPORT: 'MUD_SPORT',
+  WATER_SPORT: 'WATER_SPORT',
+  FLASH_FIRE: 'FLASH_FIRE',
+  TRUANT: 'TRUANT',
+  LOAFING: 'LOAFING',
+  MIST_GEN1: 'MIST_GEN1',
+  X_ACCURACY: 'X_ACCURACY',      // Gen 1/2 X Accuracy: the user's moves skip the accuracy roll        // Gen 1 Mist is a volatile, not a side condition
+  LIGHT_SCREEN_GEN1: 'LIGHT_SCREEN_GEN1',
+  REFLECT_GEN1: 'REFLECT_GEN1',
+  TOXIC_COUNTER: 'TOXIC_COUNTER',
+  CHOICE_LOCKED: 'CHOICE_LOCKED',  // Choice Band: { moveId } while the holder keeps the band
+  SLOW_START: 'SLOW_START',      // Slow Start: { turns } left with Attack and Speed halved
+  ILLUSION: 'ILLUSION',          // Illusion: { species, name } the holder is disguised as
+  UNBURDEN: 'UNBURDEN',          // Unburden: the holder lost its held item (Speed ×2)
+});
