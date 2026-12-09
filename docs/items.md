@@ -7,7 +7,7 @@ Bag items are classes in `src/items/`, exported together as `Items` (`Items.Poti
 Every item has a **unique, stable string id** in snake_case. Use it whenever code needs to refer to an item: bag entries, mart stock, script commands, save data. Don't use a numeric id or the display name.
 
 ```js
-import { Items, ITEM_IDS } from '@spriteworld/pokemon-data';
+import { Items, ITEM_IDS } from '@spriteworld/data';
 
 ITEM_IDS.POTION        // 'potion'
 new Items.Potion().id  // 'potion'

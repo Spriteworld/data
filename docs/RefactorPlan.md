@@ -3,7 +3,7 @@
 > **2026-12-07:** the legacy layer this plan refers to (`BasePokemon`, `CalcDamage`, `calcStats`, `multiTurn.js` / `multiHit.js` / `priority.js`, `moves/statStages.js`, `utilities/showdown.js`, `HELD_ITEMS`, `getTypesByGen`, …) has been deleted; see BattleRules.md "Unused code removed". The plan is kept as a record.
 
 ## Context
-data/ (`@spriteworld/pokemon-data`) has grown two layers. The legacy layer is class-per-move/item, per-game sheet dumps, and calc functions under `pokemon/utilities`. The new battle-pr layer is `mechanics/`, the generated decomp tables, and the attrs. Both are live, and they overlap. The user asked for the refactor to be identified. This plan ranks the findings and orders the work so each step stays additive and backward-compatible: legacy exports keep working until battle-pr M12.
+data/ (`@spriteworld/data`) has grown two layers. The legacy layer is class-per-move/item, per-game sheet dumps, and calc functions under `pokemon/utilities`. The new battle-pr layer is `mechanics/`, the generated decomp tables, and the attrs. Both are live, and they overlap. The user asked for the refactor to be identified. This plan ranks the findings and orders the work so each step stays additive and backward-compatible: legacy exports keep working until battle-pr M12.
 
 Constraints (from memory and BattleRules.md):
 - JS only.

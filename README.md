@@ -1,6 +1,6 @@
 # Spriteworld/Data
 
-`@spriteworld/pokemon-data`: the Pokémon data and rules behind Spriteworld. It holds species (Gens 1–9), moves
+`@spriteworld/data`: the Pokémon data and rules behind Spriteworld. It holds species (Gens 1–9), moves
 (Gens 1–8), abilities, items, type charts and learnsets, and the battle rules (formulas, move / ability / item attrs, battle features)
 that the battle engine (`@spriteworld/battle`) and the game (`@spriteworld/character`) read.
 
@@ -15,7 +15,7 @@ npm test             # tests (`npm run test:watch` for watch mode)
 ```
 
 ```js
-import { getMoveDef, getBattleSpecies, getHeldItem, Mechanics, WEATHER } from '@spriteworld/pokemon-data';
+import { getMoveDef, getBattleSpecies, getHeldItem, Mechanics, WEATHER } from '@spriteworld/data';
 
 getMoveDef('thunder', 3).attrs;            // a move's battle view and attrs, for one generation
 getHeldItem('heat_rock', 4)?.holdEffect;   // 'HEAT_ROCK' (null before Gen 4)

@@ -3,7 +3,7 @@
 A **world dex** is a world's version of the Pokémon data. It covers which species exist, the order of the Pokédex, and the world's changes to species data, evolutions and level-up learnsets. It is plain, JSON-safe data (a **DexSpec**) layered over this package's tables. Nothing is copied: an empty spec is the plain data for the game's generation.
 
 ```js
-import { createDex, Mechanics } from '@spriteworld/pokemon-data';
+import { createDex, Mechanics } from '@spriteworld/data';
 
 const dex = createDex({
   game: 'POKEMON FIRE',
