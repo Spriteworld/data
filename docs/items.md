@@ -50,13 +50,15 @@ This follows the Gen 3 decomps (pokeemerald `src/data/items.h`, `src/item_use.c`
 
 A key item that does something when the player uses it in the overworld (from the bag, or with the registered-item
 key) says what in its `onUse(field)`. `field` is the game's overworld (`FieldContext` in `src/items/BaseItem.js`):
-what the item needs to know (`inside`, `canBike`, `onBike`, `onSurf`, `facingWater`, `hasFlag(name)`) and what it
-can do (`setBike(on)`, `setSurf(on)`, `openTownMap()`). The game does the doing. `onUse` returns true when the item
+what the item needs to know (`inside`, `canBike`, `onBike`, `onSurf`, `canSurfAhead`, `hasFlag(name)`) and what it
+can do (`setBike(on)`, `surf()`, `openTownMap()`). The game does the doing. `onUse` returns true when the item
 did something, and false when it can't be used here, so the game can say it isn't the time. `item.hasUse()` says
 whether the item has an `onUse`; `item.use(field)` runs it.
 
-- **Bicycle:** gets off; or gets on outdoors where the map allows it.
-- **Surf (HM03):** once `has_surf` is set, gets off the water, or onto the water ahead.
+- **Bicycle:** gets off; or gets on outdoors where the map allows it. Never while surfing.
+- **Surf (HM03):** once `has_surf` is set, gets onto the water ahead, if nothing is on it (`canSurfAhead`: no rock,
+  wall, building or character). Not while surfing: the player gets off by moving onto the shore. From the bike is
+  fine; the bike is put away.
 - **Town Map:** opens it.
 
 A key item with no `onUse` (the Poké Flute, the story items) does what the map says: the game runs the map's script

@@ -4,7 +4,7 @@
 import { STATS } from '../stats';
 import { genNumber } from '../mechanics/util.js';
 import { getBattleSpecies } from '../pokedex/battleSpecies.js';
-import { calcStat } from './utilities/calcStat.js';
+import { calcStats } from './calcStats.js';
 import { toStoredStats, STORED_STAT_KEYS } from './storedMon.js';
 
 const LEGACY = {
@@ -16,7 +16,7 @@ const legacy = block => Object.fromEntries(STORED_STAT_KEYS.map(k => [LEGACY[k],
 
 /**
  * The six stats of a stored Pokémon at its level, from its species' base stats, IVs, EVs and nature, with the
- * generation's formula (Gen 1/2: DVs and stat exp; a Gen 1/2 `evs.special` feeds both Special stats).
+ * generation's formula (`calcStats`: Gen 1/2 DVs and stat exp; a Gen 1/2 `evs.special` feeds both Special stats).
  * @param {import('./storedMon.js').StoredMon} mon
  * @param {number|object} [generation=3]
  * @param {object} [opts]
@@ -32,13 +32,8 @@ export function storedStats(mon, generation = 3, { evs } = {}) {
   if (genNumber(generation) <= 2 && ev.special !== undefined) {
     legacyEvs[STATS.SPECIAL_ATTACK] = legacyEvs[STATS.SPECIAL_DEFENSE] = ev.special;
   }
-  const base = legacy(species.baseStats);
-  const ivs = legacy(toStoredStats(mon.ivs));
-  const out = {};
-  for (const k of STORED_STAT_KEYS) {
-    out[k] = k === 'hp' && species.species === 'shedinja'
-      ? 1
-      : calcStat(LEGACY[k], mon.level, mon.nature, base, ivs, legacyEvs, generation);
-  }
-  return out;
+  return calcStats({
+    species: species.species, baseStats: species.baseStats, level: mon.level, nature: mon.nature,
+    ivs: legacy(toStoredStats(mon.ivs)), evs: legacyEvs,
+  }, generation);
 }

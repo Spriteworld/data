@@ -13,7 +13,7 @@ import {
   buildStoredMon, buildMovePool, resolveSpecies, getMoveMaxPP,
   getSpeciesDisplayName,
   isShiny, NATURE_ORDER, toStoredMove, maxPp, applyVitamin, applyPpUp, VITAMIN_STATS,
-  storedStats,
+  storedStats, calcStats, gen12Dvs,
 } from './pokemon';
 import { RNG } from './utilities/rng.js';
 import * as Abilities from './abilities';
@@ -110,6 +110,8 @@ export {
   pokerusDayTick,
   generationForGame,
   storedStats,
+  calcStats,
+  gen12Dvs,
 
   Mechanics,
   calcMoveDamage,

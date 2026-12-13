@@ -28,8 +28,9 @@ export function itemIdFromName(name) {
  * @property {boolean} onBike
  * @property {(on: boolean) => void} setBike - get on or off the Bicycle
  * @property {boolean} onSurf
- * @property {boolean} facingWater - the tile the player faces is water
- * @property {(on: boolean) => void} setSurf - get onto or off the water
+ * @property {boolean} canSurfAhead - the tile the player faces is water the mount can go onto: no rock, wall,
+ *   building or character on it
+ * @property {() => void} surf - get onto the water ahead (getting off is moving onto the shore)
  * @property {(name: string) => boolean} hasFlag - a story flag is set
  * @property {() => void} openTownMap
  */

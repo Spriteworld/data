@@ -1,5 +1,6 @@
 import { ACCURACY_STAGE_RATIOS, STAT_STAGE_RATIOS_GEN1_2, clampStage } from './statStages.js';
-import { genNumber, idiv, is, isPhysicalType } from './util.js';
+import { genNumber, idiv, is } from './util.js';
+import { isPhysicalMove } from './moveKind.js';
 import { feature } from './features.js';
 import { abilitySet, readStage, targetAbilities } from './abilityDamage.js';
 import { isIcy, isRainy, isSunny, weatherFor, WEATHER } from '../weather.js';
@@ -125,8 +126,7 @@ export function getHitChance(p, generation = 3) {
   if (is(p.weather, WEATHER.FOG)) calc = idiv(calc * 6, 10);
   if (p.defenderConfused && defAbility.has('TANGLED_FEET')) calc = idiv(calc * 50, 100);
   // Hustle cuts physical moves: by type, or by category with the physicalSpecialSplit battle feature.
-  const physical = feature(generation, 'physicalSpecialSplit') && p.moveCategory
-    ? p.moveCategory === 'PHYSICAL' : p.moveType && isPhysicalType(p.moveType);
+  const physical = isPhysicalMove(p.moveCategory, p.moveType, generation);
   if (atkAbility.has('HUSTLE') && physical) calc = idiv(calc * 80, 100);
   if (is(p.defenderHoldEffect, 'EVASION_UP') || brightPowder(p.defenderHoldEffect)) {
     calc = idiv(calc * (100 - (p.defenderHoldParam ?? 10)), 100);

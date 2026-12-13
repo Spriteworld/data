@@ -14,4 +14,5 @@ export {
 export { NATURE_ORDER, isShiny } from './personality.js';
 export { maxPp, toStoredMove } from './storedMon.js';
 export { storedStats } from './storedStats.js';
+export { calcStats, gen12Dvs } from './calcStats.js';
 export { VITAMIN_STATS, applyVitamin, applyPpUp } from './statItems.js';

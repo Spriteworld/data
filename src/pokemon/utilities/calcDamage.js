@@ -3,7 +3,8 @@ import { getTypeMultipliers } from '../../mechanics/typeMultipliers.js';
 import { critMultiplier } from '../../mechanics/crit.js';
 import { applyBadgeBoost, spDefenseBadgeCount } from '../../mechanics/badges.js';
 import { feature } from '../../mechanics/features.js';
-import { genNumber, hasStatus, idiv, is, isExplosionEffect, isPhysicalType, normalizeKey } from '../../mechanics/util.js';
+import { isPhysicalMove } from '../../mechanics/moveKind.js';
+import { genNumber, hasStatus, idiv, is, isExplosionEffect, normalizeKey } from '../../mechanics/util.js';
 import {
   abilitySet, targetAbilities, readStage, abilityPowerMods, abilityAttackMods, abilityDefenseMods,
   abilityFinalMods, stabMod, applyMods,
@@ -130,9 +131,7 @@ const product = mults => mults.reduce((a, m) => a * (m / 10), 1);
 const stage = (side, key) => side.stages?.[key] ?? 0;
 
 /** Physical by the move's category (physicalSpecialSplit battle feature) or by its type. */
-const isPhysical = (input, generation) => (feature(generation, 'physicalSpecialSplit')
-  ? normalizeKey(input.category) === 'PHYSICAL'
-  : isPhysicalType(input.moveType));
+const isPhysical = (input, generation) => isPhysicalMove(input.category, input.moveType, generation);
 
 const isStab = (attacker, moveType) => (attacker.types ?? []).some(t => String(t).toUpperCase() === String(moveType).toUpperCase());
 
@@ -342,9 +341,7 @@ export function calcDamageGen3(input, generation = 3) {
   let power = input.power;
   if (!power) return result({});
   const type = normalizeKey(moveType);
-  const physical = feature(generation, 'physicalSpecialSplit')
-    ? normalizeKey(input.category) === 'PHYSICAL'
-    : isPhysicalType(type);
+  const physical = isPhysical(input, generation);
   // A battler's ability may be a list: its ability and its PokeRogue passive.
   const aAbility = abilitySet(A.ability);
   const dAbility = targetAbilities(aAbility, abilitySet(D.ability));
@@ -512,9 +509,7 @@ export function calcDamageModern(input, generation) {
   const { attacker: A, defender: D, field = {}, moveType } = input;
   if (!input.power) return result({});
   const type = normalizeKey(moveType);
-  const physical = feature(generation, 'physicalSpecialSplit')
-    ? normalizeKey(input.category) !== 'SPECIAL'
-    : isPhysicalType(type);
+  const physical = isPhysical(input, generation);
   const [aKey, dKey] = physical ? ['attack', 'defense'] : ['spAttack', 'spDefense'];
   const crit = !!input.isCrit;
   const aAbility = abilitySet(A.ability);

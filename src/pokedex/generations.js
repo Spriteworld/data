@@ -1,34 +1,13 @@
 import { gen_1, gen_2, gen_3, gen_6 } from '../types';
-import * as MOVE_TYPES from '../moves/definitions';
 import { PHYSICAL_TYPES_GEN1_3 } from '../mechanics/util.js';
 
 /**
  * Physical move types in Gen 1–3: there the physical/special split is decided by the move's
  * *type*, not a per-move category. The one Set lives in mechanics/util.js; re-exported here.
+ * Whether a move is physical: mechanics/moveKind.js `isPhysicalMove`.
  * @type {Set<string>}
  */
 export { PHYSICAL_TYPES_GEN1_3 };
-
-/**
- * Returns effective move category for Gen 1–3 damage calculation.
- * STATUS moves remain STATUS; all others are resolved by move type.
- * @param {object} move
- * @return {string} MOVE_TYPES.PHYSICAL | MOVE_TYPES.SPECIAL | MOVE_TYPES.STATUS
- */
-function categoryByType(move) {
-  if (move.category === MOVE_TYPES.STATUS) return MOVE_TYPES.STATUS;
-  return PHYSICAL_TYPES_GEN1_3.has(move.type) ? MOVE_TYPES.PHYSICAL : MOVE_TYPES.SPECIAL;
-}
-
-/**
- * Returns effective move category for Gen 4+ damage calculation.
- * Each move carries its own category field.
- * @param {object} move
- * @return {string}
- */
-function categoryByMove(move) {
-  return move.category;
-}
 
 /**
  * Per-generation configs (GEN_1…GEN_9) and the national dex range each generation
@@ -40,7 +19,6 @@ function categoryByMove(move) {
  * @property {number}   gen             - Generation number (1–9)
  * @property {string}   name            - Human-readable generation name
  * @property {object}   typeChart       - Type chart module (gen_1 | gen_2 | gen_3 | gen_6): TYPES, IMMUNITY/RESIST/STRENGTH, and for Gen 1–3 the ordered MATCHUPS + FORESIGHT_INDEX
- * @property {function(object): string} getCategory - Returns effective move category for damage calc
  * Crit odds are mechanics/crit.js (`getCritChance`, driven by the `critStages` battle feature).
  * Rules a world can change (abilities, crit and spread multipliers, cartridge bugs …) are battle features
  * (mechanics/features.js), not fields here.
@@ -51,7 +29,6 @@ export const GEN_1 = {
   gen: 1,
   name: 'Generation I',
   typeChart: gen_1,
-  getCategory: categoryByType,
 };
 
 /** @type {GenerationConfig} */
@@ -59,7 +36,6 @@ export const GEN_2 = {
   gen: 2,
   name: 'Generation II',
   typeChart: gen_2,
-  getCategory: categoryByType,
 };
 
 /**
@@ -71,7 +47,6 @@ export const GEN_3 = {
   gen: 3,
   name: 'Generation III',
   typeChart: gen_3,
-  getCategory: categoryByType,
 };
 
 /**
@@ -83,7 +58,6 @@ export const GEN_4 = {
   gen: 4,
   name: 'Generation IV',
   typeChart: gen_3,
-  getCategory: categoryByMove,
 };
 
 /** @type {GenerationConfig} */
@@ -91,7 +65,6 @@ export const GEN_5 = {
   gen: 5,
   name: 'Generation V',
   typeChart: gen_3,
-  getCategory: categoryByMove,
 };
 
 /**
@@ -102,7 +75,6 @@ export const GEN_6 = {
   gen: 6,
   name: 'Generation VI',
   typeChart: gen_6,
-  getCategory: categoryByMove,
 };
 
 /**
@@ -113,7 +85,6 @@ export const GEN_7 = {
   gen: 7,
   name: 'Generation VII',
   typeChart: gen_6,
-  getCategory: categoryByMove,
 };
 
 /**
@@ -124,7 +95,6 @@ export const GEN_8 = {
   gen: 8,
   name: 'Generation VIII',
   typeChart: gen_6,
-  getCategory: categoryByMove,
 };
 
 /**
@@ -135,7 +105,6 @@ export const GEN_9 = {
   gen: 9,
   name: 'Generation IX',
   typeChart: gen_6,
-  getCategory: categoryByMove,
 };
 
 /**

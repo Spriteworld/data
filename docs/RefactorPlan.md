@@ -47,7 +47,7 @@ Status: all five items are fixed, with regression tests in `pokemon/basePokemon.
 > Gen 1 crit formula on `Math.random`) are removed: crit is `mechanics/crit.js` plus the `critStages` battle feature, and
 > the old test's thresholds moved to `mechanics/mechanics.test.js`. The last internal `../index.js` imports
 > (`moves/index.js`, `pokemon/utilities/calcStat.js`) now import their siblings directly.
-- **Physical/special split by type:** keep `mechanics/util.js` and have `pokedex/generations.js` (`PHYSICAL_TYPES_GEN1_3`, `categoryByType`) and `moves/moveDefs.js:77` re-export or call it. Both export names now point at the same Set.
+- **Physical/special split by type:** `PHYSICAL_TYPES_GEN1_3` lives in `mechanics/util.js` (`pokedex/generations.js` re-exports it). Whether a damaging move is physical is `mechanics/moveKind.js` `isPhysicalMove(category, type, generation)`, used by the damage calcs, Hustle, Counter / Mirror Coat and the engine's damage records. The per-gen `getCategory` is gone.
 - **Crit:** the `GEN_N.critStages` and `gen1CritChance` fields delegate to `mechanics/crit.js`, which also removes `Math.random`. The crit damage multiplier is the `useModernCritMultiplier` battle feature (`critMultiplier(generation)`); `GEN_N` no longer has a `critMultiplier` field.
 - **Stat-stage tables:** `moves/statStages.js` re-exports from `mechanics/statStages.js`, and `calcAccuracy` uses the exact ratios. *(calcAccuracy now delegates to `getHitChance`; the +4…+6 legacy multipliers are corrected.)*
 - **Type charts:** `GEN_N.typeChart` and `getTypesByGen` stay as legacy shapes but are built from `types/matchups/gen{1,2,3}.js`. Gen 4+ keeps `gen_6.js`, plus Gen 9 coverage. Merge the identical gen2/gen3 matchups into one table with an alias.

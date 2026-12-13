@@ -1,6 +1,7 @@
 import MoveAttr from './MoveAttr.js';
 import { VOLATILE } from '../../volatile.js';
-import { genNumber, PHYSICAL_TYPES_GEN1_3 } from '../../mechanics/util.js';
+import { genNumber } from '../../mechanics/util.js';
+import { isPhysicalMove } from '../../mechanics/moveKind.js';
 import { getMoveDef } from '../moveDefs.js';
 
 // ─── Reactive moves ─────────────────────────────────────────────────────────
@@ -14,12 +15,6 @@ import { getMoveDef } from '../moveDefs.js';
 //   `ctx.lastMoveDamage`: the last damage any move dealt in the battle (pokered wDamage, Gen 1).
 
 const COUNTER = 68;
-
-/** Gen 1–3 physical/special split by type; Gen 4+ by the move's category. */
-function isPhysicalMove(def, gen) {
-  if (gen <= 3) return PHYSICAL_TYPES_GEN1_3.has(def.type);
-  return def.category === 'PHYSICAL';
-}
 
 /**
  * Counter (kind 'physical') and Mirror Coat (kind 'special'): twice the damage the user took
@@ -53,8 +48,10 @@ export class CounterAttr extends MoveAttr {
     const source = ctx.battler(record[`${this.kind}By`]);
     if (!amount || !source || source.fainted || source.side === user.side) return 0;
     if (gen === 2) {
-      const last = target.lastMoveId != null && target.lastMoveId !== COUNTER ? getMoveDef(target.lastMoveId, 2) : null;
-      if (!last?.power || isPhysicalMove(last, 2) !== (this.kind === 'physical')) return 0;
+      // Of the same kind the engine recorded the damage under (the physicalSpecialSplit feature decides both).
+      const rules = ctx.rules ?? ctx.generation;
+      const last = target.lastMoveId != null && target.lastMoveId !== COUNTER ? getMoveDef(target.lastMoveId, rules) : null;
+      if (!last?.power || isPhysicalMove(last.category, last.type, rules) !== (this.kind === 'physical')) return 0;
     }
     return amount;
   }

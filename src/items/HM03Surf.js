@@ -8,15 +8,12 @@ export default class HM03Surf extends BaseItem {
       category: 'key',
       aliases: ['HM03 Surf', 'HM03Surf'],
       description: 'Teaches a Pokémon the move Surf. Usable outside of battle.',
-      // Once the player may surf (the has_surf flag): get off the water, or onto the water ahead.
+      // Once the player may surf (the has_surf flag): onto the water ahead, if the mount can go there (no rock,
+      // wall, building or someone on it). Not while surfing: the player gets off by moving onto the shore, and
+      // stopping on the water would leave them standing on it. From the bike is fine: the bike is put away.
       onUse: (field) => {
-        if (!field.hasFlag('has_surf')) return false;
-        if (field.onSurf) {
-          field.setSurf(false);
-          return true;
-        }
-        if (!field.facingWater) return false;
-        field.setSurf(true);
+        if (!field.hasFlag('has_surf') || field.onSurf || !field.canSurfAhead) return false;
+        field.surf();
         return true;
       },
     });

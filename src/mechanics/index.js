@@ -3,6 +3,7 @@
  */
 export * from './util.js';
 export * from './features.js';
+export * from './moveKind.js';
 export * from '../weather.js';
 export * from './ruleset.js';
 export * from './statStages.js';

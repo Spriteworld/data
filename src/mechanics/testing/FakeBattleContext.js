@@ -189,9 +189,10 @@ export default class FakeBattleContext {
     if (this.abilityBlocks('preStatus', target, { status, ...this.effectParams(opts) })) return false;
     if (target.status) return false;
     if (status === 'SLEEP' && this.uproar) return false;
+    // Safeguard, then type immunity: BattleContext's order.
+    if (!opts.byAbility && this.sideConditions[target.side].SAFEGUARD && opts.source && opts.source.side !== target.side) return false;
     const kind = statusKind(status);
     if (!opts.ignoreImmunity && isStatusImmuneByType(kind, target.types, this.generation, { moveType: opts.fromSecondary ? opts.moveType : undefined })) return false;
-    if (!opts.byAbility && this.sideConditions[target.side].SAFEGUARD && opts.source && opts.source.side !== target.side) return false;
     target.status = status;
     if (opts.turns !== undefined) target.statusTurns = opts.turns;
     this.log.push(['status', target.index, status]);
@@ -211,6 +212,7 @@ export default class FakeBattleContext {
     const abilities = [target.ability, target.passive].filter(Boolean);
     let dropped = false;
     for (const [stat, nominal] of Object.entries(changes)) {
+      // Simple / Contrary first, then Mist and the drop blockers (pokeemerald-expansion ChangeStatBuffs; BattleContext too).
       const delta = abilityStatDelta(nominal, abilities, this.rules ?? this.generation);
       const blockedByMist = delta < 0 && !opts.self && !opts.ignoreMist && this.sideConditions[target.side].MIST;
       if (blockedByMist) { applied[stat] = 0; continue; }

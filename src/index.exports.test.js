@@ -10,7 +10,7 @@ const CONSUMED = [
   'normalizeItemId', 'holdEffectOf', 'heldItemName', 'heldItemRunsOn', 'applyHeldItem', 'buildStoredMon',
   'buildMovePool', 'getMoveMaxPP', 'resolveSpecies', 'getSpeciesDisplayName', 'isShiny', 'NATURE_ORDER',
   'toStoredMove', 'maxPp', 'applyVitamin', 'applyPpUp', 'VITAMIN_STATS', 'hadPokerus', 'pokerusState',
-  'givePokerusRandomly', 'blackoutMoneyLoss', 'spreadPokerus', 'pokerusDayTick', 'generationForGame', 'storedStats',
+  'givePokerusRandomly', 'blackoutMoneyLoss', 'spreadPokerus', 'pokerusDayTick', 'generationForGame', 'storedStats', 'calcStats', 'gen12Dvs',
   'Mechanics', 'calcMoveDamage', 'rollDamageRandom', 'applyDamageRandom', 'getMoveDef', 'getAllMoveDefs',
   'normalizeMoveKey', 'GEN_DIFFERENCES', 'substituteBlock', 'MOVE_TARGET', 'MOVE_FLAG', 'hasFlag', 'applyMoveAttrs',
   'PROTECT_STREAK', 'metronomeMoves', 'escapeBlocker', 'VOLATILE', 'SIDE_CONDITION', 'BATTLE_TERRAIN',
