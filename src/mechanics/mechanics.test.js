@@ -1,6 +1,6 @@
 import FakeRng from './testing/FakeRng.js';
 import { applyStatStage } from './statStages.js';
-import { getTypeMultipliers, getTypeEffectiveness, effectivenessLabel, gen1AiTypeEffectiveness } from './typeMultipliers.js';
+import { getTypeMultipliers, getTypeEffectiveness, gen1AiTypeEffectiveness } from './typeMultipliers.js';
 import { getCritChance, rollCrit } from './crit.js';
 import { getHitChance, rollHit } from './accuracy.js';
 import { getEffectiveSpeed, rollQuickClaw, orderActions } from './turnOrder.js';
@@ -319,19 +319,6 @@ describe('isStatusImmuneByType — extra cases', () => {
 });
 
 // ── typeMultipliers.js ───────────────────────────────────────────────────────
-
-describe('effectivenessLabel', () => {
-  test.each([
-    [0, 'immune'],
-    [0.25, 'notVeryEffective'],
-    [0.5, 'notVeryEffective'],
-    [1, 'effective'],
-    [2, 'superEffective'],
-    [4, 'superEffective'],
-  ])('labels %p as %s', (eff, label) => {
-    expect(effectivenessLabel(eff)).toBe(label);
-  });
-});
 
 describe('getTypeMultipliers — generation differences', () => {
   test('Bug vs Poison is ×2 in Gen 1 and ×0.5 in Gen 3', () => {

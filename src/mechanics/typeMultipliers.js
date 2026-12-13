@@ -77,15 +77,3 @@ export function gen1AiTypeEffectiveness(moveType, defenderTypes, generation = 1)
   const first = getTypeMultipliers(moveType, defenderTypes, generation)[0];
   return first === undefined ? 1 : first / 10;
 }
-
-/**
- * Classify an effectiveness value for messages.
- * @param {number} eff
- * @returns {'immune'|'notVeryEffective'|'effective'|'superEffective'}
- */
-export function effectivenessLabel(eff) {
-  if (eff === 0) return 'immune';
-  if (eff < 1) return 'notVeryEffective';
-  if (eff > 1) return 'superEffective';
-  return 'effective';
-}

@@ -20,7 +20,6 @@ export default class Potion extends BaseItem {
         target.currentHp += restoredHp;
 
         let player = action.player.getName();
-        let beforeHP = target.currentHp - restoredHp;
         let currentHP = target.currentHp;
         let itemName = this.name;
 

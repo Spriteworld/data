@@ -1,5 +1,4 @@
 import { getPokedexByGameId, getPokedexByGeneration } from './utilities/getPokedexByGameId.js';
-import { GENERATION_RANGES } from './generations.js';
 
 export class Pokedex {
   constructor(gameId=null) {
