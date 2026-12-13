@@ -46,6 +46,22 @@ This follows the Gen 3 decomps (pokeemerald `src/data/items.h`, `src/item_use.c`
 - **Vitamins and PP items** (HP Up … Carbos, PP Up, PP Max) aren't battle items. Their effect on a Pokémon is
   `applyVitamin` / `applyPpUp` in `src/pokemon/statItems.js`, per generation; see `docs/StoredMon.md`.
 
+## Using a key item
+
+A key item that does something when the player uses it in the overworld (from the bag, or with the registered-item
+key) says what in its `onUse(field)`. `field` is the game's overworld (`FieldContext` in `src/items/BaseItem.js`):
+what the item needs to know (`inside`, `canBike`, `onBike`, `onSurf`, `facingWater`, `hasFlag(name)`) and what it
+can do (`setBike(on)`, `setSurf(on)`, `openTownMap()`). The game does the doing. `onUse` returns true when the item
+did something, and false when it can't be used here, so the game can say it isn't the time. `item.hasUse()` says
+whether the item has an `onUse`; `item.use(field)` runs it.
+
+- **Bicycle:** gets off; or gets on outdoors where the map allows it.
+- **Surf (HM03):** once `has_surf` is set, gets off the water, or onto the water ahead.
+- **Town Map:** opens it.
+
+A key item with no `onUse` (the Poké Flute, the story items) does what the map says: the game runs the map's script
+for that item where the player stands (character `docs/scriptables.md`, "Item triggers").
+
 ## What belongs here
 
 Only **generic** items belong in this package: things that show up across games and regions, like medicine, balls, vitamins, battle items, evolution stones, TMs/HMs, rods, the Bicycle and the Kanto fossils (Dome Fossil, Helix Fossil, Old Amber).

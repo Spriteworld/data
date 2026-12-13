@@ -19,6 +19,21 @@ export function itemIdFromName(name) {
     .replace(/^_+|_+$/g, '');
 }
 
+/**
+ * The overworld a key item is used in, as the game gives it to the item's `onUse(field)` (docs/items.md "Using a key
+ * item"). The item says what it does with it; the game does the doing.
+ * @typedef {object} FieldContext
+ * @property {boolean} inside - the player is indoors
+ * @property {boolean} canBike - the map allows the Bicycle
+ * @property {boolean} onBike
+ * @property {(on: boolean) => void} setBike - get on or off the Bicycle
+ * @property {boolean} onSurf
+ * @property {boolean} facingWater - the tile the player faces is water
+ * @property {(on: boolean) => void} setSurf - get onto or off the water
+ * @property {(name: string) => boolean} hasFlag - a story flag is set
+ * @property {() => void} openTownMap
+ */
+
 export default class BaseItem {
   /**
    * @param {object} opts
@@ -90,7 +105,14 @@ export default class BaseItem {
     return getBattleItemEffect(this.id, generation);
   }
 
+  /** Does the item do something when used (an `onUse`)? */
+  hasUse() {
+    return typeof this.onUse === 'function';
+  }
+
   /**
+   * Run the item's `onUse`. A medicine's target is the Pokémon; a key item used in the overworld gets the game's
+   * `FieldContext` (docs/items.md "Using a key item") and returns true if it did something.
    * @param {object} target
    * @param {object} [action] - { player, config, … } as the item's onUse expects
    */
