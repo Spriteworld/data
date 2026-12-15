@@ -401,8 +401,7 @@ export class CamouflageAttr extends MoveAttr {
   apply(p) {
     const type = CAMOUFLAGE_TYPE[terrainKey(p.ctx.terrain)];
     if (hasType(p.user, type)) return false;
-    p.ctx.setTypes(p.user, [type]);
-    return true;
+    return p.ctx.setTypes(p.user, [type]) !== false;
   }
 }
 
@@ -418,17 +417,14 @@ export class ConversionAttr extends MoveAttr {
   apply(p) {
     const { ctx, user, target } = p;
     const gen = genNumber(ctx.generation);
-    if (gen === 1) {
-      ctx.setTypes(user, [...target.types]);
-      return true;
-    }
+    if (gen === 1) return ctx.setTypes(user, [...target.types]) !== false;
     const options = [...new Set(user.moveIds
       .filter(id => id !== 174)
       .map(id => normalizeKey(getMoveDef(id, ctx.rules ?? gen)?.type ?? ''))
       .filter(t => t && t !== 'MYSTERY' && t !== '???' && !hasType(user, t)))];
-    if (options.length === 0) return false;
-    ctx.setTypes(user, [options.length === 1 ? options[0] : options[ctx.rng.int(options.length, 'conversion')]]);
-    return true;
+    // Terastallized: its types can't change (it fails before the roll).
+    if (options.length === 0 || user.teraType) return false;
+    return ctx.setTypes(user, [options.length === 1 ? options[0] : options[ctx.rng.int(options.length, 'conversion')]]) !== false;
   }
 }
 
@@ -448,8 +444,7 @@ export class Conversion2Attr extends MoveAttr {
     if (!hitType || hitType === 'MYSTERY') return false;
     const rules = ctx.rules ?? gen;
     const options = typesOfGen(rules).filter(t => !hasType(user, t) && getTypeEffectiveness(hitType, [t], rules) < 1);
-    if (options.length === 0) return false;
-    ctx.setTypes(user, [options[ctx.rng.int(options.length, 'conversion2')]]);
-    return true;
+    if (options.length === 0 || user.teraType) return false;
+    return ctx.setTypes(user, [options[ctx.rng.int(options.length, 'conversion2')]]) !== false;
   }
 }

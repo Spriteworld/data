@@ -1,5 +1,5 @@
 /**
- * Later-generation weather (battle-pr docs/ImplementationPlan.md, "Later-generation weather"): the weather families,
+ * Later-generation weather (battle docs/ImplementationPlan.md, "Later-generation weather"): the weather families,
  * the rocks, the primal weathers, fog, snow, Utility Umbrella and Safety Goggles, and the rules that read them.
  */
 import {

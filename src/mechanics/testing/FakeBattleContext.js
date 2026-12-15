@@ -262,7 +262,7 @@ export default class FakeBattleContext {
   }
 
   setWeather(weather, opts = {}) {
-    // Only a primal weather replaces a primal weather (battle-pr BattleContext.setWeather).
+    // Only a primal weather replaces a primal weather (the battle engine's BattleContext.setWeather).
     if (weatherChangeBlocked(this.weather, weather)) return false;
     const sameTemporary = this.weather === weather && opts.replaceTemporary && this.weatherTurns != null;
     if (this.weather === weather && !sameTemporary) return false;
@@ -306,8 +306,10 @@ export default class FakeBattleContext {
   }
 
   setTypes(target, types) {
+    if (target.teraType) return false;
     target.types = [...types];
     this.log.push(['types', target.index, [...types]]);
+    return true;
   }
 
   setStatStages(target, stages) {

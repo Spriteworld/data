@@ -50,7 +50,8 @@ const ALIASES = {
   PIKACHU_PARTNER: 'PIKACHU_STARTER', // Let's Go partner (the expansion's PIKACHU_PARTNER is the cap)
   EEVEE_PARTNER: 'EEVEE_STARTER',
   ZYGARDE_10: 'ZYGARDE_10_AURA_BREAK',
-  MINIOR: 'MINIOR_CORE_RED', // these dexes' Minior entry is the Core form
+  MINIOR: 'MINIOR_METEOR_RED',
+  MINIOR_CORE: 'MINIOR_CORE_RED',
 };
 /**
  * Catch rates the expansion holds only at their latest value (it has no macro for them),

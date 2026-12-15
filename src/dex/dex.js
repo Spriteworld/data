@@ -27,6 +27,7 @@ import { GENERATION_RANGES } from '../pokedex/generations.js';
 import { generationForGame, dexForGame } from '../pokedex/utilities/games.js';
 import { getPokedexByGeneration } from '../pokedex/utilities/getPokedexByGameId.js';
 import { getBattleSpecies } from '../pokedex/battleSpecies.js';
+import { getSpeciesDisplayName } from '../pokemon/utilities/getSpeciesDisplayName.js';
 import { getEvolutions } from '../pokemon/evolutions/levelUpEvolution.js';
 import { getLevelUpLearnset } from '../learnsets/levelUp/index.js';
 import { getMoveDef } from '../moves/moveDefs.js';
@@ -290,6 +291,7 @@ export class Dex {
     if (o && base) {
       out = { ...base, id, baseStats: { ...base.baseStats }, evYield: { ...base.evYield } };
       if (o.name) { out.species = String(o.name).toLowerCase(); out.key = String(o.name).toUpperCase(); }
+      if (o.displayName || o.name) out.displayName = o.displayName ?? getSpeciesDisplayName({ species: out.species }); // as getEntry
       if (o.types) out.types = [...new Set(o.types)];
       if (o.baseStats) {
         for (const [, f] of STAT_FIELDS) if (o.baseStats[f] != null) out.baseStats[f] = o.baseStats[f];

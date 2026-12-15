@@ -7,12 +7,13 @@ import { isPhysicalMove } from '../../mechanics/moveKind.js';
 import { genNumber, hasStatus, idiv, is, isExplosionEffect, normalizeKey } from '../../mechanics/util.js';
 import {
   abilitySet, targetAbilities, readStage, abilityPowerMods, abilityAttackMods, abilityDefenseMods,
-  abilityFinalMods, stabMod, applyMods,
+  abilityFinalMods, applyMods,
 } from '../../mechanics/abilityDamage.js';
+import { teraStabMod } from '../../mechanics/tera.js';
 import { isLowLight, isRainy, isSunny, weatherFor, WEATHER } from '../../weather.js';
 
 // ═══ Per-generation damage (decomp-exact) ═══════════════════════════════════
-// calcMoveDamage(input, generation) is the entry point for new code (battle-pr).
+// calcMoveDamage(input, generation) is the entry point for new code (the battle engine).
 
 const STRUGGLE = 165;
 const SOLAR_BEAM = 76;
@@ -51,6 +52,9 @@ function weatherTypeMultipliers(type, defenderTypes, generation, weather, foresi
  *   Unmodified stats (no stages, no burn). Gen 1 uses `special` (falls back to spAttack/spDefense).
  * @property {{attack?:number, defense?:number, spAttack?:number, spDefense?:number, special?:number}} [stages]
  * @property {string[]} types
+ * @property {string[]} [baseTypes]  - Terastallized: its types from before (mechanics/tera.js teraStabMod)
+ * @property {string}  [teraType]     - The type it Terastallized into ('STELLAR' too), or none
+ * @property {boolean} [stellarBoost] - Stellar: the move's type hasn't had its one-time boost yet
  * @property {string}  [ability]
  * @property {string}  [holdEffect]   - Item hold-effect key: 'CHOICE_BAND', 'FIRE_POWER', 'LIGHT_BALL' …
  * @property {number}  [holdParam]    - Item param (type boosters: 10, Sea Incense: 5 …)
@@ -133,7 +137,8 @@ const stage = (side, key) => side.stages?.[key] ?? 0;
 /** Physical by the move's category (physicalSpecialSplit battle feature) or by its type. */
 const isPhysical = (input, generation) => isPhysicalMove(input.category, input.moveType, generation);
 
-const isStab = (attacker, moveType) => (attacker.types ?? []).some(t => String(t).toUpperCase() === String(moveType).toUpperCase());
+/** Gen 1–2 have no abilities: STAB is ×1.5 (Terastallization aside). */
+const NO_ABILITIES = new Set();
 
 /** Gen 1/2 random roll: pokered/pokecrystal reject bytes (rotated right) below 217. */
 export function rollDamageVariationGen12(rng) {
@@ -198,8 +203,9 @@ export function calcDamageGen1(input, generation = 1) {
   let dmg = idiv(idiv((idiv(level * 2, 5) + 2) * power * atk, def), 50);
   dmg = Math.min(dmg, 997) + 2;
 
-  const stab = isStab(atkSide, moveType);
-  if (stab) dmg += dmg >> 1;
+  const stabBy = teraStabMod(atkSide, moveType, NO_ABILITIES);
+  const stab = stabBy !== null;
+  if (stab) dmg = applyMods(dmg, [stabBy], idiv);
 
   const multipliers = getTypeMultipliers(moveType, defSide.types, generation);
   let missed = false;
@@ -291,8 +297,9 @@ export function calcDamageGen2(input, generation = 2) {
   if (!weatherMod && isRainy(weather) && (input.moveId === SOLAR_BEAM || is(input.moveEffect, 'SOLARBEAM'))) weatherMod = 5;
   if (weatherMod) dmg = Math.max(1, idiv(dmg * weatherMod, 10));
 
-  const stab = isStab(atkSide, moveType);
-  if (stab) dmg += dmg >> 1;
+  const stabBy = teraStabMod(atkSide, moveType, NO_ABILITIES);
+  const stab = stabBy !== null;
+  if (stab) dmg = applyMods(dmg, [stabBy], idiv);
 
   const multipliers = getTypeMultipliers(moveType, defSide.types, generation, { foresight: defSide.foresight });
   for (const m of multipliers) {
@@ -439,8 +446,9 @@ export function calcDamageGen3(input, generation = 3) {
 
   // Cmd_typecalc (skipped entirely for Struggle)
   if (input.moveId === STRUGGLE) return result({ damage: applyRandom(dmg, input.randomRoll) });
-  const stab = isStab(A, type);
-  if (stab) dmg = applyMods(dmg, [stabMod(aAbility)], idiv);
+  const stabBy = teraStabMod(A, type, aAbility);
+  const stab = stabBy !== null;
+  if (stab) dmg = applyMods(dmg, [stabBy], idiv);
   if (dAbility.has('LEVITATE') && type === 'GROUND') {
     return result({ stab, effectiveness: 0, immune: true, immuneBy: 'LEVITATE' });
   }
@@ -549,8 +557,9 @@ export function calcDamageModern(input, generation) {
   dmg = applyMods(dmg, [sunRainMod(field.weather, type, D.holdEffect)], floor);
   if (crit) dmg = Math.floor(dmg * critMultiplier(generation));
   dmg = idiv(dmg * (100 - (input.randomRoll ?? 0)), 100);
-  const stab = isStab(A, type);
-  if (stab) dmg = applyMods(dmg, [stabMod(aAbility)], floor);
+  const stabBy = teraStabMod(A, type, aAbility);
+  const stab = stabBy !== null;
+  if (stab) dmg = applyMods(dmg, [stabBy], floor);
   if (dAbility.has('LEVITATE') && type === 'GROUND') return result({ stab, effectiveness: 0, immune: true, immuneBy: 'LEVITATE' });
   const foresight = D.foresight || aAbility.has('SCRAPPY');
   const { multipliers, weakenedByWinds } = weatherTypeMultipliers(type, D.types, generation, field.weather, foresight);

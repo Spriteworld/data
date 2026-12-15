@@ -412,4 +412,16 @@ describe('CamouflageAttr / ConversionAttr / Conversion2Attr', () => {
     expect(s.user.types).toEqual(['ROCK']);
     expect(run('hit', params(setup(), 'Conversion 2'), [new Conversion2Attr()]).applied).toBe(false);
   });
+
+  test('a Terastallized user keeps its type: all three fail', () => {
+    const tera = { teraType: 'FIRE', types: ['FIRE'], moveIds: [33, 52, 55, 160], lastHitMoveType: 'FIRE' };
+    for (const [name, Attr, opts] of [
+      ['Camouflage', CamouflageAttr, { terrain: 'CAVE' }], ['Conversion', ConversionAttr, { rng: [1] }],
+      ['Conversion 2', Conversion2Attr, { rng: [0] }],
+    ]) {
+      const s = setup({ ...opts, user: tera });
+      expect(run('hit', params(s, name), [new Attr()]).applied).toBe(false);
+      expect(s.user.types).toEqual(['FIRE']);
+    }
+  });
 });

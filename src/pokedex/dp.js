@@ -106,7 +106,7 @@ export const GAME_DEX = {
   RAPIDASH: { id: 94, nat_dex_id: 78 },
   BONSLY: { id: 95, nat_dex_id: 438 },
   SUDOWOODO: { id: 96, nat_dex_id: 185 },
-  MIMEJR: { id: 97, nat_dex_id: 439 },
+  MIME_JR: { id: 97, nat_dex_id: 439 },
   MR_MIME: { id: 98, nat_dex_id: 122 },
   HAPPINY: { id: 99, nat_dex_id: 440 },
   CHANSEY: { id: 100, nat_dex_id: 113 },

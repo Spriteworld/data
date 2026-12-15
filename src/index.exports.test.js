@@ -1,9 +1,9 @@
 import * as data from './index.js';
 
-// The public surface that battle-pr and character import. Trim this list
+// The public surface that battle and character import. Trim this list
 // only together with the consumer code that stops using a name.
 const CONSUMED = [
-  'EVOLUTION_METHOD', 'getEvolutions', 'getLevelUpEvolution', 'GAMES', 'GENDERS', 'GROWTH', 'NATURES', 'STATS',
+  'EVOLUTION_METHOD', 'getEvolutions', 'getLevelUpEvolution', 'getItemEvolution', 'isEvolutionItem', 'GAMES', 'GENDERS', 'GROWTH', 'NATURES', 'STATS',
   'STATUS', 'WEATHER', 'EXPERIENCE_TABLES', 'RNG', 'Abilities', 'Pokedex', 'Moves', 'calcStat', 'GEN_3',
   'PHYSICAL_TYPES_GEN1_3', 'getLevelUpMoves', 'isHmMove', 'Items', 'BaseItem', 'ITEM_IDS', 'itemIdFromName',
   'getHeldItem', 'getBattleItemEffect', 'battleItemOutcome', 'battleItemFails', 'bagItemName', 'getBall', 'ballIds',

@@ -507,6 +507,12 @@ describe('ColorChangeAbAttr', () => {
     expect(holder.types).toEqual(['FIRE']);
     expect(applyAbAttrs('afterHit', { ctx, holder, user: foe, move: move('EMBER'), moveType: 'FIRE', damage: 5 })).toBe(false);
   });
+  test('a Terastallized holder keeps its Tera type', () => {
+    const { ctx, holder, foe } = setup({ ability: 'COLOR_CHANGE' });
+    Object.assign(holder, { teraType: 'NORMAL', types: ['NORMAL'] });
+    expect(applyAbAttrs('afterHit', { ctx, holder, user: foe, move: move('EMBER'), moveType: 'FIRE', damage: 5 })).toBe(false);
+    expect(holder.types).toEqual(['NORMAL']);
+  });
 });
 
 // ─── End of turn ────────────────────────────────────────────────────────────

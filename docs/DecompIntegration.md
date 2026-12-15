@@ -221,6 +221,6 @@ Still open: gen_8 has only types and base stats, and swsh / sv have no forms.
 - `--check` compared gen_9 with Showdown for every base species. Types and stats all agree. Four SV sizes in gen_9
   were wrong and were fixed in gen_9.js: Meowscarada 1.5 m, Maushold 2.3 kg, Pawmot 41 kg, Garganacl 240 kg.
 - Not covered: Champions' stat-point system (Showdown's `statModify`), its learnsets, and the new abilities (Mega
-  Sol, Dragonize, Piercing Drill, Spicy Spray …). The abilities are named in the dex, but battle-pr doesn't
+  Sol, Dragonize, Piercing Drill, Spicy Spray …). The abilities are named in the dex, but battle doesn't
   implement them. Moves are still `allMoves()`. `getBattleSpecies` gen 9 doesn't use the file; a `game` lookup
   does.

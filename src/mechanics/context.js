@@ -1,7 +1,7 @@
 /**
  * The battle context port. Move/ability/item attrs in data/ never touch engine state
  * directly: they read battlers through `BattlerView`s and change things through a
- * `BattleContextPort`. battle-pr's BattleContext implements it for real battles;
+ * `BattleContextPort`. battle's BattleContext implements it for real battles;
  * ./testing/FakeBattleContext.js implements it for unit tests.
  *
  * This file only holds JSDoc typedefs.

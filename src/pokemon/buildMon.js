@@ -408,7 +408,7 @@ export function buildMon(species, level, overrides = {}) {
 }
 
 /**
- * `buildMon` in the stored shape (`StoredMon`, docs/StoredMon.md): what character keeps in its party and battle-pr
+ * `buildMon` in the stored shape (`StoredMon`, docs/StoredMon.md): what character keeps in its party and battle
  * takes as a MonSpec. Same arguments as `buildMon`. `game` is kept on the result (it picks the generation later).
  *
  * @param {number|string} species

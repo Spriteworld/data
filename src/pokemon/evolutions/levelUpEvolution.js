@@ -1,5 +1,7 @@
 import { EVOLUTION_METHOD as M } from '../../evolution.js';
 import { genNumber } from '../../mechanics/util.js';
+import { GENDERS } from '../../genders.js';
+import { normalizeItemId } from '../../items/held/heldItems.js';
 import { EVOLUTIONS as GEN_1 } from './gen_1.js';
 import { EVOLUTIONS as GEN_2 } from './gen_2.js';
 import { EVOLUTIONS as GEN_3 } from './gen_3.js';
@@ -80,4 +82,57 @@ export function getLevelUpEvolution(speciesId, mon, generation = 3) {
     if (shedinja) out.alsoCreates = shedinja.target;
   }
   return out;
+}
+
+/**
+ * The evolution an evolution item (Moon Stone, Fire Stone …) used on a Pokémon from the bag gives, or null when the
+ * item does nothing to it (pokeemerald GetEvolutionTargetSpecies, EVO_MODE_ITEM_USE: the first entry for the item).
+ * An Everstone doesn't stop it. The Gen 4+ gender / time-of-day item evolutions need `mon.gender` (data GENDERS) and
+ * `mon.timeOfDay` ('morning' | 'day' | 'night').
+ *
+ * @param {number} speciesId
+ * @param {string} item - Any spelling of the item id ('moon_stone', 'Moon Stone')
+ * @param {{gender?: string, timeOfDay?: string}} [mon]
+ * @param {number|object} [generation=3]
+ * @returns {{target:number, method:string}|null}
+ */
+export function getItemEvolution(speciesId, item, mon = {}, generation = 3) {
+  const id = normalizeItemId(item);
+  if (!id) return null;
+  const day = mon.timeOfDay === 'morning' || mon.timeOfDay === 'day';
+  const evo = getEvolutions(speciesId, generation).find((e) => {
+    if (normalizeItemId(e.value) !== id) return false;
+    switch (e.method) {
+      case M.ITEM: return true;
+      case M.ITEM_MALE: return mon.gender === GENDERS.MALE;
+      case M.ITEM_FEMALE: return mon.gender === GENDERS.FEMALE;
+      case M.ITEM_DAY: return mon.timeOfDay != null && day;
+      case M.ITEM_NIGHT: return mon.timeOfDay === 'night';
+      default: return false;
+    }
+  });
+  return evo ? { target: evo.target, method: evo.method } : null;
+}
+
+const ITEM_METHODS = new Set([M.ITEM, M.ITEM_MALE, M.ITEM_FEMALE, M.ITEM_DAY, M.ITEM_NIGHT]);
+const evolutionItemCache = new Map();
+
+/**
+ * Whether an item evolves some species when used from the bag in a generation (the evolution stones). A world dex
+ * on the generation object is not looked at: its species keep the stones of the generation.
+ * @param {string} item - Any spelling of the item id
+ * @param {number|object} [generation=3]
+ */
+export function isEvolutionItem(item, generation = 3) {
+  const gen = genNumber(generation);
+  if (!evolutionItemCache.has(gen)) {
+    const ids = new Set();
+    for (const table of [GEN_1, gen >= 2 ? GEN_2 : {}, gen >= 3 ? GEN_3 : {}]) {
+      for (const list of Object.values(table)) {
+        for (const e of list) if (ITEM_METHODS.has(e.method)) ids.add(normalizeItemId(e.value));
+      }
+    }
+    evolutionItemCache.set(gen, ids);
+  }
+  return evolutionItemCache.get(gen).has(normalizeItemId(item));
 }

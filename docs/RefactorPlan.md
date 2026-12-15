@@ -3,7 +3,7 @@
 > **2026-12-07:** the legacy layer this plan refers to (`BasePokemon`, `CalcDamage`, `calcStats`, `multiTurn.js` / `multiHit.js` / `priority.js`, `moves/statStages.js`, `utilities/showdown.js`, `HELD_ITEMS`, `getTypesByGen`, …) has been deleted; see BattleRules.md "Unused code removed". The plan is kept as a record.
 
 ## Context
-data/ (`@spriteworld/data`) has grown two layers. The legacy layer is class-per-move/item, per-game sheet dumps, and calc functions under `pokemon/utilities`. The new battle-pr layer is `mechanics/`, the generated decomp tables, and the attrs. Both are live, and they overlap. The user asked for the refactor to be identified. This plan ranks the findings and orders the work so each step stays additive and backward-compatible: legacy exports keep working until battle-pr M12.
+data/ (`@spriteworld/data`) has grown two layers. The legacy layer is class-per-move/item, per-game sheet dumps, and calc functions under `pokemon/utilities`. The new battle layer is `mechanics/`, the generated decomp tables, and the attrs. Both are live, and they overlap. The user asked for the refactor to be identified. This plan ranks the findings and orders the work so each step stays additive and backward-compatible: legacy exports keep working until battle M12.
 
 Constraints (from memory and BattleRules.md):
 - JS only.
@@ -21,7 +21,7 @@ Constraints (from memory and BattleRules.md):
 - **Uncommitted work in data/.** About 59 dirty or untracked paths: mechanics/, moves/meta, attrs, scripts/, docs/. ImplementationPlan.md asks for these to be committed first. The user commits; Claude does not.
 - **Test scripts:** make `npm test` a plain `jest`, and move the current behaviour to `test:watch`.
 - **jest.config.js:** drop the `ts-jest` preset and the TS transform, use `testEnvironment: 'node'`, and fix `transformIgnorePatterns`. Remove `ts-jest` and the unused `babel-loader` from devDeps.
-- **Delete:** the orphan `types/matchups/__snapshots__/*.snap`, `pokemon/utilities/calcEncounter.js` (empty stub), `moves/types.js` (unused) and `moves/use-enums.mjs` (one-off codemod). For each, grep character and battle-pr first.
+- **Delete:** the orphan `types/matchups/__snapshots__/*.snap`, `pokemon/utilities/calcEncounter.js` (empty stub), `moves/types.js` (unused) and `moves/use-enums.mjs` (one-off codemod). For each, grep character and battle first.
 - **Stale `dist/`:** either rebuild it, or point the two `build-base-data.cjs` scripts at `src/` via babel-register. Recommend rebuilding via a `prepare`/`build` step and noting it in the README.
 
 ## Phase 1: live bugs (small, high value) — DONE 2026-11-30
@@ -56,7 +56,7 @@ Status: all five items are fixed, with regression tests in `pokemon/basePokemon.
 - **Catch:** `BallItem.calcCatch` delegates to `mechanics/catch.js`. `getCatchOdds` uses its `generation` argument. *(Done: BallItem uses `rollCatch`.)*
 - **Circular imports:** internal modules import siblings directly instead of `../index.js`. Affected: `showdown.js`, `calcStat.js`, `basePokemon.js`, `moves/index.js`, the pokedex files, and the ability attrs. *(Ability attrs done; `abilities/names.js` itself was removed on 2026-12-07.)*
 
-## Phase 3: move, ability and item behaviour (aligns with battle-pr M3–M6) — DONE
+## Phase 3: move, ability and item behaviour (aligns with battle M3–M6) — DONE
 
 > Checked 2026-12-08: attrs change state only through their params (`OhkoAttr` sets `p.fixedDamage`; no `Math.random` in
 > attrs), ability status immunity is `StatusImmunityAbAttr` only (`mechanics/status.js` handles type immunity), and the
@@ -127,5 +127,5 @@ Status: all five items are fixed, with regression tests in `pokemon/basePokemon.
   - Phase 2: before/after equality snapshots (crit, stage tables, type charts for Gen 1–9).
 - Phase 4: a golden test that the generated `gen_N` and game dex outputs deep-equal the current files, except for intended fixes such as filled types. *(Done as one-off golden dumps during each step; the lasting checks are `gameDexes.test.js`, `dexData.test.js` and the generators reproducing the files with no diff.)*
 - In character/: `npm test` and `npm run build`. Run `build-base-data.cjs` and diff the generated JSON.
-- In battle-pr/: `npm test`.
-- `index.exports.test.js` asserts that every root export name battle-pr and character use still exists.
+- In battle/: `npm test`.
+- `index.exports.test.js` asserts that every root export name battle and character use still exists.

@@ -36,7 +36,7 @@ A dex rides on the generation object: `withFeatures(gen, features, dex)` returns
 | `buildMon` / `buildStoredMon` | pass `dex` (a Dex or a spec) or a generation carrying one. Species, moves (learnset mode and random mode) and stats follow it, and `game` / `generation` default to the dex's. |
 | `resolveSpecies(species, game, dex)` | resolves the world's species names, new species included |
 
-The battle engine builds the Dex from `BattleConfig.dex` (battle-pr docs/Integration.md) and puts it on `rules`. That way the battle species, level-up moves learned in battle and pending evolutions all follow the world.
+The battle engine builds the Dex from `BattleConfig.dex` (battle docs/Integration.md) and puts it on `rules`. That way the battle species, level-up moves learned in battle and pending evolutions all follow the world.
 
 ## DexSpec
 

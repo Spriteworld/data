@@ -48,7 +48,7 @@ export const SIDE = Object.freeze({ PLAYER: 0, ENEMY: 1 });
 /**
  * A battler index is `slot * 2 + side` (pokeemerald's battler ids). When the sides have different slot
  * counts the indexes have gaps: a 1v5 horde is 0 against 1, 3, 5, 7, 9. Decode an index only with these
- * helpers; battle-pr's engine re-exports them from `field/BattleField.js`.
+ * helpers; battle's engine re-exports them from `field/BattleField.js`.
  */
 export const battlerIndexOf = (side, slot) => slot * 2 + side;
 /** SIDE of a battler index (0 player, 1 enemy). */

@@ -59,6 +59,47 @@ describe.each(Object.entries(STORED))('%s.js', (name, stored) => {
   });
 });
 
+describe('every game dex agrees with its national file', () => {
+  const games = Object.entries(STORED).map(([game, dex]) => [game, dex, NATIONAL_DEXES[GAME_DEX_GENERATION[game]]]);
+  const keyOf = national => new Map(Object.entries(national).map(([k, e]) => [e.nat_dex_id, k]));
+
+  test.each(games)('%s: each key is the national key, or it plus a form suffix', (game, dex, national) => {
+    const natKey = keyOf(national);
+    const bad = Object.entries(dex).filter(([k, e]) => k !== natKey.get(e.nat_dex_id) && !k.startsWith(`${natKey.get(e.nat_dex_id)}_`));
+    expect(bad.map(([k]) => k)).toEqual([]);
+  });
+  test.each(games)('%s: no entry renames its species', (game, dex) => {
+    expect(Object.keys(dex).filter(k => 'species' in dex[k])).toEqual([]);
+  });
+  test.each(games)('%s: regional ids are unique, and a single regional dex numbers them without gaps', (game, dex) => {
+    const ids = Object.values(dex).map(e => e.id).sort((a, b) => a - b);
+    expect(new Set(ids).size).toBe(ids.length);
+    // swsh joins Galar, Isle of Armor and Crown Tundra: a later dex's numbers of species already listed are unused.
+    if (game !== 'swsh') expect(ids.at(-1) - ids[0]).toBe(ids.length - 1);
+  });
+  test('each species and form is listed once per game', () => {
+    for (const dex of Object.values(STORED)) {
+      const forms = Object.values(dex).map(e => `${e.nat_dex_id}|${e.form ?? ''}`);
+      expect(new Set(forms).size).toBe(forms.length);
+    }
+  });
+  test('Sword / Shield: the Galar dex in order, then the DLC dexes (Nidoran♀ and ♂ both, Mr. Rime after Galarian Mr. Mime)', () => {
+    const entries = Object.values(SWSH_STORED);
+    expect(entries.slice(0, 400).every((e, i) => e.id === i)).toBe(true);
+    expect(SWSH_STORED.MR_MIME).toMatchObject({ id: 364, nat_dex_id: 122 });
+    expect(SWSH_STORED.MR_RIME).toMatchObject({ id: 365, nat_dex_id: 866 });
+    expect([SWSH_STORED.NIDORAN_F.nat_dex_id, SWSH_STORED.NIDORAN_M.nat_dex_id]).toEqual([29, 32]);
+  });
+  test('the default forms Keldeo (B2W2) and Minior (SM / USUM) have their own entries', () => {
+    expect(B2W2_STORED.KELDEO.form).toBe('Ordinary');
+    expect(B2W2_STORED.KELDEO_RESOLUTE.form).toBe('Resolute');
+    for (const dex of [SM_STORED, USUM_STORED]) {
+      expect(dex.MINIOR.form).toBe('Meteor');
+      expect(dex.MINIOR_CORE.id).toBe(dex.MINIOR.id + 1);
+    }
+  });
+});
+
 describe('Sword / Shield and Scarlet / Violet', () => {
   test('Sword / Shield entries take the national types and stats (the file has no species data of its own)', () => {
     expect(GAME_DEXES.swsh.GROOKEY.types).toEqual([TYPES.GRASS]);

@@ -3,8 +3,8 @@ import path from 'path';
 
 /**
  * The Gen 3 ability list from pokeemerald, for checking ours against it. Node only (reads files):
- * used by decompAbilities.test.js and battle-pr's per-generation ability docs
- * (battle-pr src/engine/testing/genDocs).
+ * used by decompAbilities.test.js and battle's per-generation ability docs
+ * (battle src/engine/testing/genDocs).
  *
  *   include/constants/abilities.h   ABILITY_X ids
  *   src/data/text/abilities.h       gAbilityNames, the s…Description strings and gAbilityDescriptionPointers

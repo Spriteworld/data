@@ -78,7 +78,7 @@ export function getMoveDef(idOrName, generation = 3) {
     move = idx.byName.get(key) ?? idx.byName.get(MOVE_NAME_ALIASES[key]);
   }
   if (!move) return null;
-  // Battle features that change a def (battle-pr/docs/BattleFeatures.md) get their own cache.
+  // Battle features that change a def (battle/docs/BattleFeatures.md) get their own cache.
   const fkey = dataFeatureKey(generation);
   const cacheKey = fkey === dataFeatureKey(gen) ? move.id : `${fkey}|${move.id}`;
   if (idx.defs.has(cacheKey)) return idx.defs.get(cacheKey);

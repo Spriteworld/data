@@ -14,6 +14,18 @@ describe('getBattleSpecies', () => {
     expect(name('Ho-Oh')).toBe(250);
     expect(name("Farfetch’d")).toBe(83);
   });
+
+  test('carries the name players see (Nidoran♀, Mr. Mime), title-cased where the dex has none', () => {
+    for (const generation of [1, 3, 9]) {
+      const shown = id => getBattleSpecies(id, { generation })?.displayName;
+      expect([29, 32, 122, 1].map(shown)).toEqual(['Nidoran♀', 'Nidoran♂', 'Mr. Mime', 'Bulbasaur']);
+    }
+    expect(getBattleSpecies(83, { generation: 3 }).displayName).toBe("Farfetch'd");
+    expect(getBattleSpecies(865, { generation: 8 }).displayName).toBe("Sirfetch'd");
+    const gen9 = [439, 474, 669, 772, 785, 866, 984].map(id => getBattleSpecies(id, { generation: 9 })?.displayName);
+    expect(gen9).toEqual(['Mime Jr.', 'Porygon-Z', 'Flabébé', 'Type: Null', 'Tapu Koko', 'Mr. Rime', 'Great Tusk']);
+    expect([669, 866].map(id => getBattleSpecies(id, { generation: 8 })?.displayName)).toEqual(['Flabébé', 'Mr. Rime']);
+  });
   test('gen 1 has a single Special stat; abilities come from Gen 3 (abilities battle feature)', () => {
     const m = getBattleSpecies(150, { generation: 1 });
     expect(m.baseStats.special).toBe(154);

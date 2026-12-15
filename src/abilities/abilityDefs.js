@@ -1,3 +1,4 @@
+import { ABILITY_DESCRIPTIONS } from './abilityDescriptions.js';
 import { VOLATILE } from '../volatile.js';
 import { WEATHER } from '../weather.js';
 import { normalizeKey } from '../mechanics/util.js';
@@ -76,7 +77,7 @@ const GEN3 = {
   INTIMIDATE: () => [new IntimidateAbAttr()],
   KEEN_EYE: () => [new StatDropImmunityAbAttr(['accuracy'])],
   LEVITATE: formula(`${DAMAGE} (Ground immunity) + ${TRAPPING} + Spikes`),
-  // Redirection is engine targeting (battle-pr moves/targeting.js lightningRodTarget: foes' moves, allies' too
+  // Redirection is engine targeting (battle moves/targeting.js lightningRodTarget: foes' moves, allies' too
   // from abilityGen 4); the immunity and Sp. Atk +1 came in Gen 5.
   LIGHTNING_ROD: () => [
     new TypeAbsorbStatAbAttr('ELECTRIC', 'spAttack', { since: 5 }),
@@ -199,6 +200,11 @@ const TABLE = new Map([
   ...Object.entries(GEN5).map(([k, f]) => [k, { gen: 5, factory: f }]),
   ...Object.entries(LATER),
 ]);
+
+/** An ability's in-game summary line ('OVERGROW' → 'Ups GRASS moves in a pinch.'); '' for an unknown key. */
+export function abilityDescription(key) {
+  return ABILITY_DESCRIPTIONS[String(key ?? '').toUpperCase().replace(/[\s-]+/g, '_')] ?? '';
+}
 
 /** 'WONDER_GUARD' → 'Wonder Guard'. */
 export function abilityDisplayName(key) {

@@ -94,6 +94,8 @@ describe('species overrides', () => {
     expect(e.types).toEqual(['ELECTRIC', 'STEEL']);
     expect(e.displayName).toBe('Pika');
     const b = dex.battleSpecies(25);
+    expect(b.displayName).toBe('Pika');
+    expect(dex.battleSpecies(20001).displayName).toBe('Voltmouse');
     expect(b.types).toEqual(['ELECTRIC', 'STEEL']);
     expect(b.baseStats.attack).toBe(90);
     expect(b.baseStats.speed).toBe(90);

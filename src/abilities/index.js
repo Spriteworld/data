@@ -3,7 +3,7 @@
 export { default as AbAttr } from './AbAttr.js';
 export { default as applyAbAttrs, hasAbility, fieldHasAbility } from './applyAbAttrs.js';
 export {
-  getAbility, getAvailableAbility, abilityRunsOn, abilityDisplayName,
+  getAbility, getAvailableAbility, abilityRunsOn, abilityDisplayName, abilityDescription,
   GEN3_ABILITY_KEYS, GEN4_ABILITY_KEYS, GEN5_ABILITY_KEYS, LATER_ABILITY_KEYS, ABILITY_KEYS,
 } from './abilityDefs.js';
 export { abilityBlocks } from './abilityBlocks.js';

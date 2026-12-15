@@ -4,7 +4,7 @@ import { FORMAT_LAYOUT, BATTLE_TYPE } from '../battleEnums.js';
 /**
  * Battle rulesets: which battle formats a world allows, against which battle types, plus default battle
  * options and per-format settings. Plain data, merged onto the generation's defaults; battle features
- * (features.js) stay the switch for single rules. See battle-pr/docs/BattleTypes.md#rulesets.
+ * (features.js) stay the switch for single rules. See battle/docs/BattleTypes.md#rulesets.
  *
  * ```js
  * // character/worlds/<world>/battleRuleset.js (M12), passed to the engine as config.ruleset

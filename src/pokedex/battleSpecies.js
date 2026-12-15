@@ -10,6 +10,7 @@ import { POKEDEX as GEN8 } from './gen_8.js';
 import { POKEDEX as GEN9 } from './gen_9.js';
 import { getPokedexByGameId } from './utilities/getPokedexByGameId.js';
 import { STATS } from '../stats.js';
+import { getSpeciesDisplayName } from '../pokemon/utilities/getSpeciesDisplayName.js';
 import { genNumber } from '../mechanics/util.js';
 import { feature } from '../mechanics/features.js';
 
@@ -23,6 +24,7 @@ const {
  * @property {number}   id           - National dex id
  * @property {string}   key          - Dex key, e.g. 'PIKACHU'
  * @property {string}   species      - Lowercase species name
+ * @property {string}   displayName  - Name shown to players: 'Nidoran♀', 'Mr. Mime', 'Bulbasaur'
  * @property {string[]} types
  * @property {{hp:number, attack:number, defense:number, spAttack:number, spDefense:number, speed:number, special?:number}} baseStats
  *   `special` is set for Gen 1 (the single Special stat).
@@ -155,6 +157,7 @@ export function getBattleSpecies(idOrName, opts = {}) {
     id: entry.nat_dex_id,
     key,
     species: entry.species,
+    displayName: pick('displayName') ?? getSpeciesDisplayName(entry),
     types: [...new Set(entry.types ?? [])],
     baseStats,
     // Gen 1–2 dexes have no abilities: they come from the Gen 3 dex, for the abilities battle feature.

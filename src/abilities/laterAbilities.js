@@ -3,7 +3,7 @@ import { PrimalWeatherAbAttr } from './attrs/switchInAttrs.js';
 import { TURN_ORDER, formula } from './defPlaces.js';
 
 // ─── Gen 6+ abilities (alphabetical) ────────────────────────────────────────
-// Only the weather abilities so far (battle-pr docs/ImplementationPlan.md, "Later-generation weather"). Kept apart
+// Only the weather abilities so far (battle docs/ImplementationPlan.md, "Later-generation weather"). Kept apart
 // from GEN3 / GEN4 / GEN5, which decompAbilities.test.js checks against the decomps' full lists.
 
 /** Ability key → { gen, factory }. */

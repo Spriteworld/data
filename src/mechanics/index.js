@@ -23,4 +23,5 @@ export * from './bossSegments.js';
 export * from './badges.js';
 export * from './pickup.js';
 export * from './pokerus.js';
+export * from './tera.js';
 export * from './blackout.js';

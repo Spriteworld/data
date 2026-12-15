@@ -7,7 +7,7 @@
 // Enforced by tests:
 // - data genDifferences.test.js: every Gen 1–3 move whose attrs or priority differ between
 //   generations is listed (behaviour that branches inside an attr is listed by hand).
-// - battle-pr phases/GenDifferences.test.js: a battle test for every entry and generation,
+// - battle phases/GenDifferences.test.js: a battle test for every entry and generation,
 //   unless the entry is `pending` (not implemented yet; the milestone that adds it).
 
 /**

@@ -12,7 +12,7 @@ import MultiHitAttr from '../moves/attrs/MultiHitAttr.js';
 import { maxSpikesLayers } from '../moves/attrs/fieldAttrs.js';
 import { calcMoveDamage } from '../pokemon/utilities/calcDamage';
 
-/** The useModern* and faithfulBugs* battle features (battle-pr docs/BattleFeatures.md). */
+/** The useModern* and faithfulBugs* battle features (battle docs/BattleFeatures.md). */
 
 const on = (gen, key) => withFeatures(gen, { [key]: true });
 const off = (gen, key) => withFeatures(gen, { [key]: false });

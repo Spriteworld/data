@@ -159,6 +159,12 @@ describe('known corrections', () => {
     expect(LGPE.MELTAN.nat_dex_id).toBe(808);
     expect(GEN7.MELMETAL.nat_dex_id).toBe(809);
   });
+  test('Charmander weighs 8.5 kg in Gen 1 too (pokered: 19 lb)', () => {
+    expect(GEN1.CHARMANDER.weight).toBe(8.5);
+  });
+  test('base Giratina is Altered Forme size in Gen 4 (4.5 m, 750 kg)', () => {
+    expect([GEN4.GIRATINA.height, GEN4.GIRATINA.weight]).toEqual([4.5, 750]);
+  });
   test('Gen 6 egg steps are 256 per cycle (Bulbasaur 20 cycles)', () => {
     expect(XY.BULBASAUR.base_egg_steps).toBe(5120);
   });

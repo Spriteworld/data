@@ -50,8 +50,12 @@ const HG_ABILITY_ALIASES = { COMPOUNDEYES: 'COMPOUND_EYES', LIGHTNINGROD: 'LIGHT
 // HGSS names Deoxys' forms by abbreviation.
 const HG_FORM_ALIASES = { ATTACK: 'ATK', DEFENSE: 'DEF', SPEED: 'SPD' };
 
-/** national id → { height (m), weight (kg) }. Giratina lists both formes; the base entry is Altered. */
-const forme = v => (typeof v === 'object' ? v.altered : v);
+/**
+ * national id → { height (m), weight (kg) }. Giratina lists both formes; the base entry is Altered.
+ * The JSON has their sizes under each other's names (its `altered` is 6.9 m / 650 kg, Origin's size), so
+ * Altered's 4.5 m / 750 kg is read from `origin`.
+ */
+const forme = v => (typeof v === 'object' ? v.origin : v);
 const sizes = json('pokeheartgold/files/application/zukanlist/zkn_data/zukan_data.json').mon_stats
   .map(m => ({ height: forme(m.height) / 10, weight: forme(m.weight) / 10 }));
 

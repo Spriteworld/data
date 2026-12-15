@@ -1,6 +1,6 @@
 // Hand-written: held items from Gen 4 on that the battle knows, each from the generation it came in.
 // id → { name, holdEffect (pokeemerald-expansion vocabulary), param, gen }; see items/held/heldItems.js.
-// The weather ones only so far (battle-pr docs/ImplementationPlan.md, "Later-generation weather"). Their effects are
+// The weather ones only so far (battle docs/ImplementationPlan.md, "Later-generation weather"). Their effects are
 // read by the formulas and the engine (data weather.js), so they have no HeldItemAttr.
 
 export const HELD_ITEMS_LATER = Object.freeze({

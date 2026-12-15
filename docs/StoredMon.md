@@ -1,7 +1,7 @@
 # The stored Pokémon
 
-One shape for a Pokémon that is kept between battles: character's party (and later its box), battle-pr's MonSpec,
-and what battle-pr hands back in `result.party` and `result.catches`. The typedef is `StoredMon` in
+One shape for a Pokémon that is kept between battles: character's party (and later its box), battle's MonSpec,
+and what battle hands back in `result.party` and `result.catches`. The typedef is `StoredMon` in
 `src/pokemon/storedMon.js`; why it exists and how the projects move to it is in `character/docs/BattleWiring.md`.
 
 ```js
@@ -15,16 +15,20 @@ and what battle-pr hands back in `result.party` and `result.catches`. The typede
   evs: { hp, attack, defense, spAttack, spDefense, speed },  // + special in Gen 1/2
   pokerus: { strain: 1, days: 4 } | null,
   friendship: 70, ball: 'poke_ball',
+  metLevel: 5, metLocation: 'ROUTE 1', otName: 'RED',   // optional
 }
 ```
 
 - **Stat keys** are `hp`, `attack`, `defense`, `spAttack`, `spDefense`, `speed` (`STORED_STAT_KEYS`), the keys
-  battle-pr's `evSpec()` returns. Gen 1/2 keep DVs (0–15) in `ivs` and stat exp (0–65535) in `evs`, with
+  battle's `evSpec()` returns. Gen 1/2 keep DVs (0–15) in `ivs` and stat exp (0–65535) in `evs`, with
   Special in `evs.special`.
 - **Moves** are `{id, pp, ppUps}`: data move id, current PP, PP Ups applied (0–3). Max PP is
   `maxPp(def.pp, ppUps, generation)`, never stored.
 - **Shininess is not stored.** `isShiny(mon, generation)` works it out (below).
 - **`hp` unset means full.** `item` is the held item id; `ball` the ball it was caught in.
+- **Met and OT** are optional and only shown by the summary's INFO page (its trainer memo and `OT/`):
+  `metLevel` the level it was caught or received at, `metLocation` the place name then, `otName` its original
+  trainer's name. Missing ones read "met somewhere" / the player's name when `tid` is the player's.
 - **Pokérus** is `{strain, days}` (pokeemerald keeps both in one byte). `days > 0` is infected, `days === 0` is
   cured (EVs still double), `null` is never had it.
 
@@ -42,7 +46,7 @@ and what battle-pr hands back in `result.party` and `result.catches`. The typede
 `isShiny(mon, generation)`:
 
 - **Gen 1:** never.
-- **Gen 2:** from the DVs (pokecrystal `CheckShininess`): Defense, Speed and Special 10, Attack one of 2, 3, 6, 7, 10, 11, 14, 15. IVs above 15 are clamped, as battle-pr reads them.
+- **Gen 2:** from the DVs (pokecrystal `CheckShininess`): Defense, Speed and Special 10, Attack one of 2, 3, 6, 7, 10, 11, 14, 15. IVs above 15 are clamped, as battle reads them.
 - **Gen 3+:** from personality and OT IDs. A Pokémon without them falls back to an old `shiny` / `isShiny` flag.
 
 `solvePersonality({rng16, tid, sid, shiny, nature, gender, genderField, generation})` rolls personalities until
@@ -116,7 +120,7 @@ Turns any old character party Pokémon or `buildMon` output into a `StoredMon`. 
 | `pokerusState(pokerus)` | `'infected'`, `'cured'` or `null`: what a summary shows (its PKRS pill and cured mark) |
 
 Gen 2 uses the same rules (decided in BattleWiring). Gen 1 has no Pokérus. `rng` is an `{int(n)}` port (data `RNG`,
-battle-pr `BattleRng`) or a `[0, 1)` function. None of these functions mutate their input.
+battle `BattleRng`) or a `[0, 1)` function. None of these functions mutate their input.
 
 ## Known gaps
 

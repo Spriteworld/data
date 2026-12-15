@@ -105,6 +105,7 @@ export { default as BaseItem } from './BaseItem.js';
 export { default as BallItem } from './BallItem.js';
 export { itemIdFromName } from './BaseItem.js';
 export { ITEM_IDS } from './itemIds.js';
+export { ITEM_CATALOG_GEN3, catalogItem, catalogItems } from './catalog/index.js';
 
 export default {
   // Medicine — HP

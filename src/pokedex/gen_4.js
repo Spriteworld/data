@@ -1292,7 +1292,7 @@ export const POKEDEX = {
   NIDORAN_F: {
     nat_dex_id: 29,
     species: 'nidoran_f',
-    displayName: 'Nidoran',
+    displayName: 'Nidoran♀',
     gender: [
       {
         name: GENDERS.FEMALE,
@@ -1425,7 +1425,7 @@ export const POKEDEX = {
   NIDORAN_M: {
     nat_dex_id: 32,
     species: 'nidoran_m',
-    displayName: 'Nidoran',
+    displayName: 'Nidoran♂',
     gender: [
       {
         name: GENDERS.MALE,
@@ -3818,6 +3818,7 @@ export const POKEDEX = {
   FARFETCHD: {
     nat_dex_id: 83,
     species: 'farfetchd',
+    displayName: 'Farfetch\'d',
     types: [TYPES.NORMAL, TYPES.FLYING],
     base_stats: {
       [STATS.HP]: 52,
@@ -21840,6 +21841,7 @@ export const POKEDEX = {
   PORYGON_Z: {
     nat_dex_id: 474,
     species: 'porygon-z',
+    displayName: 'Porygon-Z',
     types: [TYPES.NORMAL],
     base_stats: {
       [STATS.HP]: 85,
@@ -22439,8 +22441,8 @@ export const POKEDEX = {
       },
     ],
     happiness: 0,
-    height: 6.9,
-    weight: 650,
+    height: 4.5,
+    weight: 750,
     base_egg_steps: 30720,
     egg_groups: [],
     color: COLORS.BLACK,

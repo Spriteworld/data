@@ -370,7 +370,7 @@ export const POKEDEX = {
   NIDORAN_F: {
     nat_dex_id: 29,
     species: 'nidoran_f',
-    displayName: 'Nidoran',
+    displayName: 'Nidoran♀',
     gender: [
       {
         name: GENDERS.FEMALE,
@@ -416,7 +416,7 @@ export const POKEDEX = {
   NIDORAN_M: {
     nat_dex_id: 32,
     species: 'nidoran_m',
-    displayName: 'Nidoran',
+    displayName: 'Nidoran♂',
     gender: [
       {
         name: GENDERS.MALE,
@@ -1086,6 +1086,7 @@ export const POKEDEX = {
   FARFETCHD: {
     nat_dex_id: 83,
     species: 'farfetchd',
+    displayName: 'Farfetch\'d',
     types: [TYPES.NORMAL, TYPES.FLYING],
     base_stats: {
       [STATS.HP]: 52,
@@ -6171,6 +6172,7 @@ export const POKEDEX = {
   PORYGON_Z: {
     nat_dex_id: 474,
     species: 'porygon-z',
+    displayName: 'Porygon-Z',
     types: [TYPES.NORMAL],
     base_stats: {
       [STATS.HP]: 85,
@@ -8706,6 +8708,7 @@ export const POKEDEX = {
   FLABEBE: {
     nat_dex_id: 669,
     species: 'flabebe',
+    displayName: 'Flabébé',
     types: [TYPES.FAIRY],
     base_stats: {
       [STATS.HP]: 44,
@@ -11254,6 +11257,7 @@ export const POKEDEX = {
   SIRFETCHD: {
     nat_dex_id: 865,
     species: 'sirfetchd',
+    displayName: 'Sirfetch\'d',
     types: [TYPES.FIGHTING],
     base_stats: {
       [STATS.HP]: 62,
@@ -11264,9 +11268,9 @@ export const POKEDEX = {
       [STATS.SPEED]: 65,
     },
   },
-  MR: {
+  MR_RIME: {
     nat_dex_id: 866,
-    species: 'mr',
+    species: 'mr. rime',
     types: [TYPES.ICE, TYPES.PSYCHIC],
     base_stats: {
       [STATS.HP]: 80,

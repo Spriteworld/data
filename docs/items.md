@@ -64,6 +64,26 @@ whether the item has an `onUse`; `item.use(field)` runs it.
 A key item with no `onUse` (the Poké Flute, the story items) does what the map says: the game runs the map's script
 for that item where the player stands (character `docs/scriptables.md`, "Item triggers").
 
+## Catalogue items
+
+Items that need no code of their own (TMs, berries, held items, valuables, mail) have no class. They come from the
+**Gen 3 item catalogue**, `ITEM_CATALOG_GEN3` in `src/items/catalog/gen_3.js`: every item pokeemerald defines, with
+its name, price, bag pocket and description. It is generated from pokeemerald `src/data/items.h` and
+`src/data/text/item_descriptions.h` (TM and HM move names from pokeemerald-expansion) by
+`node scripts/gen-item-catalog.mjs`.
+
+- **Ids** are the decomp constants in snake_case (`ITEM_STAR_PIECE` → `'star_piece'`), so they match `ITEM_IDS` and
+  the held-item tables. A TM or HM is its number and move, `'tm01_focus_punch'` / `'hm01_cut'`, named
+  `'Focus Punch (TM01)'` as the HM classes are; its entry carries `move`.
+- **`catalogItem(id)`** builds a plain `BaseItem` from an entry. Its category files it in a pocket: `'tm'`, `'hm'`,
+  `'berry'`, `'balls'`, `'key'`, else `'other'`. It does nothing when used; a held item's effect comes from
+  `getHeldItem` by the same id.
+- **`catalogItems(ids | test)`** builds several, for a world's item list:
+  `catalogItems(id => /^tm\d\d_/.test(id))` gives all 50 TMs. An unknown id throws.
+
+An item that has a class uses the class, not the catalogue. A few class ids differ from the constant (`parlyz_heal`
+for `ITEM_PARALYZE_HEAL`), so don't register both.
+
 ## What belongs here
 
 Only **generic** items belong in this package: things that show up across games and regions, like medicine, balls, vitamins, battle items, evolution stones, TMs/HMs, rods, the Bicycle and the Kanto fossils (Dome Fossil, Helix Fossil, Old Amber).

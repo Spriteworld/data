@@ -76,7 +76,7 @@ describe('shinyValue / isShiny', () => {
     expect(isShiny({ ivs: { ATTACK: 15, DEFENSE: 10, SPEED: 10, SPECIAL_ATTACK: 10 } }, 2)).toBe(true);
     expect(isShiny({ ivs: { attack: 1, defense: 10, speed: 10, spAttack: 10 } }, 2)).toBe(false);
     expect(isShiny({ ivs: { attack: 2, defense: 11, speed: 10, spAttack: 10 } }, 2)).toBe(false);
-    // Gen 3 IVs above 15 clamp, as battle-pr reads them
+    // Gen 3 IVs above 15 clamp, as battle reads them
     expect(isShiny({ ivs: { attack: 31, defense: 10, speed: 10, spAttack: 10 } }, 2)).toBe(true);
   });
 

@@ -1,5 +1,5 @@
 /**
- * The stored Pokémon: the one shape character keeps in its party (and later its box), battle-pr accepts as a
+ * The stored Pokémon: the one shape character keeps in its party (and later its box), battle accepts as a
  * MonSpec and returns in `result.party` / `result.catches`. See docs/StoredMon.md and
  * character/docs/BattleWiring.md.
  */
@@ -25,7 +25,7 @@ import { solvePersonality, natureFromPersonality, genderFromPersonality } from '
 /**
  * The stored Pokémon. Shininess is not stored: `isShiny(mon, generation)` works it out.
  * @typedef {object} StoredMon
- * @property {number} pid - character's identity for the Pokémon (battle-pr passes it through)
+ * @property {number} pid - character's identity for the Pokémon (battle passes it through)
  * @property {number} species - national dex id
  * @property {number} level
  * @property {number} [exp]
@@ -47,6 +47,9 @@ import { solvePersonality, natureFromPersonality, genderFromPersonality } from '
  * @property {Pokerus|null} pokerus
  * @property {number} friendship
  * @property {string} [ball] - ball item id it was caught in
+ * @property {number} [metLevel] - the level it was caught or received at
+ * @property {string} [metLocation] - the place name it was met at ('ROUTE 1')
+ * @property {string} [otName] - its original trainer's name
  */
 
 /** Stored stat keys, in STATS order. */
@@ -145,7 +148,7 @@ const rand16 = rng => () => Math.floor(rng() * 0x10000) & 0xFFFF;
 const LEGACY_KEYS = ['heldItem', 'currentHp', 'isShiny', 'shiny', 'generation'];
 
 /**
- * Convert a Pokémon to the stored shape (old character party entries, `buildMon` output, battle-pr specs).
+ * Convert a Pokémon to the stored shape (old character party entries, `buildMon` output, battle specs).
  * Already-stored Pokémon come back unchanged in value. Fields this doesn't know are passed through.
  *
  * Old field → stored field: `heldItem` → `item`, `currentHp` (null = full) → `hp`, `ability: {name}` → `ability`,

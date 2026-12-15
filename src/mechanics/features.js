@@ -3,7 +3,7 @@ import { genNumber } from './util.js';
 /**
  * Battle features: single rules a world can change without changing the generation
  * (pokeemerald-expansion's B_* config defines). Each has a default per generation, so a
- * battle with no overrides is the plain generation. See battle-pr/docs/BattleFeatures.md.
+ * battle with no overrides is the plain generation. See battle/docs/BattleFeatures.md.
  *
  * The features are the only switch for what they cover: code reads the feature, never the
  * generation, so any value works in any generation (abilities in Gen 2, the modern type chart in Gen 1).
@@ -38,6 +38,11 @@ export const BATTLE_FEATURES = Object.freeze({
   heldItems: {
     values: [true, false], default: gen => gen >= 2,
     description: 'Held items work in battle',
+  },
+  terastallization: {
+    values: [true, false], default: gen => gen >= 9,
+    description: 'Terastallization: once a battle, a Pokémon with a Tera type can change into it as it chooses a move '
+      + '(its types become the Tera type; Stellar keeps them), with Tera STAB and the 60-power floor (mechanics/tera.js)',
   },
   retargetFaintedTargets: {
     values: [true, false], default: () => true,

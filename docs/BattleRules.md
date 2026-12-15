@@ -1,6 +1,6 @@
 # Battle rules in data/
 
-data/ holds every Pokémon rule the battle engine (`../battle-pr`) needs: numbers, formulas, tables, and (from M3 on) move, ability and item attrs. The engine holds runtime state and the order things happen in. This document is the contract between the two.
+data/ holds every Pokémon rule the battle engine (`../battle`) needs: numbers, formulas, tables, and (from M3 on) move, ability and item attrs. The engine holds runtime state and the order things happen in. This document is the contract between the two.
 
 ## Ground rules
 
@@ -16,9 +16,9 @@ data/ holds every Pokémon rule the battle engine (`../battle-pr`) needs: number
 | Module | Exports | Notes |
 |---|---|---|
 | `pokemon/utilities/calcDamage.js` | `calcMoveDamage(input, gen)`, `rollDamageRandom(rng, gen)`, `applyDamageRandom` | Per-gen decomp formulas (`calcDamageGen1` … `calcDamageModern`, reached through `calcMoveDamage`). `DamageInput` / `DamageResult` typedefs are in the same file. Type effectiveness is applied row by row in table order, as the games do. Not in the `Mechanics` namespace |
-| `mechanics/typeMultipliers.js` | `getTypeMultipliers`, `getTypeEffectiveness`, `gen1AiTypeEffectiveness` | Gen 1–3 walk the ordered `MATCHUPS` rows in `types/gen_{1,2,3}.js` (generated), with a Foresight cut-off. `gen1AiTypeEffectiveness`: pokered AIGetTypeEffectiveness, the Gen 1 trainer AI's check, which reads only the first row matching either defender type (the "type bug"; battle-pr's `typeBug` AI flag). Not used for damage |
+| `mechanics/typeMultipliers.js` | `getTypeMultipliers`, `getTypeEffectiveness`, `gen1AiTypeEffectiveness` | Gen 1–3 walk the ordered `MATCHUPS` rows in `types/gen_{1,2,3}.js` (generated), with a Foresight cut-off. `gen1AiTypeEffectiveness`: pokered AIGetTypeEffectiveness, the Gen 1 trainer AI's check, which reads only the first row matching either defender type (the "type bug"; battle's `typeBug` AI flag). Not used for damage |
 | `pokedex/passives.js` | `SPECIES_PASSIVES`, `getSpeciesPassive(speciesId, form = 0)` | PokeRogue's passive ability per species (generated, see "Generated data"; see "PokeRogue passives" below) |
-| `abilities/abilityBlocks.js` | `abilityBlocks(ability, effect, gen)` | `ability` may be a list (ability and passive): true when any blocks. Whether an ability would stop a status, tag, move type, sound move or stat drop, read from its attrs without a battle (no ctx, nothing announced). For look-ahead callers such as battle-pr's AI move scoring; the battle itself runs the attrs |
+| `abilities/abilityBlocks.js` | `abilityBlocks(ability, effect, gen)` | `ability` may be a list (ability and passive): true when any blocks. Whether an ability would stop a status, tag, move type, sound move or stat drop, read from its attrs without a battle (no ctx, nothing announced). For look-ahead callers such as battle's AI move scoring; the battle itself runs the attrs |
 | `mechanics/statStages.js` | `applyStatStage`, `changeStage`, `clampStage`, stage tables | Gen 1/2 clamp to 1..999 |
 | `mechanics/crit.js` | `getCritChance`, `rollCrit`, `critMultiplier` | Gen 1: base speed; Gen 2: /256 table; Gen 3: 1/16 stage table |
 | `mechanics/accuracy.js` | `getHitChance`, `rollHit` | Gen 1 1/256 miss; Gen 3 Lock-On / weather / ability rules |
@@ -28,9 +28,9 @@ data/ holds every Pokémon rule the battle engine (`../battle-pr`) needs: number
 | `mechanics/escape.js` | `rollEscape` | |
 | `mechanics/exp.js` | `splitExp(input, gen)`, `gainEvs`, `gainStatExp`, `levelUpFriendship`, `expForLevel`, `levelForExp`, `capExp` | One fainted foe's EXP shared over the party, in print order: `{ baseExp, level, baseStats, evYield, trainer, receivers: [{ participant, expShare, luckyEgg, traded, fainted, level }] }` → `[{ index, exp, boosted, evs \| statExp }]`. Gen 3 pokeemerald `Cmd_getexp` (half to participants, half to Exp. Share holders, min 1; Lucky Egg / trainer / traded ×1.5, "a boosted" = traded); Gen 2 pokecrystal `GiveExperiencePoints` (halved base stats and EXP with a holder, two passes); Gen 1 pokered `GainExperience` (divided by participants). The `expShare` battle feature: `'hold-item'` is the above; otherwise, while the share is on (`'always-on'`, or `'key-item'` / `'toggle'` with `expShareOn` not false), every living non-participant gets half the undivided EXP and the held item is ignored. `useModernExpSplit` (B_SPLIT_EXP, Gen 6+): nothing is divided; participants get the full EXP, holders half. `useModernScaledExp` (B_SCALED_EXP): baseExp·level/5, each grant scaled by the level gap (⌊(2L+10)^2.5⌋/⌊(L+Lp+10)^2.5⌋, + 1) after its boosts. `gainEvs`: `MonGainEVs` order and 510 / 255 caps, Pokérus and Macho Brace ×2. `gainStatExp`: Gen 1/2 stat exp (cap 65535, Pokérus Gen 2). `levelUpFriendship`: +5 / +3 / +2, Soothe Bell ×1.5, Luxury Ball +1 (Gen 3) |
 | `learnsets/levelUp/` | `getLevelUpLearnset(species, gen)`, `getLevelUpMoves(species, level, gen)` | Generated Gen 1–3 level-up learnsets (`gen{1,2,3}.js`), `[[level, moveId]]` in decomp order. Gen 1 starts with pokered's starting moves (base_stats "level 1 learnset") as level-1 entries, the shape Gen 2/3 give theirs |
-| `pokemon/buildMon.js` | `buildMovesFromLevelUp(species, level, gen, game)` | A generated mon's starting moves from the level-up learnset above (Gen 1–3): walked in order up to its level, repeats skipped, oldest dropped past four (pokered WriteMonMoves, pokecrystal FillMoves, pokeemerald GiveBoxMonInitialMoveset). `buildMon` uses it unless a `learnsets` table is passed; the old FRLG name table (`learnsets/frlg.js`) is only the fallback for a species with no generated learnset. Until 2026-12-04 Gen 1 used that FRLG table and could give later-generation moves (Metal Claw on a Red Charmander), which battle-pr rejects |
+| `pokemon/buildMon.js` | `buildMovesFromLevelUp(species, level, gen, game)` | A generated mon's starting moves from the level-up learnset above (Gen 1–3): walked in order up to its level, repeats skipped, oldest dropped past four (pokered WriteMonMoves, pokecrystal FillMoves, pokeemerald GiveBoxMonInitialMoveset). `buildMon` uses it unless a `learnsets` table is passed; the old FRLG name table (`learnsets/frlg.js`) is only the fallback for a species with no generated learnset. Until 2026-12-04 Gen 1 used that FRLG table and could give later-generation moves (Metal Claw on a Red Charmander), which battle rejects |
 | `moves/hmMoves.js` | `HM_MOVES`, `isHmMove(moveId, gen)` | HMs per generation (can't be forgotten on level-up) |
-| `pokemon/evolutions/levelUpEvolution.js` | `getEvolutions(species, gen)`, `getLevelUpEvolution(species, ctx, gen)`, `EVOLUTION_FRIENDSHIP` (220) | Level-up evolutions only: level, friendship (day / night with `ctx.timeOfDay`), Tyrogue's stats, Wurmple's personality, Feebas's beauty, Ninjask with `alsoCreates: 292`. First match for Gen 1/2, last for Gen 3 (pokeemerald `GetEvolutionTargetSpecies`); Everstone (`holdEffect: 'PREVENT_EVOLVE'`) blocks from Gen 2 |
+| `pokemon/evolutions/levelUpEvolution.js` | `getEvolutions(species, gen)`, `getLevelUpEvolution(species, ctx, gen)`, `getItemEvolution(species, item, mon, gen)`, `isEvolutionItem(item, gen)`, `EVOLUTION_FRIENDSHIP` (220) | `getItemEvolution`: what an evolution stone used from the bag gives (the first entry for that item; Gen 4+ gender and day / night item evolutions need `mon.gender` / `mon.timeOfDay`; Everstone doesn't block it). `getLevelUpEvolution`: level-up evolutions only: level, friendship (day / night with `ctx.timeOfDay`), Tyrogue's stats, Wurmple's personality, Feebas's beauty, Ninjask with `alsoCreates: 292`. First match for Gen 1/2, last for Gen 3 (pokeemerald `GetEvolutionTargetSpecies`); Everstone (`holdEffect: 'PREVENT_EVOLVE'`) blocks from Gen 2 |
 | `mechanics/catch.js` | `rollCatch(p, rng, gen, critRng?)` → `{ caught, shakes, critical }` (4 = caught; a critical throw shows 1); `criticalCaptureChance`, `hasCriticalCapture` (the `criticalCapture` feature), `CRITICAL_CAPTURE_MULTIPLIERS`, `rollCatchGen1`, `rollCatchGen2`, `gen2BallRate`, `gen2FinalCatchRate`, `ballMultiplier`, `getCatchOdds`, `ballKey` | Gen 1 pokered `ItemUseBall`, Gen 2 pokecrystal `PokeBallEffect` (with its status, Moon and Love Ball bugs), Gen 3 pokeemerald `Cmd_handleballthrow`. `p = { catchRate, ball, hp, maxHp, status, ballContext }`; `ballContext` carries what the special balls read (`level`, `playerLevel`, `turn`, `caughtBefore`, `underwater`, `fishing`, `weight`, `species`, `gender`, `types` …). `p.criticalCapture = { caughtCount, catchingCharm }` gives the critical capture roll when the `criticalCapture` battle feature is on (default Gen 5+; Gen 1/2 use their catch rate as the odds) |
 | `items/battle/balls.js` | `getBall(ball, gen)` → `{ id, key, name, gen }` or `null`, `ballIds(gen)`, `ballId(anySpelling)` | Balls per generation (Safari / Park left out) |
 | `mechanics/context.js` | typedefs `BattlerView`, `BattleContextPort` | The ctx port (below) |
@@ -38,7 +38,7 @@ data/ holds every Pokémon rule the battle engine (`../battle-pr`) needs: number
 | `moves/moveDefs.js` | `getMoveDef(idOrName, gen)`, `getAllMoveDefs(gen)`, `normalizeMoveKey` | Frozen def read off the gen_N Move instance: base stats, category (by type in Gen ≤ 3), target, flags, priority, critStage, effect, effectChance, effectThreshold (Gen 1/2), `implemented` |
 | `types/gen_{1,2,3}.js` | `MATCHUPS`, `FORESIGHT_INDEX`, `IMMUNITY`/`RESIST`/`STRENGTH` | Ordered decomp matchup rows (generated); the legacy maps are derived from them. `gen_3` re-exports `gen_2` (identical tables) |
 | `pokedex/battleSpecies.js` | `getBattleSpecies(idOrName, {game, generation})` | Searches the generation's `SOURCES`. Gen 3 reads `rse` → `frlg` → `gen_3.js` (GSC only supplies Johto weights). Gen 4–9 read the national `gen_N.js` first (every species, every field for Gen 4–7), then the game dexes (`GAME_DEXES`, `pokedex/gameDexes.js`) for forms and Megas. Species from a later generation are `null`. With `game`, only that game's dex |
-| `mechanics/bossSegments.js` | `bossSegmentBoundary`, `bossSegmentIndexAt`, `bossSegmentDamage({damage, hp, maxHp, segments, segmentIndex}, gen)` → `{damage, segmentIndex}`, `bossSegmentBoostStages`, `pickBossBoostStat(candidates, rng, gen)` | PokeRogue boss HP segments (an extra, same in every generation). The index is the shields left; a hit stops at the next boundary, an overflow of 2^k segments breaks k more. The engine keeps the state and decides which causes skip the clamp (battle-pr docs/BattleTypes.md) |
+| `mechanics/bossSegments.js` | `bossSegmentBoundary`, `bossSegmentIndexAt`, `bossSegmentDamage({damage, hp, maxHp, segments, segmentIndex}, gen)` → `{damage, segmentIndex}`, `bossSegmentBoostStages`, `pickBossBoostStat(candidates, rng, gen)` | PokeRogue boss HP segments (an extra, same in every generation). The index is the shields left; a hit stops at the next boundary, an overflow of 2^k segments breaks k more. The engine keeps the state and decides which causes skip the clamp (battle docs/BattleTypes.md) |
 | `mechanics/badges.js` | `badgeBoostCounts(badges, gen)`, `applyBadgeBoost(stat, count, gen)`, `spDefenseBadgeCount`, `glacierBadgeBoostsSpDefense`, `restackBadgeBoosts`, `BADGE_BOOST_TABLES`, `badgeBoostTable` | Badge stat boosts (the `badgeBoosts` feature). Badges are numbers 1–8 the game passes in; boosts are counts per stat, read from `badgeBoost` on the damage sides and speed params. Gen 1/2: ×9/8 (cap 999) on the staged stat, before burn / paralysis, not on a raw-stat crit; Gen 3: ×1.1 on the raw stat (Speed after its stage). The Glacier Badge bug (`faithfulBugsGen2`) and the Gen 1 stacking bug (`restackBadgeBoosts`, the engine calls it under `faithfulBugsGen1`) |
 | `mechanics/pickup.js` | `rollPickup(mon, rng, gen)`, `pickupItem(rand, level, table)`, `PICKUP_EMERALD`, `PICKUP_FRLG` | Pickup after a win: 1 in 10, then pokeemerald's level-banded table with the rare rolls or pokefirered's berry table (the `pickupTable` feature) |
 | `mechanics/features.js` | `BATTLE_FEATURES`, `defaultFeatures`, `resolveFeatures`, `withFeatures`, `feature`, `dataFeatureKey` | Battle features: single rules a world changes without changing the generation (see below) |
@@ -46,13 +46,13 @@ data/ holds every Pokémon rule the battle engine (`../battle-pr`) needs: number
 | `pokedex/utilities/games.js` | `GAME_INFO`, `generationForGame(gameId)`, `dexForGame(gameId)` | The one game → {generation, dex} table; `getPokedexByGameId` reads it |
 | Enums | `MOVE_TARGET`, `MOVE_FLAG`/`hasFlag`, `VOLATILE`, `SIDE_CONDITION`, `BATTLE_TERRAIN`, `BATTLE_TYPE`, `FORMAT_LAYOUT`, `SIDE` | |
 
-The package root exports only what battle-pr and character import; `src/index.exports.test.js` lists it. Everything in `mechanics/` is on the `Mechanics` namespace. Other functions above are imported by path inside data.
+The package root exports only what battle and character import; `src/index.exports.test.js` lists it. Everything in `mechanics/` is on the `Mechanics` namespace. Other functions above are imported by path inside data.
 
 ## Generation rules
 
 `GEN_N` objects carry no battle-rule fields (the old `pokedex/battleRules.js` fields and `quirks` are gone). A rule a
 world can change is a battle feature (below); everything else follows the generation number. The full matrix is in
-battle-pr [docs/Generations.md](../../battle-pr/docs/Generations.md).
+battle [docs/Generations.md](../../battle/docs/Generations.md).
 
 Where data reads the `useModern*` and bug features: `status.js` (`residualDamage` burn, `rollSleepTurns`,
 `rollConfusionSelfHit`, same-type immunity), `turnOrder.js` (paralysis), `crit.js` (Focus Energy), `accuracy.js` (1/256
@@ -66,10 +66,10 @@ sandstorm Sp. Def), `badges.js` (Glacier Badge), `escape.js`, `catch.js` (Gen 2 
 `withFeatures(gen, overrides)` returns `{ gen, features }`, which every function here accepts as its `generation`
 (`genNumber` reads `gen`). `feature(generation, key)` reads one feature, falling back to the generation's default for
 a plain number or `GEN_N`. The features (`BATTLE_FEATURES`: `physicalSpecialSplit`, `critStages`, `typeChart`,
-`abilities`, `heldItems`, `retargetFaintedTargets`, `criticalCapture`, `catchExp`, `expShare`, `badgeBoosts`,
+`abilities`, `heldItems`, `terastallization`, `retargetFaintedTargets`, `criticalCapture`, `catchExp`, `expShare`, `badgeBoosts`,
 `pickupTable`, `blackoutMoney`, `canTrainerMonBeShiny`, the `useModern*` rules, `iceWeather`, `abilityGen`,
-`expMultiplier`, `faithfulBugsGen1`, `faithfulBugsGen2`) and their defaults are in battle-pr
-[docs/BattleFeatures.md](../../battle-pr/docs/BattleFeatures.md). They are the only switch for what they cover: no code checks
+`expMultiplier`, `faithfulBugsGen1`, `faithfulBugsGen2`) and their defaults are in battle
+[docs/BattleFeatures.md](../../battle/docs/BattleFeatures.md). They are the only switch for what they cover: no code checks
 the generation for them, so any value works in any generation. Where data reads them:
 
 - `getMoveDef`: `physicalSpecialSplit` (a Gen 1–3 def takes its Gen 4 category; off in Gen 4+ gives the by-type
@@ -96,7 +96,7 @@ Attrs never touch engine objects. They receive `{ ctx, user, target, move, ... }
 - `ctx.rng.int(n, label)` takes a label (`effectChance`, `sleepTurns`, `confusionTurns`, `multiHit`, `psywave`, `protect`, `bindTurns`, `rampageTurns`, `triAttack`, `disableSlot`, `disableTurns`, `encoreTurns`, `spitePp`, `bideTurns`, `uproarTurns`). The engine uses it to force rolls in tests. The fake ignores it.
 - Messages: `trySetStatus` / `addTag` take `announceFailure` (say why it failed, for a primary status move) and `silent` (no success message). `updateTag` changes state without any event (counters such as `PROTECT_STREAK`).
 
-battle-pr's `BattleContext` implements the port for real battles. `FakeBattleContext` implements it in memory for tests and records every change in `ctx.log`:
+battle's `BattleContext` implements the port for real battles. `FakeBattleContext` implements it in memory for tests and records every change in `ctx.log`:
 
 ```js
 import FakeBattleContext from './mechanics/testing/FakeBattleContext.js';
@@ -127,9 +127,9 @@ mainline formats (Gens 1–2 `single`; 3–4 + `double`; 5 + `triple`; 6 + `trip
 `formatTypes` (horde and raid wild only), empty `options`, `horde: { catchWhenOneLeft: true }` (`false`: a ball can
 be thrown at any of a horde's Pokémon, not only the last one standing),
 `boss: { actionsPerTurn: 1 }` and `raid: { canRun: false, turnLimit: null, faintLimit: null, reviveAfter: null,
-catchOnWin: true }` (null = no limit / no revival; how the engine applies them: battle-pr docs/BattleTypes.md#raids). `resolveRuleset(gen, overrides)` checks a world's overrides and merges them (frozen);
+catchOnWin: true }` (null = no limit / no revival; how the engine applies them: battle docs/BattleTypes.md#raids). `resolveRuleset(gen, overrides)` checks a world's overrides and merges them (frozen);
 `rulesetRefusal(ruleset, format, type)` says why a battle isn't allowed, or null. `ALL_FORMATS` lists every
-format. The engine's use: battle-pr docs/BattleTypes.md#rulesets.
+format. The engine's use: battle docs/BattleTypes.md#rulesets.
 
 The fake applies type immunity (including the Gen 1 same-type secondary rule), Safeguard and Mist. Ability and item immunities belong to the attrs themselves.
 
@@ -164,8 +164,8 @@ The fake applies type immunity (including the Gen 1 same-type secondary rule), S
 All 76 Gen 3 abilities are registered in `abilities/abilityDefs.js`, the 47 Gen 4 abilities in `abilities/gen4Abilities.js` and the 41 Gen 5 abilities in `abilities/gen5Abilities.js` (the lists match pokeplatinum's and pokebw2's `generated/abilities.txt`; `decompAbilities.test.js`). `abilities/laterAbilities.js` holds the few Gen 6+ abilities the weather needs: Desolate Land, Primordial Sea, Delta Stream (Gen 6) and Slush Rush (Gen 7). Gen 3 timing and text come from pokeemerald (`AbilityBattleEffects` in `battle_util.c` and the battle scripts); the later abilities follow the Gen 4 / Gen 5 games' behaviour and text, fitted to the Gen 3 engine. See "Gen 4 and Gen 5 abilities" below.
 
 - **Lookup:** `getAbility(nameOrKey, gen)` accepts `'Wonder Guard'`, `'WONDER_GUARD'` or `'wonder-guard'` and returns a frozen `{id, name, gen, attrs}`. It returns null when the `abilities` battle feature is off (the default before Gen 3) and for unknown names. Every ability is known in every generation with abilities, so a Gen 3 battle can run a Gen 5 ability that a species or team gives a Pokémon; `def.gen` is the generation that introduced it. `getAvailableAbility(key, rules)` returns the def only when `def.gen` ≤ the `abilityGen` feature: for abilities the battle adds on its own (PokeRogue passives), not a species' own ability. `abilityRunsOn(key, hook, gen)` lets the engine skip hooks an ability doesn't use. `GEN3_ABILITY_KEYS`, `GEN4_ABILITY_KEYS`, `GEN5_ABILITY_KEYS`, `LATER_ABILITY_KEYS` list each group's keys and `ABILITY_KEYS` all of them.
-- **Dispatch:** `applyAbAttrs(hook, params, ability = params.holder.ability)` runs each attr on the hook. For an attr whose `canApply` passes, it calls `ctx.showAbility(holder, id)` (the `ability:show` popup, battle-pr [docs/Events.md](../../battle-pr/docs/Events.md#battler-changes)) unless the attr has `static showAbility = false`, then calls `apply`. It sets `params.hook` and `params.ability`, and returns true when any attr applied. Ability suppression and PokeRogue passives are the engine's job: to run a passive, pass `ability` explicitly. Helpers: `hasAbility(view, key)` and `fieldHasAbility(ctx, from, key)` check the passive too.
-- **Generation of a behaviour:** an attr can carry `since` / `until` (generation numbers, both inclusive) for a behaviour an ability gained or lost. They are read against the `abilityGen` battle feature (3–9, default the battle's generation, 3 at the least), not the battle's generation, so a Gen 3 battle can run later abilities and a world sets one number to pick an era. `attr.appliesIn(rules)` checks it; `applyAbAttrs`, `abilityRunsOn` and `abilityBlocks` skip an attr out of range. Lightning Rod's `TypeAbsorbStatAbAttr` is `{ since: 5 }`. A changed behaviour is two attrs, one `until: N - 1` and one `since: N`. battle-pr's docs/gen4/abilities.md and docs/gen5/abilities.md list every ability that changes in those generations (generated from the attrs).
+- **Dispatch:** `applyAbAttrs(hook, params, ability = params.holder.ability)` runs each attr on the hook. For an attr whose `canApply` passes, it calls `ctx.showAbility(holder, id)` (the `ability:show` popup, battle [docs/Events.md](../../battle/docs/Events.md#battler-changes)) unless the attr has `static showAbility = false`, then calls `apply`. It sets `params.hook` and `params.ability`, and returns true when any attr applied. Ability suppression and PokeRogue passives are the engine's job: to run a passive, pass `ability` explicitly. Helpers: `hasAbility(view, key)` and `fieldHasAbility(ctx, from, key)` check the passive too.
+- **Generation of a behaviour:** an attr can carry `since` / `until` (generation numbers, both inclusive) for a behaviour an ability gained or lost. They are read against the `abilityGen` battle feature (3–9, default the battle's generation, 3 at the least), not the battle's generation, so a Gen 3 battle can run later abilities and a world sets one number to pick an era. `attr.appliesIn(rules)` checks it; `applyAbAttrs`, `abilityRunsOn` and `abilityBlocks` skip an attr out of range. Lightning Rod's `TypeAbsorbStatAbAttr` is `{ since: 5 }`. A changed behaviour is two attrs, one `until: N - 1` and one `since: N`. battle's docs/gen4/abilities.md and docs/gen5/abilities.md list every ability that changes in those generations (generated from the attrs).
 - **Attrs** extend `AbAttr`. Each has a `static defaultTrigger` (one hook or a list) and `canApply(p)` / `apply(p)`. A blocking attr sets `p.blocked = true`.
 - **Markers:** `FormulaAbAttr(where)` marks an ability that is handled inside a formula or a move attr, and records where. `NoBattleEffectAbAttr(note)` marks an ability that only works outside battle (Illuminate, Pickup, Stench).
 
@@ -221,17 +221,17 @@ Keys are data `WEATHER`: the Gen 3 four, `FOG` (Gen 4), the primal `HARSH_SUN`, 
   false when blocked; `WeatherChangeAttr` and `WeatherOnSwitchInAbAttr` print `primalWeatherBlockText(current)`.
 - `primalWeatherBlocksMove(weather, moveType, damaging)`: the message key when heavy rain stops a damaging Fire move
   or extremely harsh sunlight a Water one (the engine fails the move after its PP is used).
-- `PRIMAL_WEATHER_ABILITIES`: each primal weather and the ability that keeps it up. battle-pr's
+- `PRIMAL_WEATHER_ABILITIES`: each primal weather and the ability that keeps it up. battle's
   `tryClearPrimalWeather` ends the weather after a switch-out or faint when no battler with that ability is left.
 - Strong winds: `getTypeMultipliers(..., { strongWinds })` drops Flying's ×2; the damage result has `weakenedByWinds`.
-- Features: `useModernSandstormSpDef`, `useModernBlizzard`, `iceWeather` (battle-pr
-  [docs/BattleFeatures.md](../../battle-pr/docs/BattleFeatures.md)); which weathers each generation has:
-  [docs/Generations.md](../../battle-pr/docs/Generations.md#core-rules).
+- Features: `useModernSandstormSpDef`, `useModernBlizzard`, `iceWeather` (battle
+  [docs/BattleFeatures.md](../../battle/docs/BattleFeatures.md)); which weathers each generation has:
+  [docs/Generations.md](../../battle/docs/Generations.md#core-rules).
 - Later held items (`items/held/later.js`): the four rocks (Gen 4), Safety Goggles (Gen 6), Utility Umbrella (Gen 8),
   each found by `getHeldItem` from its generation on.
 - Everything here is on the `Mechanics` namespace; the package root also exports `WEATHER`. The engine's
-  `weather:set` / `weather:tick` / `weather:end` events carry these keys (battle-pr
-  [docs/Events.md](../../battle-pr/docs/Events.md#weather-side-and-slot-conditions)).
+  `weather:set` / `weather:tick` / `weather:end` events carry these keys (battle
+  [docs/Events.md](../../battle/docs/Events.md#weather-side-and-slot-conditions)).
 
 ### Abilities handled in formulas and move attrs
 
@@ -241,7 +241,7 @@ Keys are data `WEATHER`: the Gen 3 four, `FOG` (Gen 4), the primal `HARSH_SUN`, 
 | Battle Armor, Shell Armor | `mechanics/crit.js` |
 | Compound Eyes, Sand Veil, Hustle | `mechanics/accuracy.js` |
 | Chlorophyll, Swift Swim, Sand Rush, Slush Rush | `mechanics/turnOrder.js` |
-| Arena Trap, Shadow Tag, Magnet Pull, Run Away | `escapeBlocker` (Teleport) and `mechanics/escape.js` (Run Away). The engine's run and switch checks don't use them yet (battle-pr docs/BattleTypes.md, Known gaps) |
+| Arena Trap, Shadow Tag, Magnet Pull, Run Away | `escapeBlocker` (Teleport) and `mechanics/escape.js` (Run Away). The engine's run and switch checks don't use them yet (battle docs/BattleTypes.md, Known gaps) |
 | Serene Grace | `MoveAttr.rollChance` doubles the effect chance (Gen 3+) |
 | Liquid Ooze | `DrainAttr`, which deals damage to the drainer instead of healing it: "It sucked up the liquid ooze!" Dream Eater is exempt. The engine handles Leech Seed |
 | Rock Head, Sturdy, Sticky Hold, Suction Cups | Their move attrs |
@@ -265,7 +265,7 @@ Each one is an attr list like the Gen 3 ones. The `abilityGen` feature picks the
 | Sheer Force | `MoveAttr.rollChance`: no secondary effects |
 | Heavy Metal, Light Metal | `powerAttrs.js` weight (Low Kick, Grass Knot) |
 | Gluttony | `restoreAttrs.js` pinch Berries: eaten at half HP instead of a quarter |
-| Klutz, Unnerve | battle-pr `itemWorks(battle, battler)` (`items/heldItems.js`): no held item works under Klutz; no Berry works while an opponent has Unnerve |
+| Klutz, Unnerve | battle `itemWorks(battle, battler)` (`items/heldItems.js`): no held item works under Klutz; no Berry works while an opponent has Unnerve |
 | Magic Guard | Weather immunity attr + engine `ctx.damage`: only a move's direct damage hurts it (no recoil, poison, burn, Leech Seed, weather, ability damage) |
 | Magic Bounce | Engine: status moves aimed at the holder bounce back as Magic Coat's do ("bounced back by MAGIC BOUNCE!") |
 | Normalize | Engine: the holder's moves are Normal type (and Lightning Rod / Storm Drain do not draw them) |
@@ -276,7 +276,7 @@ Each one is an attr list like the Gen 3 ones. The `abilityGen` feature picks the
 
 ### PokeRogue passives
 
-A passive is a second ability that works next to the Pokémon's own (a PokeRogue extra; battle-pr docs/BattleTypes.md
+A passive is a second ability that works next to the Pokémon's own (a PokeRogue extra; battle docs/BattleTypes.md
 "Passives"). data supplies the table and lets every ability check see the passive; the engine decides who has one and
 runs its hooks.
 
@@ -451,6 +451,18 @@ effectiveness or random factor. Gen 3 keeps Helping Hand (pokeemerald Cmd_tryset
 when the move is used and applies the random factor when it lands with `applyDamageRandom(dmg, roll, gen)` (Gen 1/2:
 × roll/255 for damage ≥ 2; Gen 3: × (100 − roll)%).
 
+## Terastallization
+
+`mechanics/tera.js` (the `terastallization` battle feature; Showdown's rules). A Terastallized attacker's
+`DamageSide` carries `teraType` (a type key or `STELLAR`), `baseTypes` (its types before) and, for Stellar,
+`stellarBoost` (the move's type hasn't had its one-time boost). Every damage formula takes STAB from
+`teraStabMod(attacker, moveType, abilities)`: unchanged without `teraType`; ×1.5 for the Tera type and the old types,
+×2 when they match, Adaptability ×2 / ×2.25 on the Tera type only; Stellar ×2 / ×4915⁄4096 for a boosted move.
+`teraPowerFloor(power, attacker, move)` raises a Terastallized attacker's moves of its types under 60 power to 60
+(not raised priority, multi-hit or worked-out power); the engine applies it before the formula. A view with
+`teraType` can't change type: Camouflage / Conversion / Conversion 2 fail, Color Change doesn't apply, and
+`ctx.setTypes` returns false.
+
 ## Gen 1/2 quirks (M4e)
 
 - **Partial trapping:** `TrapAttr` triggers on `hit` and `miss`. Gen 1 clears the target's RECHARGING (even on a miss)
@@ -459,7 +471,7 @@ when the move is used and applies the random factor when it lands with `applyDam
   Substitute in Gen 1 (`blockedBySubstitute` false): it stores `p.substituteDamage`, the full damage, as pokered
   AttackSubstitute leaves wDamage unchanged. Gen 2+ put BOUND on the target, never through a Substitute.
 - **Residual damage:** `residualDamage('TOXIC', maxHp, gen, n)` is `max(1, maxHp/16) × n` in every gen. The Gen 1/2
-  per-action timing and the Gen 1 Leech Seed / Toxic glitch (`faithfulBugsGen1`) live in battle-pr's `ResidualPhase`.
+  per-action timing and the Gen 1 Leech Seed / Toxic glitch (`faithfulBugsGen1`) live in battle's `ResidualPhase`.
 - **Substitute:** `SubstituteAttr.cost(maxHp, gen)`: Gen 1 has no minimum and fails only when HP < cost.
   `substituteBlock(def, 1)` returns `'unaffected'` for poison, `'fail'` for confusion, `'miss'` for stat drops, else null.
 - **Rage:** `RageAttr` also runs on `power`; in Gen 2 it sets `p.rageMultiplier` = RAGE counter + 1, which
@@ -515,7 +527,7 @@ Each `moves/moveTable.js` row holds the latest-generation values. `moves/genOver
 
 ## Legacy (removed 2026-12-03)
 
-The pre-battle-pr battle API was removed after battle-pr M12 (character wiring), since nothing used it any more:
+The battle API from before the battle engine was removed after battle M12 (character wiring), since nothing used it any more:
 
 - `CalcDamage.calculate` / `calcDamageRange` / `calcCritChance` (the BattlePokemon adapter onto `calcMoveDamage`). The rest of `CalcDamage` (its statics) went on 2026-12-07; use `calcMoveDamage`.
 - `MOVE_EFFECTS` (`moves/effects/`), `MOVE_OVERRIDES` (`moves/overrides/`), and `Move.onEffect` / `onAttack`. Move behaviour lives in the MoveDef attrs (`getMoveDef`, `moves/attrs/`).
@@ -523,7 +535,7 @@ The pre-battle-pr battle API was removed after battle-pr M12 (character wiring),
 
 ## Unused code removed (2026-12-07)
 
-Anything battle-pr and character no longer import was deleted (checked against every import and re-export of the package root in both, the deep imports battle-pr's genDocs makes, and the `dist/` files worldeditor's `build-base-data.cjs` reads):
+Anything battle and character no longer import was deleted (checked against every import and re-export of the package root in both, the deep imports battle's genDocs makes, and the `dist/` files worldeditor's `build-base-data.cjs` reads):
 
 - **Files:** `pokemon/basePokemon.js` (the `BasePokemon` class; `storedStats` replaces it), `pokemon/utilities/{calcLevel,calcSpeed,calcEncounter}.js`, `forms.js`, `utilities/{index,percentChance,round,random,range,showdown}.js`, `learnsets/{rby,gsc}.js`, `moves/{movedex,types,multiTurn,multiHit,priority,statStages}.js`, `moves/use-enums.mjs`, `items/held/HeldItem.js` (with the descriptive `HELD_ITEMS` records; the battle table is `getHeldItem`), `items/{ShoalSalt,ShoalShell}.js` (now Hoenn world items, character `worlds/hoenn/items/`), `pokedex/index.js`.
 - **Exports:** `CalcDamage`, `calcStats`, `calcExpGain`, `storedMaxHp` / `storedCurrentHp`, `dexOf`, `getTypesByGen`, `getMovesByGen`, `MOVE_CATEGORIES` on `Moves`, `GENERATIONS`, `TERRAIN`, `FIELD_CONDITION`, `BATTLE_FORMAT`, `BATTLER_INDEX`, `COMMAND`, `HIT_RESULT`, `BATTLE_OUTCOME`, `DAMAGE_CAUSE`, `SINGLE_CHOICE_TARGETS` / `SPREAD_TARGETS` / `FIELD_TARGETS`, `MAPPED_EFFECTS`, `HOLD_EFFECTS_WITH_ATTRS`, `genDifferenceFor`, `BADGE_STATS`, `ITEM_IDS`'s default export.
@@ -553,9 +565,9 @@ Found while raising test coverage; each has a regression test.
 ## Decomp checks and generation differences
 
 - `moves/decompMoves.test.js` checks type, power, accuracy, PP and category of every Gen 1–3 move against pokered / pokecrystal / pokeemerald (skipped without `decomps/`). Exceptions are listed with their reason (Curse stays Ghost). It found and fixed: Gen 2 Screech accuracy (85, was null), Gen 2 Conversion 2 accuracy (100), Gen 3 Stockpile PP (10).
-- `moves/genDifferences.js` (`GEN_DIFFERENCES`) lists every Gen 1–3 move whose behaviour changes between generations; `genDifferences.test.js` enforces it (attr / priority signatures per gen, plus `GEN_BRANCHING` for attrs that branch on the generation internally). battle-pr's `phases/GenDifferences.test.js` has a battle per entry and generation. Its scenarios found Gen 1 Conversion targeting the user; it now targets the foe (`gen_1.js`, and `GEN1_TARGET` in `scripts/gen-moves.mjs`), and pokered runs it without an accuracy roll.
+- `moves/genDifferences.js` (`GEN_DIFFERENCES`) lists every Gen 1–3 move whose behaviour changes between generations; `genDifferences.test.js` enforces it (attr / priority signatures per gen, plus `GEN_BRANCHING` for attrs that branch on the generation internally). battle's `phases/GenDifferences.test.js` has a battle per entry and generation. Its scenarios found Gen 1 Conversion targeting the user; it now targets the foe (`gen_1.js`, and `GEN1_TARGET` in `scripts/gen-moves.mjs`), and pokered runs it without an accuracy roll.
 
-- battle-pr's `phases/EveryMove.test.js` (a battle per Gen 1–3 move) found Bounce without its 30% paralysis; `SEMI_INVULNERABLE` now adds `StatusEffectAttr(PARALYZE)` for move 340 (pokeemerald `BattleScript_SecondTurnSemiInvulnerable` sets `MOVE_EFFECT_PARALYSIS` for Bounce).
+- battle's `phases/EveryMove.test.js` (a battle per Gen 1–3 move) found Bounce without its 30% paralysis; `SEMI_INVULNERABLE` now adds `StatusEffectAttr(PARALYZE)` for move 340 (pokeemerald `BattleScript_SecondTurnSemiInvulnerable` sets `MOVE_EFFECT_PARALYSIS` for Bounce).
 
 ## Deferred
 

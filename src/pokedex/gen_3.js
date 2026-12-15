@@ -1280,7 +1280,7 @@ export const POKEDEX = {
   NIDORAN_F: {
     nat_dex_id: 29,
     species: 'nidoran_f',
-    displayName: 'Nidoran',
+    displayName: 'Nidoran♀',
     gender: [
       {
         name: GENDERS.FEMALE,
@@ -1401,7 +1401,7 @@ export const POKEDEX = {
   NIDORAN_M: {
     nat_dex_id: 32,
     species: 'nidoran_m',
-    displayName: 'Nidoran',
+    displayName: 'Nidoran♂',
     gender: [
       {
         name: GENDERS.MALE,
@@ -3730,6 +3730,7 @@ export const POKEDEX = {
   FARFETCHD: {
     nat_dex_id: 83,
     species: 'farfetchd',
+    displayName: 'Farfetch\'d',
     types: [TYPES.NORMAL, TYPES.FLYING],
     base_stats: {
       [STATS.HP]: 52,

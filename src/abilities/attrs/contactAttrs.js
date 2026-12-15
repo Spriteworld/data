@@ -157,7 +157,7 @@ export class ColorChangeAbAttr extends AbAttr {
   canApply(p) {
     const type = p.moveType ?? p.move.type;
     return p.user !== p.holder && p.damage > 0 && !p.behindSubstitute && !p.holder.fainted
-      && p.move.id !== STRUGGLE && (p.move.power ?? 0) > 0 && !p.holder.types.includes(type);
+      && p.move.id !== STRUGGLE && (p.move.power ?? 0) > 0 && !p.holder.types.includes(type) && !p.holder.teraType;
   }
 
   apply(p) {

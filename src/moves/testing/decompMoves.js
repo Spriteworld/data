@@ -6,8 +6,8 @@ import { PHYSICAL_TYPES_GEN1_3 } from '../../mechanics/util.js';
 
 /**
  * The Gen 1–3 decomp move tables, and a field-by-field comparison of our move data with them.
- * Node only (reads files): used by decompMoves.test.js and battle-pr's per-generation move docs
- * (battle-pr src/engine/testing/genDocs).
+ * Node only (reads files): used by decompMoves.test.js and battle's per-generation move docs
+ * (battle src/engine/testing/genDocs).
  *
  *   Gen 1: pokered data/moves/moves.asm
  *   Gen 2: pokecrystal data/moves/moves.asm (+ effects_pointers.asm, effects.asm)

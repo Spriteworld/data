@@ -1,6 +1,6 @@
 import { GEN_3, PHYSICAL_TYPES_GEN1_3 } from './pokedex/generations.js';
 import { EVOLUTION_METHOD } from './evolution';
-import { getEvolutions, getLevelUpEvolution } from './pokemon/evolutions/index.js';
+import { getEvolutions, getLevelUpEvolution, getItemEvolution, isEvolutionItem } from './pokemon/evolutions/index.js';
 import * as GAMES from './games';
 import { GENDERS } from './genders';
 import { STATS } from './stats';
@@ -21,7 +21,7 @@ import { Pokedex } from './pokedex/pokedex.js';
 import * as Moves from './moves';
 import { getLevelUpMoves } from './learnsets/levelUp/index.js';
 import { isHmMove } from './moves/hmMoves.js';
-import Items, { BaseItem, ITEM_IDS, itemIdFromName } from './items/index.js';
+import Items, { BaseItem, ITEM_IDS, itemIdFromName, ITEM_CATALOG_GEN3, catalogItem, catalogItems } from './items/index.js';
 import { getBattleItemEffect, battleItemOutcome, battleItemFails, bagItemName } from './items/battle/battleEffects.js';
 import { getBall, ballIds } from './items/battle/balls.js';
 import { getHeldItem, normalizeItemId, holdEffectOf, heldItemName, heldItemRunsOn, applyHeldItem } from './items/held/index.js';
@@ -51,6 +51,8 @@ export {
   EVOLUTION_METHOD,
   getEvolutions,
   getLevelUpEvolution,
+  getItemEvolution,
+  isEvolutionItem,
   GAMES,
   GENDERS,
   GROWTH,
@@ -77,6 +79,9 @@ export {
   BaseItem,
   ITEM_IDS,
   itemIdFromName,
+  ITEM_CATALOG_GEN3,
+  catalogItem,
+  catalogItems,
   getHeldItem,
   getBattleItemEffect,
   battleItemOutcome,
