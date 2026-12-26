@@ -1,4 +1,4 @@
-import { splitExp, gainEvs, gainStatExp, levelUpFriendship, expForLevel, levelForExp, capExp } from './exp.js';
+import { splitExp, gainEvs, gainStatExp, levelUpFriendship, walkingFriendship, poisonFaintFriendship, expForLevel, levelForExp, capExp } from './exp.js';
 import { GROWTH } from '../pokemon/experience/growth.js';
 
 const baseStats = { hp: 50, attack: 60, defense: 70, spAttack: 90, spDefense: 30, speed: 80, special: 95 };
@@ -121,6 +121,20 @@ describe('levelUpFriendship', () => {
     expect(levelUpFriendship(70, { holdEffect: 'FRIENDSHIP_UP', ball: 'Luxury Ball' }, 3)).toBe(78);
     expect(levelUpFriendship(70, { holdEffect: 'FRIENDSHIP_UP' }, 2)).toBe(75);
     expect(levelUpFriendship(70, {}, 1)).toBe(70);
+  });
+});
+
+describe('friendship on the field', () => {
+  test('walking: +1, +1 in a Luxury Ball, +1 where it was met (Gen 3); capped; nothing in Gen 1', () => {
+    expect([0, 150, 254, 255].map(f => walkingFriendship(f, {}, 3))).toEqual([1, 151, 255, 255]);
+    expect(walkingFriendship(70, { ball: 'luxury_ball', atMetLocation: true }, 3)).toBe(73);
+    expect(walkingFriendship(70, { ball: 'luxury_ball', atMetLocation: true }, 2)).toBe(71);
+    expect(walkingFriendship(70, {}, 1)).toBe(70);
+  });
+
+  test('a faint from poison: -5, -10 from 200; not below 0; nothing in Gen 1', () => {
+    expect([3, 99, 199, 200].map(f => poisonFaintFriendship(f, 3))).toEqual([0, 94, 194, 190]);
+    expect(poisonFaintFriendship(70, 1)).toBe(70);
   });
 });
 

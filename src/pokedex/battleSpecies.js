@@ -33,7 +33,8 @@ const {
  * @property {number|null} baseExp
  * @property {string|null} growth
  * @property {{hp:number, attack:number, defense:number, spAttack:number, spDefense:number, speed:number}} evYield
- * @property {number}   [genderRatio] - Percent female, −1 genderless (set when the dex has gender data)
+ * @property {number}   [genderRatio] - Percent female, −1 genderless (set when the dex has gender data); 50 for a
+ *   species whose females are a form of their own (Meowstic)
  * @property {number|null} weight    - kg
  * @property {Array}    gender
  */
@@ -90,6 +91,54 @@ const EV_KEYS = {
   [STATS.SPECIAL_ATTACK]: 'spAttack', [STATS.SPECIAL_DEFENSE]: 'spDefense', [STATS.SPEED]: 'speed',
 };
 
+/**
+ * The gender roll of a species whose females are a form of their own (Meowstic): the dexes list the male default
+ * as 100% male and the Female form as 100% female; the species is half each (every such species is 50:50).
+ */
+export const GENDER_FORM_RATIO = Object.freeze([
+  Object.freeze({ name: 'MALE', ratio: 50 }), Object.freeze({ name: 'FEMALE', ratio: 50 }),
+]);
+
+const isFemale = g => ['FEMALE', 'F'].includes(String(g ?? '').toUpperCase());
+
+/** [key, entry] of a species' 'Female' form in the dexes, or null. */
+function femaleIn(dexes, natId) {
+  for (const dex of dexes) {
+    for (const [key, e] of Object.entries(dex ?? {})) if (e?.nat_dex_id === natId && e.form === 'Female') return [key, e];
+  }
+  return null;
+}
+
+const femaleCache = new Map();
+/**
+ * A species' Female form (gender forms come with Gen 6): from the dexes searched (`sources`), else the latest
+ * earlier generation that lists it (Gen 7–9's dexes leave Meowstic out, XY has it). `sameGen` says which.
+ */
+function findFemaleForm(natId, gen, sources) {
+  if (gen < 6) return null;
+  const same = femaleIn(sources, natId);
+  if (same) return { hit: same, sameGen: true };
+  const cacheKey = `${gen}|${natId}`;
+  if (!femaleCache.has(cacheKey)) {
+    let hit = null;
+    for (let g = gen - 1; g >= 6 && !hit; g--) hit = femaleIn(SOURCES[g], natId);
+    femaleCache.set(cacheKey, hit && { hit, sameGen: false });
+  }
+  return femaleCache.get(cacheKey);
+}
+
+/**
+ * The dex entry (dex-file shape, abilities with their `hidden` flags) of a species' Female form in a generation,
+ * or null when its females aren't a form of their own. buildMon takes a female's abilities from it.
+ * @param {number} natId - National dex id
+ * @param {number|object} [generation]
+ * @returns {object|null}
+ */
+export function femaleFormEntry(natId, generation = 3) {
+  const gen = genNumber(generation);
+  return findFemaleForm(natId, gen, SOURCES[Math.min(gen, 9)] ?? [])?.hit[1] ?? null;
+}
+
 /** Dex effort_yield ([{type: [STATS.X], value}]) → {hp, attack, …}. */
 function toEvYield(list) {
   const out = { hp: 0, attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0 };
@@ -114,25 +163,32 @@ function toGenderRatio(gender) {
  * is complete. Returns null when the species does not exist there.
  * A generation object carrying a world dex (`withFeatures(gen, features, dex)`) gives that world's species,
  * changes included (docs/Dex.md); `game` is then ignored.
+ * A species whose females are a form of their own (Meowstic) has a 50:50 `gender` (GENDER_FORM_RATIO); with
+ * `gender: 'FEMALE'` the result is its Female form (key MEOWSTIC_F, her abilities). When only an earlier
+ * generation's dex lists the form, just her abilities are taken from it.
  *
  * @param {number|string} idOrName - National dex id or species name / dex key
- * @param {{game?: string, generation?: number|object}} [opts]
+ * @param {{game?: string, generation?: number|object, gender?: string}} [opts]
  * @returns {BattleSpecies|null}
  */
 export function getBattleSpecies(idOrName, opts = {}) {
   // A world dex (dex/dex.js) on the generation object has the world's species data.
   const dex = typeof opts.generation === 'object' ? opts.generation?.dex : null;
-  if (dex?.battleSpecies) return dex.battleSpecies(idOrName, opts.generation);
+  if (dex?.battleSpecies) return dex.battleSpecies(idOrName, opts.generation, { gender: opts.gender });
   const gen = genNumber(opts.generation ?? 3);
   // typeChart battle feature: 'modern' gives species their Gen 6 Fairy typing, 'gen1' / 'gen2' their pre-Fairy one.
   const fairy = feature(opts.generation ?? 3, 'typeChart') === 'modern';
-  const cacheKey = `${opts.game ?? ''}|${gen}${fairy ? 'f' : 'c'}|${idOrName}`;
+  const female = isFemale(opts.gender);
+  const cacheKey = `${opts.game ?? ''}|${gen}${fairy ? 'f' : 'c'}|${idOrName}${female ? '|F' : ''}`;
   if (cache.has(cacheKey)) return cache.get(cacheKey);
 
   const sources = opts.game ? [getPokedexByGameId(opts.game)] : SOURCES[Math.min(gen, 9)];
 
   const hits = sources.map(d => findIn(d, idOrName)).filter(Boolean);
   if (!hits.length) { cache.set(cacheKey, null); return null; }
+  const formOf = hits[0][1].form ? null : findFemaleForm(hits[0][1].nat_dex_id, gen, sources);
+  const asFemale = female && formOf;
+  if (asFemale && formOf.sameGen) hits.unshift(formOf.hit);
   const [key, entry] = hits[0];
   const pick = field => {
     for (const [, e] of hits) {
@@ -161,13 +217,14 @@ export function getBattleSpecies(idOrName, opts = {}) {
     types: [...new Set(entry.types ?? [])],
     baseStats,
     // Gen 1–2 dexes have no abilities: they come from the Gen 3 dex, for the abilities battle feature.
-    abilities: (pick('abilities') ?? gen3Abilities(entry.nat_dex_id) ?? []).map(a => a.name ?? a),
+    abilities: ((asFemale && !formOf.sameGen ? formOf.hit[1].abilities : null)
+      ?? pick('abilities') ?? gen3Abilities(entry.nat_dex_id) ?? []).map(a => a.name ?? a),
     catchRate: pick('capture_rate'),
     baseExp: pick('base_exp_yield'),
     growth: pick('growth'),
     evYield: toEvYield(pick('effort_yield')),
     weight: pick('weight'),
-    gender: pick('gender') ?? [],
+    gender: formOf ? GENDER_FORM_RATIO.map(g => ({ ...g })) : pick('gender') ?? [],
   };
   const modern = () => findIn(GEN6, entry.nat_dex_id)?.[1]?.types ?? [];
   if (!result.types.length) result.types = [...new Set(modern())]; // safety net for a dex entry without types

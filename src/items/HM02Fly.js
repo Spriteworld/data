@@ -5,7 +5,7 @@ export default class HM02Fly extends BaseItem {
     super({
       id: 'hm02_fly',
       name: 'Fly (HM02)',
-      category: 'key',
+      category: 'hm',
       aliases: ['HM02 Fly', 'HM02Fly'],
       description: 'Teaches a Pokémon the move Fly. Usable outside of battle.',
     });

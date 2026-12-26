@@ -33,6 +33,8 @@ export function itemIdFromName(name) {
  * @property {() => void} surf - get onto the water ahead (getting off is moving onto the shore)
  * @property {(name: string) => boolean} hasFlag - a story flag is set
  * @property {() => void} openTownMap
+ * @property {number} repelSteps - steps left of the Repel in effect (0 = none)
+ * @property {(steps: number) => void} repel - keep weak wild Pokémon away for this many steps
  */
 
 export default class BaseItem {
@@ -113,7 +115,8 @@ export default class BaseItem {
 
   /**
    * Run the item's `onUse`. A medicine's target is the Pokémon; a key item used in the overworld gets the game's
-   * `FieldContext` (docs/items.md "Using a key item") and returns true if it did something.
+   * `FieldContext` (docs/items.md "Using a key item") and returns true if it did something, false if it can't be used
+   * here, or a string: why not, for the game to say.
    * @param {object} target
    * @param {object} [action] - { player, config, … } as the item's onUse expects
    */

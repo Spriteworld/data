@@ -34,6 +34,7 @@ import {
 } from './personality.js';
 import { normalizeMon } from './storedMon.js';
 import { createDex } from '../dex/dex.js';
+import { femaleFormEntry, GENDER_FORM_RATIO } from '../pokedex/battleSpecies.js';
 
 export const STAT_KEYS = [
   STATS.HP, STATS.ATTACK, STATS.DEFENSE,
@@ -330,7 +331,9 @@ export function buildMon(species, level, overrides = {}) {
   function buildGen3Plus() {
     const tid = ot?.tid ?? mon.tid ?? rng16();
     const sid = ot?.sid ?? mon.sid ?? rng16();
-    const genderField = speciesEntry?.gender;
+    // A species whose females are a form of their own (Meowstic) rolls 50:50; a female takes the form's abilities.
+    const femaleForm = femaleFormEntry(id, gen);
+    const genderField = femaleForm ? GENDER_FORM_RATIO : speciesEntry?.gender;
     let personality = mon.personality;
     if (personality == null) {
       personality = solvePersonality({
@@ -344,7 +347,9 @@ export function buildMon(species, level, overrides = {}) {
         personality >>>= 0;
       }
     }
-    const abilities = (speciesEntry?.abilities ?? []).filter(a => !a.hidden);
+    const gender = mon.gender ?? genderFromPersonality(personality, genderField) ?? rollGender(genderField, rng);
+    const abilityEntry = femaleForm && gender === GENDERS.FEMALE ? femaleForm : speciesEntry;
+    const abilities = (abilityEntry?.abilities ?? []).filter(a => !a.hidden);
     const slot = abilities.length > 1 ? abilitySlotFromPersonality(personality) : 0;
     const out = {
       game,
@@ -355,7 +360,7 @@ export function buildMon(species, level, overrides = {}) {
       tid,
       sid,
       nature:      mon.nature ?? natureFromPersonality(personality),
-      gender:      mon.gender ?? genderFromPersonality(personality, genderField) ?? rollGender(genderField, rng),
+      gender,
       ability:     mon.ability ?? { name: abilities[slot]?.name ?? 'none' },
       moves:       mon.moves ?? rollMoves(),
       ivs:         mon.ivs ?? rollIVs(),

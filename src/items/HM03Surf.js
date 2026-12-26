@@ -5,7 +5,7 @@ export default class HM03Surf extends BaseItem {
     super({
       id: 'hm03_surf',
       name: 'Surf (HM03)',
-      category: 'key',
+      category: 'hm',
       aliases: ['HM03 Surf', 'HM03Surf'],
       description: 'Teaches a Pokémon the move Surf. Usable outside of battle.',
       // Once the player may surf (the has_surf flag): onto the water ahead, if the mount can go there (no rock,

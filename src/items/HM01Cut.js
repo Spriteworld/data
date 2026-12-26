@@ -5,7 +5,7 @@ export default class HM01Cut extends BaseItem {
     super({
       id: 'hm01_cut',
       name: 'Cut (HM01)',
-      category: 'key',
+      category: 'hm',
       aliases: ['HM01 Cut', 'HM01Cut'],
       description: 'Teaches a Pokémon the move Cut. Usable outside of battle.',
     });

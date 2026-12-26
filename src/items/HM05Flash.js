@@ -5,7 +5,7 @@ export default class HM05Flash extends BaseItem {
     super({
       id: 'hm05_flash',
       name: 'Flash (HM05)',
-      category: 'key',
+      category: 'hm',
       aliases: ['HM05 Flash', 'HM05Flash'],
       description: 'Teaches a Pokémon the move Flash. Usable outside of battle.',
     });

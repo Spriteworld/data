@@ -183,8 +183,40 @@ export function levelUpFriendship(friendship, { holdEffect, ball } = {}, generat
   let mod = friendship < 100 ? 5 : friendship < 200 ? 3 : 2;
   if (gen >= 3 && holdEffect === 'FRIENDSHIP_UP') mod = idiv(150 * mod, 100);
   let f = friendship + mod;
-  if (gen >= 3 && String(ball ?? '').toUpperCase().replace(/[^A-Z]/g, '') === 'LUXURYBALL') f += 1;
-  return Math.max(0, Math.min(255, f));
+  if (gen >= 3 && isLuxuryBall(ball)) f += 1;
+  return clampFriendship(f);
+}
+
+const clampFriendship = (f) => Math.max(0, Math.min(255, f));
+const isLuxuryBall = (ball) => String(ball ?? '').toUpperCase().replace(/[^A-Z]/g, '') === 'LUXURYBALL';
+
+/**
+ * Friendship gained from walking (Gen 3 AdjustFriendship FRIENDSHIP_EVENT_WALKING): +1, then +1 when caught in a
+ * Luxury Ball and +1 where it was met. Soothe Bell's ×1.5 rounds back down to 1, so it does nothing here. How often
+ * it comes is the caller's: pokefirered flips a coin per Pokémon every 128 steps, pokecrystal StepHappiness gives it
+ * every 512. Gen 2 only has the +1. Clamped to 255. Gen 1 has no friendship (returned unchanged).
+ * @param {number} friendship
+ * @param {{ball?:string, atMetLocation?:boolean}} [opts]
+ * @param {number|object} [generation=3]
+ */
+export function walkingFriendship(friendship, { ball, atMetLocation = false } = {}, generation = 3) {
+  const gen = genNumber(generation);
+  if (gen <= 1) return friendship;
+  let f = friendship + 1;
+  if (gen >= 3 && isLuxuryBall(ball)) f += 1;
+  if (gen >= 3 && atMetLocation) f += 1;
+  return clampFriendship(f);
+}
+
+/**
+ * Friendship after fainting outside battle, from poison (Gen 3 FRIENDSHIP_EVENT_FAINT_OUTSIDE_BATTLE, Gen 2
+ * HAPPINESS_POISONFAINT): −5, or −10 from 200 up. Clamped to 0. Gen 1 has no friendship.
+ * @param {number} friendship
+ * @param {number|object} [generation=3]
+ */
+export function poisonFaintFriendship(friendship, generation = 3) {
+  if (genNumber(generation) <= 1) return friendship;
+  return clampFriendship(friendship - (friendship >= 200 ? 10 : 5));
 }
 
 // ─── Levels and EXP totals ───

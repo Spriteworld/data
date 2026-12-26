@@ -90,6 +90,15 @@ describe('every game dex agrees with its national file', () => {
     expect(SWSH_STORED.MR_RIME).toMatchObject({ id: 365, nat_dex_id: 866 });
     expect([SWSH_STORED.NIDORAN_F.nat_dex_id, SWSH_STORED.NIDORAN_M.nat_dex_id]).toEqual([29, 32]);
   });
+  test('Meowstic has a Female form (Competitive, white) beside the male default in X / Y and Champions', () => {
+    for (const dex of [GAME_DEXES.xy, GAME_DEXES.champions]) {
+      expect(dex.MEOWSTIC.gender).toEqual([{ name: 'MALE', ratio: 100 }]);
+      expect(dex.MEOWSTIC_F).toMatchObject({ nat_dex_id: 678, form: 'Female', gender: [{ name: 'FEMALE', ratio: 100 }] });
+      expect(dex.MEOWSTIC_F.abilities.map(a => a.name)).toEqual(['KEEN_EYE', 'INFILTRATOR', 'COMPETITIVE']);
+      expect(dex.MEOWSTIC_F.color).toBe('WHITE');
+      expect(dex.MEOWSTIC_F.base_stats).toEqual(dex.MEOWSTIC.base_stats);
+    }
+  });
   test('the default forms Keldeo (B2W2) and Minior (SM / USUM) have their own entries', () => {
     expect(B2W2_STORED.KELDEO.form).toBe('Ordinary');
     expect(B2W2_STORED.KELDEO_RESOLUTE.form).toBe('Resolute');
@@ -119,8 +128,8 @@ describe('Pokémon Champions (scripts/gen-species-champions.mjs, from Showdown\'
   const dex = GAME_DEXES.champions;
   const entries = Object.values(dex);
   test('every usable species and form once, numbered in national order', () => {
-    expect(entries).toHaveLength(381);
-    expect(entries.filter(e => e.form)).toHaveLength(128);
+    expect(entries).toHaveLength(382); // with Meowstic-F, which takes Meowstic's legality (no formats-data entry)
+    expect(entries.filter(e => e.form)).toHaveLength(129);
     expect(entries.map(e => e.id)).toEqual(entries.map((_, i) => i + 1));
     expect(entries.map(e => e.nat_dex_id)).toEqual([...entries.map(e => e.nat_dex_id)].sort((a, b) => a - b));
   });

@@ -5,7 +5,7 @@ export default class HM06RockSmash extends BaseItem {
     super({
       id: 'hm06_rock_smash',
       name: 'Rock Smash (HM06)',
-      category: 'key',
+      category: 'hm',
       aliases: ['HM06 Rock Smash', 'HM06RockSmash'],
       description: 'Teaches a Pokémon the move Rock Smash. Usable outside of battle.',
     });

@@ -33,6 +33,7 @@ A dex rides on the generation object: `withFeatures(gen, features, dex)` returns
 | `getBattleSpecies(id, { generation })` | `dex.battleSpecies(id, generation)`: the world's types, base stats, abilities, growth and so on. The `typeChart` feature still picks Fairy typings for species the world doesn't retype. `game` is ignored. |
 | `getEvolutions(id, generation)` / `getLevelUpEvolution` | the world's evolutions |
 | `getLevelUpLearnset(id, generation)` / `getLevelUpMoves` | the world's level-up learnset |
+| `getMachineLearnset(id, generation)` / `canLearnMachine` | the world's TM / HM learnset (a `copyOf` species learns its base's) |
 | `buildMon` / `buildStoredMon` | pass `dex` (a Dex or a spec) or a generation carrying one. Species, moves (learnset mode and random mode) and stats follow it, and `game` / `generation` default to the dex's. |
 | `resolveSpecies(species, game, dex)` | resolves the world's species names, new species included |
 
@@ -88,11 +89,12 @@ Bad specs throw when the dex is built, not mid-game. That covers unknown species
 | `battleSpecies(idOrName, generation?)` | Battle species data with the world's changes |
 | `getEvolutions(idOrName)` / `getPreEvolutions(idOrName)` | Evolution objects (members only) / the ids that evolve into it |
 | `getLevelUpLearnset(idOrName)` / `getLevelUpMoves(idOrName, level)` | `[[level, moveId], …]` / move ids learned at exactly that level |
+| `getMachineLearnset(idOrName)` | Move ids of the TMs and HMs it can learn: a `copyOf` species' base's, else the data table's |
 | `toJSON()` | The spec, so a battle config holding a Dex survives a JSON clone |
 
 ## Not covered yet
 
-- **TM/HM and tutor compatibility, egg moves.** The data package has level-up learnsets only (character docs/gen3-requirements.md). They would be added as `tms` / `eggMoves` override fields once the base tables exist.
+- **Changing TM/HM compatibility, tutor compatibility, egg moves.** The TM/HM table (`learnsets/machines`) follows `copyOf` but has no override fields yet; tutor moves and egg moves have no base tables. They would be added as `machines` / `eggMoves` override fields.
 - **Sprites for new species.** A new id needs its own front, back and icon sprites in the world's assets. The game shows whatever `PokemonSprite` finds for that id.
 - **World-wide evolution rules**, such as "trade evolutions become level 36". For now you write them per species with `evolutions`.
 - **Wild-encounter and trainer tables.** These stay in the world's maps and scripts. A species they name that the world doesn't have is skipped or falls back.

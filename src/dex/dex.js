@@ -30,6 +30,7 @@ import { getBattleSpecies } from '../pokedex/battleSpecies.js';
 import { getSpeciesDisplayName } from '../pokemon/utilities/getSpeciesDisplayName.js';
 import { getEvolutions } from '../pokemon/evolutions/levelUpEvolution.js';
 import { getLevelUpLearnset } from '../learnsets/levelUp/index.js';
+import { getMachineLearnset } from '../learnsets/machines/index.js';
 import { getMoveDef } from '../moves/moveDefs.js';
 
 /**
@@ -273,20 +274,23 @@ export class Dex {
    * Battle species data (getBattleSpecies' shape) with the world's changes.
    * @param {number|string} idOrName
    * @param {number|object} [generation] - Defaults to the dex's; its typeChart feature picks Fairy typings
+   * @param {{gender?: string}} [opts] - `gender: 'FEMALE'` gives a species' Female form (getBattleSpecies)
    * @returns {import('../pokedex/battleSpecies.js').BattleSpecies|null}
    */
-  battleSpecies(idOrName, generation = this.generation) {
+  battleSpecies(idOrName, generation = this.generation, { gender } = {}) {
     const id = this.resolve(idOrName);
     if (id == null) return null;
     const plain = typeof generation === 'object' && generation
       ? { gen: genNumber(generation), features: generation.features }
       : genNumber(generation);
     const fairy = feature(plain, 'typeChart') === 'modern';
-    const cacheKey = `${genNumber(plain)}${fairy ? 'f' : 'c'}|${id}`;
+    const female = String(gender ?? '').toUpperCase().startsWith('F');
+    const cacheKey = `${genNumber(plain)}${fairy ? 'f' : 'c'}|${id}${female ? '|F' : ''}`;
     if (this._battle.has(cacheKey)) return this._battle.get(cacheKey);
 
     const o = this._over.get(id);
-    const base = o?._from != null ? this.battleSpecies(o._from, plain) : getBattleSpecies(id, { generation: plain });
+    const base = o?._from != null ? this.battleSpecies(o._from, plain, { gender })
+      : getBattleSpecies(id, { generation: plain, gender });
     let out = base;
     if (o && base) {
       out = { ...base, id, baseStats: { ...base.baseStats }, evYield: { ...base.evYield } };
@@ -378,6 +382,19 @@ export class Dex {
   /** Move ids the species learns on reaching exactly `level`. */
   getLevelUpMoves(idOrName, level) {
     return this.getLevelUpLearnset(idOrName).filter(([l]) => l === level).map(([, m]) => m);
+  }
+
+  /**
+   * The move ids of the TMs and HMs the species can learn in this world: a species made `from` another learns what
+   * that one does; the rest follow the data package's table (learnsets/machines).
+   * @param {number|string} idOrName
+   * @returns {number[]}
+   */
+  getMachineLearnset(idOrName) {
+    const id = this.resolve(idOrName);
+    if (id == null) return [];
+    const o = this._over.get(id);
+    return o?._from != null ? this.getMachineLearnset(o._from) : getMachineLearnset(id, this.generation);
   }
 
   /** The spec: a Dex inside a battle config serializes as its spec. */

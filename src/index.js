@@ -20,6 +20,7 @@ import * as Abilities from './abilities';
 import { Pokedex } from './pokedex/pokedex.js';
 import * as Moves from './moves';
 import { getLevelUpMoves } from './learnsets/levelUp/index.js';
+import { getMachineLearnset, canLearnMachine, machineMove } from './learnsets/machines/index.js';
 import { isHmMove } from './moves/hmMoves.js';
 import Items, { BaseItem, ITEM_IDS, itemIdFromName, ITEM_CATALOG_GEN3, catalogItem, catalogItems } from './items/index.js';
 import { getBattleItemEffect, battleItemOutcome, battleItemFails, bagItemName } from './items/battle/battleEffects.js';
@@ -73,6 +74,9 @@ export {
   PHYSICAL_TYPES_GEN1_3,
 
   getLevelUpMoves,
+  getMachineLearnset,
+  canLearnMachine,
+  machineMove,
   isHmMove,
 
   Items,

@@ -3,6 +3,9 @@ import Bicycle from './Bicycle.js';
 import HM03Surf from './HM03Surf.js';
 import TownMap from './TownMap.js';
 import PokeFlute from './PokeFlute.js';
+import Repel from './Repel.js';
+import SuperRepel from './SuperRepel.js';
+import MaxRepel from './MaxRepel.js';
 
 /** A FieldContext (BaseItem.js) that records what the item did. */
 function field(over = {}) {
@@ -12,6 +15,8 @@ function field(over = {}) {
     setBike: (on) => f.did.push(['bike', on]),
     surf: () => f.did.push(['surf']),
     openTownMap: () => f.did.push(['townMap']),
+    repelSteps: 0,
+    repel: (steps) => f.did.push(['repel', steps]),
     ...over,
   };
   return f;
@@ -64,6 +69,20 @@ describe('Surf (HM03)', () => {
   ])('can\'t be used %s', (_, over) => {
     const f = field(over);
     expect(surf.use(f)).toBe(false);
+    expect(f.did).toEqual([]);
+  });
+});
+
+describe('Repels', () => {
+  test.each([[new Repel(), 100], [new SuperRepel(), 200], [new MaxRepel(), 250]])('%p lasts %i steps', (item, steps) => {
+    const f = field();
+    expect(item.use(f)).toBe(true);
+    expect(f.did).toEqual([['repel', steps]]);
+  });
+
+  test('one still in effect: says so, and does nothing', () => {
+    const f = field({ repelSteps: 3 });
+    expect(new MaxRepel().use(f)).toMatch(/lingered from earlier/);
     expect(f.did).toEqual([]);
   });
 });

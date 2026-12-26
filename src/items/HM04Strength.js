@@ -5,7 +5,7 @@ export default class HM04Strength extends BaseItem {
     super({
       id: 'hm04_strength',
       name: 'Strength (HM04)',
-      category: 'key',
+      category: 'hm',
       aliases: ['HM04 Strength', 'HM04Strength'],
       description: 'Teaches a Pokémon the move Strength. Usable outside of battle.',
     });

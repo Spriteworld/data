@@ -51,8 +51,10 @@ This follows the Gen 3 decomps (pokeemerald `src/data/items.h`, `src/item_use.c`
 A key item that does something when the player uses it in the overworld (from the bag, or with the registered-item
 key) says what in its `onUse(field)`. `field` is the game's overworld (`FieldContext` in `src/items/BaseItem.js`):
 what the item needs to know (`inside`, `canBike`, `onBike`, `onSurf`, `canSurfAhead`, `hasFlag(name)`) and what it
-can do (`setBike(on)`, `surf()`, `openTownMap()`). The game does the doing. `onUse` returns true when the item
-did something, and false when it can't be used here, so the game can say it isn't the time. `item.hasUse()` says
+can do (`setBike(on)`, `surf()`, `openTownMap()`, `repel(steps)`). The game does the doing. `onUse` returns true when
+the item did something, false when it can't be used here, so the game can say it isn't the time, or a string saying
+why not. An ordinary item with an `onUse(field)` (the Repels) works the same way; the game uses one up when it returns
+true. `item.hasUse()` says
 whether the item has an `onUse`; `item.use(field)` runs it.
 
 - **Bicycle:** gets off; or gets on outdoors where the map allows it. Never while surfing.
@@ -60,6 +62,7 @@ whether the item has an `onUse`; `item.use(field)` runs it.
   wall, building or character). Not while surfing: the player gets off by moving onto the shore. From the bike is
   fine; the bike is put away.
 - **Town Map:** opens it.
+- **Repel, Super Repel, Max Repel:** `repel(100 / 200 / 250)`, unless one is still in effect (`repelSteps`).
 
 A key item with no `onUse` (the Poké Flute, the story items) does what the map says: the game runs the map's script
 for that item where the player stands (character `docs/scriptables.md`, "Item triggers").
@@ -76,7 +79,9 @@ its name, price, bag pocket and description. It is generated from pokeemerald `s
   the held-item tables. A TM or HM is its number and move, `'tm01_focus_punch'` / `'hm01_cut'`, named
   `'Focus Punch (TM01)'` as the HM classes are; its entry carries `move`.
 - **`catalogItem(id)`** builds a plain `BaseItem` from an entry. Its category files it in a pocket: `'tm'`, `'hm'`,
-  `'berry'`, `'balls'`, `'key'`, else `'other'`. It does nothing when used; a held item's effect comes from
+  `'berry'`, `'balls'`, `'key'`, else `'other'`. The HM classes are `'hm'` too, so all machines share the TMs & HMs
+  pocket. `machineMove(id)` is the move id a TM or HM teaches; `canLearnMachine(species, moveId)` says whether a
+  species can learn it (`src/learnsets/machines`, docs/BattleRules.md). It does nothing when used; a held item's effect comes from
   `getHeldItem` by the same id.
 - **`catalogItems(ids | test)`** builds several, for a world's item list:
   `catalogItems(id => /^tm\d\d_/.test(id))` gives all 50 TMs. An unknown id throws.
