@@ -50,18 +50,28 @@ This follows the Gen 3 decomps (pokeemerald `src/data/items.h`, `src/item_use.c`
 
 A key item that does something when the player uses it in the overworld (from the bag, or with the registered-item
 key) says what in its `onUse(field)`. `field` is the game's overworld (`FieldContext` in `src/items/BaseItem.js`):
-what the item needs to know (`inside`, `canBike`, `onBike`, `onSurf`, `canSurfAhead`, `hasFlag(name)`) and what it
-can do (`setBike(on)`, `surf()`, `openTownMap()`, `repel(steps)`). The game does the doing. `onUse` returns true when
+what the item needs to know (`inside`, `canBike`, `onBike`, `onCyclingRoad`, `onSurf`, `canSurfAhead`, `canFishAhead`, `routeTrackerOn`, `flyToRoutesOn`, `canFly`, `canEscape`,
+`canUseHm(hm)`) and what it can do (`setBike(on, kind)`, `surf()`, `fish(rod)`, `fly()`, `escape()`, `openTownMap()`, `findItems()`, `waterBerries()`, `seekRematches()`, `repel(steps)`). The game does the doing. `onUse` returns true when
 the item did something, false when it can't be used here, so the game can say it isn't the time, or a string saying
 why not. An ordinary item with an `onUse(field)` (the Repels) works the same way; the game uses one up when it returns
 true. `item.hasUse()` says
 whether the item has an `onUse`; `item.use(field)` runs it.
 
-- **Bicycle:** gets off; or gets on outdoors where the map allows it. Never while surfing.
-- **Surf (HM03):** once `has_surf` is set, gets onto the water ahead, if nothing is on it (`canSurfAhead`: no rock,
+- **Bicycle:** gets off, except on Cycling Road (`onCyclingRoad`: "You can't dismount your BIKE here."); or gets on outdoors where the map allows it. Never while surfing. The Mach Bike and Acro Bike are the same item with another `kind` (`'mach'`, `'acro'`).
+- **Surf (HM03):** once `canUseHm('surf')`, gets onto the water ahead, if nothing is on it (`canSurfAhead`: no rock,
   wall, building or character). Not while surfing: the player gets off by moving onto the shore. From the bike is
   fine; the bike is put away.
+- **Fly (HM02):** once `canUseHm('fly')`, opens the map to pick where to land (`canFly`: outdoors, in a world with places to
+  fly to).
+- **Escape Rope:** back outside, from a cave (`canEscape`). Used up.
+- **Old Rod, Good Rod, Super Rod:** `fish('old' / 'good' / 'super')` into the water ahead (`canFishAhead`), on foot, on the
+  bike or surfing.
 - **Town Map:** opens it.
+- **DexNav:** works by being in the bag (the game lists the area's wild Pokémon on its pause screen). Using it says so,
+  unless the game has the list switched off (`routeTrackerOn`).
+- **Sky Chart:** works by being in the bag (Fly can land on the routes the player has been to). Using it says so, unless
+  the game has that switched off (`flyToRoutesOn`).
+- **Coin Case:** says how many `coins` it holds.
 - **Repel, Super Repel, Max Repel:** `repel(100 / 200 / 250)`, unless one is still in effect (`repelSteps`).
 
 A key item with no `onUse` (the Poké Flute, the story items) does what the map says: the game runs the map's script

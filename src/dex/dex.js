@@ -31,6 +31,7 @@ import { getSpeciesDisplayName } from '../pokemon/utilities/getSpeciesDisplayNam
 import { getEvolutions } from '../pokemon/evolutions/levelUpEvolution.js';
 import { getLevelUpLearnset } from '../learnsets/levelUp/index.js';
 import { getMachineLearnset } from '../learnsets/machines/index.js';
+import { getEggMoves } from '../learnsets/eggMoves/index.js';
 import { getMoveDef } from '../moves/moveDefs.js';
 
 /**
@@ -395,6 +396,19 @@ export class Dex {
     if (id == null) return [];
     const o = this._over.get(id);
     return o?._from != null ? this.getMachineLearnset(o._from) : getMachineLearnset(id, this.generation);
+  }
+
+  /**
+   * The move ids an egg of the species can take from its father in this world: a species made `from` another takes
+   * what that one does; the rest follow the data package's table (learnsets/eggMoves).
+   * @param {number|string} idOrName
+   * @returns {number[]}
+   */
+  getEggMoves(idOrName) {
+    const id = this.resolve(idOrName);
+    if (id == null) return [];
+    const o = this._over.get(id);
+    return o?._from != null ? this.getEggMoves(o._from) : getEggMoves(id, this.generation);
   }
 
   /** The spec: a Dex inside a battle config serializes as its spec. */

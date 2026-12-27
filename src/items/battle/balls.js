@@ -11,8 +11,8 @@ import { ballKey } from '../../mechanics/catch.js';
  *   Heavy, Love).
  * - Gen 3 (pokeemerald): Poké, Great, Ultra, Master, Net, Dive, Nest, Repeat, Timer, Luxury, Premier.
  *
- * Safari Ball and Park Ball are left out: the Safari Zone and the Bug-Catching Contest are not
- * battle types here.
+ * Safari Ball and Park Ball are left out: they never come from the bag. A Safari Zone battle throws its own
+ * (mechanics/safari.js); the Bug-Catching Contest has no battle here.
  */
 
 const GEN1 = ['poke_ball', 'great_ball', 'ultra_ball', 'master_ball'];

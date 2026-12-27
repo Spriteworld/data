@@ -1,7 +1,7 @@
 import { withFeatures } from './features.js';
 import FakeRng from './testing/FakeRng.js';
 import {
-  ballKey, rollCatch, getCatchOdds, criticalCaptureChance, hasCriticalCapture, CRITICAL_CAPTURE_MULTIPLIERS, rollCatchGen1, rollCatchGen2, gen2BallRate, gen2FinalCatchRate, WOBBLE_PROBABILITIES,
+  ballKey, rollCatch, getCatchOdds, catchChanceGen1, criticalCaptureChance, hasCriticalCapture, CRITICAL_CAPTURE_MULTIPLIERS, rollCatchGen1, rollCatchGen2, gen2BallRate, gen2FinalCatchRate, WOBBLE_PROBABILITIES,
 } from './catch.js';
 import { getBall, ballIds, ballId } from '../items/battle/balls.js';
 
@@ -241,5 +241,49 @@ describe('critical capture (Gen 5+)', () => {
     const crit = new FakeRng([0]);
     expect(rollCatch({ ...p, criticalCapture: { caughtCount: 601 } }, new FakeRng([0]), 5, crit).critical).toBe(true);
     expect(crit.calls).toHaveLength(1);
+  });
+});
+
+describe('minCatchRate battle feature', () => {
+  // A full-HP Mewtwo: about 1% in Gen 3, less in Gen 1/2.
+  const hard = { catchRate: 3, ball: 'poke_ball', hp: 200, maxHp: 200 };
+  const easy = { catchRate: 255, ball: 'ultra_ball', hp: 1, maxHp: 200 };
+  // A repeatable generator, so the measured rates never change.
+  const lcg = () => {
+    let s = 12345;
+    return { int: (n) => { s = (Math.imul(1664525, s) + 1013904223) >>> 0; return Math.floor((s / 2 ** 32) * n); } };
+  };
+  const rate = (p, rules, n = 20000) => {
+    const rng = lcg();
+    let caught = 0;
+    for (let i = 0; i < n; i++) if (rollCatch(p, rng, rules).caught) caught++;
+    return caught / n;
+  };
+
+  test.each([1, 2, 3])('Gen %i: a hard catch is raised to it, not past it', (gen) => {
+    expect(rate(hard, gen)).toBeLessThan(0.03);
+    for (const min of [25, 60]) {
+      expect(Math.abs(rate(hard, withFeatures(gen, { minCatchRate: min })) - min / 100)).toBeLessThan(0.02);
+    }
+  });
+
+  test.each([1, 2, 3])('Gen %i: better odds are left alone, and 100 always catches', (gen) => {
+    expect(rate(easy, withFeatures(gen, { minCatchRate: 10 }))).toBe(rate(easy, gen));
+    expect(rate(hard, withFeatures(gen, { minCatchRate: 100 }), 500)).toBe(1);
+  });
+
+  test('catchChanceGen1 is the chance rollCatchGen1 has', () => {
+    for (const p of [
+      { catchRate: 90, ball: 'great_ball', hp: 60, maxHp: 80 },
+      { catchRate: 45, ball: 'ultra_ball', hp: 10, maxHp: 80, status: 'SLEEP' },
+      { catchRate: 200, ball: 'poke_ball', hp: 80, maxHp: 80, status: 'POISON' },
+    ]) {
+      expect(Math.abs(rate(p, 1, 40000) - catchChanceGen1(p))).toBeLessThan(0.015);
+    }
+  });
+
+  test('a critical throw reaches it too', () => {
+    const p = { ...hard, catchRate: 45, criticalCapture: { caughtCount: 700 } };
+    expect(rollCatch(p, new FakeRng([0, 58981]), withFeatures(5, { minCatchRate: 90 }))).toEqual({ caught: true, shakes: 1, critical: true });
   });
 });

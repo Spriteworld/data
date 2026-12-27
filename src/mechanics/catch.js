@@ -28,6 +28,9 @@ import { feature } from './features.js';
  *   roll, so with the feature on they borrow the Gen 3 shape: the gen's own catch rate (Gen 1:
  *   the species rate; Gen 2: wFinalCatchRate) is the odds for the critical roll and for the one
  *   shake check (1048560 / √√(16711680/rate)).
+ * - A world's lowest chance (the `minCatchRate` battle feature, a percentage, default 0): the Gen 3+ shake odds are
+ *   raised to the fourth root of it, so that the four checks together reach it. The Gen 1/2 roll, when it fails, gets
+ *   one more roll that makes up the difference (`secondChance`). At 0 the rolls are the games' own.
  */
 
 /** 'Poké Ball', 'poke_ball', 'POKEBALL' → 'POKE'; 'great_ball' → 'GREAT'. */
@@ -167,6 +170,21 @@ export function rollCatchGen1(p, rng) {
   return { caught: false, shakes };
 }
 
+/**
+ * The chance rollCatchGen1 catches with, 0–1.
+ * @param {CatchParams} p
+ */
+export function catchChanceGen1(p) {
+  const ball = ballKey(p.ball);
+  if (ball === 'MASTER') return 1;
+  const rate = Math.min(255, p.catchRate) & 0xff;
+  const rolls = ball === 'POKE' ? 256 : ball === 'GREAT' ? 201 : 151;
+  const sub = p.status && hasStatus(p.status) ? (sleepOrFreeze(p.status) ? 25 : 12) : 0;
+  const w = idiv(idiv(p.maxHp * 255, ball === 'GREAT' ? 8 : 12), ((p.hp >> 2) & 0xff) || 1);
+  const hpCheck = w > 255 ? 1 : (w + 1) / 256;
+  return (sub + Math.min(rolls - sub, rate + 1) * hpCheck) / rolls;
+}
+
 // ─── Gen 2 ──────────────────────────────────────────────────────────────────
 
 /** pokecrystal data/battle/wobble_probabilities.asm: [catch rate ≤, chance /256]. */
@@ -273,6 +291,11 @@ export function rollCatchGen2(p, rng, generation = 2) {
   return { caught: false, shakes };
 }
 
+// ─── The lowest chance ──────────────────────────────────────────────────────
+
+/** The chance (0–1) a failed throw is caught after all, so that a throw of `chance` reaches `min` overall. */
+const secondChance = (chance, min) => (chance >= min ? 0 : (min - chance) / (1 - chance));
+
 // ─── Any gen ────────────────────────────────────────────────────────────────
 
 /**
@@ -286,12 +309,14 @@ export function rollCatchGen2(p, rng, generation = 2) {
  */
 export function rollCatch(p, rng, generation = 3, critRng = rng) {
   const gen = genNumber(generation);
+  const min = feature(generation, 'minCatchRate') / 100;
+  if (min >= 1) return { caught: true, shakes: 4, critical: false };
   const crit = p.criticalCapture && hasCriticalCapture(generation) ? p.criticalCapture : null;
   /** The critical roll; on a critical throw, one shake check against `shakeOdds` decides it. */
   const critical = (rate, shakeOdds) => {
     const chance = crit ? criticalCaptureChance(rate, crit) : 0;
     if (!(chance > 0 && critRng.int(256) < chance)) return null;
-    return { caught: rng.int(65536) < shakeOdds, shakes: 1, critical: true };
+    return { caught: rng.int(65536) < Math.max(shakeOdds, Math.ceil(65536 * min)), shakes: 1, critical: true };
   };
   if (gen <= 2) {
     if (ballKey(p.ball) === 'MASTER') return { caught: true, shakes: 4, critical: false };
@@ -300,12 +325,19 @@ export function rollCatch(p, rng, generation = 3, critRng = rng) {
       const c = critical(rate, rate >= 255 ? 65536 : idiv(1048560, isqrt(isqrt(idiv(16711680, rate)))));
       if (c) return c;
     }
-    return { ...(gen === 1 ? rollCatchGen1(p, rng) : rollCatchGen2(p, rng, generation)), critical: false };
+    const roll = gen === 1 ? rollCatchGen1(p, rng) : rollCatchGen2(p, rng, generation);
+    if (!roll.caught && min > 0) {
+      const chance = gen === 1 ? catchChanceGen1(p) : (gen2FinalCatchRate(p, generation) + 1) / 256;
+      const again = secondChance(chance, min);
+      if (again > 0 && rng.int(65536) < Math.ceil(65536 * again)) return { caught: true, shakes: 4, critical: false };
+    }
+    return { ...roll, critical: false };
   }
-  const { guaranteed, shakeOdds, rate } = getCatchOdds(p, generation);
+  const { guaranteed, shakeOdds: gameOdds, rate } = getCatchOdds(p, generation);
   if (guaranteed) return { caught: true, shakes: 4, critical: false };
-  const c = critical(rate, shakeOdds);
+  const c = critical(rate, gameOdds);
   if (c) return c;
+  const shakeOdds = Math.max(gameOdds, Math.ceil(65536 * min ** 0.25));
   let shakes = 0;
   while (shakes < 4 && rng.int(65536) < shakeOdds) shakes++;
   return { caught: shakes === 4, shakes, critical: false };

@@ -29,6 +29,9 @@ and what battle hands back in `result.party` and `result.catches`. The typedef i
 - **Met and OT** are optional and only shown by the summary's INFO page (its trainer memo and `OT/`):
   `metLevel` the level it was caught or received at, `metLocation` the place name then, `otName` its original
   trainer's name. Missing ones read "met somewhere" / the player's name when `tid` is the player's.
+- **An egg** has `isEgg: true`. Its `friendship` counts the egg cycles left (as the games do), and `metLevel` is 0. It
+  has the Pokémon's own species, moves and IVs, but it can't battle, hold a nickname or take items. `hatchEgg` turns it
+  into the Pokémon; a hatched one keeps `metLevel: 0`, which the trainer memo reads as "hatched".
 - **Pokérus** is `{strain, days}` (pokeemerald keeps both in one byte). `days > 0` is infected, `days === 0` is
   cured (EVs still double), `null` is never had it.
 
@@ -118,6 +121,17 @@ Turns any old character party Pokémon or `buildMon` output into a `StoredMon`. 
 | `pokerusDayTick(mon, days, gen)` | Once a day. Counts days down; more days than are left, or more than 4, cures it |
 | `hasPokerus`, `hadPokerus` | Infected now / ever. An old `true` counts as infected |
 | `pokerusState(pokerus)` | `'infected'`, `'cured'` or `null`: what a summary shows (its PKRS pill and cured mark) |
+
+`src/mechanics/breeding.js` (pokefirered `daycare.c`):
+
+| | |
+|---|---|
+| `daycareCompatibility(a, b, dex)` | How two Pokémon get along, a `COMPATIBILITY` score: 0, 20, 50 or 70 |
+| `eggAppears(score, rng)`, `offspringRoll(rng)` | Every `EGG_CHECK_STEPS` (256) steps: whether they have an egg, and the roll it is made from |
+| `breedEgg(parents, offspring, {dex, ot, rng})` | The egg: the mother's first stage, three inherited IVs, moves from `eggMoveset` |
+| `createEgg(species, {dex, ot, rng})` | A gift egg |
+| `hatchEgg(egg, {metLocation, otName, generation})` | The Pokémon it hatches into, level 5 |
+| `boardMon`, `daycareLevels`, `daycareCost`, `collectMon` | Leaving a Pokémon at a Day Care, what it gained at 1 EXP a step, what that costs, and having it back |
 
 Gen 2 uses the same rules (decided in BattleWiring). Gen 1 has no Pokérus. `rng` is an `{int(n)}` port (data `RNG`,
 battle `BattleRng`) or a `[0, 1)` function. None of these functions mutate their input.

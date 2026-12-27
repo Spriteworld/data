@@ -154,6 +154,16 @@ export const BATTLE_FEATURES = Object.freeze({
     description: 'EXP from a defeated Pokémon ×N, after every other boost (a world rule: 2 = double EXP, 0 = none); '
       + 'a non-zero grant stays at least 1. EVs and stat exp are not changed',
   },
+  levelCap: {
+    range: [1, 100], default: () => 100,
+    description: "The level EXP can't take the player's Pokémon past (a world rule). One at the cap or above keeps its "
+      + 'level and EXP, and still gets EVs and stat exp',
+  },
+  minCatchRate: {
+    range: [0, 100], default: () => 0,
+    description: 'The lowest chance (%) a thrown ball has of catching (a world rule: 0 = as the games, 100 = every ball '
+      + 'catches). Better odds are left alone',
+  },
   // ─── Cartridge bugs (on: reproduced; off: the intended behaviour)
   faithfulBugsGen1: {
     values: [true, false], default: gen => gen === 1,

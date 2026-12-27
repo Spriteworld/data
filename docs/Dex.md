@@ -94,7 +94,7 @@ Bad specs throw when the dex is built, not mid-game. That covers unknown species
 
 ## Not covered yet
 
-- **Changing TM/HM compatibility, tutor compatibility, egg moves.** The TM/HM table (`learnsets/machines`) follows `copyOf` but has no override fields yet; tutor moves and egg moves have no base tables. They would be added as `machines` / `eggMoves` override fields.
+- **Changing TM/HM compatibility, tutor compatibility, egg moves.** The TM/HM table (`learnsets/machines`) and the egg moves (`learnsets/eggMoves`) follow `copyOf` but have no override fields yet; tutor moves have no base table. They would be added as `machines` / `eggMoves` override fields.
 - **Sprites for new species.** A new id needs its own front, back and icon sprites in the world's assets. The game shows whatever `PokemonSprite` finds for that id.
 - **World-wide evolution rules**, such as "trade evolutions become level 36". For now you write them per species with `evolutions`.
 - **Wild-encounter and trainer tables.** These stay in the world's maps and scripts. A species they name that the world doesn't have is skipped or falls back.

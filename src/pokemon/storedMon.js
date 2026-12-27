@@ -45,9 +45,10 @@ import { solvePersonality, natureFromPersonality, genderFromPersonality } from '
  * @property {{hp:number, attack:number, defense:number, spAttack:number, spDefense:number, speed:number,
  *   special?:number}} evs - Gen 1/2: stat exp (0–65535), Special in `special`
  * @property {Pokerus|null} pokerus
- * @property {number} friendship
+ * @property {number} friendship - for an egg, the egg cycles left
+ * @property {boolean} [isEgg]
  * @property {string} [ball] - ball item id it was caught in
- * @property {number} [metLevel] - the level it was caught or received at
+ * @property {number} [metLevel] - the level it was caught or received at; 0 = hatched, or an egg
  * @property {string} [metLocation] - the place name it was met at ('ROUTE 1')
  * @property {string} [otName] - its original trainer's name
  */

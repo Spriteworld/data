@@ -82,8 +82,13 @@ import LavaCookie   from './LavaCookie.js';
 
 // Key items — cross-region (story items live in character/worlds/<world>/items/)
 import Bicycle      from './Bicycle.js';
+import MachBike     from './MachBike.js';
+import AcroBike     from './AcroBike.js';
 import TownMap      from './TownMap.js';
 import VsSeeker     from './VsSeeker.js';
+import WailmerPail  from './WailmerPail.js';
+import DexNav       from './DexNav.js';
+import SkyChart     from './SkyChart.js';
 import OldRod       from './OldRod.js';
 import GoodRod      from './GoodRod.js';
 import SuperRod     from './SuperRod.js';
@@ -100,6 +105,7 @@ import HM04Strength from './HM04Strength.js';
 import HM05Flash    from './HM05Flash.js';
 import HM06RockSmash from './HM06RockSmash.js';
 import HM07Waterfall from './HM07Waterfall.js';
+import HM08Dive from './HM08Dive.js';
 
 export { default as BaseItem } from './BaseItem.js';
 export { default as BallItem } from './BallItem.js';
@@ -192,8 +198,13 @@ export default {
 
   // Key items — cross-region (story items live in character/worlds/<world>/items/)
   Bicycle,
+  MachBike,
+  AcroBike,
   TownMap,
   VsSeeker,
+  WailmerPail,
+  DexNav,
+  SkyChart,
   OldRod,
   GoodRod,
   SuperRod,
@@ -210,4 +221,5 @@ export default {
   HM05Flash,
   HM06RockSmash,
   HM07Waterfall,
+  HM08Dive,
 };

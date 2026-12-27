@@ -25,3 +25,5 @@ export * from './pickup.js';
 export * from './pokerus.js';
 export * from './tera.js';
 export * from './blackout.js';
+export * from './breeding.js';
+export * from './safari.js';
