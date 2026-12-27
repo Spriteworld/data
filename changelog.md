@@ -2,6 +2,10 @@
 
 All notable changes to the Pokémon data package, newest first. Built from the git history.
 
+## 2026-12-27
+- Added the `levelCap` battle feature: the level EXP can't take the player's Pokémon past.
+- Added the `minCatchRate` battle feature: the lowest chance (%) a thrown ball has of catching, in every generation.
+
 ## 2026-12-26
 - Added ability descriptions.
 - Expanded Tera support.
@@ -9,6 +13,15 @@ All notable changes to the Pokémon data package, newest first. Built from the g
 - Moved the HM code into the HM item classes.
 - Added the DexNav key item.
 - Added the Sky Chart key item.
+- Added the Mach Bike, Acro Bike and Wailmer Pail key items, and HM08 Dive.
+- Added Day Care and egg rules (Gen 3): compatibility, inherited IVs and moves, hatching, and Day Care levels and cost.
+- Added Gen 3 egg moves, generated from pokefirered (`scripts/gen-egg-moves.mjs`), with `getEggMoves` on the Dex.
+- Added `isEgg` to stored Pokémon.
+- Added Safari Zone battle rules: Safari Balls, bait, rocks and flee rates.
+- The Old, Good and Super Rod, Itemfinder, VS Seeker, Escape Rope and Coin Case can now be used in the field.
+- Using HM02 Fly opens the map to choose where to land.
+- HM03 Surf now checks for the HM and its badge (`canUseHm`) instead of the `has_surf` flag.
+- Bikes can't be dismounted on Cycling Road.
 
 ## 2026-12-15
 - Added basic Tera support.
