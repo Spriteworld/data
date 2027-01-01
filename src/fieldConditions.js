@@ -1,0 +1,18 @@
+/** Conditions on the whole field, each with `{ turns }` left. One terrain at a time (TERRAINS). */
+export const FIELD_CONDITION = Object.freeze({
+  TRICK_ROOM: 'TRICK_ROOM',
+  MAGIC_ROOM: 'MAGIC_ROOM',
+  WONDER_ROOM: 'WONDER_ROOM',
+  GRAVITY: 'GRAVITY',
+  ION_DELUGE: 'ION_DELUGE',
+  FAIRY_LOCK: 'FAIRY_LOCK',
+  ELECTRIC_TERRAIN: 'ELECTRIC_TERRAIN',
+  GRASSY_TERRAIN: 'GRASSY_TERRAIN',
+  MISTY_TERRAIN: 'MISTY_TERRAIN',
+  PSYCHIC_TERRAIN: 'PSYCHIC_TERRAIN',
+});
+
+/** The terrains; setting one removes the others. */
+export const TERRAINS = Object.freeze([
+  FIELD_CONDITION.ELECTRIC_TERRAIN, FIELD_CONDITION.GRASSY_TERRAIN, FIELD_CONDITION.MISTY_TERRAIN, FIELD_CONDITION.PSYCHIC_TERRAIN,
+]);
