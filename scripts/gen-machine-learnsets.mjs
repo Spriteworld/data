@@ -2,11 +2,14 @@
 /**
  * Writes the TM / HM learnsets (which machines a species can learn) from the decomps:
  *
+ *   src/learnsets/machines/gen1.js  ← pokered      data/pokemon/base_stats/*.asm
+ *   src/learnsets/machines/gen2.js  ← pokecrystal  data/pokemon/base_stats/*.asm
  *   src/learnsets/machines/gen3.js  ← pokefirered  src/data/pokemon/tmhm_learnsets.h
+ *   src/learnsets/machines/gen4.js … gen9.js  ← see lib/learnsetSources.mjs
  *
  *   node scripts/gen-machine-learnsets.mjs [decompsDir]
  *
- * The file exports `MACHINE_LEARNSET`: national dex id → the national move ids of the TMs and HMs it can learn,
+ * Each file exports `MACHINE_LEARNSET`: national dex id → the national move ids of the TMs and HMs it can learn,
  * in machine order (TM01 … TM50, HM01 … HM08). A machine's constant names its move (`TM06_TOXIC` → MOVE_TOXIC), so
  * the table holds moves, not item numbers: the bag checks a TM by the move it teaches. FireRed / LeafGreen and
  * Emerald share the Gen 3 machines and the same compatibility.
@@ -14,6 +17,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { readDecomp as read, DATA_ROOT } from './lib/dexFile.mjs';
+import { LATER_SOURCES, asmMachines, crystalTutorMoves, ids, laterTable, writeTable } from './lib/learnsetSources.mjs';
 
 function gen3() {
   const national = new Map();
@@ -61,3 +65,13 @@ ${body}
 
 fs.mkdirSync(path.join(DATA_ROOT, 'src/learnsets/machines'), { recursive: true });
 write('gen3.js', 3, 'pokefirered src/data/pokemon/tmhm_learnsets.h', gen3());
+
+const more = (gen, source, table) => writeTable({
+  dir: 'machines', gen, name: 'MACHINE_LEARNSET', what: 'TM / HM learnsets', source, script: 'gen-machine-learnsets.mjs',
+  shape: 'National dex id → the move ids of the TMs and HMs it can learn.', table,
+});
+const mapLists = (table, fn) => Object.fromEntries(Object.entries(table).map(([id, list]) => [id, ids(fn(list))]));
+const tutors = new Set(crystalTutorMoves()); // pokecrystal keeps the tutors' moves in the same list
+more(1, 'pokered data/pokemon/base_stats', mapLists(asmMachines('pokered'), list => list));
+more(2, 'pokecrystal data/pokemon/base_stats', mapLists(asmMachines('pokecrystal'), list => list.filter(m => !tutors.has(m))));
+for (const gen of [4, 5, 6, 7, 8, 9]) more(gen, LATER_SOURCES[gen], laterTable(gen, 'machines', { empty: true }));

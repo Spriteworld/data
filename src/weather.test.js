@@ -124,9 +124,47 @@ describe('accuracy', () => {
     expect(chance({ moveId: 59, weather: 'HAIL' }, withFeatures(6, { useModernBlizzard: false })).alwaysHit).toBe(false);
   });
 
-  test('fog cuts accuracy to 6/10; Snow Cloak works in snow', () => {
-    expect(chance({ accuracy: 100, weather: 'FOG' }).threshold).toBe(60);
+  test('fog cuts accuracy by 30% and light fog by 10%, in every generation; Snow Cloak works in snow', () => {
+    for (const gen of [3, 4, 6]) {
+      expect(['FOG', 'LIGHT_FOG'].map(weather => chance({ accuracy: 100, weather }, gen).threshold)).toEqual([70, 90]);
+    }
+    for (const gen of [1, 2]) {
+      expect(['FOG', 'LIGHT_FOG'].map(weather => chance({ accuracy: 100, weather }, gen).threshold)).toEqual([178, 229]);
+    }
     expect(chance({ accuracy: 100, weather: 'SNOW', defenderAbility: 'SNOW_CLOAK' }).threshold).toBe(80);
+  });
+});
+
+describe('the map\'s weathers', () => {
+  const side = o => ({ stats: { attack: 100, defense: 100, spAttack: 100, spDefense: 100, special: 100 }, types: ['NORMAL'], ...o });
+  const dmg = (gen, weather, o = {}, attacker = {}, defender = {}) => calcMoveDamage({
+    level: 50, power: 80, moveType: 'NORMAL', category: 'PHYSICAL',
+    attacker: side(attacker), defender: side({ types: ['PSYCHIC'], ...defender }), field: { weather }, ...o,
+  }, gen).damage;
+
+  test('wind: a Pokémon on the ground does 35% less, a flying one as much as ever', () => {
+    for (const gen of [1, 2, 3, 6]) {
+      expect(dmg(gen, 'WIND')).toBe(Math.floor(dmg(gen, null) * 0.65));
+      for (const up of [{ types: ['NORMAL', 'FLYING'] }, { ability: ['LEVITATE'] }]) {
+        expect(dmg(gen, 'WIND', {}, up)).toBe(dmg(gen, null, {}, up));
+      }
+    }
+  });
+
+  test('ash: Fire moves do 10% more', () => {
+    for (const gen of [1, 2, 3, 6]) {
+      expect(dmg(gen, 'ASH', { moveType: 'FIRE' })).toBe(Math.floor(dmg(gen, null, { moveType: 'FIRE' }) * 1.1));
+      expect(dmg(gen, 'ASH')).toBe(dmg(gen, null));
+    }
+  });
+
+  test('Gen 1 has rain, sun and strong winds when the map does', () => {
+    expect(dmg(1, 'RAIN', { moveType: 'WATER' })).toBeGreaterThan(dmg(1, null, { moveType: 'WATER' }));
+    expect(dmg(1, 'SUN', { moveType: 'WATER' })).toBeLessThan(dmg(1, null, { moveType: 'WATER' }));
+    const flying = { types: ['FLYING'] };
+    for (const gen of [1, 2]) {
+      expect(dmg(gen, 'STRONG_WINDS', { moveType: 'ROCK' }, {}, flying)).toBeLessThan(dmg(gen, null, { moveType: 'ROCK' }, {}, flying));
+    }
   });
 });
 

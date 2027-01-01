@@ -20,10 +20,14 @@ function lastMoveSlot(target) {
   return target.moveSlots.findIndex(m => m.id === target.lastMoveId);
 }
 
+/** Whether the target has already taken its turn this round (pokebw2 BattleMon_GetTurnFlag): the effect then lasts a turn more. */
+const hasActed = p => !p.ctx.queuedMove(p.target);
+
 /**
  * Disable: one of the target's moves can't be used for a few turns ("X's MOVE was disabled!").
  * - Gen 1: a random move with PP, 1–8 turns (label `disableSlot`, `disableTurns`).
  * - Gen 2: the target's last move, 2–8 turns. Gen 3: the last move, 2–5 turns.
+ * - Gen 4: the last move, 3–6 turns. Gen 5+: 4 turns, 5 when the target has already moved.
  * Fails when a move is already disabled, or (Gen 2+) the last move is unknown or out of PP.
  */
 export class DisableAttr extends MoveAttr {
@@ -50,9 +54,12 @@ export class DisableAttr extends MoveAttr {
     const i = this.pick(p);
     if (i < 0) return false;
     const gen = genNumber(ctx.generation);
-    const turns = gen === 1 ? ctx.rng.int(8, 'disableTurns') + 1
-      : gen === 2 ? ctx.rng.int(7, 'disableTurns') + 2
-        : ctx.rng.int(4, 'disableTurns') + 2;
+    let turns;
+    if (gen === 1) turns = ctx.rng.int(8, 'disableTurns') + 1;
+    else if (gen === 2) turns = ctx.rng.int(7, 'disableTurns') + 2;
+    else if (gen === 3) turns = ctx.rng.int(4, 'disableTurns') + 2;
+    else if (gen === 4) turns = ctx.rng.int(4, 'disableTurns') + 3;
+    else turns = hasActed(p) ? 5 : 4;
     const moveId = target.moveSlots[i].id;
     ctx.addTag(target, VOLATILE.DISABLED, { moveId, turns }, { source: user, silent: true });
     ctx.message('moveDisabled', { pokemon: target, move: moveId });
@@ -61,7 +68,8 @@ export class DisableAttr extends MoveAttr {
 }
 
 /**
- * Encore: the target must repeat its last move for 3–6 turns (Gen 2–3; label `encoreTurns`).
+ * Encore: the target must repeat its last move for 3–6 turns (Gen 2–3; label `encoreTurns`),
+ * 3–7 in Gen 4, and 3 from Gen 5 (4 when the target has already moved).
  * Fails when it is already encored, its last move is Struggle, Encore or Mirror Move, or that
  * move is unknown or out of PP.
  */
@@ -79,21 +87,29 @@ export class EncoreAttr extends MoveAttr {
   apply(p) {
     const { ctx, user, target } = p;
     const moveIndex = lastMoveSlot(target);
-    const turns = ctx.rng.int(4, 'encoreTurns') + 3;
+    const gen = genNumber(ctx.generation);
+    const turns = gen >= 5 ? (hasActed(p) ? 4 : 3) : ctx.rng.int(gen === 4 ? 5 : 4, 'encoreTurns') + 3;
     ctx.addTag(target, VOLATILE.ENCORE, { moveId: target.lastMoveId, moveIndex, turns }, { source: user, silent: true });
     ctx.message('gotEncore', { pokemon: target });
     return true;
   }
 }
 
-/** Taunt: the target can't use moves with no base power for 2 turns (this one and the next). */
+/**
+ * Taunt: the target can't use moves with no base power. Gen 3: 2 turns (this one and the next);
+ * Gen 4: 3–5 (label `tauntTurns`); Gen 5+: 3, or 4 when the target has already moved.
+ */
 export class TauntAttr extends MoveAttr {
   static key = 'TauntAttr';
 
   canApply(p) { return !!p.target && !p.target.hasTag(VOLATILE.TAUNT); }
 
   apply(p) {
-    p.ctx.addTag(p.target, VOLATILE.TAUNT, { turns: 2 }, { source: p.user, silent: true });
+    const gen = genNumber(p.ctx.generation);
+    let turns = 2;
+    if (gen === 4) turns = p.ctx.rng.int(3, 'tauntTurns') + 3;
+    else if (gen >= 5) turns = hasActed(p) ? 4 : 3;
+    p.ctx.addTag(p.target, VOLATILE.TAUNT, { turns }, { source: p.user, silent: true });
     p.ctx.message('fellForTaunt', { pokemon: p.target });
     return true;
   }
@@ -136,7 +152,7 @@ export class ImprisonAttr extends MoveAttr {
 }
 
 /**
- * Spite: the target's last move loses 2–5 PP (label `spitePp`; no more than it has).
+ * Spite: the target's last move loses 2–5 PP (label `spitePp`; no more than it has), always 4 from Gen 4.
  * Fails without a last move or when it has no PP left (Gen 3: when it has 1 PP or less).
  */
 export class SpiteAttr extends MoveAttr {
@@ -146,14 +162,15 @@ export class SpiteAttr extends MoveAttr {
     const t = p.target;
     if (!t) return false;
     const i = lastMoveSlot(t);
-    const min = genNumber(p.ctx.generation) >= 3 ? 1 : 0;
+    const min = genNumber(p.ctx.generation) === 3 ? 1 : 0;
     return i >= 0 && t.moveSlots[i].pp > min;
   }
 
   apply(p) {
     const { ctx, target } = p;
     const i = lastMoveSlot(target);
-    const amount = Math.min(target.moveSlots[i].pp, ctx.rng.int(4, 'spitePp') + 2);
+    const loss = genNumber(ctx.generation) >= 4 ? 4 : ctx.rng.int(4, 'spitePp') + 2;
+    const amount = Math.min(target.moveSlots[i].pp, loss);
     const reduced = ctx.reducePp(target, i, amount);
     ctx.message('spite', { pokemon: target, move: target.moveSlots[i].id, count: reduced });
     return true;

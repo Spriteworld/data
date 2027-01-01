@@ -71,7 +71,7 @@ export function abilityStatDelta(delta, ability, generation) {
 }
 
 /** Recoil move effects (Reckless). */
-const RECOIL_EFFECTS = new Set(['RECOIL', 'DOUBLE_EDGE', 'RECOIL_IF_MISS', 'RECOIL_33', 'RECOIL_50', 'RECOIL_33_STATUS']);
+const RECOIL_EFFECTS = new Set(['RECOIL', 'DOUBLE_EDGE', 'RECOIL_IF_MISS', 'VOLT_TACKLE', 'FLARE_BLITZ', 'RECOIL_HALF']);
 
 /**
  * What the modifiers read, built once per hit.

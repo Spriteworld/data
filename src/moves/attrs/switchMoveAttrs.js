@@ -1,6 +1,7 @@
 import MoveAttr from './MoveAttr.js';
 import { VOLATILE } from '../../volatile.js';
 import { adjacentTo } from '../../battleEnums.js';
+import { feature } from '../../mechanics/features.js';
 import { genNumber, idiv, is, abilityIs } from '../../mechanics/util.js';
 import { beatUpDamage } from '../../mechanics/beatUp.js';
 
@@ -37,9 +38,9 @@ export function forceOutLevelCheck(ctx, userLevel, targetLevel, generation = 3) 
  * - A foe's Shadow Tag; a foe's Arena Trap unless the Pokémon is Flying or has Levitate; Magnet Pull
  *   on a Steel type (Gen 3: any other battler's, allies included, ABILITYEFFECT_CHECK_FIELD_EXCEPT_BATTLER;
  *   Gen 4+: a foe's). Gen 4+ Shadow Tag doesn't trap another Shadow Tag. These need abilities, so
- *   they only come up where the `abilities` feature is on.
+ *   they only come up where the `abilities` feature is on, and not with `trapAndWonderGuard` off.
  * - Mean Look / Block, the binding moves and Ingrain: 'fail'.
- * @param {object} ctx - Reads `opponents`, `allies` (optional) and `generation`
+ * @param {object} ctx - Reads `opponents`, `allies` (optional), `generation` and `rules` (optional: the battle features)
  * @param {import('../../mechanics/context.js').BattlerView} user
  * @param {{switching?:boolean}} [opts] - switching: no Smoke Ball / Run Away escape
  * @returns {null|'fail'|import('../../mechanics/context.js').BattlerView} null when it can go, the
@@ -49,6 +50,18 @@ export function escapeBlocker(ctx, user, { switching = false } = {}) {
   const gen = genNumber(ctx.generation);
   if (!switching && gen >= 3
     && (is(user.holdEffect, 'CAN_ALWAYS_RUN') || is(user.holdEffect, 'SMOKE_BALL') || abilityIs(user, 'RUN_AWAY'))) return null;
+  // Ghost types are never trapped from Gen 6.
+  if (gen >= 6 && user.types.includes('GHOST') && !user.hasTag(VOLATILE.SKY_DROPPED)) return null;
+  const byAbility = feature(ctx.rules ?? ctx.generation, 'trapAndWonderGuard') ? abilityTrapper(ctx, user, gen) : null;
+  if (byAbility) return byAbility;
+  if (user.hasTag(VOLATILE.TRAPPED) || user.hasTag(VOLATILE.BOUND) || user.hasTag(VOLATILE.INGRAIN)
+    || user.hasTag(VOLATILE.NO_RETREAT) || user.hasTag(VOLATILE.OCTOLOCK) || user.hasTag(VOLATILE.SKY_DROPPED)
+    || ctx.fieldCondition?.('FAIRY_LOCK')) return 'fail';
+  return null;
+}
+
+/** The battler whose Shadow Tag, Arena Trap or Magnet Pull holds `user` (see escapeBlocker), or null. */
+function abilityTrapper(ctx, user, gen) {
   const flies = user.types.includes('FLYING') || abilityIs(user, 'LEVITATE');
   const steel = user.types.includes('STEEL');
   // Triples: only adjacent trappers hold it (Showdown onFoeTrapPokemon checks isAdjacent).
@@ -61,7 +74,6 @@ export function escapeBlocker(ctx, user, { switching = false } = {}) {
     const ally = adjacentTo(ctx, user, ctx.allies?.(user) ?? []).find(a => abilityIs(a, 'MAGNET_PULL'));
     if (ally) return ally;
   }
-  if (user.hasTag(VOLATILE.TRAPPED) || user.hasTag(VOLATILE.BOUND) || user.hasTag(VOLATILE.INGRAIN)) return 'fail';
   return null;
 }
 
@@ -138,13 +150,15 @@ export class ForceSwitchAttr extends MoveAttr {
 }
 
 /**
- * Teleport: flee a wild battle; "But it failed!" in trainer and boss battles (`ctx.canFlee`).
+ * Teleport: flee a wild battle; until Gen 8, "But it failed!" in trainer and boss battles (`ctx.canFlee`).
  * - Gen 1: the level check against the foe; "X ran from battle!".
  * - Gen 2 (BattleCommand_Teleport): fails if the user can't escape (Mean Look); the player's
  *   Pokémon needs the level check, a wild one always gets away; "X fled from battle!".
  * - Gen 3 (BattleScript_EffectTeleport): no level check; fails if trapped, bound or rooted;
  *   a foe's Shadow Tag / Arena Trap / Magnet Pull "made it ineffective"; Smoke Ball and Run
  *   Away always flee.
+ * - Gen 8 on: the user switches out (`ctx.pivot`), held or not, and fails with no one to take its place; only a
+ *   wild Pokémon still flees (pokeemerald-expansion CanTeleport, B_TELEPORT_BEHAVIOR).
  */
 export class TeleportAttr extends MoveAttr {
   static key = 'TeleportAttr';
@@ -157,7 +171,9 @@ export class TeleportAttr extends MoveAttr {
   apply(p) {
     const { ctx, user } = p;
     const gen = genNumber(ctx.generation);
-    if (!(ctx.canFlee ?? ctx.battleType === 'wild')) return false;
+    const wild = ctx.canFlee ?? ctx.battleType === 'wild';
+    if (gen >= 8 && (user.side === 'player' || !wild)) return ctx.pivot(user);
+    if (!wild) return false;
     const foe = ctx.opponents(user)[0];
     if (gen === 2 && user.hasTag(VOLATILE.TRAPPED)) return false;
     if ((gen === 1 || (gen === 2 && user.side === 'player')) && foe

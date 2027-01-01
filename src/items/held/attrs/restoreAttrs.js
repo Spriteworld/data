@@ -1,4 +1,5 @@
 import HeldItemAttr from '../HeldItemAttr.js';
+import { restoredHp } from '../restoredHp.js';
 import { VOLATILE } from '../../../volatile.js';
 import { NATURES } from '../../../pokemon/natures/definitions.js';
 import { STATS } from '../../../stats.js';
@@ -16,8 +17,8 @@ const consume = p => p.ctx.consumeItem(p.holder);
 const SKETCH_ID = 166;
 
 /**
- * Oran / Sitrus Berry, Berry Juice, Gen 2 Berry / Gold Berry: heal `param` HP (capped at max HP)
- * once HP is low.
+ * Oran / Sitrus Berry, Berry Juice, Gen 2 Berry / Gold Berry: heal `param` HP (Sitrus from Gen 4:
+ * a quarter of max HP; capped at max HP) once HP is low.
  * - Gen 3: at hp <= maxHP/2. "X's ITEM restored health!"
  * - Gen 2: below half (hp*2 < maxHP). "X recovered using a ITEM!"
  */
@@ -35,7 +36,7 @@ export class RestoreHpHeldAttr extends HeldItemAttr {
     const { ctx, holder, item } = p;
     if (gen(p) === 2) ctx.message('recoveredUsingItem', { pokemon: holder, item: item.id });
     else ctx.message('itemRestoredHealth', { pokemon: holder, item: item.id });
-    ctx.heal(holder, item.param, { cause: 'item', silent: true });
+    ctx.heal(holder, restoredHp(item, holder.maxHp), { cause: 'item', silent: true });
     consume(p);
     return true;
   }

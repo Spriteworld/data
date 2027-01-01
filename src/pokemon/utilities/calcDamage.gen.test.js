@@ -236,6 +236,16 @@ describe('calcMoveDamage battle features (Gen 3 formula)', () => {
     expect(calcMoveDamage(input(o), withFeatures(3, { typeChart: 'modern' }))).toMatchObject({ damage: 0, immune: true });
   });
 
+  test('legendsStatus: frostbite halves special moves only; a drowsy target takes a third more', () => {
+    const on = withFeatures(3, { legendsStatus: true });
+    const fire = { moveType: 'FIRE', defender: { types: ['NORMAL'] } };
+    const frozen = { attacker: { status: 'FROZEN' } };
+    expect(dmg({ ...fire, ...frozen }, on)).toBe(Math.floor(dmg(fire, 3) / 2));
+    expect(dmg(frozen, on)).toBe(dmg({}, 3));
+    expect(dmg({ defender: { status: 'SLEEP' } }, on)).toBe(Math.floor(dmg({}, 3) * 4 / 3));
+    expect(dmg({ ...fire, ...frozen }, 3)).toBe(dmg(fire, 3));
+  });
+
   test('no features: identical to the plain generation', () => {
     expect(dmg({ isCrit: true }, withFeatures(3))).toBe(dmg({ isCrit: true }, 3));
   });

@@ -1,5 +1,5 @@
 // ─── Battle held items (HeldItemAttr v2; see heldItems.js) ──────────────────
-export { getHeldItem, normalizeItemId, holdEffectOf, heldItemName, heldItemRunsOn, kingsRockAffects } from './heldItems.js';
+export { getHeldItem, normalizeItemId, holdEffectOf, heldItemName, heldItemRunsOn, kingsRockAffects, restoredHp } from './heldItems.js';
 export { default as HeldItemAttr } from './HeldItemAttr.js';
 export { default as applyHeldItem } from './applyHeldItem.js';
 import * as HeldItemAttrs from './attrs/index.js';

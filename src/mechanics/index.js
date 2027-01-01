@@ -12,6 +12,7 @@ export * from './abilityDamage.js';
 export * from './crit.js';
 export * from './accuracy.js';
 export * from './turnOrder.js';
+export * from './grounded.js';
 export * from './status.js';
 export * from './escape.js';
 export * from './exp.js';

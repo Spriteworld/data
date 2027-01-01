@@ -6,6 +6,12 @@ import Items from '../index.js';
 const mon = (o = {}) => ({ hp: 50, maxHp: 100, status: null, active: true, moves: [{ pp: 5, maxPp: 35 }, { pp: 10, maxPp: 10 }], stages: {}, ...o });
 
 describe('getBattleItemEffect', () => {
+  test('Sitrus Berry: 30 HP in Gen 3, a quarter of max HP from Gen 4', () => {
+    const target = { hp: 50, maxHp: 203 };
+    const heal = gen => battleItemOutcome(getBattleItemEffect('sitrus_berry', gen), target, { generation: gen }).hp;
+    expect([3, 4, 9].map(heal)).toEqual([30, 50, 50]);
+  });
+
   test('reads any spelling and is null for items with no battle use', () => {
     expect(getBattleItemEffect('Super Potion', 3)).toEqual(expect.objectContaining({ id: 'super_potion', use: 'medicine', hp: 50 }));
     expect(getBattleItemEffect('PARALYZE_HEAL', 3).id).toBe('parlyz_heal');

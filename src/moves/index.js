@@ -63,9 +63,11 @@ export function getMovesByGameId(gameId) {
 
     case GAMES.POKEMON_SWORD:
     case GAMES.POKEMON_SHIELD:
+      return movesForGen(8);
+
     case GAMES.POKEMON_SCARLET:
     case GAMES.POKEMON_VIOLET:
-      return movesForGen(8);
+      return movesForGen(9);
 
     case GAMES.POKEMON_CHAMPIONS:
       return allMoves();

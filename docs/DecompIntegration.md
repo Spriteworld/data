@@ -15,7 +15,7 @@ M1 ran three generators over the decomps (`data/scripts/gen-*.mjs`). Each one wr
 
 **User decisions:**
 - Backward compatibility doesn't matter; only character/ must keep working.
-- Moves: the latest generation is the base, held in the move classes. Per-gen differences go into the `moves/gen_N.js` lists.
+- Moves: the latest generation is the base, held in the move classes. Per-gen differences go into the `moves/gen_N.js` lists. (Since replaced by the move table: see the note under Step 1.)
 - Species: fill `gen_3.js`, `rse.js` and `frlg.js`.
 - Do not commit. Write the plan to project docs.
 
@@ -200,7 +200,12 @@ Details and the behaviour changes are in RefactorPlan.md (Phase 4) and `src/poke
 - swsh's placeholder types / stats are gone: its entries inherit gen_8. sv's placeholders are gone and gen_9 gains SV's
   catch rate, base EXP, growth, friendship and size.
 
-Still open: gen_8 has only types and base stats, and swsh / sv have no forms.
+Still open: gen_8 has only types, base stats and abilities, and swsh / sv have no forms.
+
+2026-12-30: `scripts/gen-species-gen89.mjs` gives every gen_8 / gen_9 species its abilities, hidden one included. They
+equal Showdown's, but for three species whose extra abilities belong to special forms (Greninja's Battle Bond, Zygarde's
+Power Construct, Rockruff's Own Tempo). gen_8 also keeps its own abilities for the species Gen 9 changed: Shiftry, Gallade
+and the Piplup line.
 
 
 ## Follow-up: Pokémon Champions dex (2026-12-08)
@@ -212,7 +217,7 @@ Still open: gen_8 has only types and base stats, and swsh / sv have no forms.
 - Roster: `data/mods/champions/formats-data.ts`, every entry without `isNonstandard`. A forme with no entry of
   its own takes its species' legality; those with their own types, stats or abilities are added after their
   species (only Meowstic-F; cosmetic, battle-only and same-data formes are not). That gives 382 entries,
-  253 species and 129 forms: the Megas, including the new Champions Megas (Raichu X / Y, Garchomp Z, Clefable,
+  253 base entries and 129 forms: the Megas, including the new Champions Megas (Raichu X / Y, Garchomp Z, Clefable,
   Meowstic, Tatsugiri …), plus regional forms and formes. Showdown's "Future" Megas (Darkrai, Zygarde, Magearna,
   Zeraora) are left out because they aren't usable yet. `--mod=championsregmb` builds Regulation M-B (315 entries)
   instead. To follow a new regulation, update the Showdown files and run the script again.
@@ -241,5 +246,6 @@ female. `battleSpecies.js` joins them:
   her form; `normalizeMon` solves a personality against the same ratio.
 - battle's `Battler` looks the species up again with a female's gender, so she battles with her abilities.
 
-Any species given a `Female` form entry is handled the same way (Indeedee, Basculegion and Oinkologne in
-champions.js already have one, but no generation's lookups read that file). There are no female sprites yet.
+Any species given a `Female` form entry is handled the same way (Indeedee and Basculegion in
+champions.js already have one, but no generation's lookups read that file). Female sprites are in the `female/` folders of
+character's `worlds/_base/pokemon/`, listed in battle's `femaleSprites.js`.

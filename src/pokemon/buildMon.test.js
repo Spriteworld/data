@@ -299,6 +299,15 @@ describe('buildMon', () => {
       expect(mon.pokerus).toBeNull();
     });
 
+    test('shinyRate: the world\'s odds decide, and a forced one still holds', () => {
+      const generation = withFeatures(3, { shinyRate: 512 });
+      const ot = { tid: 1, sid: 2 };
+      const built = Array.from({ length: 400 }, (_, seed) => buildMon('pikachu', 5, { game: FRLG, ot, generation, rng: new RNG(seed) }));
+      for (const mon of built) expect(mon.isShiny).toBe(shinyValue(1, 2, mon.personality) < 128);
+      const plain = buildMon('pikachu', 5, { game: FRLG, ot: { tid: 0, sid: 0 }, generation, shiny: false, rng: new RNG(3) });
+      expect(shinyValue(0, 0, plain.personality)).toBeGreaterThanOrEqual(128);
+    });
+
     describe('trainer Pokémon and canTrainerMonBeShiny', () => {
       // OT 0/0 and an rng that makes personality 0x00000000: shiny value 0, so shiny unless prevented
       const opts = { game: FRLG, ot: { tid: 0, sid: 0 }, rng: constRng(0) };
@@ -582,7 +591,7 @@ describe('buildMovesFromLevelUp (decomp learnsets)', () => {
 
   test('past four moves the oldest is dropped, and PP comes from the game', () => {
     const moves = buildMovesFromLevelUp(150, 100, 3, GAMES.POKEMON_FIRE_RED);
-    expect(names(moves)).toEqual(['psychic', 'amnesia', 'recover', 'safeguard']);
+    expect(names(moves)).toEqual(['psychic', 'psych up', 'future sight', 'amnesia']);
     expect(moves[0].pp).toEqual({ max: 10, current: 10 });
   });
 
@@ -619,7 +628,7 @@ describe('buildMovesFromLevelUp (decomp learnsets)', () => {
 
   test('buildMon uses it when no learnsets table is passed; Mewtwo never gets a later generation move', () => {
     const mon = buildMon(150, 100, { game: GAMES.POKEMON_FIRE_RED, rng: constRng(0.5) });
-    expect(names(mon.moves)).toEqual(['psychic', 'amnesia', 'recover', 'safeguard']);
+    expect(names(mon.moves)).toEqual(['psychic', 'psych up', 'future sight', 'amnesia']);
   });
 
   test('a passed learnsets table still wins', () => {

@@ -1,3 +1,4 @@
+import { withFeatures } from '../mechanics/features.js';
 import {
   NATURE_ORDER, shinyThreshold, shinyValue, natureFromPersonality, genderThreshold, genderFromPersonality,
   abilitySlotFromPersonality, isShiny, solvePersonality,
@@ -66,6 +67,10 @@ describe('shinyValue / isShiny', () => {
   test('Gen 6+ threshold is 16', () => {
     expect(shinyThreshold(5)).toBe(8);
     expect(shinyThreshold(6)).toBe(16);
+    const rates = [8192, 4096, 1365, 512];
+    expect(rates.map(shinyRate => shinyThreshold(withFeatures(3, { shinyRate })))).toEqual([8, 16, 48, 128]);
+    expect(isShiny({ personality: 127, tid: 0, sid: 0 }, withFeatures(3, { shinyRate: 512 }))).toBe(true);
+    expect(isShiny({ personality: 128, tid: 0, sid: 0 }, withFeatures(3, { shinyRate: 512 }))).toBe(false);
     const p = ((0x0000 << 16) | 15) >>> 0;
     expect(isShiny({ personality: p, tid: 0, sid: 0 }, 6)).toBe(true);
     expect(isShiny({ personality: p, tid: 0, sid: 0 }, 5)).toBe(false);

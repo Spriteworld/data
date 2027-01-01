@@ -80,6 +80,11 @@ export const BATTLE_FEATURES = Object.freeze({
     values: [true, false], default: () => false,
     description: 'Trainer Pokémon can be shiny at the normal odds (the games never allow it: pokeemerald OT_ID_RANDOM_NO_SHINY). A team entry marked shiny is shiny either way',
   },
+  shinyRate: {
+    values: [8192, 4096, 1365, 512],
+    default: gen => (gen >= 6 ? 4096 : 8192),
+    description: 'A Pokémon is shiny 1 time in this many (Gen 3+; Gen 2 works it out from the DVs): 8192 (Gen 3–5), 4096 (Gen 6+), 1365 (Shiny Charm, Gen 6+), 512 (Shiny Charm and Masuda method, Gen 6+)',
+  },
   // ─── useModern*: true = the modern rule; false = the generation's own (the last older rule from the modern gen on)
   useModernCritMultiplier: {
     values: [true, false], default: gen => gen >= 6,
@@ -134,6 +139,15 @@ export const BATTLE_FEATURES = Object.freeze({
     values: [true, false], default: gen => gen >= 3,
     description: 'Spikes stack to 3 layers (1/8, 1/6, 1/4) instead of 1 layer (1/8)',
   },
+  struggleNeverMisses: {
+    values: [true, false], default: gen => gen >= 4,
+    description: 'Struggle skips the accuracy check (Gen 4+) instead of having 100% accuracy, which Sand-Attack, '
+      + 'Double Team and the like lower',
+  },
+  legendsStatus: {
+    values: [true, false], default: () => false,
+    description: 'Frostbite instead of freeze and drowsy instead of sleep (Legends: Arceus): both let a Pokémon act',
+  },
   useModernScaledExp: {
     values: [true, false], default: gen => gen === 5 || gen >= 7,
     description: 'EXP scaled by the level difference (Gen 5, Gen 7+) instead of flat',
@@ -143,19 +157,24 @@ export const BATTLE_FEATURES = Object.freeze({
     description: 'Every participant gets the full EXP and an Exp. Share holder half of it, instead of sharing it out (Gen 6+)',
   },
   abilityGen: {
-    range: [3, 9], default: gen => Math.max(3, gen),
+    range: [3, 9], integer: true, default: gen => Math.max(3, gen),
     description: 'Abilities behave as they did in generation N (3 = Gen 3 … 9 = the latest), whatever the battle\'s generation: '
       + 'from 4 Static / Cute Charm … trigger 30% of the time, Volt Absorb blocks status moves and Lightning Rod draws allies\' '
       + 'Electric moves; from 5 Lightning Rod / Storm Drain absorb (Sp. Atk +1), Sturdy survives a hit from full HP and '
       + 'Synchronize passes on Toxic. Passives only get abilities from generation N or earlier',
   },
+  trapAndWonderGuard: {
+    values: [true, false], default: () => true,
+    description: 'Shadow Tag, Arena Trap and Magnet Pull trap, and Wonder Guard blocks hits that are not super effective, as in '
+      + 'every game. Off (a world rule): those four abilities do nothing in battle',
+  },
   expMultiplier: {
     range: [0, 100], default: () => 1,
-    description: 'EXP from a defeated Pokémon ×N, after every other boost (a world rule: 2 = double EXP, 0 = none); '
+    description: 'EXP from a defeated or caught Pokémon ×N, after every other boost (a world rule: 2 = double EXP, 0 = none); '
       + 'a non-zero grant stays at least 1. EVs and stat exp are not changed',
   },
   levelCap: {
-    range: [1, 100], default: () => 100,
+    range: [1, 100], integer: true, default: () => 100,
     description: "The level EXP can't take the player's Pokémon past (a world rule). One at the cap or above keeps its "
       + 'level and EXP, and still gets EVs and stat exp',
   },
@@ -182,7 +201,7 @@ export const BATTLE_FEATURES = Object.freeze({
  * @returns {boolean}
  */
 export function featureAccepts(f, value) {
-  if (f.range) return typeof value === 'number' && Number.isFinite(value) && value >= f.range[0] && value <= f.range[1];
+  if (f.range) return (f.integer ? Number.isInteger(value) : Number.isFinite(value)) && value >= f.range[0] && value <= f.range[1];
   return f.values.includes(value);
 }
 
@@ -214,7 +233,7 @@ export function resolveFeatures(generation, overrides = {}) {
     const f = BATTLE_FEATURES[key];
     if (!f) throw new Error(`Unknown battle feature "${key}" (${Object.keys(BATTLE_FEATURES).join(', ')})`);
     if (!featureAccepts(f, value)) {
-      const takes = f.range ? `a number from ${f.range[0]} to ${f.range[1]}` : f.values.map(v => JSON.stringify(v)).join(', ');
+      const takes = f.range ? `a ${f.integer ? 'whole ' : ''}number from ${f.range[0]} to ${f.range[1]}` : f.values.map(v => JSON.stringify(v)).join(', ');
       throw new Error(`Battle feature ${key} can't be ${JSON.stringify(value)} (${takes})`);
     }
     out[key] = value;

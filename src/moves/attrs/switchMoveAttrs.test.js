@@ -199,11 +199,44 @@ describe('TeleportAttr', () => {
     expect(run(smoke, 'Teleport')).toBe(true);
   });
 
+  test('Gen 8: the player\'s Pokémon switches out, even held, and fails with no one to send in', () => {
+    const s = setup({ generation: 8, user: { tags: { [VOLATILE.TRAPPED]: {} } } });
+    s.ctx.hasReplacement = () => true;
+    expect(run(s, 'Teleport')).toBe(true);
+    expect(s.ctx.log).toContainEqual(['pivot', 0]);
+    expect(s.ctx.endedBy).toBeFalsy();
+    const alone = setup({ generation: 8 });
+    alone.ctx.hasReplacement = () => false;
+    expect(run(alone, 'Teleport')).toBe(false);
+    expect(run(setup({ generation: 7 }), 'Teleport')).toBe(true);
+  });
+
+  test('Gen 8: a wild Pokémon still flees; a trainer\'s switches', () => {
+    const s = setup({ generation: 8 });
+    s.user.side = 'enemy';
+    expect(run(s, 'Teleport')).toBe(true);
+    expect(keys(s)).toEqual(['fledFromBattle']);
+    const t = setup({ generation: 8, battleType: 'trainer' });
+    t.user.side = 'enemy';
+    t.ctx.hasReplacement = () => true;
+    expect(run(t, 'Teleport')).toBe(true);
+    expect(t.ctx.log).toContainEqual(['pivot', 0]);
+  });
+
   test('escapeBlocker: Arena Trap misses flyers; Magnet Pull holds Steel types', () => {
     const fly = setup({ user: { types: ['FLYING'] }, target: { ability: 'ARENA_TRAP' } });
     expect(escapeBlocker(fly.ctx, fly.user)).toBe(null);
     const steel = setup({ user: { types: ['STEEL'] }, target: { ability: 'MAGNET_PULL' } });
     expect(escapeBlocker(steel.ctx, steel.user)).toBe(steel.target);
+  });
+
+  test('escapeBlocker: No Retreat, Octolock and Sky Drop hold a battler; Ghost types slip away from Gen 6', () => {
+    for (const tag of ['NO_RETREAT', 'OCTOLOCK', 'SKY_DROPPED', 'TRAPPED']) {
+      const s = setup({ generation: 5, user: { types: ['GHOST'], tags: { [tag]: {} } } });
+      expect(escapeBlocker(s.ctx, s.user)).toBe('fail');
+      const later = setup({ generation: 6, user: { types: ['GHOST'], tags: { [tag]: {} } } });
+      expect(escapeBlocker(later.ctx, later.user)).toBe(tag === 'SKY_DROPPED' ? 'fail' : null);
+    }
   });
 
   test('escapeBlocker in a triple: only an adjacent trapper holds it', () => {

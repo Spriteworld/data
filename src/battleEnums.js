@@ -27,7 +27,7 @@ export const FORMAT_LAYOUT = Object.freeze({
   horde: Object.freeze({ player: 1, enemy: 5, adjacency: 'all' }),
   /** Two Pokémon against one boss. */
   boss: Object.freeze({ player: 2, enemy: 1, adjacency: 'all' }),
-  /** Four player slots (one trainer each from M7b) against one wild boss. */
+  /** Four player slots (one trainer each) against one wild boss. */
   raid: Object.freeze({ player: 4, enemy: 1, adjacency: 'all' }),
   /** Six on the field a side (our own format: no game has it). Battlers 0, 2 … 10 against 1, 3 … 11. */
   sextuple: Object.freeze({ player: 6, enemy: 6, adjacency: 'all' }),

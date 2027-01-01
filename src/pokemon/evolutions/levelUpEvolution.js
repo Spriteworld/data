@@ -84,21 +84,47 @@ export function getLevelUpEvolution(speciesId, mon, generation = 3) {
   return out;
 }
 
+const LINK_CABLE = normalizeItemId('link_cable');
+const EVERSTONE = normalizeItemId('everstone');
+
+/** Whether a held item is an Everstone, in a generation that has it (Gen 2 on). */
+const holdsEverstone = (heldItem, generation) =>
+  !!heldItem && normalizeItemId(heldItem) === EVERSTONE && genNumber(generation) >= 2;
+
+/**
+ * The evolution a trade gives a Pokémon (pokeemerald GetEvolutionTargetSpecies, EVO_MODE_TRADE): one that needs only
+ * the trade, or the one for the item it holds, which is used up. An Everstone stops it from Gen 2.
+ * @param {number} speciesId
+ * @param {string} [heldItem]
+ * @param {number|object} [generation=3]
+ * @returns {{target:number, method:string, usesHeldItem?:boolean}|null}
+ */
+export function getTradeEvolution(speciesId, heldItem, generation = 3) {
+  if (holdsEverstone(heldItem, generation)) return null;
+  const held = heldItem ? normalizeItemId(heldItem) : null;
+  const evo = getEvolutions(speciesId, generation).find(e => e.method === M.TRADE
+    || (e.method === M.TRADE_ITEM && !!held && normalizeItemId(e.value) === held));
+  if (!evo) return null;
+  return { target: evo.target, method: evo.method, ...(evo.method === M.TRADE_ITEM ? { usesHeldItem: true } : {}) };
+}
+
 /**
  * The evolution an evolution item (Moon Stone, Fire Stone …) used on a Pokémon from the bag gives, or null when the
- * item does nothing to it (pokeemerald GetEvolutionTargetSpecies, EVO_MODE_ITEM_USE: the first entry for the item).
- * An Everstone doesn't stop it. The Gen 4+ gender / time-of-day item evolutions need `mon.gender` (data GENDERS) and
+ * item does nothing to it. The Link Cable (`LINK_CABLE`) gives the evolution a trade would. The rest: pokeemerald GetEvolutionTargetSpecies, EVO_MODE_ITEM_USE: the first entry for the item.
+ * A held Everstone stops it from Gen 2: a deliberate difference from the games, where only level-ups and trades are
+ * stopped. The Gen 4+ gender / time-of-day item evolutions need `mon.gender` (data GENDERS) and
  * `mon.timeOfDay` ('morning' | 'day' | 'night').
  *
  * @param {number} speciesId
  * @param {string} item - Any spelling of the item id ('moon_stone', 'Moon Stone')
- * @param {{gender?: string, timeOfDay?: string}} [mon]
+ * @param {{gender?: string, timeOfDay?: string, item?: string}} [mon] - `item`: what it holds, for the Everstone and the Link Cable
  * @param {number|object} [generation=3]
- * @returns {{target:number, method:string}|null}
+ * @returns {{target:number, method:string, usesHeldItem?:boolean}|null} `usesHeldItem`: what it holds is used up too
  */
 export function getItemEvolution(speciesId, item, mon = {}, generation = 3) {
   const id = normalizeItemId(item);
-  if (!id) return null;
+  if (!id || holdsEverstone(mon.item, generation)) return null;
+  if (id === LINK_CABLE) return getTradeEvolution(speciesId, mon.item, generation);
   const day = mon.timeOfDay === 'morning' || mon.timeOfDay === 'day';
   const evo = getEvolutions(speciesId, generation).find((e) => {
     if (normalizeItemId(e.value) !== id) return false;
@@ -118,7 +144,7 @@ const ITEM_METHODS = new Set([M.ITEM, M.ITEM_MALE, M.ITEM_FEMALE, M.ITEM_DAY, M.
 const evolutionItemCache = new Map();
 
 /**
- * Whether an item evolves some species when used from the bag in a generation (the evolution stones). A world dex
+ * Whether an item evolves some species when used from the bag in a generation (the evolution stones, the Link Cable). A world dex
  * on the generation object is not looked at: its species keep the stones of the generation.
  * @param {string} item - Any spelling of the item id
  * @param {number|object} [generation=3]
@@ -126,7 +152,7 @@ const evolutionItemCache = new Map();
 export function isEvolutionItem(item, generation = 3) {
   const gen = genNumber(generation);
   if (!evolutionItemCache.has(gen)) {
-    const ids = new Set();
+    const ids = new Set([LINK_CABLE]);
     for (const table of [GEN_1, gen >= 2 ? GEN_2 : {}, gen >= 3 ? GEN_3 : {}]) {
       for (const list of Object.values(table)) {
         for (const e of list) if (ITEM_METHODS.has(e.method)) ids.add(normalizeItemId(e.value));

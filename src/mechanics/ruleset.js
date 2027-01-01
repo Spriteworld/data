@@ -7,7 +7,7 @@ import { FORMAT_LAYOUT, BATTLE_TYPE } from '../battleEnums.js';
  * (features.js) stay the switch for single rules. See battle/docs/BattleTypes.md#rulesets.
  *
  * ```js
- * // character/worlds/<world>/battleRuleset.js (M12), passed to the engine as config.ruleset
+ * // character/worlds/<world>/battleRuleset.js, passed to the engine as config.ruleset
  * export default {
  *   formats: ['single', 'double', 'triple', 'horde'],
  *   formatTypes: { horde: ['wild'] },

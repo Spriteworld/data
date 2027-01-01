@@ -10,6 +10,7 @@ import { getHoldEffectAttrs } from './attrs/index.js';
  * @property {string}  name        - In-game display name for this generation ("KING'S ROCK")
  * @property {string}  holdEffect  - pokeemerald hold-effect key ('FLINCH')
  * @property {number}  param       - Hold-effect param (percent in Gen 3, 0–255 in Gen 2 …)
+ * @property {boolean} [percent]   - RESTORE_HP: `param` is a percentage of max HP, not HP (Sitrus Berry, Gen 4+)
  * @property {boolean} berry       - Berry (Gen 3 POCKET_BERRIES; Gen 2 *BERRY)
  * @property {ReadonlyArray<import('./HeldItemAttr.js').default>} attrs - HeldItemAttr v2 list for the hold effect
  */
@@ -48,6 +49,15 @@ export function normalizeItemId(item) {
 const cache = new Map();
 
 /**
+ * What changed for a Gen 3 item from Gen 4 on (pokeemerald-expansion src/data/items.h): the type boosters give 20%
+ * (10%, Sea Incense 5%, before) and Sitrus Berry heals a quarter of max HP (30 HP before).
+ */
+function gen4Changes(id, row) {
+  if (row.holdEffect.endsWith('_POWER')) return { param: 20 };
+  return id === 'sitrus_berry' ? { param: 25, percent: true } : {};
+}
+
+/**
  * The held-item table for a generation: Gen 1–2 → pokecrystal, Gen 3+ → pokeemerald. Gen 1 has no
  * held items of its own; it uses Gen 2's when the heldItems battle feature is on.
  */
@@ -55,7 +65,7 @@ const tableGen = gen => (gen <= 2 ? 2 : 3);
 
 /**
  * The hold effect of an item in a generation. Gen 1 uses the Gen 2 table; Gen 4+ the Gen 3
- * table until later tables are generated, plus the later items (later.js) from the generation each came in.
+ * table with gen4Changes, plus the later items (later.js) from the generation each came in.
  * Whether held items work at all is the heldItems battle feature.
  * @param {string|null|undefined} item - Any spelling of the item id or name
  * @param {number|object} [generation]
@@ -77,13 +87,14 @@ export function getHeldItem(item, generation) {
     return cache.get(key);
   }
   const table = tableGen(gen) === 2 ? HELD_ITEMS_GEN2 : HELD_ITEMS_GEN3;
-  const key = `${tableGen(gen)}:${id}`;
+  const key = `${gen >= 4 ? 4 : tableGen(gen)}:${id}`;
   if (cache.has(key)) return cache.get(key);
   const row = table[id];
   const def = row
     ? Object.freeze({
       id, name: row.name, holdEffect: row.holdEffect, param: row.param, berry: !!row.berry,
       attrs: getHoldEffectAttrs(row.holdEffect, Math.max(gen, 2)),
+      ...(gen >= 4 ? gen4Changes(id, row) : {}),
     })
     : null;
   cache.set(key, def);
@@ -111,3 +122,4 @@ export function heldItemRunsOn(item, hook, generation) {
 }
 
 export { kingsRockAffects } from './kingsRock.js';
+export { restoredHp } from './restoredHp.js';

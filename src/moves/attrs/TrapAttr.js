@@ -4,8 +4,9 @@ import { genNumber } from '../../mechanics/util.js';
 
 /**
  * Wrap / Bind / Fire Spin / Clamp / Whirlpool / Sand Tomb.
- * - Gen 2+: BOUND for 2–5 end-of-turn damage ticks (pokeemerald `(Random() % 4) + 3` with the
- *   counter decremented before damage). Label `bindTurns`.
+ * - Gen 2+: BOUND `{ turns }`, counted down at the end of each turn before the damage, so the
+ *   target is hurt `turns − 1` times. Gens 2–4 store 3–6 (2–5 times; pokecrystal
+ *   BattleCommand_TrapTarget, pokeemerald MOVE_EFFECT_WRAP); Gen 5+: 5 or 6. Label `bindTurns`.
  * - Gen 1 (pokered TrappingEffect): the user gets BINDING `{ left, damage, moveId, targetIndex }`
  *   and repeats the move for `left` more turns (1–4: 2 and 3 total attacks 3/8 each, 4 and 5
  *   1/8 each; label `bindTurns`, rolled as `r & 3`, rerolled when ≥ 2). Each repeat deals
@@ -41,7 +42,8 @@ export default class TrapAttr extends MoveAttr {
       ctx.addTag(user, VOLATILE.BINDING, { left: r + 1, damage, moveId: move.id, targetIndex: target.index }, { silent: true });
       return true;
     }
-    const turns = ctx.rng.int(4, 'bindTurns') + 2;
+    const gen = genNumber(ctx.generation);
+    const turns = gen >= 5 ? ctx.rng.int(2, 'bindTurns') + 5 : ctx.rng.int(4, 'bindTurns') + 3;
     ctx.addTag(target, VOLATILE.BOUND, { turns, moveId: move.id, sourceIndex: user.index }, { source: user, moveId: move.id });
     return true;
   }

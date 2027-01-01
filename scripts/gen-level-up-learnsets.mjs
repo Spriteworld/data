@@ -5,6 +5,8 @@
  *   src/learnsets/levelUp/gen1.js  ← pokered      data/pokemon/base_stats/*.asm + evos_moves.asm
  *   src/learnsets/levelUp/gen2.js  ← pokecrystal  data/pokemon/evos_attacks.asm
  *   src/learnsets/levelUp/gen3.js  ← pokeemerald  src/data/pokemon/level_up_learnsets.h (+ _pointers.h)
+ *   src/learnsets/levelUp/gen3FireRed.js, gen3LeafGreen.js  ← pokefirered, the same files: the species that differ from gen3.js
+ *   src/learnsets/levelUp/gen4.js … gen9.js  ← see lib/learnsetSources.mjs
  *
  *   node scripts/gen-level-up-learnsets.mjs [decompsDir]
  *
@@ -12,14 +14,13 @@
  * (the order moves are offered when several share a level). Move ids are national move numbers
  * (the decomps' move constants). pokered keeps a species' starting moves outside evos_moves.asm,
  * in data/pokemon/base_stats/*.asm ("level 1 learnset"): Gen 1 lists them first as level-1 entries,
- * the shape pokecrystal and pokeemerald give their level-1 moves.
- *
- * These replace nothing: the hand-written RBY / GSC / FRLG learnsets in src/learnsets/ stay as
- * they are for their current users.
+ * the shape pokecrystal and pokeemerald give their level-1 moves. From Gen 7 on, a level-0 entry is a move learned on
+ * evolving into the species.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { readDecomp as read, DATA_ROOT, DECOMPS } from './lib/dexFile.mjs';
+import { LATER_SOURCES, laterTable, writeTable } from './lib/learnsetSources.mjs';
 
 const norm = s => s.toUpperCase().replace(/[^A-Z0-9]/g, '');
 
@@ -103,18 +104,29 @@ function gen2() {
   return parseAsmLearnsets(read('pokecrystal/data/pokemon/evos_attacks.asm'), 'EvosAttacks', dex, moves);
 }
 
-function gen3() {
+/** C source with only the `#if defined(X)` / `#elif defined(X)` / `#endif` branches of one game (`FIRERED`). */
+function forGame(src, game) {
+  let on = true;
+  return src.split('\n').filter((line) => {
+    const [, word, name] = line.match(/^#(if|elif|endif)\b(?:\s+defined\((\w+)\))?/) ?? [];
+    if (word) on = word === 'endif' || name === game;
+    return on && !word;
+  }).join('\n');
+}
+
+/** @param {string} decomp - pokeemerald or pokefirered  @param {string} [game] - the build, where the decomp has two */
+function gen3(decomp, game) {
   const national = new Map();
   let n = 0;
-  for (const [, name] of read('pokeemerald/include/constants/pokedex.h').matchAll(/^\s*NATIONAL_DEX_([A-Z0-9_]+),/gm)) {
+  for (const [, name] of read(`${decomp}/include/constants/pokedex.h`).matchAll(/^\s*NATIONAL_DEX_([A-Z0-9_]+),/gm)) {
     national.set(name, n++);
   }
   const moves = new Map();
-  for (const [, name, id] of read('pokeemerald/include/constants/moves.h').matchAll(/^#define MOVE_([A-Z0-9_]+)\s+(\d+)/gm)) {
+  for (const [, name, id] of read(`${decomp}/include/constants/moves.h`).matchAll(/^#define MOVE_([A-Z0-9_]+)\s+(\d+)/gm)) {
     moves.set(name, Number(id));
   }
   const arrays = new Map();
-  const src = read('pokeemerald/src/data/pokemon/level_up_learnsets.h');
+  const src = forGame(read(`${decomp}/src/data/pokemon/level_up_learnsets.h`), game);
   for (const [, name, body] of src.matchAll(/static const u16 (\w+)\[\] = \{([\s\S]*?)\};/g)) {
     arrays.set(name, [...body.matchAll(/LEVEL_UP_MOVE\(\s*(\d+),\s*MOVE_([A-Z0-9_]+)\)/g)].map(([, lvl, mv]) => {
       if (!moves.has(mv)) throw new Error(`${name}: unknown move ${mv}`);
@@ -122,7 +134,7 @@ function gen3() {
     }));
   }
   const out = {};
-  const pointers = read('pokeemerald/src/data/pokemon/level_up_learnset_pointers.h');
+  const pointers = read(`${decomp}/src/data/pokemon/level_up_learnset_pointers.h`);
   for (const [, species, array] of pointers.matchAll(/\[SPECIES_([A-Z0-9_]+)\]\s*=\s*(\w+)/g)) {
     const id = national.get(species);
     if (!id || species.startsWith('OLD_UNOWN')) continue; // eggs, the unused old Unown slots
@@ -132,12 +144,15 @@ function gen3() {
   return out;
 }
 
-function write(file, gen, source, table) {
+/** The species of `table` whose learnset isn't the one in `base`. */
+const differing = (table, base) => Object.fromEntries(Object.entries(table).filter(([id, list]) => JSON.stringify(list) !== JSON.stringify(base[id])));
+
+function write(file, gen, source, table, note = '') {
   const ids = Object.keys(table).map(Number).sort((a, b) => a - b);
   const body = ids.map(id => `  ${id}: ${JSON.stringify(table[id])},`).join('\n');
   const text = `/**
  * Gen ${gen} level-up learnsets, generated from ${source} by scripts/gen-level-up-learnsets.mjs.
- * Do not edit by hand. National dex id → [[level, moveId], ...] in the decomp's order.
+ * Do not edit by hand. National dex id → [[level, moveId], ...] in the decomp's order.${note && `\n * ${note}`}
  */
 export const LEARNSET = {
 ${body}
@@ -150,4 +165,15 @@ ${body}
 fs.mkdirSync(path.join(DATA_ROOT, 'src/learnsets/levelUp'), { recursive: true });
 write('gen1.js', 1, 'pokered data/pokemon/base_stats/*.asm (level 1) + evos_moves.asm', gen1());
 write('gen2.js', 2, 'pokecrystal data/pokemon/evos_attacks.asm', gen2());
-write('gen3.js', 3, 'pokeemerald src/data/pokemon/level_up_learnsets.h', gen3());
+const emerald = gen3('pokeemerald');
+write('gen3.js', 3, 'pokeemerald src/data/pokemon/level_up_learnsets.h', emerald);
+for (const [file, game] of [['gen3FireRed.js', 'FIRERED'], ['gen3LeafGreen.js', 'LEAFGREEN']]) {
+  write(file, 3, `pokefirered src/data/pokemon/level_up_learnsets.h (${game})`, differing(gen3('pokefirered', game), emerald),
+    'Only the species whose learnset is not the one in gen3.js (Emerald).');
+}
+for (const gen of [4, 5, 6, 7, 8, 9]) {
+  writeTable({
+    dir: 'levelUp', gen, name: 'LEARNSET', what: 'level-up learnsets', source: LATER_SOURCES[gen], script: 'gen-level-up-learnsets.mjs',
+    shape: "National dex id → [[level, moveId], ...] in the game's order.", table: laterTable(gen, 'levelUp'),
+  });
+}

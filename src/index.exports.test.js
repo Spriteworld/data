@@ -7,15 +7,15 @@ const CONSUMED = [
   'STATUS', 'WEATHER', 'EXPERIENCE_TABLES', 'RNG', 'Abilities', 'Pokedex', 'Moves', 'calcStat', 'GEN_3',
   'PHYSICAL_TYPES_GEN1_3', 'getLevelUpMoves', 'isHmMove', 'Items', 'BaseItem', 'ITEM_IDS', 'itemIdFromName',
   'getHeldItem', 'getBattleItemEffect', 'battleItemOutcome', 'battleItemFails', 'bagItemName', 'getBall', 'ballIds',
-  'normalizeItemId', 'holdEffectOf', 'heldItemName', 'heldItemRunsOn', 'applyHeldItem', 'buildStoredMon',
+  'normalizeItemId', 'holdEffectOf', 'heldItemName', 'heldItemRunsOn', 'applyHeldItem', 'restoredHp', 'buildStoredMon',
   'buildMovePool', 'getMoveMaxPP', 'resolveSpecies', 'getSpeciesDisplayName', 'isShiny', 'NATURE_ORDER',
   'toStoredMove', 'maxPp', 'applyVitamin', 'applyPpUp', 'VITAMIN_STATS', 'hadPokerus', 'pokerusState',
   'givePokerusRandomly', 'blackoutMoneyLoss', 'spreadPokerus', 'pokerusDayTick', 'generationForGame', 'storedStats', 'calcStats', 'gen12Dvs',
   'Mechanics', 'calcMoveDamage', 'rollDamageRandom', 'applyDamageRandom', 'getMoveDef', 'getAllMoveDefs',
-  'normalizeMoveKey', 'GEN_DIFFERENCES', 'substituteBlock', 'MOVE_TARGET', 'MOVE_FLAG', 'hasFlag', 'applyMoveAttrs',
+  'normalizeMoveKey', 'hiddenPowerOf', 'userMoveType', 'GEN_DIFFERENCES', 'substituteBlock', 'MOVE_TARGET', 'MOVE_FLAG', 'hasFlag', 'applyMoveAttrs',
   'PROTECT_STREAK', 'metronomeMoves', 'escapeBlocker', 'VOLATILE', 'SIDE_CONDITION', 'BATTLE_TERRAIN',
   'FORMAT_LAYOUT', 'formatLayout', 'SIDE', 'battlerIndexOf', 'sideOfIndex', 'slotOfIndex', 'positionOf', 'compareFieldIndex',
-  'isAdjacentIndex', 'getBattleSpecies', 'getSpeciesPassive', 'createDex',
+  'isAdjacentIndex', 'getBattleSpecies', 'getSpeciesPassive', 'createDex', 'DEX_HABITATS',
 ];
 
 describe('package exports', () => {

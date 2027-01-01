@@ -5,6 +5,10 @@ import AcroBike from './AcroBike.js';
 import CoinCase from './CoinCase.js';
 import HM03Surf from './HM03Surf.js';
 import TownMap from './TownMap.js';
+import TmCase from './TmCase.js';
+import BerryPouch from './BerryPouch.js';
+import FameChecker from './FameChecker.js';
+import TeachyTv from './TeachyTv.js';
 import PokeFlute from './PokeFlute.js';
 import Repel from './Repel.js';
 import SuperRepel from './SuperRepel.js';
@@ -13,6 +17,7 @@ import VsSeeker from './VsSeeker.js';
 import WailmerPail from './WailmerPail.js';
 import DexNav from './DexNav.js';
 import SkyChart from './SkyChart.js';
+import JumpBoots from './JumpBoots.js';
 import OldRod from './OldRod.js';
 import GoodRod from './GoodRod.js';
 import SuperRod from './SuperRod.js';
@@ -37,6 +42,9 @@ function field(over = {}) {
     canEscape: false,
     escape: () => f.did.push(['escape']),
     openTownMap: () => f.did.push(['townMap']),
+    openCase: (screen) => f.did.push(['case', screen]),
+    openFameChecker: () => f.did.push(['fameChecker']),
+    openTeachyTv: () => f.did.push(['teachyTv']),
     repelSteps: 0,
     repel: (steps) => f.did.push(['repel', steps]),
     ...over,
@@ -74,8 +82,16 @@ describe('Bicycle', () => {
     expect(f.did).toEqual([]);
   });
 
-  test('can\'t be used indoors, where the map doesn\'t allow it, or while surfing (no bike on the water)', () => {
-    for (const over of [{ inside: true }, { canBike: false }, { onSurf: true }, { onSurf: true, onBike: true }]) {
+  test('heavy snow: says why, but where no bike is allowed anyway', () => {
+    const f = field({ snowedIn: true });
+    expect(bike.use(f)).toBe('The weather is too heavy to use the bike safely');
+    expect(f.did).toEqual([]);
+    expect(bike.use(field({ snowedIn: true, canBike: false }))).toBe(false);
+    expect(bike.use(field({ snowedIn: true, onBike: true }))).toBe(true); // off it
+  });
+
+  test('can\'t be used where the map doesn\'t allow it, or while surfing (no bike on the water)', () => {
+    for (const over of [{ canBike: false }, { onSurf: true }, { onSurf: true, onBike: true }]) {
       const f = field(over);
       expect(bike.use(f)).toBe(false);
       expect(f.did).toEqual([]);
@@ -160,6 +176,12 @@ test('the Town Map opens it', () => {
   expect(f.did).toEqual([['townMap']]);
 });
 
+test.each([[TmCase, ['case', 'tm-case']], [BerryPouch, ['case', 'berry-pouch']], [FameChecker, ['fameChecker']], [TeachyTv, ['teachyTv']]])('%p opens its screen', (Item, did) => {
+  const f = field();
+  expect(new Item().use(f)).toBe(true);
+  expect(f.did).toEqual([did]);
+});
+
 test('the DexNav says where the list is, unless the game has it switched off', () => {
   expect(new DexNav().use(field({ routeTrackerOn: true }))).toMatch(/MENU/);
   expect(new DexNav().use(field({ routeTrackerOn: false }))).toBe(false);
@@ -168,6 +190,11 @@ test('the DexNav says where the list is, unless the game has it switched off', (
 test('the Sky Chart says what it does, unless the game has it switched off', () => {
   expect(new SkyChart().use(field({ flyToRoutesOn: true }))).toMatch(/FLY/);
   expect(new SkyChart().use(field({ flyToRoutesOn: false }))).toBe(false);
+});
+
+test('the Jump Boots say what they do, unless the game has it switched off', () => {
+  expect(new JumpBoots().use(field({ jumpUpLedgesOn: true }))).toMatch(/ledge/);
+  expect(new JumpBoots().use(field({ jumpUpLedgesOn: false }))).toBe(false);
 });
 
 test('hasUse: the key items with an onUse, and not those the map decides (the Poké Flute) or a bare item', () => {

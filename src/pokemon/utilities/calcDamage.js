@@ -9,8 +9,8 @@ import {
   abilitySet, targetAbilities, readStage, abilityPowerMods, abilityAttackMods, abilityDefenseMods,
   abilityFinalMods, applyMods,
 } from '../../mechanics/abilityDamage.js';
-import { teraStabMod } from '../../mechanics/tera.js';
-import { isLowLight, isRainy, isSunny, weatherFor, WEATHER } from '../../weather.js';
+import { STELLAR, teraStabMod } from '../../mechanics/tera.js';
+import { isLowLight, isRainy, isSunny, mapWeatherDamageMod, weatherFor, WEATHER } from '../../weather.js';
 
 // ═══ Per-generation damage (decomp-exact) ═══════════════════════════════════
 // calcMoveDamage(input, generation) is the entry point for new code (the battle engine).
@@ -57,7 +57,7 @@ function weatherTypeMultipliers(type, defenderTypes, generation, weather, foresi
  * @property {boolean} [stellarBoost] - Stellar: the move's type hasn't had its one-time boost yet
  * @property {string}  [ability]
  * @property {string}  [holdEffect]   - Item hold-effect key: 'CHOICE_BAND', 'FIRE_POWER', 'LIGHT_BALL' …
- * @property {number}  [holdParam]    - Item param (type boosters: 10, Sea Incense: 5 …)
+ * @property {number}  [holdParam]    - Item param (type boosters: 10, Sea Incense: 5; both 20 from Gen 4 …)
  * @property {string}  [species]      - Species name (Light Ball, Thick Club, Metal Powder, Soul Dew, Deep Sea items)
  * @property {string}  [status]       - Non-volatile status
  * @property {number}  [hp]
@@ -67,6 +67,11 @@ function weatherTypeMultipliers(type, defenderTypes, generation, weather, foresi
  * @property {boolean} [helpingHand]  - Helped this turn (Gen 3)
  * @property {boolean} [plusMinus]    - Plus/Minus partner condition met (Gen 3)
  * @property {boolean} [foresight]    - Defender identified (Foresight / Odor Sleuth)
+ * @property {boolean} [grounded]     - Gen 4+: stands on the ground (mechanics/grounded.js): terrains, and Ground moves
+ *   hit a Flying type or Levitate that something grounds
+ * @property {boolean} [airborne]     - Gen 4+ defender: off the ground by Magnet Rise, Telekinesis or an Air Balloon
+ * @property {boolean} [miracleEye]   - Gen 4+ defender: Psychic moves hit its Dark type
+ * @property {boolean} [tarShot]      - Gen 8+ defender: Fire moves do double
  * @property {string}  [gender]       - 'MALE' | 'FEMALE' | 'GENDERLESS' (Rivalry)
  * @property {string[]} [allyAbilities] - Abilities of the side's other active battlers (Flower Gift, Friend Guard)
  * @property {boolean} [slowStart]    - Slow Start's five turns are running
@@ -92,6 +97,10 @@ function weatherTypeMultipliers(type, defenderTypes, generation, weather, foresi
  *   (no crit, weather (Gen 2), STAB, type or random; Gen 3 keeps Helping Hand). The random
  *   factor is applied when the attack lands (`applyDamageRandom`).
  * @property {boolean} [punch]       - The move has the PUNCH flag (Iron Fist)
+ * @property {object}  [mods]        - Gen 4+: what this move changes in the formula, from its attrs (`calcMods`):
+ *   `physical` (forces the side), `attackStat` / `defenseStat` (stat keys), `targetAttack` (Foul Play),
+ *   `ignoreDefenseStages`, `ignoreAbility`, `extraType`, `superEffectiveOn`, `hitsAirborne`, `sunBoosts` (Hydro
+ *   Steam: sun raises it instead of weakening it), `superEffectiveBoost` (×4/3 when super effective)
  * @property {boolean} [recoil]      - The move has recoil (Reckless; recoil effects are also read from moveEffect)
  * @property {boolean} [sheerForce]  - The move has a secondary effect Sheer Force removes (effectChance > 0)
  * @property {boolean} [lastToMove]  - The attacker moves last this turn (Analytic)
@@ -104,6 +113,9 @@ function weatherTypeMultipliers(type, defenderTypes, generation, weather, foresi
  * @property {boolean} [field.lightScreen]
  * @property {boolean} [field.doubles] - More than one battler per side can be out (doubles, triples, horde …)
  * @property {number}  [field.defendersAlive] - Battlers alive on the defender's side (spread and screen cuts apply at 2+)
+ * @property {boolean} [field.auroraVeil]   - Aurora Veil on the defender's side
+ * @property {string}  [field.terrain]      - FIELD_CONDITION terrain key
+ * @property {boolean} [field.wonderRoom]
  * @property {boolean} [field.mudSport]
  * @property {boolean} [field.waterSport]
  */
@@ -120,12 +132,12 @@ function weatherTypeMultipliers(type, defenderTypes, generation, weather, foresi
  * @property {boolean}  [weakenedByWinds] - Strong winds took a ×2 off the Flying type
  */
 
-/** @returns {DamageResult} */
 /** A stat with its side's badge boosts (mechanics/badges.js). */
 function badge(side, key, value, generation) {
   return applyBadgeBoost(value, side.badgeBoost?.[key], generation);
 }
 
+/** @returns {DamageResult} */
 function result(fields) {
   return { damage: 0, effectiveness: 1, multipliers: [], immune: false, immuneBy: null, missed: false, stab: false, ...fields };
 }
@@ -202,12 +214,16 @@ export function calcDamageGen1(input, generation = 1) {
   const level = !input.isCrit ? input.level : critMultiplier(generation) === 2 ? input.level * 2 : idiv(input.level * 3, 2);
   let dmg = idiv(idiv((idiv(level * 2, 5) + 2) * power * atk, def), 50);
   dmg = Math.min(dmg, 997) + 2;
+  // Gen 1 has no weather of its own; a map's works as in Gen 2.
+  if (!input.typeless && input.moveId !== STRUGGLE) {
+    dmg = Math.max(1, applyMods(dmg, [sunRainMod(field.weather, normalizeKey(moveType), defSide.holdEffect)], idiv));
+  }
 
   const stabBy = teraStabMod(atkSide, moveType, NO_ABILITIES);
   const stab = stabBy !== null;
   if (stab) dmg = applyMods(dmg, [stabBy], idiv);
 
-  const multipliers = getTypeMultipliers(moveType, defSide.types, generation);
+  const { multipliers, weakenedByWinds } = weatherTypeMultipliers(moveType, defSide.types, generation, field.weather);
   let missed = false;
   for (const m of multipliers) {
     dmg = idiv(dmg * m, 10);
@@ -217,7 +233,7 @@ export function calcDamageGen1(input, generation = 1) {
   if (missed) return result({ effectiveness, multipliers, stab, missed, immune: effectiveness === 0, immuneBy: effectiveness === 0 ? 'TYPE' : null });
 
   if (dmg >= 2) dmg = idiv(dmg * (input.randomRoll ?? 255), 255);
-  return result({ damage: dmg, effectiveness, multipliers, stab });
+  return result({ damage: dmg, effectiveness, multipliers, stab, weakenedByWinds });
 }
 
 /**
@@ -301,7 +317,7 @@ export function calcDamageGen2(input, generation = 2) {
   const stab = stabBy !== null;
   if (stab) dmg = applyMods(dmg, [stabBy], idiv);
 
-  const multipliers = getTypeMultipliers(moveType, defSide.types, generation, { foresight: defSide.foresight });
+  const { multipliers, weakenedByWinds } = weatherTypeMultipliers(moveType, defSide.types, generation, field.weather, defSide.foresight);
   for (const m of multipliers) {
     dmg = m === 0 ? 0 : Math.max(dmg === 0 ? 0 : 1, idiv(dmg * m, 10));
   }
@@ -310,7 +326,7 @@ export function calcDamageGen2(input, generation = 2) {
 
   if (input.rageMultiplier > 1) dmg = Math.min(0xFFFF, dmg * input.rageMultiplier);
   if (dmg >= 2) dmg = idiv(dmg * (input.randomRoll ?? 255), 255);
-  return result({ damage: dmg, effectiveness, multipliers, stab });
+  return result({ damage: dmg, effectiveness, multipliers, stab, weakenedByWinds });
 }
 
 const PINCH_ABILITY_TYPE = { OVERGROW: 'GRASS', BLAZE: 'FIRE', TORRENT: 'WATER', SWARM: 'BUG' };
@@ -463,7 +479,7 @@ export function calcDamageGen3(input, generation = 3) {
   if (multipliers.includes(0)) return result({ multipliers, stab, effectiveness: 0, immune: true, immuneBy: 'TYPE' });
   const superEffective = multipliers.includes(20);
   const notVery = multipliers.includes(5);
-  if (dAbility.has('WONDER_GUARD') && (!superEffective || notVery)) {
+  if (dAbility.has('WONDER_GUARD') && feature(generation, 'trapAndWonderGuard') && (!superEffective || notVery)) {
     return result({ multipliers, stab, effectiveness, immune: true, immuneBy: 'WONDER_GUARD' });
   }
   dmg = Math.max(1, applyMods(dmg, abilityFinalMods(view, effectiveness), idiv));
@@ -507,6 +523,8 @@ export function applyDamageRandom(dmg, roll, generation = 3) {
  * Weather beyond sun and rain: Solar Beam / Blade power ×0.5 in low light (by the attacker's weather: a Utility
  * Umbrella holder's Solar Beam isn't halved in rain), Rock Sp. Def ×1.5 in a sandstorm (useModernSandstormSpDef),
  * Ice Def ×1.5 in snow, and strong winds on Flying types.
+ * Held items: itemPowerMods, itemAttackMods and itemDefenseMods below. Explosion and Self-Destruct halve the
+ * target's Defense in Gen 4 only (from Gen 5 they don't).
  *
  * @param {DamageInput} input
  * @param {number|object} generation
@@ -514,24 +532,28 @@ export function applyDamageRandom(dmg, roll, generation = 3) {
  */
 export function calcDamageModern(input, generation) {
   const gen = genNumber(generation);
-  const { attacker: A, defender: D, field = {}, moveType } = input;
+  const { attacker: A, defender: D, field = {}, moveType, mods: move = {} } = input;
   if (!input.power) return result({});
   const type = normalizeKey(moveType);
-  const physical = isPhysical(input, generation);
-  const [aKey, dKey] = physical ? ['attack', 'defense'] : ['spAttack', 'spDefense'];
+  const physical = move.physical ?? isPhysical(input, generation);
+  const aKey = move.attackStat ?? (physical ? 'attack' : 'spAttack');
+  const dKey = move.defenseStat ?? (physical ? 'defense' : 'spDefense');
+  // Foul Play hits with the target's Attack; Wonder Room swaps the two raw defences, not their stages.
+  const S = move.targetAttack ? D : A;
+  const rawKey = key => (!field.wonderRoom ? key : { defense: 'spDefense', spDefense: 'defense' }[key] ?? key);
   const crit = !!input.isCrit;
   const aAbility = abilitySet(A.ability);
-  const dAbility = targetAbilities(aAbility, abilitySet(D.ability));
+  const dAbility = targetAbilities(move.ignoreAbility ? new Set([...aAbility, 'MOLD_BREAKER']) : aAbility, abilitySet(D.ability));
   const view = { a: aAbility, d: dAbility, type, physical, input };
   const floor = (n, d) => Math.floor(n / d);
 
   let power = input.power;
   if ([...aAbility].some(a => PINCH_ABILITY_TYPE[a] === type) && A.hp <= Math.floor(A.maxHp / 3)) power = floor(power * 3, 2);
   if (isLowLight(weatherFor(field.weather, A.holdEffect)) && isSolarMove(input)) power = floor(power, 2);
-  power = Math.max(1, applyMods(power, abilityPowerMods(view), floor));
+  power = Math.max(1, applyMods(power, [...abilityPowerMods(view), ...fieldPowerMods(input, type, gen), ...itemPowerMods(A, type, gen)], floor));
 
-  const atkStage = readStage(stage(A, aKey), aAbility, dAbility, generation);
-  const defStage = readStage(stage(D, dKey), dAbility, aAbility, generation);
+  const atkStage = readStage(stage(S, aKey), aAbility, dAbility, generation);
+  const defStage = move.ignoreDefenseStages ? 0 : readStage(stage(D, dKey), dAbility, aAbility, generation);
   // The Gen 3 stat abilities, then the Gen 4 / 5 ones (mechanics/abilityDamage.js), on the raw stat.
   const atkMods = [];
   if (physical && (aAbility.has('HUGE_POWER') || aAbility.has('PURE_POWER'))) atkMods.push([2, 1]);
@@ -539,43 +561,130 @@ export function calcDamageModern(input, generation) {
   if (physical && aAbility.has('GUTS') && hasStatus(A.status)) atkMods.push([3, 2]);
   if (!physical && (aAbility.has('PLUS') || aAbility.has('MINUS')) && A.plusMinus) atkMods.push([3, 2]);
   if (dAbility.has('THICK_FAT') && (type === 'FIRE' || type === 'ICE')) atkMods.push([1, 2]);
-  atkMods.push(...abilityAttackMods(view));
-  const defMods = [...abilityDefenseMods(view)];
-  if (physical && dAbility.has('MARVEL_SCALE') && hasStatus(D.status)) defMods.push([3, 2]);
-  if (!physical && sandSpDefBoost(field.weather, D, generation)) defMods.push([3, 2]);
-  if (physical && normalizeKey(field.weather) === WEATHER.SNOW && (D.types ?? []).some(t => normalizeKey(t) === 'ICE')) {
+  atkMods.push(...abilityAttackMods(view), ...itemAttackMods(A, physical, gen));
+  const defMods = [...abilityDefenseMods(view), ...itemDefenseMods(D, rawKey(dKey), gen)];
+  if (gen === 4 && isExplosionEffect(input.moveEffect)) defMods.push([1, 2]);
+  if (dKey === 'defense' && dAbility.has('MARVEL_SCALE') && hasStatus(D.status)) defMods.push([3, 2]);
+  if (dKey === 'spDefense' && sandSpDefBoost(field.weather, D, generation)) defMods.push([3, 2]);
+  if (dKey === 'defense' && normalizeKey(field.weather) === WEATHER.SNOW && (D.types ?? []).some(t => normalizeKey(t) === 'ICE')) {
     defMods.push([3, 2]);
   }
   // Badge boosts (only with the badgeBoosts battle feature on; off from Gen 4) sit on the raw stat, as in Gen 3.
-  const rawAtk = applyMods(badge(A, aKey, A.stats[aKey], generation), atkMods, floor);
-  const rawDef = applyMods(badge(D, dKey, D.stats[dKey], generation), defMods, floor);
+  const rawAtk = applyMods(badge(S, aKey, S.stats[rawKey(aKey)], generation), atkMods, floor);
+  const rawDef = applyMods(badge(D, dKey, D.stats[rawKey(dKey)], generation), defMods, floor);
   const atk = applyStatStage(rawAtk, crit && atkStage < 0 ? 0 : atkStage, gen);
   const def = Math.max(1, applyStatStage(rawDef, crit && defStage > 0 ? 0 : defStage, gen));
 
   let dmg = idiv(idiv((idiv(2 * input.level, 5) + 2) * power * atk, def), 50) + 2;
   if (field.doubles && input.spread && field.defendersAlive >= 2) dmg = Math.floor(dmg * (feature(generation, 'useModernSpreadMultiplier') ? 0.75 : 0.5));
-  dmg = applyMods(dmg, [sunRainMod(field.weather, type, D.holdEffect)], floor);
+  const steam = move.sunBoosts && type === 'WATER' && isSunny(weatherFor(field.weather, D.holdEffect));
+  dmg = applyMods(dmg, [steam ? [3, 2] : sunRainMod(field.weather, type, D.holdEffect)], floor);
+  if (type === 'FIRE' && A.flashFire) dmg = floor(dmg * 3, 2);
   if (crit) dmg = Math.floor(dmg * critMultiplier(generation));
   dmg = idiv(dmg * (100 - (input.randomRoll ?? 0)), 100);
   const stabBy = teraStabMod(A, type, aAbility);
   const stab = stabBy !== null;
   if (stab) dmg = applyMods(dmg, [stabBy], floor);
-  if (dAbility.has('LEVITATE') && type === 'GROUND') return result({ stab, effectiveness: 0, immune: true, immuneBy: 'LEVITATE' });
-  const foresight = D.foresight || aAbility.has('SCRAPPY');
-  const { multipliers, weakenedByWinds } = weatherTypeMultipliers(type, D.types, generation, field.weather, foresight);
+  if (type === 'GROUND' && !move.hitsAirborne && !D.grounded) {
+    if (dAbility.has('LEVITATE')) return result({ stab, effectiveness: 0, immune: true, immuneBy: 'LEVITATE' });
+    if (D.airborne) return result({ stab, effectiveness: 0, immune: true, immuneBy: 'TYPE' });
+  }
+  const { multipliers, weakenedByWinds } = modernTypeMultipliers(input, type, generation, D.foresight || aAbility.has('SCRAPPY'));
   const effectiveness = product(multipliers);
   if (effectiveness === 0) return result({ multipliers, stab, effectiveness, immune: true, immuneBy: 'TYPE' });
-  if (dAbility.has('WONDER_GUARD') && effectiveness <= 1) {
+  if (dAbility.has('WONDER_GUARD') && feature(generation, 'trapAndWonderGuard') && effectiveness <= 1) {
     return result({ multipliers, stab, effectiveness, immune: true, immuneBy: 'WONDER_GUARD' });
   }
   dmg = Math.floor(dmg * effectiveness);
   if (physical && hasStatus(A.status, 'BURN') && !aAbility.has('GUTS')) dmg = Math.floor(dmg * 0.5);
-  if (!crit && !aAbility.has('INFILTRATOR') && (physical ? field.reflect : field.lightScreen)) {
+  if (!crit && !aAbility.has('INFILTRATOR') && (field.auroraVeil || (physical ? field.reflect : field.lightScreen))) {
     dmg = Math.floor(dmg * (field.doubles && field.defendersAlive >= 2 ? 2 / 3 : 0.5));
   }
+  if (move.superEffectiveBoost && effectiveness > 1) dmg = floor(dmg * 5461, 4096);
   dmg = applyMods(dmg, abilityFinalMods(view, effectiveness), floor);
   return result({ damage: Math.max(1, dmg), multipliers, stab, effectiveness, weakenedByWinds });
 }
+
+// ─── Held items, Gen 4+ (pokeemerald-expansion CalcMoveBasePowerAfterModifiers, CalcAttackStat, CalcDefenseStat) ───
+
+const holds = (side, item, ...species) => normalizeKey(side.holdEffect) === item
+  && (!species.length || species.includes(normalizeKey(side.species)));
+
+/** Type boosters raise the move's power (×1.2); so does Soul Dew from Gen 7, for Psychic and Dragon moves. */
+function itemPowerMods(A, type, gen) {
+  if (holds(A, `${type}_POWER`)) return [[100 + (A.holdParam ?? 20), 100]];
+  if (gen >= 7 && (type === 'PSYCHIC' || type === 'DRAGON') && holds(A, 'SOUL_DEW', 'LATIAS', 'LATIOS')) return [[6, 5]];
+  return [];
+}
+
+/** Items on the attacking stat. Light Ball raises both Attack and Sp. Atk (Sp. Atk only in Gen 3). */
+function itemAttackMods(A, physical, gen) {
+  if (holds(A, 'LIGHT_BALL', 'PIKACHU')) return [[2, 1]];
+  if (physical) {
+    if (holds(A, 'CHOICE_BAND')) return [[3, 2]];
+    return holds(A, 'THICK_CLUB', 'CUBONE', 'MAROWAK') ? [[2, 1]] : [];
+  }
+  if (holds(A, 'DEEP_SEA_TOOTH', 'CLAMPERL')) return [[2, 1]];
+  return gen <= 6 && holds(A, 'SOUL_DEW', 'LATIAS', 'LATIOS') ? [[3, 2]] : [];
+}
+
+/** Items on the defending stat; `key` is the stat really used ('defense' or 'spDefense'). */
+function itemDefenseMods(D, key, gen) {
+  if (key === 'defense') return holds(D, 'METAL_POWDER', 'DITTO') ? [[2, 1]] : [];
+  if (holds(D, 'DEEP_SEA_SCALE', 'CLAMPERL')) return [[2, 1]];
+  return gen <= 6 && holds(D, 'SOUL_DEW', 'LATIAS', 'LATIOS') ? [[3, 2]] : [];
+}
+
+const EARTH_SHAKERS = new Set([89, 222, 523]); // Earthquake, Magnitude, Bulldoze
+const TERRAIN_BOOST = { ELECTRIC_TERRAIN: 'ELECTRIC', GRASSY_TERRAIN: 'GRASS', PSYCHIC_TERRAIN: 'PSYCHIC' };
+
+/**
+ * Power changes from the field and from moves used beforehand: Charge ×2, Helping Hand ×1.5, Mud / Water Sport ×1/3
+ * (×1/2 before Gen 5), and the terrains (×1.5, ×1.3 from Gen 8, for a grounded user; Misty Terrain halves Dragon
+ * moves and Grassy Terrain Earthquake, Magnitude and Bulldoze on a grounded target).
+ */
+function fieldPowerMods(input, type, gen) {
+  const { attacker: A, defender: D, field = {} } = input;
+  const mods = [];
+  if (A.charged && type === 'ELECTRIC') mods.push([2, 1]);
+  if (A.helpingHand) mods.push([3, 2]);
+  const sport = gen >= 5 ? [1, 3] : [1, 2];
+  if (field.mudSport && type === 'ELECTRIC') mods.push(sport);
+  if (field.waterSport && type === 'FIRE') mods.push(sport);
+  if (A.grounded && TERRAIN_BOOST[field.terrain] === type) mods.push(gen >= 8 ? [13, 10] : [3, 2]);
+  if (D.grounded && field.terrain === 'MISTY_TERRAIN' && type === 'DRAGON') mods.push([1, 2]);
+  if (D.grounded && field.terrain === 'GRASSY_TERRAIN' && EARTH_SHAKERS.has(input.moveId)) mods.push([1, 2]);
+  return mods;
+}
+
+/**
+ * The type multipliers with the exceptions later moves bring: a grounded Flying type (or Thousand Arrows' target)
+ * takes Ground moves, Miracle Eye opens Dark types to Psychic moves, Freeze-Dry is super effective on Water,
+ * Flying Press adds a second type, and Tar Shot doubles Fire. A Stellar move (Tera Blast) is super effective on a
+ * Terastallized target and neutral on everything else.
+ */
+function modernTypeMultipliers(input, type, generation, foresight) {
+  const { defender: D, field = {}, mods = {} } = input;
+  if (type === STELLAR) return { multipliers: [D.teraType ? 20 : 10], weakenedByWinds: false };
+  const without = t => D.types.filter(x => normalizeKey(x) !== t);
+  let types = D.types;
+  if (type === 'GROUND' && (D.grounded || mods.hitsAirborne)) types = without('FLYING');
+  if (type === 'PSYCHIC' && D.miracleEye) types = without('DARK');
+  const special = mods.superEffectiveOn && D.types.some(t => normalizeKey(t) === mods.superEffectiveOn);
+  if (special) types = without(mods.superEffectiveOn);
+  const { multipliers, weakenedByWinds } = weatherTypeMultipliers(type, types, generation, field.weather, foresight);
+  const all = [...multipliers];
+  if (special) all.push(20);
+  if (mods.extraType) all.push(...weatherTypeMultipliers(mods.extraType, D.types, generation, field.weather, foresight).multipliers);
+  if (D.tarShot && type === 'FIRE') all.push(20);
+  return { multipliers: all, weakenedByWinds };
+}
+
+/** The `legendsStatus` feature: a frostbitten attacker's special moves do half, and a drowsy target takes a third more. */
+const legendsStatusDamageMods = (input, generation) => (!feature(generation, 'legendsStatus') ? [] : [
+  !isPhysical(input, generation) && hasStatus(input.attacker?.status, 'FREEZE') ? [1, 2] : [1, 1],
+  hasStatus(input.defender?.status, 'SLEEP') ? [4, 3] : [1, 1],
+]);
 
 /**
  * Damage for one hit of a move, using the generation's formula and ordering.
@@ -588,10 +697,15 @@ export function calcDamageModern(input, generation) {
  */
 export function calcMoveDamage(input, generation = 3) {
   const gen = genNumber(generation);
-  if (gen === 1) return calcDamageGen1(input, generation);
-  if (gen === 2) return calcDamageGen2(input, generation);
-  if (gen === 3) return calcDamageGen3(input, generation);
-  return calcDamageModern(input, generation);
+  const calc = { 1: calcDamageGen1, 2: calcDamageGen2, 3: calcDamageGen3 }[gen] ?? calcDamageModern;
+  const out = calc(input, generation);
+  if (input.typeless || !out.damage) return out;
+  const mods = [
+    mapWeatherDamageMod(input.field?.weather, input.moveType, input.attacker),
+    ...legendsStatusDamageMods(input, generation),
+  ].filter(([num, den]) => num !== den);
+  if (!mods.length) return out;
+  return { ...out, damage: Math.max(1, mods.reduce((damage, [num, den]) => idiv(damage * num, den), out.damage)) };
 }
 
 /**

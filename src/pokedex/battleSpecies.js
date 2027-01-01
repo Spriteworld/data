@@ -1,3 +1,4 @@
+import { withForme } from '../dex/formeLookup.js';
 import { GAME_DEXES } from './gameDexes.js';
 import { POKEDEX as GEN1 } from './gen_1.js';
 import { POKEDEX as GEN2 } from './gen_2.js';
@@ -160,18 +161,22 @@ function toGenderRatio(gender) {
  * Battle-relevant species data for a generation (or a specific game's dex).
  * The generation's dexes (SOURCES) are merged so missing fields are filled from the next source.
  * Gen 3–7 battle fields are generated (scripts/gen-species-gen{3,4,5,67}.mjs), so the first hit
- * is complete. Returns null when the species does not exist there.
+ * is complete; Gen 8–9 have types, stats and abilities (gen-species-gen89.mjs). Returns null when the species does not exist there.
  * A generation object carrying a world dex (`withFeatures(gen, features, dex)`) gives that world's species,
  * changes included (docs/Dex.md); `game` is then ignored.
  * A species whose females are a form of their own (Meowstic) has a 50:50 `gender` (GENDER_FORM_RATIO); with
  * `gender: 'FEMALE'` the result is its Female form (key MEOWSTIC_F, her abilities). When only an earlier
  * generation's dex lists the form, just her abilities are taken from it.
  *
+ * `forme` ('ATTACK', in any case) gives that forme of the species, its name in the result's `forme`; one the
+ * generation doesn't have gives the plain species.
+ *
  * @param {number|string} idOrName - National dex id or species name / dex key
- * @param {{game?: string, generation?: number|object, gender?: string}} [opts]
+ * @param {{game?: string, generation?: number|object, gender?: string, forme?: string|null}} [opts]
  * @returns {BattleSpecies|null}
  */
 export function getBattleSpecies(idOrName, opts = {}) {
+  if (opts.forme) return withForme(getBattleSpecies(idOrName, { ...opts, forme: null }), opts.forme, opts.generation);
   // A world dex (dex/dex.js) on the generation object has the world's species data.
   const dex = typeof opts.generation === 'object' ? opts.generation?.dex : null;
   if (dex?.battleSpecies) return dex.battleSpecies(idOrName, opts.generation, { gender: opts.gender });

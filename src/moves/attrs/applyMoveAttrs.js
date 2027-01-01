@@ -17,7 +17,10 @@ export default function applyMoveAttrs(trigger, params, attrs = params.move?.att
     if (!attr.runsOn(trigger)) continue;
     if (trigger === 'hit' && params.behindSubstitute && attr.blockedBySubstitute) continue;
     if (!attr.canApply(params)) continue;
-    if (attr.secondary) {
+    if (attr.secondary && attr.chance != null) {
+      // An effect with a chance of its own (the Fang moves roll the status and the flinch apart).
+      if (!attr.rollChance(params)) continue;
+    } else if (attr.secondary) {
       if (rolled === null) rolled = attr.rollChance(params);
       if (!rolled) continue;
     }

@@ -25,10 +25,10 @@ import { normalizeItemId } from '../held/heldItems.js';
  *
  * @typedef {object} BattleItemEffect
  * @property {string} id
- * @property {number} gen - The table it came from (1–3)
+ * @property {number} gen - The table it came from (1–4)
  * @property {'medicine'|'pp'|'stat'|'escape'} use - 'medicine' and 'pp' pick a party member;
  *   'stat' acts on the active battler; 'escape' ends a wild battle
- * @property {number|'full'|'half'} [hp] - HP restored ('full' = to max, 'half' = maxHP/2, min 1)
+ * @property {number|'full'|'half'|'quarter'} [hp] - HP restored ('full' = to max, 'half' = maxHP/2, 'quarter' = maxHP/4, min 1)
  * @property {boolean} [revive] - Only works on a fainted Pokémon (then heals `hp`)
  * @property {ReadonlyArray<CureKind>} [cure] - Statuses cured. CONFUSION and INFATUATION only
  *   on the active battler
@@ -104,6 +104,11 @@ const GEN3 = {
   lum_berry: all(ALL3),
   sitrus_berry: hp(30),
 };
+
+// ─── Gen 4+ (pokeemerald-expansion item_effects.h) ──────────────────────────
+// The Gen 3 table, but Sitrus Berry heals a quarter of max HP.
+
+const GEN4 = { ...GEN3, sitrus_berry: hp('quarter') };
 
 // ─── Gen 2 (pokecrystal) ────────────────────────────────────────────────────
 // Full Heal-type items ($ff in HealingStatusItems) also end confusion on the active battler
@@ -201,18 +206,18 @@ const ALIASES = {
   ragecandybar: 'rage_candy_bar',
 };
 
-const TABLES = { 1: GEN1, 2: GEN2, 3: GEN3 };
+const TABLES = { 1: GEN1, 2: GEN2, 3: GEN3, 4: GEN4 };
 const cache = new Map();
 
 /**
  * The in-battle effect of a bag item, or null when it can't be used from the battle bag in
- * that generation. Gen 4+ uses the Gen 3 table until later tables exist.
+ * that generation. Gen 4+ uses the Gen 3 table with GEN4's changes.
  * @param {string} item - Any spelling of the item id
  * @param {number|object} [generation]
  * @returns {Readonly<BattleItemEffect>|null}
  */
 export function getBattleItemEffect(item, generation) {
-  const gen = Math.min(3, genNumber(generation));
+  const gen = Math.min(4, genNumber(generation));
   let id = normalizeItemId(item);
   id = ALIASES[id] ?? id;
   const key = `${gen}:${id}`;
@@ -225,7 +230,7 @@ export function getBattleItemEffect(item, generation) {
 
 /** Ids usable from the battle bag in a generation. */
 export function battleItemIds(generation) {
-  return Object.keys(TABLES[Math.min(3, genNumber(generation))] ?? {});
+  return Object.keys(TABLES[Math.min(4, genNumber(generation))] ?? {});
 }
 
 /** Decomp spellings that differ from the id spelled out in capitals. */
@@ -271,6 +276,9 @@ function deepFreeze(o) {
  * @property {boolean} [xAccuracy]
  */
 
+/** Named HP amounts → the part of max HP they restore (1 / n). */
+const HP_SHARE = { full: 1, half: 2, quarter: 4 };
+
 const STATUS_KIND = {
   SLEEP: 'SLEEP', POISONED: 'POISON', TOXIC: 'POISON', BURNED: 'BURN', FROZEN: 'FREEZE', PARALYZED: 'PARALYSIS',
 };
@@ -294,7 +302,8 @@ export function battleItemOutcome(effect, t, opts = {}) {
   if (effect.use === 'medicine') {
     if (effect.revive ? !fainted : fainted) return out;
     if (effect.hp != null && t.hp < t.maxHp) {
-      const amount = effect.hp === 'full' ? t.maxHp : effect.hp === 'half' ? Math.max(1, Math.floor(t.maxHp / 2)) : effect.hp;
+      const share = HP_SHARE[effect.hp];
+      const amount = share ? Math.max(1, Math.floor(t.maxHp / share)) : effect.hp;
       out.hp = Math.min(amount, t.maxHp - Math.max(0, t.hp));
     }
     for (const kind of effect.cure ?? []) {

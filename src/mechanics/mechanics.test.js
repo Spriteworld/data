@@ -96,14 +96,15 @@ describe('getHitChance', () => {
     expect(getHitChance({ accuracy: 70, moveEffect: 'THUNDER', weather: 'SUN' }, 3).threshold).toBe(50);
     expect(getHitChance({ accuracy: 100, attackerAbility: 'COMPOUND_EYES', evaStage: 2 }, 3).threshold).toBe(78);
   });
-  test('Thunder never misses in rain from Gen 2 (no rng call), whatever the stages', () => {
+  test('Thunder never misses in rain (no rng call), whatever the stages', () => {
     for (const gen of [2, 3, 4]) {
       expect(getHitChance({ accuracy: 70, moveEffect: 'THUNDER', weather: 'RAIN', evaStage: 6 }, gen).alwaysHit).toBe(true);
       const rng = new FakeRng();
       expect(rollHit({ accuracy: 70, moveEffect: 'THUNDER', weather: 'RAIN' }, rng, gen)).toBe(true);
       expect(rng.calls).toHaveLength(0);
     }
-    expect(getHitChance({ accuracy: 70, moveEffect: 'THUNDER', weather: 'RAIN' }, 1).alwaysHit).toBe(false);
+    // Gen 1 has rain only when the map a battle is on does.
+    expect(getHitChance({ accuracy: 70, moveEffect: 'THUNDER', weather: 'RAIN' }, 1).alwaysHit).toBe(true);
     expect(getHitChance({ accuracy: 70, moveEffect: 'THUNDER', weather: null }, 3)).toMatchObject({ alwaysHit: false, threshold: 70 });
     expect(getHitChance({ accuracy: 70, moveEffect: 'FREEZE_HIT', weather: 'RAIN' }, 3).alwaysHit).toBe(false);
   });
@@ -113,6 +114,11 @@ describe('getHitChance', () => {
 });
 
 describe('turn order', () => {
+  test('Tailwind doubles Speed; a swamp quarters it', () => {
+    expect(getEffectiveSpeed({ speed: 100, tailwind: true }, 5)).toBe(200);
+    expect(getEffectiveSpeed({ speed: 100, swamp: true }, 5)).toBe(25);
+  });
+
   test('gen 3 Swift Swim, paralysis, Macho Brace', () => {
     expect(getEffectiveSpeed({ speed: 100, ability: 'SWIFT_SWIM' }, 3, { weather: 'RAIN' })).toBe(200);
     expect(getEffectiveSpeed({ speed: 100, status: 'PARALYZED' }, 3)).toBe(25);

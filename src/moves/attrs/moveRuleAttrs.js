@@ -8,6 +8,7 @@ import { VOLATILE } from '../../volatile.js';
 import { SIDE_CONDITION } from '../../sideConditions.js';
 import { genNumber } from '../../mechanics/util.js';
 import { SECRET_POWER_EFFECT, terrainKey } from './powerAttrs.js';
+import { emptyStockpile } from './statusMoveAttrs.js';
 
 // ─── Requirements ───────────────────────────────────────────────────────────
 
@@ -75,6 +76,7 @@ export class EndeavorAttr extends MoveAttr {
 /**
  * Spit Up (Gen 3, pokeemerald Cmd_stockpiletobasedamage): base damage × stockpile count, no
  * random factor and no critical hit; fails with nothing stockpiled. The stockpile then empties.
+ * From Gen 4 its power is 100 × count and it can crit; from Gen 5 the damage is random as usual.
  */
 export class SpitUpAttr extends MoveAttr {
   static key = 'SpitUpAttr';
@@ -90,15 +92,17 @@ export class SpitUpAttr extends MoveAttr {
       return count === 0;
     }
     if (p.trigger === 'power') {
+      const gen = genNumber(p.ctx.generation);
+      p.noRandom = gen <= 4;
+      if (gen >= 4) {
+        p.power = 100 * count;
+        return true;
+      }
       p.dmgMultiplier = (p.dmgMultiplier ?? 1) * count;
-      p.noRandom = true;
       p.noCrit = true;
       return true;
     }
-    if (count > 0) {
-      p.ctx.removeTag(p.user, VOLATILE.STOCKPILE, { silent: true });
-      p.ctx.message('stockpileWoreOff', { pokemon: p.user });
-    }
+    if (count > 0) emptyStockpile(p.ctx, p.user);
     return true;
   }
 }
@@ -107,7 +111,9 @@ export class SpitUpAttr extends MoveAttr {
 
 /**
  * Jump Kick / Hi Jump Kick crash on a miss (`miss` trigger; the engine also runs it when the
- * target protected itself, and in Gen 1 when it was type-immune, as pokered does):
+ * target protected itself, and in Gens 1 and 4+ when it was immune):
+ * - Gen 5+: half the user's max HP.
+ * - Gen 4: as Gen 3, but at most half the target's max HP (which is the amount when it was immune).
  * - Gen 3: half the damage the move would have dealt (`p.estimateDamage()`), minimum 1.
  * - Gen 2: 1/8 of that damage.
  * - Gen 1: 1 HP.
@@ -121,7 +127,11 @@ export class CrashOnMissAttr extends MoveAttr {
   apply(p) {
     const gen = genNumber(p.ctx.generation);
     let amount = 1;
-    if (gen >= 2) {
+    if (gen >= 5) amount = Math.max(1, Math.floor(p.user.maxHp / 2));
+    else if (gen === 4) {
+      const most = Math.floor(p.target.maxHp / 2);
+      amount = Math.max(1, Math.min(most, Math.floor((p.estimateDamage?.() || p.target.maxHp) / 2)));
+    } else if (gen >= 2) {
       const est = p.estimateDamage?.() ?? 0;
       amount = Math.max(1, Math.floor(est / (gen === 2 ? 8 : 2)));
     }
@@ -144,12 +154,22 @@ export class PayDayAttr extends MoveAttr {
   }
 }
 
+/** Hazards Rapid Spin clears besides Spikes, and the generation each starts in (each has its own text). */
+const SPIN_HAZARDS = [[SIDE_CONDITION.TOXIC_SPIKES, 4], [SIDE_CONDITION.STEALTH_ROCK, 4], [SIDE_CONDITION.STICKY_WEB, 6]];
+
 /**
  * Rapid Spin: after a hit, frees the user from binding moves and Leech Seed and blows Spikes
- * off its side (pokeemerald Cmd_rapidspinfree).
+ * off its side (pokeemerald Cmd_rapidspinfree); Toxic Spikes and Stealth Rock too from Gen 4,
+ * Sticky Web from Gen 6. Gen 8+ also raises the user's Speed.
  */
 export class RapidSpinAttr extends MoveAttr {
   static key = 'RapidSpinAttr';
+
+  /** @param {{speed?: boolean}} [opts] - false: Mortal Spin, which never raises Speed */
+  constructor({ speed = true, ...opts } = {}) {
+    super(opts);
+    this.speed = speed;
+  }
 
   /** MOVE_EFFECT_RAPIDSPIN | MOVE_EFFECT_AFFECTS_USER. */
   get blockedBySubstitute() { return false; }
@@ -174,6 +194,14 @@ export class RapidSpinAttr extends MoveAttr {
     if (ctx.removeSideCondition(user.side, SIDE_CONDITION.SPIKES, { silent: true })) {
       ctx.message('spunFreeSpikes', { pokemon: user });
       did = true;
+    }
+    const gen = genNumber(ctx.generation);
+    for (const [hazard, since] of SPIN_HAZARDS) {
+      if (gen >= since && ctx.removeSideCondition(user.side, hazard)) did = true;
+    }
+    if (gen >= 8 && this.speed) {
+      const { speed } = ctx.changeStatStages(user, { speed: 1 }, { source: user, self: true, fromSecondary: true });
+      did = did || speed !== 0;
     }
     return did;
   }

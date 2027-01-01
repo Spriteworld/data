@@ -6,7 +6,7 @@
  *     game: GAMES.POKEMON_FIRE_RED,
  *     species: 'gen_1',
  *     pokemon: {
- *       EEVEE: { evolutions: [{ method: 'LEVEL', value: 25, target: 'ESPEON' }] },
+ *       HAUNTER: { evolutions: [{ method: 'LEVEL', value: 38, target: 'GENGAR' }] },
  *       PIKACHU: { types: ['ELECTRIC', 'STEEL'], learnsetAdd: [[20, 'Surf']] },
  *     },
  *   });
@@ -19,11 +19,13 @@
  * getLevelUpLearnset, getLevelUpMoves, buildMon) read it from there, so code that already passes its
  * generation object picks the world's changes up without changing.
  */
+import { POKEMON_LEAF_GREEN } from '../games.js';
 import { EVOLUTION_METHOD, Evolution } from '../evolution.js';
 import { STATS } from '../stats.js';
 import { genNumber } from '../mechanics/util.js';
 import { feature } from '../mechanics/features.js';
 import { GENERATION_RANGES } from '../pokedex/generations.js';
+import { NATIONAL_DEXES } from '../pokedex/gameDexes.js';
 import { generationForGame, dexForGame } from '../pokedex/utilities/games.js';
 import { getPokedexByGeneration } from '../pokedex/utilities/getPokedexByGameId.js';
 import { getBattleSpecies } from '../pokedex/battleSpecies.js';
@@ -31,8 +33,11 @@ import { getSpeciesDisplayName } from '../pokemon/utilities/getSpeciesDisplayNam
 import { getEvolutions } from '../pokemon/evolutions/levelUpEvolution.js';
 import { getLevelUpLearnset } from '../learnsets/levelUp/index.js';
 import { getMachineLearnset } from '../learnsets/machines/index.js';
+import { getTutorLearnset } from '../learnsets/tutors/index.js';
 import { getEggMoves } from '../learnsets/eggMoves/index.js';
 import { getMoveDef } from '../moves/moveDefs.js';
+import { DEX_ENTRIES } from './dexEntries.js';
+import { speciesFormes } from './formeLookup.js';
 
 /**
  * @typedef {object} DexEvolution
@@ -55,6 +60,8 @@ import { getMoveDef } from '../moves/moveDefs.js';
  * @property {number}   [baseExp]
  * @property {{hp?:number, attack?:number, defense?:number, spAttack?:number, spDefense?:number, speed?:number}} [evYield]
  * @property {string|Array<{name:string, ratio:number}>} [gender] - A GENDERS value (fixed) or ratios
+ * @property {string}   [category]      - Its Pokédex category without 'POKéMON' ('SEED')
+ * @property {string}   [dexText]       - Its Pokédex description
  * @property {DexEvolution[]} [evolutions]      - Replaces the species' evolutions; [] = doesn't evolve
  * @property {DexEvolution[]} [evolutionsAdd]   - Added after the species' evolutions
  * @property {Array<[number, number|string]>} [learnset] - Replaces the level-up learnset: [[level, move], …]
@@ -71,6 +78,8 @@ import { getMoveDef } from '../moves/moveDefs.js';
  *   Species the world has. 'national': every species up to the generation; 'game': the game's regional dex;
  *   'gen_N': the species introduced in generation N; [min, max]: a national id range; a list of ids / names.
  *   Species added in `pokemon` with `copyOf` always belong.
+ * @property {boolean} [laterAbilities] - Gen 3 and 4: species also have the second and hidden ability later games gave
+ *   them, marked `later` (buildStoredMon never gives one of those)
  * @property {Array<number|string>} [regional] - Regional dex order; members not in it follow by national id
  * @property {Object.<string, SpeciesOverride>} [pokemon] - Keyed by national dex id or species name
  */
@@ -84,13 +93,51 @@ const keyOf = v => String(v).replace(/♀/g, 'F').replace(/♂/g, 'M').replace(/
 const isIdKey = k => typeof k === 'number' || /^\d+$/.test(String(k));
 const maxNatId = gen => GENERATION_RANGES[Math.min(9, Math.max(1, gen))].max;
 
-/** Raw dex entries (data/src/pokedex files) by national id: the game's dex first, then each generation's. */
+const isBlank = v => v == null || v === '' || (Array.isArray(v) && !v.length);
+
+/**
+ * Raw dex entries (data/src/pokedex files) by national id: the game's dex first, then its generation's national one
+ * (FireRed's Johto Pokémon are Generation 3's, with their abilities), a field that has none (gen_8 is types, stats and abilities)
+ * from the generation before; then later generations' species.
+ */
 function rawIndex(game, gen) {
   const byId = new Map();
   const add = list => { for (const e of list) if (e?.nat_dex_id && !byId.has(e.nat_dex_id)) byId.set(e.nat_dex_id, e); };
   add(Object.values(dexForGame(game) ?? {}));
+  const national = new Map();
+  for (let g = genNumber(gen); g >= 1; g--) {
+    for (const e of Object.values(NATIONAL_DEXES[g])) {
+      const entry = national.get(e.nat_dex_id);
+      if (!entry) national.set(e.nat_dex_id, { form: '', ...e });
+      else for (const k of Object.keys(e)) if (isBlank(entry[k])) entry[k] = e[k];
+    }
+  }
+  add(national.values());
   for (let g = 1; g <= 9; g++) add(getPokedexByGeneration(g));
   return byId;
+}
+
+/** The dexes that have hidden abilities, the nearest to Generation 3 first. */
+const LATER_DEXES = [5, 6, 7];
+
+/**
+ * An entry's abilities with those Generations 5 to 7 gave the species besides: a second one where it has one, and a
+ * hidden one. The added ones are marked `later`.
+ * @param {{hidden: boolean, name: string}[]} own
+ * @param {number} id - national id
+ */
+function withLaterAbilities(own, id) {
+  const abilities = own.filter(a => a?.name);
+  if (!abilities.length) return own;
+  const lists = LATER_DEXES.map(g => NATIONAL_DEXES[g]).map(dex => (
+    Object.values(dex).find(e => e.nat_dex_id === id && !e.form)?.abilities ?? []));
+  const add = (hidden, from) => {
+    const found = from.flat().find(a => !!a.hidden === hidden && !abilities.some(o => o.name === a.name));
+    if (found) abilities.push({ hidden, name: found.name, later: true });
+  };
+  if (abilities.filter(a => !a.hidden).length < 2) add(false, lists.filter(l => l.filter(a => !a.hidden).length > 1));
+  if (!abilities.some(a => a.hidden)) add(true, lists);
+  return abilities;
 }
 
 const cache = new WeakMap();
@@ -226,6 +273,9 @@ export class Dex {
     const o = this._over.get(id);
     const from = o?._from != null ? this.getEntry(o._from) : this._raw.get(id);
     const e = { ...from, nat_dex_id: id };
+    if (this.spec.laterAbilities && o?._from == null && [3, 4].includes(genNumber(this.generation))) {
+      e.abilities = withLaterAbilities(e.abilities ?? [], id);
+    }
     if (o) {
       if (o.name) e.species = String(o.name).toLowerCase();
       if (o.displayName) e.displayName = o.displayName;
@@ -247,6 +297,37 @@ export class Dex {
     }
     this._entries.set(id, e);
     return e;
+  }
+
+  /**
+   * The species' Pokédex texts in this world: its category ('SEED'), its description (LeafGreen's own on that game)
+   * and the size-comparison figures (see dexEntries.js). A species made `from` another has that one's; null for a
+   * species with none (the tables end at #649).
+   * @param {number|string} idOrName
+   * @returns {{category: string, text: string, size: number[]|null}|null}
+   */
+  getDexText(idOrName) {
+    const id = this.resolve(idOrName);
+    if (id == null) return null;
+    const o = this._over.get(id);
+    const raw = o?._from == null && DEX_ENTRIES[id];
+    const base = raw
+      ? { category: raw.category, text: (this.game === POKEMON_LEAF_GREEN && raw.textLeafGreen) || raw.text, size: raw.size ?? null }
+      : o?._from != null ? this.getDexText(o._from) : null;
+    if (!o?.category && !o?.dexText) return base;
+    return { category: o.category ?? base?.category ?? '', text: o.dexText ?? base?.text ?? '', size: base?.size ?? null };
+  }
+
+  /**
+   * The formes the Pokédex can show of a species in this world's generation, the plain one first; empty for a species
+   * with only one. Each has its `name` ('ATTACK'), its picture's name (`sprite`: pokemon/front/<sprite>.png) and, in
+   * `entry`, the fields it has different from the species' entry (types, base_stats, abilities, height, weight).
+   * @param {number|string} idOrName
+   * @returns {{name: string, sprite: string, entry: object}[]}
+   */
+  getFormes(idOrName) {
+    const id = this.resolve(idOrName);
+    return this._over.get(id)?._from == null ? speciesFormes(id, this.generation) : [];
   }
 
   /** Pokedex-compatible: the entry for a national id; throws for an unknown species. */
@@ -364,7 +445,7 @@ export class Dex {
     const o = this._over.get(id);
     let list;
     if (o?.learnset) list = o.learnset.map(row => this._learnRow(row, o._key));
-    else list = o?._from != null ? [...this.getLevelUpLearnset(o._from)] : [...getLevelUpLearnset(id, this.generation)];
+    else list = o?._from != null ? [...this.getLevelUpLearnset(o._from)] : [...getLevelUpLearnset(id, this.generation, this.game)];
     if (o?.learnsetRemove) {
       const drop = new Set(o.learnsetRemove.map(m => this._moveId(m, o._key)));
       list = list.filter(([, m]) => !drop.has(m));
@@ -396,6 +477,18 @@ export class Dex {
     if (id == null) return [];
     const o = this._over.get(id);
     return o?._from != null ? this.getMachineLearnset(o._from) : getMachineLearnset(id, this.generation);
+  }
+
+  /**
+   * The move ids of the tutor moves the species can learn, as `getMachineLearnset` (learnsets/tutors).
+   * @param {number|string} idOrName
+   * @returns {number[]}
+   */
+  getTutorLearnset(idOrName) {
+    const id = this.resolve(idOrName);
+    if (id == null) return [];
+    const o = this._over.get(id);
+    return o?._from != null ? this.getTutorLearnset(o._from) : getTutorLearnset(id, this.generation);
   }
 
   /**

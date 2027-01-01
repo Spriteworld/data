@@ -121,6 +121,8 @@ describe('levelUpFriendship', () => {
     expect(levelUpFriendship(70, { holdEffect: 'FRIENDSHIP_UP', ball: 'Luxury Ball' }, 3)).toBe(78);
     expect(levelUpFriendship(70, { holdEffect: 'FRIENDSHIP_UP' }, 2)).toBe(75);
     expect(levelUpFriendship(70, {}, 1)).toBe(70);
+    expect(levelUpFriendship(70, { atMetLocation: true }, 3)).toBe(76);
+    expect(levelUpFriendship(70, { atMetLocation: true }, 2)).toBe(75);
   });
 });
 

@@ -64,8 +64,11 @@ describe('getItemEvolution', () => {
     expect(getItemEvolution(44, 'sun_stone', {}, 3).target).toBe(182);
   });
 
-  test('an Everstone does not stop it', () => {
-    expect(getItemEvolution(35, 'moon_stone', { holdEffect: 'PREVENT_EVOLVE' }, 3)).toMatchObject({ target: 36 });
+  test('a held Everstone stops it from Gen 2, another item does not', () => {
+    expect(getItemEvolution(35, 'moon_stone', { item: 'everstone' }, 3)).toBeNull();
+    expect(getItemEvolution(35, 'moon_stone', { item: 'everstone' }, 2)).toBeNull();
+    expect(getItemEvolution(35, 'moon_stone', { item: 'everstone' }, 1)).toMatchObject({ target: 36 });
+    expect(getItemEvolution(35, 'moon_stone', { item: 'leftovers' }, 3)).toMatchObject({ target: 36 });
   });
 });
 
@@ -80,5 +83,31 @@ describe('isEvolutionItem', () => {
   test('not other items', () => {
     expect(isEvolutionItem('potion', 3)).toBe(false);
     expect(isEvolutionItem('rare_candy', 3)).toBe(false);
+  });
+});
+
+describe('the Link Cable', () => {
+  const cable = (species, item, gen = 3) => getItemEvolution(species, 'link_cable', { item }, gen);
+
+  test('gives the evolution a trade would', () => {
+    expect([64, 67, 75, 93].map(id => cable(id)?.target)).toEqual([65, 68, 76, 94]);
+    expect(cable(64, 'leftovers', 1)).toEqual({ target: 65, method: 'TRADE' });
+    expect(cable(25)).toBeNull();
+    expect(isEvolutionItem('link_cable', 1)).toBe(true);
+  });
+
+  test('one that needs an item must hold it, and uses it up', () => {
+    const need = { 61: 'kings_rock', 79: 'kings_rock', 95: 'metal_coat', 123: 'metal_coat', 117: 'dragon_scale', 137: 'up_grade' };
+    const made = { 61: 186, 79: 199, 95: 208, 123: 212, 117: 230, 137: 233 };
+    for (const [id, item] of Object.entries(need)) {
+      expect(cable(Number(id))).toBeNull();
+      expect(cable(Number(id), 'leftovers')).toBeNull();
+      expect(cable(Number(id), item)).toMatchObject({ target: made[id], usesHeldItem: true });
+    }
+    expect([cable(366, 'deep_sea_tooth').target, cable(366, 'deep_sea_scale').target]).toEqual([367, 368]);
+  });
+
+  test('an Everstone stops it, as it does a trade', () => {
+    expect(cable(64, 'everstone')).toBeNull();
   });
 });

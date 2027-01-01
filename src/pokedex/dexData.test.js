@@ -1,8 +1,8 @@
 /**
  * The dex files are generated from the decomps (scripts/gen-species-gen12.mjs,
  * gen-species-gen3.mjs, gen-species-gen4.mjs, gen-species-gen5.mjs; gen_5 … gen_9 types
- * and stats from pokeemerald-expansion by gen-species-national.mjs; the Gen 6 / 7 files
- * from pokeemerald-expansion by gen-species-gen67.mjs). A game file stores only what differs
+ * and stats from pokeemerald-expansion by gen-species-national.mjs; the Gen 6 / 7 files and
+ * the Gen 8 / 9 abilities from it by gen-species-gen67.mjs and gen-species-gen89.mjs). A game file stores only what differs
  * from its generation's national file; these checks run on the merged dexes (GAME_DEXES) and
  * catch blank or malformed entries if a file is edited by hand or a generator regresses.
  */
@@ -16,6 +16,7 @@ import { POKEDEX as GEN6 } from './gen_6.js';
 import { POKEDEX as GEN7 } from './gen_7.js';
 import { POKEDEX as GEN8 } from './gen_8.js';
 import { POKEDEX as GEN9 } from './gen_9.js';
+import { abilityDescription } from '../abilities/abilityDefs.js';
 import { STATS } from '../stats.js';
 import { GENDERS } from '../genders.js';
 import * as TYPES from '../types/definitions.js';
@@ -125,6 +126,25 @@ describe('known corrections', () => {
     }
     expect(GEN5.SNIVY.abilities).toEqual([{ hidden: false, name: 'OVERGROW' }, { hidden: true, name: 'CONTRARY' }]);
     expect(BW.DARMANITAN_ZEN.abilities).toContainEqual({ hidden: true, name: 'ZEN_MODE' });
+  });
+  test('every Gen 8 / 9 species has abilities, all of them known by name', () => {
+    for (const dex of [GEN8, GEN9]) {
+      for (const [key, { abilities = [] }] of Object.entries(dex)) {
+        expect([key, abilities.filter(a => !a.hidden).length > 0]).toEqual([key, true]);
+        expect(abilities.filter(a => a.hidden).length).toBeLessThanOrEqual(1);
+        abilities.forEach(a => expect([key, a.name, abilityDescription(a.name) !== '']).toEqual([key, a.name, true]));
+      }
+    }
+    for (const { abilities } of Object.values(GAME_DEXES.champions)) {
+      abilities.forEach(a => expect([a.name, abilityDescription(a.name) !== '']).toEqual([a.name, true]));
+    }
+  });
+  test('Gen 8 / 9 abilities are their own generation\'s', () => {
+    const hidden = e => e.abilities.find(a => a.hidden)?.name;
+    expect([GEN8.DITTO, GEN9.DITTO].map(hidden)).toEqual(['IMPOSTER', 'IMPOSTER']);
+    expect([GEN7.PIPLUP, GEN8.PIPLUP, GEN9.PIPLUP].map(hidden)).toEqual(['DEFIANT', 'DEFIANT', 'COMPETITIVE']);
+    expect(GEN8.GROOKEY.abilities).toEqual([{ hidden: false, name: 'OVERGROW' }, { hidden: true, name: 'GRASSY_SURGE' }]);
+    expect(GEN9.SPRIGATITO.abilities).toEqual([{ hidden: false, name: 'OVERGROW' }, { hidden: true, name: 'PROTEAN' }]);
   });
   test('Black / White records differ from Black 2 / White 2 where pokebw2 says', () => {
     expect(BW.SNIVY.base_exp_yield).toBe(28);

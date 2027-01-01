@@ -16,6 +16,10 @@ and what battle hands back in `result.party` and `result.catches`. The typedef i
   pokerus: { strain: 1, days: 4 } | null,
   friendship: 70, ball: 'poke_ball',
   metLevel: 5, metLocation: 'ROUTE 1', otName: 'RED',   // optional
+  traded: true,                                         // optional: from an in-game trade, so it gains more EXP
+  abilitySlot: 0,                                       // optional: 0, 1 or 'hidden'
+  markings: 9,                                          // optional: the PC's marks, bits 1 ● 2 ■ 4 ▲ 8 ♥
+  forme: 'ATTACK',                                      // optional: a Deoxys, say
 }
 ```
 
@@ -26,9 +30,20 @@ and what battle hands back in `result.party` and `result.catches`. The typedef i
   `maxPp(def.pp, ppUps, generation)`, never stored.
 - **Shininess is not stored.** `isShiny(mon, generation)` works it out (below).
 - **`hp` unset means full.** `item` is the held item id; `ball` the ball it was caught in.
+- **`forme`** is the name of the species' forme it is ([Dex.md](Dex.md#formes)), in any case. Unset, or one its
+  generation doesn't have, is the plain one. Its stats and its battles follow it.
+- **`abilitySlot`** is set when the Pokémon evolves (`evolvedAbility(mon, into, dex)`,
+  `src/pokemon/evolutions/evolvedAbility.js`). It keeps its slot and has what the new species has there: Swift Swim
+  Magikarp becomes Intimidate Gyarados, and hidden Rattled becomes hidden Moxie. From a species with one regular ability
+  to one with two, the personality's lowest bit picks. The slot is kept because a species in the middle of a line may
+  have fewer abilities: Run Away Caterpie, Shed Skin Metapod, Tinted Lens Butterfree. A Pokémon without the field has the
+  slot its species has its ability in (`abilitySlotOf`). An ability its species doesn't have stays as it is, unless it is
+  one of an earlier stage's: `outgrownAbility(mon, dex)` gives what it should have evolved into, for old saves.
 - **Met and OT** are optional and only shown by the summary's INFO page (its trainer memo and `OT/`):
   `metLevel` the level it was caught or received at, `metLocation` the place name then, `otName` its original
   trainer's name. Missing ones read "met somewhere" / the player's name when `tid` is the player's.
+- **Dead** (character's permadeath rule) is `dead: true`, with `death` saying where and how
+  (`character/src/utilities/deathRecord.js`). Both go when it is brought back.
 - **An egg** has `isEgg: true`. Its `friendship` counts the egg cycles left (as the games do), and `metLevel` is 0. It
   has the Pokémon's own species, moves and IVs, but it can't battle, hold a nickname or take items. `hatchEgg` turns it
   into the Pokémon; a hatched one keeps `metLevel: 0`, which the trainer memo reads as "hatched".
@@ -44,7 +59,7 @@ and what battle hands back in `result.party` and `result.catches`. The typedef i
 | Nature | `NATURE_ORDER[p % 25]` (`natureFromPersonality`) |
 | Gender | female if the species threshold `> (p & 0xFF)`; threshold = `min(254, floor(female% × 255 / 100))`, so 12.5% → 31 (`genderFromPersonality`, `genderThreshold`). Fixed and genderless species ignore it |
 | Ability slot | `p & 1`, when the species has two (`abilitySlotFromPersonality`) |
-| Shiny | `tid ^ sid ^ (p >>> 16) ^ (p & 0xFFFF) < 8`; 16 from Gen 6 (`shinyValue`, `shinyThreshold`) |
+| Shiny | `tid ^ sid ^ (p >>> 16) ^ (p & 0xFFFF) < 8`; 16 from Gen 6 (`shinyValue`, `shinyThreshold`). The threshold is 65536 / the `shinyRate` battle feature |
 
 `isShiny(mon, generation)`:
 
@@ -60,8 +75,11 @@ the high half and the OT, so it doesn't take 8192 tries. It returns `null` after
 
 Gen 3+ Pokémon are built personality-first: OT IDs, then the personality, then nature, gender and ability from it, then moves and IVs. Extra hints, read from the overrides and stripped from the output:
 
-- `generation`: defaults to the generation of `game`. A `withFeatures` object carries battle features.
+- `generation`: defaults to the generation of `dex`, then of `game`. A `withFeatures` object carries battle features.
 - `features`: battle-feature overrides on top of that generation (`resolveFeatures`; a bad value throws).
+- `dex`: a world dex or its spec ([Dex.md](Dex.md)).
+- `movesMode`: `'learnset'` (default), `'random'` or `'4random'`; `movePool` and `learnsets` say what to pick from.
+- `maxIvs: true`: IVs of 31. `rng`: the random source.
 - `trainer: true`: a trainer's Pokémon. Unless `shiny` is given, it is never shiny while the `canTrainerMonBeShiny`
   battle feature is off, the default in every generation (pokeemerald `OT_ID_RANDOM_NO_SHINY`; Gen 2 trainers have
   fixed, non-shiny DVs). With it on, the normal rule decides.
@@ -88,28 +106,29 @@ Turns any old character party Pokémon or `buildMon` output into a `StoredMon`. 
 - IVs and EVs go through `toStoredStats`. `pokerus: true` becomes `{strain: 1, days: 4}` (`toStoredPokerus`).
   Friendship defaults to 70.
 - **Gen 3+ without a personality** (an old save):
-  - A missing `tid` is the player's.
+  - A missing `tid` is the player's, or random when no `player` is given.
   - A missing `sid` is the player's when the tid matches, else random.
   - Then a personality is solved that keeps the Pokémon's nature, gender and old shiny flag.
 
 ## `buildStoredMon(species, level, overrides)` and stats
 
-- `buildStoredMon` is `buildMon` followed by `normalizeMon` (pass `generation` in `overrides`): a new Pokémon in the
+- `buildStoredMon` is `buildMon` followed by `normalizeMon` (`overrides` takes the same hints, `generation` included): a new Pokémon in the
   stored shape. character's party uses it.
 - `storedStats(mon, generation, {evs})` gives the stats at the Pokémon's level with stored keys (`hp`, `attack`, …),
-  using `calcStat`. Gen 1/2 use `evs.special` for both Specials; Shedinja's HP is 1; an unknown species gives null.
+  using `calcStats`, as battle does. Gen 1/2 use `evs.special` for both Specials; Shedinja's HP is 1; an unknown species gives null.
 
 ## Items and mechanics
 
 `src/pokemon/statItems.js` (pokeemerald `ExecuteTableBasedItemEffect`, pokecrystal `VitaminEffect` / `PPUpEffect`):
 
-- **`applyVitamin(mon, itemId, generation) → {ok, mon}`**: HP Up, Protein, Iron, Calcium, Zinc and Carbos (`VITAMIN_STATS`).
+- **`applyVitamin(mon, itemId, generation, {place}) → {ok, mon}`**: HP Up, Protein, Iron, Calcium, Zinc and Carbos (`VITAMIN_STATS`).
   - **Gen 3+:** +10 EVs. Refused at 100 in the stat or 510 in all; the result is capped at both.
   - **Gen 1/2:** +2560 stat exp, refused once the high byte reaches 100. Calcium raises Special. There's no Zinc.
-  - **Friendship:** +5/+3/+2 from Gen 2, through `levelUpFriendship`, so Soothe Bell and Luxury Ball count.
+  - **Friendship:** +5/+3/+2 from Gen 2, through `levelUpFriendship`, so Soothe Bell, Luxury Ball and being where it was met
+    (`metLocation` is `place`) count (Gen 3+).
   - **HP Up** raises current HP by the max HP gained.
 - **`applyPpUp(mon, moveIndex, 'pp_up' | 'pp_max', generation) → {ok, mon}`**: one PP Up, or all 3 with PP Max. Current PP rises by the max gained.
-  - Refused at 3 PP Ups, on a move whose max PP is under 5 (Sketch), and for PP Max before Gen 3.
+  - Refused at 3 PP Ups, on a move whose max PP is under 5 (Sketch; Gen 2 refuses Sketch by name), and for PP Max before Gen 3.
   - PP Up and PP Max are items in `src/items/` (`ITEM_IDS.PP_UP`, `PP_MAX`).
 
 `src/mechanics/pokerus.js` (pokeemerald `pokemon.c`):
@@ -138,5 +157,4 @@ battle `BattleRng`) or a `[0, 1)` function. None of these functions mutate their
 
 ## Known gaps
 
-- The met-location friendship bonus (pokeemerald adds 1 when the Pokémon is in the area where it was met) isn't modelled.
 - Gen 2 gender from the Attack DV isn't ported: Gen 1/2 gender is still rolled against the species ratio.

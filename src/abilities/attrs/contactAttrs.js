@@ -23,7 +23,8 @@ function contactRoll(p, percent, outOf) {
 /**
  * Static / Poison Point / Flame Body: 1 in 3 (`Random() % 3 == 0`, label `contactAbility`; 30% from
  * Gen 4) to give the attacker a status. The status is secondary and ability-caused: Shield Dust and Safeguard
- * don't stop it, an immunity ability stops it silently.
+ * don't stop it, an immunity ability stops it silently. The popup shows only when the status lands
+ * (`trySetStatus`'s `showAbility`).
  */
 export class ContactStatusAbAttr extends AbAttr {
   static key = 'ContactStatusAbAttr';
@@ -46,7 +47,7 @@ export class ContactStatusAbAttr extends AbAttr {
 
   apply(p) {
     return p.ctx.trySetStatus(p.user, this.status, {
-      source: p.holder, byAbility: true, sourceAbility: p.ability.id, fromSecondary: true,
+      source: p.holder, byAbility: true, sourceAbility: p.ability.id, fromSecondary: true, showAbility: true,
     });
   }
 }
@@ -82,7 +83,7 @@ export class EffectSporeAbAttr extends AbAttr {
     if (this.percent) r = p.ctx.rng.int(3, 'effectSpore') + 1;
     else do r = p.ctx.rng.int(4, 'effectSpore'); while (r === 0);
     return p.ctx.trySetStatus(p.user, SPORE_STATUS[r], {
-      source: p.holder, byAbility: true, sourceAbility: p.ability.id, fromSecondary: true,
+      source: p.holder, byAbility: true, sourceAbility: p.ability.id, fromSecondary: true, showAbility: true,
     });
   }
 }

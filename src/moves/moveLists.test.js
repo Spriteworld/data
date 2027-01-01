@@ -23,15 +23,16 @@ describe('moveTable', () => {
 });
 
 describe('movesForGen', () => {
-  test('list sizes: Sword / Shield drop 143 moves', () => {
-    expect([1, 2, 3, 4, 5, 6, 7, 8].map(g => movesForGen(g).length))
-      .toEqual([165, 251, 354, 467, 559, 619, 722, 663]);
+  test('list sizes: Sword / Shield drop 143 moves, Scarlet / Violet 81 more', () => {
+    expect([1, 2, 3, 4, 5, 6, 7, 8, 9].map(g => movesForGen(g).length))
+      .toEqual([165, 251, 354, 467, 559, 619, 722, 663, 683]);
     expect(MOVE_TABLE.filter(r => r.removedIn === 8)).toHaveLength(143);
+    expect(MOVE_TABLE.filter(r => r.removedIn === 9)).toHaveLength(81);
   });
 
   test('returns the same cached array; out-of-range gens clamp', () => {
     expect(movesForGen(3)).toBe(movesForGen(3));
-    expect(movesForGen(9)).toBe(movesForGen(LAST_MOVE_GEN));
+    expect(movesForGen(10)).toBe(movesForGen(LAST_MOVE_GEN));
     expect(movesForGen(0)).toBe(movesForGen(1));
   });
 
@@ -48,6 +49,13 @@ describe('movesForGen', () => {
     expect(pound.flags).not.toBe(MOVE_TABLE[0].flags);
   });
 
+  test('a move can be dropped in one generation and come back in the next', () => {
+    const has = (id, g) => movesForGen(g).some(m => m.id === id);
+    expect([7, 8, 9].map(g => has(464, g))).toEqual([true, false, true]); // Dark Void
+    expect([7, 8, 9].map(g => has(258, g))).toEqual([true, true, false]); // Hail
+    expect([8, 9].map(g => has(851, g))).toEqual([false, true]); // Tera Blast
+  });
+
   test('belly drum (Gen 2+)', () => {
     expect(movesForGen(1).find(m => m.id === 187)).toBeUndefined();
     const move = movesForGen(2).find(m => m.id === 187);
@@ -58,18 +66,18 @@ describe('movesForGen', () => {
     expect(move.flags).toEqual(['SNATCH']);
   });
 
-  test('hand fixes: Focus Punch priority -3, Switcheroo not implemented', () => {
+  test('hand fixes: Focus Punch priority -3, Switcheroo swaps items', () => {
     expect(movesForGen(3).find(m => m.name === 'focus punch').priority).toBe(-3);
-    expect(movesForGen(4).find(m => m.name === 'switcheroo').implemented).toBe(false);
+    expect(movesForGen(4).find(m => m.name === 'switcheroo').effect).toBe('TRICK');
   });
 });
 
 describe('allMoves', () => {
   test('every implemented move once, with its last generation\'s values', () => {
     const all = allMoves();
-    expect(all.some(m => m.name === 'switcheroo')).toBe(false);
+    expect(all.some(m => m.name === 'switcheroo')).toBe(true);
     expect(all.length).toBe(MOVE_TABLE.filter(r => r.implemented !== false).length);
     expect(all.find(m => m.id === 2)).toBe(movesForGen(7).find(m => m.id === 2));
-    expect(all.find(m => m.id === 1)).toBe(movesForGen(8).find(m => m.id === 1));
+    expect(all.find(m => m.id === 1)).toBe(movesForGen(9).find(m => m.id === 1));
   });
 });

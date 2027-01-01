@@ -24,8 +24,10 @@ export function itemIdFromName(name) {
  * item"). The item says what it does with it; the game does the doing.
  * @typedef {object} FieldContext
  * @property {boolean} inside - the player is indoors
- * @property {boolean} canBike - the map allows the Bicycle
+ * @property {boolean} canBike - the map allows the Bicycle (outdoors, and a few maps that are `inside`)
+ * @property {boolean} snowedIn - the snow is too heavy to get on a bike
  * @property {boolean} onBike
+ * @property {boolean} onCyclingRoad - the player is on the Cycling Road, where they can't get off the bike
  * @property {(on: boolean, kind?: 'bicycle'|'mach'|'acro') => void} setBike - get on a bike of a kind, or off it
  * @property {boolean} onSurf
  * @property {boolean} canSurfAhead - the tile the player faces is water the mount can go onto: no rock, wall,
@@ -38,12 +40,16 @@ export function itemIdFromName(name) {
  * @property {() => void} seekRematches - look for beaten trainers around the player who want to battle again
  * @property {boolean} routeTrackerOn - the pause screen lists the wild Pokémon around the player
  * @property {boolean} flyToRoutesOn - Fly can land on the routes the player has been to, not only in towns
+ * @property {boolean} jumpUpLedgesOn - the JUMP BOOTS are on: the player can jump up ledges
  * @property {boolean} canFly - the player is outdoors, in a world with places to fly to
  * @property {(opts?: {onCancel?: () => void}) => void} fly - choose a visited place on the map and go there
  * @property {boolean} canEscape - the player is inside a cave or building that Dig and an Escape Rope lead out of
  * @property {() => void} escape - go back to where the player came in
  * @property {(hm: string) => boolean} canUseHm - the player has the HM and its badge ('surf', 'fly')
  * @property {() => void} openTownMap
+ * @property {(screen: 'tm-case'|'berry-pouch') => void} openCase - show the bag's TMs and HMs, or its berries
+ * @property {() => void} openFameChecker
+ * @property {() => void} openTeachyTv
  * @property {number} coins - Game Corner coins in the Coin Case
  * @property {number} repelSteps - steps left of the Repel in effect (0 = none)
  * @property {(steps: number) => void} repel - keep weak wild Pokémon away for this many steps

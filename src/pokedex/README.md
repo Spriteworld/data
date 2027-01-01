@@ -5,11 +5,12 @@ what differs from its generation.
 
 | File | Export | Holds |
 |------|--------|-------|
-| `gen_1.js` … `gen_9.js` | `POKEDEX` | National dex of each generation: every species up to #151 … #1025, with that generation's values (no Fairy before gen_6, stat changes from the gen that made them). gen_3 … gen_7 carry every field; gen_1 / gen_2 what those games have; gen_8 types and stats; gen_9 adds Scarlet / Violet's catch rate, base EXP, growth, friendship and size |
+| `gen_1.js` … `gen_9.js` | `POKEDEX` | National dex of each generation: every species up to #151 … #1025, with that generation's values (no Fairy before gen_6, stat changes from the gen that made them). gen_3 … gen_7 carry every field; gen_1 / gen_2 what those games have; gen_8 types, stats and abilities; gen_9 adds Scarlet / Violet's catch rate, base EXP, growth, friendship and size, for its new species only |
 | `rby.js` … `sv.js`, `champions.js` | `GAME_DEX` | A game's regional dex in regional order, one line per entry: the regional `id`, `nat_dex_id`, `form` (only when not `''`) and the fields where the game differs from its generation's national entry (a Mega or regional form's types / stats / abilities, Black / White's Gen 5 differences, …) |
+| `passives.js` | `SPECIES_PASSIVES`, `getSpeciesPassive` | PokeRogue's passive ability per species, by national dex id (`scripts/gen-passives.mjs`) |
 | `gameDexes.js` | `GAME_DEXES`, `NATIONAL_DEXES`, `mergeGameDex`, `GAME_DEX_GENERATION` | Merges each `GAME_DEX` over its generation's national file into the full per-game dex (`{ id, ...national, nat_dex_id, form, ...own }`, nested values copied). Everything else reads these |
 
-All of them are generated from the decomps (`scripts/gen-species-*.mjs`, table in `docs/BattleRules.md`), except `champions.js`, which has no decomp and comes from Pokémon Showdown's data (`gen-species-champions.mjs`). The generators
+The dex files are generated (`scripts/gen-species-*.mjs`, table in `docs/BattleRules.md`): Gens 1–5 from the decomps, Gens 6–9 (and the types and stats of `gen_5.js`) from pokeemerald-expansion, and `champions.js`, which has no decomp, from Pokémon Showdown's data (`gen-species-champions.mjs`). The generators
 write the national file first and then the game files, diffed against it, through `scripts/lib/dexFile.mjs`
 (`writeDex`, `thinGameEntry`; `loadDex` reads a game file back merged). Don't hand-edit them: change the generator, or
 for a field no decomp has, the national entry.

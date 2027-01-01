@@ -34,7 +34,8 @@ const WEIGHT_POWER = [[10, 20], [25, 40], [50, 60], [100, 80], [200, 100]];
  * @param {import('../../mechanics/context.js').BattlerView} [user] - the move's user (Mold Breaker)
  */
 export function battlerWeight(b, user) {
-  const w = b.weight ?? 0;
+  const lost = (b.getTag?.('AUTOTOMIZED')?.layers ?? 0) * 100;
+  const w = lost ? Math.max(0.1, (b.weight ?? 0) - lost) : b.weight ?? 0;
   if (user && user !== b && ['MOLD_BREAKER', 'TURBOBLAZE', 'TERAVOLT'].some(k => abilityIs(user, k))) return w;
   if (abilityIs(b, 'HEAVY_METAL')) return w * 2;
   if (abilityIs(b, 'LIGHT_METAL')) return Math.max(0.1, Math.floor(w * 5) / 10);
@@ -348,8 +349,9 @@ export class BrickBreakAttr extends VariablePowerAttr {
     const side = user.side === 'player' ? 'enemy' : 'player';
     const a = ctx.removeSideCondition(side, SIDE_CONDITION.REFLECT, { silent: true });
     const b = ctx.removeSideCondition(side, SIDE_CONDITION.LIGHT_SCREEN, { silent: true });
-    if (a || b) ctx.message('wallShattered');
-    return a || b;
+    const veil = ctx.removeSideCondition(side, SIDE_CONDITION.AURORA_VEIL, { silent: true });
+    if (a || b || veil) ctx.message('wallShattered');
+    return a || b || veil;
   }
 }
 

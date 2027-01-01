@@ -31,6 +31,7 @@ const GEN7_DENOMS = [24, 8, 2, 1];
  * @property {number}  [power]         - Move power; 0 never crits (Gen 1/2 check this)
  * @property {number}  [highCrit]      - Move meta critStage (1 = high-crit move)
  * @property {boolean} [focusEnergy]   - Focus Energy / Dire Hit active
+ * @property {number}  [extraStages]   - Gen 3+: further stages (Dragon Cheer: 1, or 2 for a Dragon type)
  * @property {string}  [holdEffect]    - Attacker hold effect key, e.g. 'SCOPE_LENS', 'LUCKY_PUNCH', 'STICK'
  * @property {string}  [species]       - Attacker species name (for Lucky Punch / Stick)
  * @property {number}  [baseSpeed]     - Gen 1 only: attacker's base Speed
@@ -74,7 +75,7 @@ export function getCritChance(p, generation = 3) {
   }
 
   const raw = (p.focusEnergy ? 2 : 0) + (p.highCrit ? 1 : 0)
-    + (is(p.holdEffect, 'SCOPE_LENS') ? 1 : 0) + (speciesCritItem(p) ? 2 : 0) + (atkAbility.has('SUPER_LUCK') ? 1 : 0);
+    + (p.extraStages ?? 0) + (is(p.holdEffect, 'SCOPE_LENS') ? 1 : 0) + (speciesCritItem(p) ? 2 : 0) + (atkAbility.has('SUPER_LUCK') ? 1 : 0);
   const denoms = { gen3: GEN3_DENOMS, gen6: GEN6_DENOMS, gen7: GEN7_DENOMS }[system];
   const stage = Math.min(raw, denoms.length - 1);
   return { stage, threshold: blocked ? 0 : 1, outOf: denoms[stage] };

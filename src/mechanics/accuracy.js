@@ -1,9 +1,9 @@
 import { ACCURACY_STAGE_RATIOS, STAT_STAGE_RATIOS_GEN1_2, clampStage } from './statStages.js';
-import { genNumber, idiv, is } from './util.js';
+import { genNumber, idiv, is, normalizeKey } from './util.js';
 import { isPhysicalMove } from './moveKind.js';
 import { feature } from './features.js';
 import { abilitySet, readStage, targetAbilities } from './abilityDamage.js';
-import { isIcy, isRainy, isSunny, weatherFor, WEATHER } from '../weather.js';
+import { isIcy, isRainy, isSunny, weatherFor, FOG_ACCURACY } from '../weather.js';
 
 /**
  * Accuracy check.
@@ -16,7 +16,7 @@ import { isIcy, isRainy, isSunny, weatherFor, WEATHER } from '../weather.js';
  *   Foresight and evasion ≥ accuracy the stages are skipped entirely (the faithfulBugsGen2 battle
  *   feature; off, Foresight just ignores the evasion stage); Bright Powder
  *   subtracts its raw param (20 out of 256, not a percentage) afterwards; an accuracy of exactly 255 always hits.
- * Thunder in rain (Gen 2+; pokecrystal BattleCommand_CheckHit .ThunderRain, pokeemerald
+ * Thunder in rain (pokecrystal BattleCommand_CheckHit .ThunderRain, pokeemerald
  *   AccuracyCalcHelper) never misses: no stages, no roll, no rng call. The engine passes no
  *   weather while Cloud Nine / Air Lock suppress it.
  * Gen 3+ (pokeemerald Cmd_accuracycheck): stage index = acc + 6 − eva (Foresight: acc
@@ -24,7 +24,8 @@ import { isIcy, isRainy, isSunny, weatherFor, WEATHER } from '../weather.js';
  *   sandstorm ×0.8, Hustle on physical moves ×0.8, Bright Powder / Lax Incense
  *   ×(100−param)/100. Hit if Random()%100 + 1 ≤ calc.
  * Later weather: Hurricane (Gen 5) never misses in rain like Thunder; with the useModernBlizzard battle feature
- *   (Gen 4+) Blizzard never misses in hail or snow; fog (Gen 4, pokeplatinum) ×6/10 after Sand Veil / Snow Cloak.
+ *   (Gen 4+) Blizzard never misses in hail or snow; fog ×7/10 and light fog
+ *   ×9/10 (weather.js FOG_ACCURACY; pokeplatinum's fog is ×6/10), after Sand Veil / Snow Cloak, and in Gen 1/2 too.
  *   Heavy rain counts as rain and extremely harsh sunlight as sun. The attacker's weather decides Thunder,
  *   Hurricane and Blizzard: a Utility Umbrella holder's Thunder neither always hits in rain nor drops in sun.
  * Gen 4 / 5 abilities (always on; Gen 1/2 have no abilities): No Guard on either side never misses;
@@ -44,7 +45,7 @@ import { isIcy, isRainy, isSunny, weatherFor, WEATHER } from '../weather.js';
  * @property {boolean} [foresight]      - Defender identified (Foresight / Odor Sleuth)
  * @property {string}  [moveType]
  * @property {string}  [moveCategory] - Hustle with the physicalSpecialSplit battle feature
- * @property {string}  [moveEffect]     - Decomp effect name ('THUNDER': never misses in rain, Gen 2+; 50% in sun, Gen 3+)
+ * @property {string}  [moveEffect]     - Decomp effect name ('THUNDER': never misses in rain; 50% in sun, Gen 3+)
  * @property {number}  [moveId]         - Hurricane (rain / sun like Thunder) and Blizzard (icy weather) by id
  * @property {string}  [weather]        - Effective weather (null when suppressed): a data WEATHER key
  * @property {string}  [attackerHoldEffect] - Utility Umbrella: the attacker's moves ignore sun and rain
@@ -87,15 +88,16 @@ export function getHitChance(p, generation = 3) {
   const gen = genNumber(generation);
   if (!p.accuracy) return { alwaysHit: true, threshold: 1, outOf: 1 };
   const atkWeather = weatherFor(p.weather, p.attackerHoldEffect);
-  if (gen >= 2 && isRainy(atkWeather) && thunderLike(p)) return { alwaysHit: true, threshold: 1, outOf: 1 };
+  if (isRainy(atkWeather) && thunderLike(p)) return { alwaysHit: true, threshold: 1, outOf: 1 };
   if (isIcy(atkWeather) && p.moveId === BLIZZARD && feature(generation, 'useModernBlizzard')) {
     return { alwaysHit: true, threshold: 1, outOf: 1 };
   }
   const accStage = p.accStage ?? 0;
   const evaStage = p.evaStage ?? 0;
+  const fog = acc => idiv(acc * (FOG_ACCURACY[normalizeKey(p.weather)] ?? 100), 100);
 
   if (gen === 1) {
-    const acc = scale255(toByte(p.accuracy), STAT_STAGE_RATIOS_GEN1_2, accStage, evaStage);
+    const acc = fog(scale255(toByte(p.accuracy), STAT_STAGE_RATIOS_GEN1_2, accStage, evaStage));
     return { alwaysHit: acc >= 255 && !feature(generation, 'faithfulBugsGen1'), threshold: acc, outOf: 256 };
   }
 
@@ -105,6 +107,7 @@ export function getHitChance(p, generation = 3) {
     else if (!feature(generation, 'faithfulBugsGen2')) acc = scale255(acc, ACCURACY_STAGE_RATIOS, accStage, 0);
     else if (evaStage < accStage) acc = scale255(acc, ACCURACY_STAGE_RATIOS, accStage, evaStage);
     if (brightPowder(p.defenderHoldEffect)) acc = Math.max(0, acc - (p.defenderHoldParam ?? 20));
+    acc = fog(acc);
     return { alwaysHit: acc === 255, threshold: acc, outOf: 256 };
   }
 
@@ -123,7 +126,7 @@ export function getHitChance(p, generation = 3) {
   if (atkAbility.has('VICTORY_STAR') || abilitySet(p.attackerAllyAbilities).has('VICTORY_STAR')) calc = idiv(calc * 110, 100);
   if (is(p.weather, 'SANDSTORM') && defAbility.has('SAND_VEIL')) calc = idiv(calc * 80, 100);
   if (isIcy(p.weather) && defAbility.has('SNOW_CLOAK')) calc = idiv(calc * 80, 100);
-  if (is(p.weather, WEATHER.FOG)) calc = idiv(calc * 6, 10);
+  calc = fog(calc);
   if (p.defenderConfused && defAbility.has('TANGLED_FEET')) calc = idiv(calc * 50, 100);
   // Hustle cuts physical moves: by type, or by category with the physicalSpecialSplit battle feature.
   const physical = isPhysicalMove(p.moveCategory, p.moveType, generation);

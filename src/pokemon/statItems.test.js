@@ -23,6 +23,10 @@ describe('applyVitamin (Gen 3)', () => {
     expect(applyVitamin(mon({ friendship: 50, item: 'soothe_bell' }), 'iron', 3).mon.friendship).toBe(57);
     expect(applyVitamin(mon({ friendship: 50, ball: 'luxury_ball' }), 'iron', 3).mon.friendship).toBe(56);
     expect(applyVitamin(mon({ friendship: 255 }), 'iron', 3).mon.friendship).toBe(255);
+    const met = mon({ friendship: 50, metLocation: 'ROUTE 1' });
+    expect(applyVitamin(met, 'iron', 3, { place: 'ROUTE 1' }).mon.friendship).toBe(56);
+    expect(applyVitamin(met, 'iron', 3, { place: 'ROUTE 2' }).mon.friendship).toBe(55);
+    expect(applyVitamin(mon({ friendship: 50 }), 'iron', 3).mon.friendship).toBe(55);
   });
 
   test('refused at 100 in the stat; capped at 100', () => {

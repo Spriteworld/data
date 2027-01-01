@@ -469,13 +469,13 @@ describe('AddTagAttr', () => {
 });
 
 describe('TrapAttr', () => {
-  test('binds for 2–5 ticks after a damaging hit', () => {
+  test('stores 3–6 turns after a damaging hit (2–5 ticks)', () => {
     const s = setup({ rng: [3] });
     const wrap = move('wrap');
     const a = new TrapAttr();
     expect(a.canApply(params(s, wrap, { damage: 5 }))).toBe(true);
     a.apply(params(s, wrap, { damage: 5 }));
-    expect(s.target.getTag(VOLATILE.BOUND)).toEqual({ turns: 5, moveId: wrap.id, sourceIndex: 0 });
+    expect(s.target.getTag(VOLATILE.BOUND)).toEqual({ turns: 6, moveId: wrap.id, sourceIndex: 0 });
     expect(a.canApply(params(s, wrap, { damage: 5 }))).toBe(false);
     expect(a.canApply(params(setup(), wrap, { damage: 0 }))).toBe(false);
   });
@@ -549,12 +549,12 @@ describe('ExplodeAttr / FirstTurnOnlyAttr', () => {
     expect(a.canApply(params(s, move('explosion')))).toBe(false);
   });
 
-  test('Fake Out fails after the first turn', () => {
+  test('Fake Out fails after the first turn it can be chosen on', () => {
     const a = new FirstTurnOnlyAttr();
-    const first = params(setup(), move('fake out'));
+    const first = params(setup({ user: { turnsOnField: 1, firstTurnOut: true } }), move('fake out'));
     a.apply(first);
     expect(first.fail).toBeUndefined();
-    const later = params(setup({ user: { turnsOnField: 1 } }), move('fake out'));
+    const later = params(setup({ user: { turnsOnField: 1, firstTurnOut: false } }), move('fake out'));
     a.apply(later);
     expect(later.fail).toBe(true);
   });
@@ -564,7 +564,7 @@ describe('getEffectAttrs', () => {
   test('canonicalEffect fixes Gen 1/2 effect names by move id', () => {
     expect(canonicalEffect(move('rest', 2))).toBe('REST');
     expect(canonicalEffect(move('dig', 1))).toBe('SEMI_INVULNERABLE');
-    expect(canonicalEffect({ id: 1, effect: null })).toBe('HIT');
+    expect(canonicalEffect({ id: 1, effect: null })).toBeNull();
   });
 
   test('stat effects come from the effect name', () => {
@@ -587,6 +587,12 @@ describe('getEffectAttrs', () => {
   test('Sky Attack flinches only from Gen 3', () => {
     expect(move('sky attack').attrs.map(a => a.constructor.key)).toEqual(['ChargeAttr', 'FlinchAttr']);
     expect(move('sky attack', 2).attrs.map(a => a.constructor.key)).toEqual(['ChargeAttr']);
+  });
+
+  test.each([4, 5, 6, 7, 8, 9])('Gen %i: every move but the Z-Moves and Max Moves has attrs', (gen) => {
+    const signature = id => (id >= 622 && id <= 658) || (id >= 695 && id <= 703) || id === 719 || (id >= 723 && id <= 728)
+      || id === 743 || (id >= 757 && id <= 774) || id === 1000;
+    expect(getAllMoveDefs(gen).filter(def => !signature(def.id) && !Array.isArray(def.attrs)).map(def => `${def.id}:${def.name}`)).toEqual([]);
   });
 
   test.each([1, 2, 3])('Gen %i: every move has attrs (plain damage = an empty list)', (gen) => {

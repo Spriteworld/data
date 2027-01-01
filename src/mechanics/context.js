@@ -21,6 +21,8 @@
  * @property {number}   maxHp
  * @property {string[]} types
  * @property {string|null} ability   - Upper-snake ability key (null in Gen 1–2)
+ * @property {string|null} [passive] - Its PokeRogue passive's ability key
+ * @property {string|null} [teraType] - Its type once Terastallized, or null
  * @property {string|null} item      - Held item id in data's snake_case ('kings_rock'), or null
  * @property {string|null} holdEffect - Its hold effect (items/held getHeldItem: 'FLINCH'), null with no item or no effect
  * @property {string|null} nature    - Upper-snake nature key ('ADAMANT'; null in Gen 1–2)
@@ -35,6 +37,7 @@
  * @property {boolean}  fainted
  * @property {number[]} moveIds
  * @property {number}   turnsOnField - Full turns since the battler came in (0 on its first turn)
+ * @property {boolean}  firstTurnOut - It hasn't had a turn of its own before this one: the battle's first, or the one after it came in (Fake Out)
  * @property {boolean}  isFirstTurn  - It switched in during the current turn and hasn't yet passed an end of turn
  *   (pokeemerald `isFirstTurn`; battle-start leads and end-of-turn replacements are false at their first end of turn; Speed Boost)
  * @property {string|null} [form]    - Current form key (Castform: 'SUNNY' / 'RAINY' / 'SNOWY'; null for the base form)
@@ -67,7 +70,7 @@
  *   Deal damage (clamped to current HP); returns the HP actually lost.
  * @property {function(BattlerView, number, {cause?:string, source?:BattlerView, silent?:boolean}=): number} heal
  *   Restore HP (clamped to max); returns the HP actually gained.
- * @property {function(BattlerView, string, {source?:BattlerView, turns?:number, fromSecondary?:boolean, moveType?:string, announceFailure?:boolean, silent?:boolean, ignoreImmunity?:boolean, certain?:boolean, byAbility?:boolean, sourceAbility?:string}=): boolean} trySetStatus
+ * @property {function(BattlerView, string, {source?:BattlerView, turns?:number, fromSecondary?:boolean, moveType?:string, announceFailure?:boolean, silent?:boolean, ignoreImmunity?:boolean, certain?:boolean, byAbility?:boolean, sourceAbility?:string, showAbility?:boolean}=): boolean} trySetStatus
  *   Apply a non-volatile status; false when blocked (already statused, type/ability immunity, Safeguard …).
  *   `announceFailure` shows why it failed ("is already paralyzed!"); `silent` skips the success message.
  * @property {function(BattlerView, {silent?:boolean}=): boolean} cureStatus
@@ -91,7 +94,7 @@
  *   - `{turns}` for screens / Mist / Safeguard; `{layers: 1, maxLayers}` stacks Spikes. False when already up / at the cap
  * @property {function('player'|'enemy', string, {silent?:boolean}=): boolean} removeSideCondition
  * @property {function(number, string, object=, {source?:BattlerView}=): boolean} addSlotEffect
- *   Per-field-position effect (SIDE_CONDITION.FUTURE_SIGHT / WISH) on battler index `index`; it stays
+ *   Per-field-position effect (SIDE_CONDITION.FUTURE_SIGHT / WISH / HEALING_WISH) on battler index `index`; it stays
  *   when the battler there switches. `{turns}` counts end-of-turns. False when one is already there
  * @property {function(number, string): object|undefined} slotEffect - Effect state on a position
  * @property {function(BattlerView, string[]): void} setTypes - Conversion / Camouflage
@@ -99,11 +102,11 @@
  * @property {function('player'|'enemy', {source?:BattlerView}=): void} cureTeam - Heal Bell / Aromatherapy: cure the whole party
  * @property {function(number): void} scatterCoins - Pay Day: money picked up after the battle
  * @property {function(BattlerView, number, number): number} reducePp
+ *   Spite: take PP from the move in a slot; returns the PP actually removed
  * @property {function(BattlerView, number, number): number} restorePp - Give a move slot PP back (capped at max; Leppa Berry)
  * @property {function(BattlerView): void} consumeItem - The held item is used up for good: item null in battle and in the
  *   party, usedItem set (Recycle), `item:consume` event
  * @property {function(): void} doublePrize - Amulet Coin: the trainer's prize money is doubled
- *   Spite: take PP from the move in a slot; returns the PP actually removed
  * @property {function(string, object=): boolean} addFieldCondition
  * @property {'wild'|'trainer'} battleType
  * @property {boolean} [canFlee] - Teleport and Roar / Whirlwind can end the battle (default: a wild battle). False
@@ -113,6 +116,8 @@
  *   benched Pokémon (rng label `forceSwitch`), print "X was dragged out!", then entry hazards; returns its view
  * @property {function(BattlerView): void} endBattle - Roar / Teleport in a wild battle: this battler leaves and
  *   the battle ends (`run` when it is the player's, `fled` when it is the wild Pokémon)
+ * @property {function(BattlerView): boolean} pivot - U-turn, Gen 8 Teleport: queue a plain switch of the user; false with no
+ *   replacement
  * @property {function(BattlerView): void} batonPass - Queue the Baton Pass switch (the engine asks for the replacement)
  * @property {function(BattlerView): BattlerView[]} partyMembers - The whole party in order, including the battler (Beat Up)
  * @property {function(BattlerView, BattlerView, object): boolean} rollCrit - Roll a critical hit for this move (Beat Up)

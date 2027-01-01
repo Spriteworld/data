@@ -35,15 +35,15 @@ Mechanics.isSunny(WEATHER.HARSH_SUN);      // true
 
 | Path | What's there |
 |---|---|
-| `src/pokedex/`, `src/dex/` | Species data per generation, `getBattleSpecies`, the `GEN_N` configs, world dexes (`createDex`) |
+| `src/pokedex/`, `src/dex/` | Species data per generation, `getBattleSpecies`, the `GEN_N` configs, world dexes (`createDex`), Pokédex texts, habitats and formes |
 | `src/moves/` | Move table (`moveTable.js`, latest-gen values) plus per-gen overrides (`genOverrides.js`), `getMoveDef`, move attrs |
 | `src/abilities/` | Abilities and their attrs (Gen 3, Gens 4–5, later ones) |
 | `src/items/` | Bag items (`Items`, `ITEM_IDS`), balls, battle item effects, held items (`getHeldItem`) |
 | `src/mechanics/` | Formulas and rules: accuracy, crits, damage, turn order, catch, EXP, status, features, rulesets |
-| `src/weather.js` | Weather keys and families: Gen 3's four, fog, the Gen 6 primal weathers, Gen 9 snow; rocks, Utility Umbrella |
+| `src/weather.js` | Weather keys and families: Gen 3's four, fog, the Gen 6 primal weathers, Gen 9 snow, the map-only ones (light fog, wind, volcanic ash); rocks, Utility Umbrella |
 | `src/pokemon/` | Stored Pokémon (`buildStoredMon`), stats, natures, the damage formula |
-| `src/types/`, `src/learnsets/` | Type charts per generation, level-up learnsets |
-| `scripts/` | Generators that build tables from the decomps |
+| `src/types/`, `src/learnsets/` | Type charts per generation; level-up, TM / HM, tutor and egg-move learnsets |
+| `scripts/` | Generators that build tables from the decomps, pokeemerald-expansion, PokeRogue and Pokémon Showdown |
 
 ## Docs
 

@@ -1,10 +1,12 @@
 import FakeRng from './FakeRng.js';
 import { battlerIndexOf, compareFieldIndex, sideOfIndex, slotOfIndex, isAdjacentIndex } from '../../battleEnums.js';
-import { changeStage } from '../statStages.js';
+import { changeStage, applyStatStage } from '../statStages.js';
 import { isStatusImmuneByType } from '../status.js';
 import { normalizeKey } from '../util.js';
 import { abilityStatDelta } from '../abilityDamage.js';
 import applyAbAttrs from '../../abilities/applyAbAttrs.js';
+import { isGrounded } from '../grounded.js';
+import { TERRAINS } from '../../fieldConditions.js';
 import { getHeldItem } from '../../items/held/heldItems.js';
 import { weatherChangeBlocked } from '../../weather.js';
 
@@ -64,6 +66,9 @@ export default class FakeBattleContext {
     this.messages = [];
     /** [battlerIndex, abilityKey] for every `showAbility` call. */
     this.shownAbilities = [];
+    /** What carries over between moves (BattleContext.memory). */
+    this.memory = opts.memory ?? {};
+    this.turnNumber = opts.turnNumber ?? 1;
     this.log = [];
   }
 
@@ -90,6 +95,7 @@ export default class FakeBattleContext {
       status: null,
       moveIds: [],
       turnsOnField: 0,
+      firstTurnOut: true,
       isFirstTurn: false,
       form: null,
       weight: 50,
@@ -142,6 +148,9 @@ export default class FakeBattleContext {
     Object.defineProperty(b, 'fainted', { get: () => b.hp <= 0, enumerable: true });
     b.hasTag = tag => tag in b.tags;
     b.getTag = tag => b.tags[tag];
+    b.staged = stat => applyStatStage(b.stats[stat], b.stages[stat] ?? 0, this.generation);
+    b.canUseItem ??= true;
+    b.usedMoveIds ??= [];
     this.battlers.set(index, b);
     return b;
   }
@@ -193,6 +202,7 @@ export default class FakeBattleContext {
     if (!opts.byAbility && this.sideConditions[target.side].SAFEGUARD && opts.source && opts.source.side !== target.side) return false;
     const kind = statusKind(status);
     if (!opts.ignoreImmunity && isStatusImmuneByType(kind, target.types, this.generation, { moveType: opts.fromSecondary ? opts.moveType : undefined })) return false;
+    if (opts.showAbility) this.showAbility(opts.source, opts.sourceAbility);
     target.status = status;
     if (opts.turns !== undefined) target.statusTurns = opts.turns;
     this.log.push(['status', target.index, status]);
@@ -347,9 +357,93 @@ export default class FakeBattleContext {
 
   addFieldCondition(condition, state = {}) {
     if (condition in this.fieldConditions) return false;
+    if (TERRAINS.includes(condition)) for (const t of TERRAINS) delete this.fieldConditions[t];
     this.fieldConditions[condition] = state;
     this.log.push(['field', condition]);
     return true;
+  }
+
+  fieldCondition(condition) { return this.fieldConditions[condition] ?? null; }
+
+  get fieldTerrain() { return TERRAINS.find(t => t in this.fieldConditions) ?? null; }
+
+  removeFieldCondition(condition) {
+    if (!(condition in this.fieldConditions)) return false;
+    delete this.fieldConditions[condition];
+    this.log.push(['fieldEnd', condition]);
+    return true;
+  }
+
+  sideCondition(side, condition) { return this.sideConditions[side][condition] ?? null; }
+
+  swapSideConditions(list) {
+    const { player, enemy } = this.sideConditions;
+    for (const c of list) {
+      const [a, b] = [player[c], enemy[c]];
+      delete player[c];
+      delete enemy[c];
+      if (b) player[c] = b;
+      if (a) enemy[c] = a;
+    }
+    this.log.push(['swapSides']);
+  }
+
+  activeBattlers() { return this.fieldOrder().filter(b => !b.fainted); }
+
+  isGrounded(b) { return isGrounded(b, { gravity: 'GRAVITY' in this.fieldConditions }); }
+
+  speedOf(b) { return b.staged('speed'); }
+
+  setStats(b, stats) {
+    Object.assign(b.stats, stats);
+    this.log.push(['setStats', b.index, { ...stats }]);
+  }
+
+  eatBerry(b, item) {
+    b.ateBerry = true;
+    this.log.push(['eatBerry', b.index, item]);
+  }
+
+  /** The move a battler has still to use this turn (Fake: `queued`, a MoveDef). */
+  queuedMove(b) { return b.queued ?? null; }
+
+  /** The foe the user's move is aimed at (Fake: `aim`, else the first foe). */
+  commandTarget(b) { return b.aim ?? this.opponents(b)[0] ?? null; }
+
+  moveNext(b) { return this.reorder('moveNext', b); }
+
+  moveLast(b) { return this.reorder('moveLast', b); }
+
+  reorder(name, b) {
+    if (!b.queued) return false;
+    this.log.push([name, b.index]);
+    return true;
+  }
+
+  moveUp(b, moveId) { this.log.push(['moveUp', b.index, moveId]); }
+
+  instruct(b) {
+    this.log.push(['instruct', b.index]);
+    return true;
+  }
+
+  swapWithAlly(b) {
+    if (!this.allies(b).length) return false;
+    this.log.push(['swapWithAlly', b.index]);
+    return true;
+  }
+
+  pivot(b) {
+    if (!this.hasReplacement(b)) return false;
+    this.log.push(['pivot', b.index]);
+    return true;
+  }
+
+  releaseSkyDrop(b) {
+    if (!b) return;
+    delete b.tags.SKY_DROPPED;
+    delete b.tags.SEMI_INVULNERABLE;
+    this.log.push(['releaseSkyDrop', b.index]);
   }
 
   forceSwitch(target) {
@@ -429,9 +523,10 @@ export default class FakeBattleContext {
     this.log.push(['setItem', b.index, b.item, opts.knockedOff ? 'knockOff' : opts.permanent ? 'permanent' : 'battle']);
   }
 
-  consumeItem(b) {
+  consumeItem(b, opts = {}) {
     const item = b.item;
     if (!item) return;
+    if (opts.eaten !== false && /_BERRY$/i.test(item)) b.ateBerry = true;
     b.item = null;
     b.usedItem = item;
     this.log.push(['consumeItem', b.index, item]);

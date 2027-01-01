@@ -13,7 +13,7 @@ export const HM_MOVES = {
 };
 
 /**
- * True when a move is an HM move in this generation (Gen 4+ use the Gen 3 list for now).
+ * True when a move is an HM move in this generation (later generations use the Gen 3 list).
  * @param {number} moveId
  * @param {number|object} [generation=3]
  */

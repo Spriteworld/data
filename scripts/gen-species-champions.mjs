@@ -14,8 +14,8 @@
  *   - one entry per usable species and form, in national order with forms after their species. The game has no
  *     dex numbering of its own, so `id` is the position in that list (from 1).
  *   - base species: gen_9's types, stats, base EXP, growth, catch rate, friendship and size (the decomp-built
- *     values; --check lists where Showdown disagrees), plus Showdown's abilities, gender, egg groups and colour,
- *     which gen_9 doesn't carry, and Showdown's height / weight where gen_9 has none (species not in SV).
+ *     values; --check lists where Showdown disagrees), plus Showdown's abilities (the same as gen_9's), and its
+ *     gender, egg groups and colour, which gen_9 doesn't carry, and Showdown's height / weight where gen_9 has none (species not in SV).
  *   - formes with no formats-data entry take their species' legality: those with data of their own (Meowstic-F) are
  *     listed too.
  *   - forms (Megas, regional forms, named formes): Showdown's types, stats, abilities, gender, egg groups,
@@ -59,7 +59,7 @@ const usable = Object.keys(FORMATS).filter(k => !FORMATS[k].isNonstandard)
   .flatMap((k, i) => [[k, i], ...inheritedFormes(k).map(f => [f, i + 0.5])])
   .sort(([a, i], [b, j]) => (POKEDEX[a]?.num ?? 0) - (POKEDEX[b]?.num ?? 0) || i - j).map(([k]) => k);
 
-const upper = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[^A-Z0-9]+/g, '_').replace(/^_|_$/g, '');
+const upper = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/['’]/g, '').toUpperCase().replace(/[^A-Z0-9]+/g, '_').replace(/^_|_$/g, '');
 const STAT = { hp: 'HP', atk: 'ATTACK', def: 'DEFENSE', spa: 'SPECIAL_ATTACK', spd: 'SPECIAL_DEFENSE', spe: 'SPEED' };
 const statsOf = s => Object.fromEntries(Object.entries(STAT).map(([k, v]) => [v, s.baseStats[k]]));
 const femaleOf = s => (s.gender === 'N' ? -1 : s.gender === 'M' ? 0 : s.gender === 'F' ? 100

@@ -196,15 +196,15 @@ function movesById(game) {
  * @param {number} speciesId - National dex id
  * @param {number} level
  * @param {number|object} generation
- * @param {string} game - a GAMES value; picks the move data (names, PP)
+ * @param {string} game - a GAMES value; picks the move data (names, PP) and FireRed's or LeafGreen's own learnsets
  * @returns {Array<{name: string, pp: {max: number, current: number}}>|null} null when there is no learnset to use
  */
 export function buildMovesFromLevelUp(speciesId, level, generation, game) {
-  const learnset = getLevelUpLearnset(speciesId, generation);
+  const learnset = getLevelUpLearnset(speciesId, generation, game);
   const byId = movesById(game);
   const known = [];
   for (const [lvl, moveId] of learnset) {
-    if (lvl > level) continue;
+    if (lvl > level || lvl === 0) continue; // level 0: learned only on evolving
     const move = byId.get(moveId);
     if (!move || known.includes(move)) continue;
     if (known.length === 4) known.shift();
@@ -337,19 +337,19 @@ export function buildMon(species, level, overrides = {}) {
     let personality = mon.personality;
     if (personality == null) {
       personality = solvePersonality({
-        rng16, tid, sid, shiny: forceShiny, nature: mon.nature, gender: mon.gender, genderField, generation: gen,
+        rng16, tid, sid, shiny: forceShiny, nature: mon.nature, gender: mon.gender, genderField, generation: rules,
       });
       // A stuck rng (tests) gives no match: take one roll and let the overrides stand.
       if (personality == null) {
         personality = ((rng16() << 16) | rng16()) >>> 0;
         if (forceShiny === true) personality = ((personality & 0xFFFF0000) | ((tid ^ sid ^ (personality >>> 16)) & 0xFFFF)) >>> 0;
-        if (forceShiny === false && shinyValue(tid, sid, personality) < shinyThreshold(gen)) personality ^= 0x80000000;
+        if (forceShiny === false && shinyValue(tid, sid, personality) < shinyThreshold(rules)) personality ^= 0x80000000;
         personality >>>= 0;
       }
     }
     const gender = mon.gender ?? genderFromPersonality(personality, genderField) ?? rollGender(genderField, rng);
     const abilityEntry = femaleForm && gender === GENDERS.FEMALE ? femaleForm : speciesEntry;
-    const abilities = (abilityEntry?.abilities ?? []).filter(a => !a.hidden);
+    const abilities = (abilityEntry?.abilities ?? []).filter(a => !a.hidden && !a.later);
     const slot = abilities.length > 1 ? abilitySlotFromPersonality(personality) : 0;
     const out = {
       game,
@@ -366,7 +366,7 @@ export function buildMon(species, level, overrides = {}) {
       ivs:         mon.ivs ?? rollIVs(),
       evs:         mon.evs ?? rollEVs(),
     };
-    out.isShiny = isShiny(out, gen);
+    out.isShiny = isShiny(out, rules);
     return out;
   }
 
@@ -389,7 +389,7 @@ export function buildMon(species, level, overrides = {}) {
     }
     // Caller override > species gender data (fixed, or rolled by ratio) > random M/F.
     out.gender = mon.gender ?? rollGender(speciesEntry?.gender, rng);
-    out.isShiny = isShiny(out, gen);
+    out.isShiny = isShiny(out, rules);
     return out;
   }
 

@@ -27,6 +27,7 @@ import { solvePersonality, natureFromPersonality, genderFromPersonality } from '
  * @typedef {object} StoredMon
  * @property {number} pid - character's identity for the Pokémon (battle passes it through)
  * @property {number} species - national dex id
+ * @property {string} [forme] - which of its species' formes it is ('ATTACK', dex/formeLookup.js); unset = the plain one
  * @property {number} level
  * @property {number} [exp]
  * @property {string} [nickname]
@@ -36,6 +37,7 @@ import { solvePersonality, natureFromPersonality, genderFromPersonality } from '
  * @property {string|null} nature - NATURES name (Gen 3+: `personality % 25`)
  * @property {string|null} gender - GENDERS value
  * @property {string|null} ability - ability name (upper snake), null before Gen 3
+ * @property {0|1|'hidden'} [abilitySlot] - the slot of its species' abilities its own is in, set when it evolves
  * @property {string|null} [item] - held item id
  * @property {number} [hp] - current HP; unset = full
  * @property {string|null} [status]
@@ -195,7 +197,7 @@ export function normalizeMon(mon, { generation, player, rng = Math.random } = {}
     const wasShiny = !!(mon.shiny ?? mon.isShiny);
     const p = solvePersonality({
       rng16: r16, tid: out.tid, sid: out.sid, shiny: wasShiny,
-      nature: out.nature ?? undefined, gender: out.gender ?? undefined, genderField, generation: gen,
+      nature: out.nature ?? undefined, gender: out.gender ?? undefined, genderField, generation: generation ?? gen,
     });
     if (p != null) {
       out.personality = p;

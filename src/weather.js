@@ -5,6 +5,9 @@
  * Primordial Sea's heavy rain, Delta Stream's strong winds) and Gen 9 snow. A rule that reads sun also reads
  * extremely harsh sunlight, one that reads rain also reads heavy rain, and hail and snow are both icy weather
  * (pokeemerald-expansion B_WEATHER_SUN / B_WEATHER_RAIN / B_WEATHER_ICY_ANY).
+ *
+ * Light fog, wind and volcanic ash are Spriteworld's own: no move or ability sets them, only the map a battle is on.
+ * A battle may start in any weather, whatever its generation (docs/BattleRules.md).
  */
 export const WEATHER = {
   SUN: 'SUN',
@@ -13,6 +16,9 @@ export const WEATHER = {
   HAIL: 'HAIL',
   SNOW: 'SNOW',
   FOG: 'FOG',
+  LIGHT_FOG: 'LIGHT_FOG',
+  WIND: 'WIND',
+  ASH: 'ASH',
   HARSH_SUN: 'HARSH_SUN',
   HEAVY_RAIN: 'HEAVY_RAIN',
   STRONG_WINDS: 'STRONG_WINDS',
@@ -74,6 +80,30 @@ export const isWeather = w => !!key(w) && key(w) !== WEATHER.NONE;
 export function weatherFor(weather, holdEffect) {
   if (key(holdEffect) === 'UTILITY_UMBRELLA' && (isSunny(weather) || isRainy(weather))) return null;
   return weather || null;
+}
+
+// ─── The map's weathers ─────────────────────────────────────────────────────
+
+/** Accuracy in fog, in percent (pokeplatinum's fog is 60). */
+export const FOG_ACCURACY = Object.freeze({ [WEATHER.LIGHT_FOG]: 90, [WEATHER.FOG]: 70 });
+
+/** Chance (%) each turn that volcanic ash burns a Pokémon it hurts. */
+export const ASH_BURN_CHANCE = 10;
+
+/**
+ * What wind and volcanic ash do to a move's damage, as [num, den]: a Pokémon on the ground (no Flying type, no
+ * Levitate) does 35% less in wind; Fire moves do 10% more in ash.
+ * @param {string|null} weather - the effective weather
+ * @param {string} moveType
+ * @param {{types?: string[], ability?: string|string[]}} attacker
+ * @returns {[number, number]}
+ */
+export function mapWeatherDamageMod(weather, moveType, attacker) {
+  if (key(weather) === WEATHER.ASH) return key(moveType) === 'FIRE' ? [110, 100] : [1, 1];
+  if (key(weather) !== WEATHER.WIND) return [1, 1];
+  const airborne = (attacker?.types ?? []).some(t => key(t) === 'FLYING')
+    || [attacker?.ability].flat().some(a => key(a) === 'LEVITATE');
+  return airborne ? [1, 1] : [65, 100];
 }
 
 // ─── Sources ────────────────────────────────────────────────────────────────

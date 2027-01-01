@@ -11,11 +11,11 @@ describe('resolveFeatures', () => {
     expect(defaultFeatures(3)).toMatchObject({
       physicalSpecialSplit: false, useModernCritMultiplier: false, critStages: 'gen3', useModernSpreadMultiplier: false,
       typeChart: 'gen2', abilities: true, heldItems: true, retargetFaintedTargets: true,
-      criticalCapture: false, catchExp: false, useModernScaledExp: false, useModernExpSplit: false,
+      criticalCapture: false, catchExp: false, struggleNeverMisses: false, useModernScaledExp: false, useModernExpSplit: false, legendsStatus: false,
     });
     expect(defaultFeatures(7)).toMatchObject({
       physicalSpecialSplit: true, useModernCritMultiplier: true, critStages: 'gen7', useModernSpreadMultiplier: true,
-      typeChart: 'modern', criticalCapture: true, catchExp: true, useModernScaledExp: true, useModernExpSplit: true,
+      typeChart: 'modern', criticalCapture: true, catchExp: true, struggleNeverMisses: true, useModernScaledExp: true, useModernExpSplit: true, legendsStatus: false,
     });
     expect(defaultFeatures(1)).toMatchObject({ abilities: false, heldItems: false });
   });
@@ -63,8 +63,9 @@ describe('resolveFeatures', () => {
 
   test('abilityGen takes a generation from 3 to 9', () => {
     expect(resolveFeatures(5, { abilityGen: 3 }).abilityGen).toBe(3);
-    expect(() => resolveFeatures(3, { abilityGen: 2 })).toThrow('a number from 3 to 9');
+    expect(() => resolveFeatures(3, { abilityGen: 2 })).toThrow('a whole number from 3 to 9');
     expect(() => resolveFeatures(3, { abilityGen: true })).toThrow('abilityGen');
+    expect(() => resolveFeatures(3, { abilityGen: 4.5 })).toThrow('a whole number');
   });
 });
 
@@ -157,6 +158,10 @@ describe('features in data lookups', () => {
 
   test('Battle Armor reads the ability, not the generation', () => {
     expect(getCritChance({ power: 40, defenderAbility: 'BATTLE_ARMOR' }, 2).threshold).toBe(0);
+  });
+
+  test('trapAndWonderGuard is on in every generation', () => {
+    for (let gen = 1; gen <= 9; gen++) expect(defaultFeatures(gen).trapAndWonderGuard).toBe(true);
   });
 
   test('criticalCapture', () => {

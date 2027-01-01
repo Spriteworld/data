@@ -14,7 +14,8 @@
  *   - moveTable.js: each row's generated fields are set to the base values.
  *   - genOverrides.js gen 1–3: each entry's generated fields are replaced by the
  *     difference from the base; hand fields (type, category, power, accuracy, pp) are kept.
- *   - gen 4–8 overrides are not touched (no decomp source yet; they inherit the base).
+ *   - gen 4–8 overrides are not touched: they are hand-maintained (moves/decompMoves.test.js checks
+ *     Gens 4 and 5 against pokeplatinum and pokebw2).
  * Both files are re-emitted in one canonical format (scripts/lib/moveFile.mjs).
  *
  * Sources:
@@ -24,7 +25,7 @@
  *           magic coat = reflectable, ignore substitute).
  *           MIRROR_MOVE / SNATCH / KINGS_ROCK flags and `effect` come from
  *           pokeemerald (PokeRogue has no such data). `effect` uses the
- *           pokeemerald effect vocabulary; moves added after Gen 3 get none.
+ *           pokeemerald effect vocabulary; moves added after Gen 3 keep their row's.
  *   Gen 3 — pokeemerald src/data/battle_moves.h (effect, target, priority, flags,
  *           secondaryEffectChance) + src/battle_util.c sSoundMovesTable.
  *   Gen 2 — pokecrystal data/moves/moves.asm (effect, effect chance),
@@ -257,17 +258,18 @@ const ANY_TARGET = new Set([
 ]);
 
 /** Base (latest gen) value per move id. */
-function baseFor(id) {
+function baseFor(id, row = null) {
   const p = pr.get(id);
   const e = g3ById.get(id);
   if (!p) throw new Error(`move ${id} missing from PokeRogue`);
   return {
     target: ANY_TARGET.has(id) && p.target === 'NEAR_OTHER' ? 'OTHER' : p.target,
-    flags: sortFlags([...p.flags, ...(e?.flags ?? []).filter(f => EMERALD_ONLY_FLAGS.includes(f))]),
+    flags: sortFlags([...p.flags, ...(e?.flags ?? row?.flags ?? []).filter(f => EMERALD_ONLY_FLAGS.includes(f))]),
     priority: p.priority,
     critStage: p.critStage,
-    effect: e?.effect ?? null,
-    effectChance: p.effectChance,
+    // Moves added after Gen 3 keep the effect, effect chance and Emerald-style flags of their row (hand-maintained).
+    effect: e?.effect ?? row?.effect ?? null,
+    effectChance: e ? p.effectChance : row?.effectChance ?? p.effectChance,
     effectThreshold: null,
   };
 }
@@ -339,7 +341,7 @@ let rowCount = 0;
 for (const row of table) {
   if (!pr.has(row.id)) throw new Error(`move ${row.id} (${row.name}) missing from PokeRogue`);
   const before = JSON.stringify(compactRow(row));
-  Object.assign(row, baseFor(row.id));
+  Object.assign(row, baseFor(row.id, row));
   if (JSON.stringify(compactRow(row)) !== before) rowCount++;
 }
 writeMoveTable(table);
@@ -352,7 +354,7 @@ for (const gen of [1, 2, 3]) {
   let count = 0;
   for (const row of table.filter(r => moveInGen(r, gen))) {
     const hand = Object.fromEntries(Object.entries(byId[row.id] ?? {}).filter(([k]) => !GEN_KEYS.includes(k)));
-    const generated = diff(gen, baseFor(row.id), genValue(gen, row.id));
+    const generated = diff(gen, baseFor(row.id, row), genValue(gen, row.id));
     if (Object.keys(generated).length) count++;
     const entry = { ...hand, ...generated };
     if (Object.keys(entry).length) byId[row.id] = entry; else delete byId[row.id];

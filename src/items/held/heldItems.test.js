@@ -37,6 +37,14 @@ describe('getHeldItem', () => {
     expect(getHeldItem('sitrus_berry', 2)).toBeNull();
   });
 
+  test('Gen 4+: type boosters give 20%, and Sitrus Berry a quarter of max HP; Gen 3 is unchanged', () => {
+    expect(['charcoal', 'sea_incense'].map(id => getHeldItem(id, 3).param)).toEqual([10, 5]);
+    expect(['charcoal', 'sea_incense'].map(id => getHeldItem(id, 4).param)).toEqual([20, 20]);
+    expect(getHeldItem('sitrus_berry', 3)).toMatchObject({ param: 30 });
+    expect(getHeldItem('sitrus_berry', 9)).toMatchObject({ param: 25, percent: true });
+    expect(getHeldItem('oran_berry', 9)).toMatchObject({ param: 10 });
+  });
+
   test('names come from the generation, then Gen 3, then the id', () => {
     expect(heldItemName('kings_rock', 3)).toBe("KING'S ROCK");
     expect(heldItemName('sitrus_berry', 2)).toBe('SITRUS BERRY');
@@ -66,6 +74,12 @@ describe('restore items', () => {
     expect(s.h.item).toBeNull();
     expect(s.h.usedItem).toBe('sitrus_berry');
     expect(keys(s.ctx)).toEqual(['itemRestoredHealth']);
+  });
+
+  test('Gen 4+ Sitrus Berry heals a quarter of max HP, rounded down', () => {
+    const s = setup({ generation: 4, holder: { item: 'sitrus_berry', hp: 50, maxHp: 203 } });
+    expect(s.run('endTurn', { moveTurn: false })).toBe(true);
+    expect(s.h.hp).toBe(100);
   });
 
   test('Gen 3 HP berries wait for the end-of-turn pass, not the move-turn pass', () => {

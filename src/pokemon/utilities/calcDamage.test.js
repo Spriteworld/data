@@ -1,5 +1,6 @@
 import { calcMoveDamage, rollDamageRandom, applyDamageRandom } from './calcDamage';
 import FakeRng from '../../mechanics/testing/FakeRng.js';
+import { withFeatures } from '../../mechanics/features.js';
 
 // ─── Per-generation formulas ───
 
@@ -126,6 +127,15 @@ describe('calcMoveDamage gen 3', () => {
     const shedinja = side({ types: ['BUG', 'GHOST'], ability: 'WONDER_GUARD' });
     expect(calcMoveDamage(base({ moveType: 'WATER', defender: shedinja }), 3).immuneBy).toBe('WONDER_GUARD');
     expect(calcMoveDamage(base({ moveType: 'FIRE', defender: shedinja }), 3).damage).toBeGreaterThan(0);
+  });
+  test.each([3, 5])('gen %i: with trapAndWonderGuard off, Wonder Guard does nothing and type immunity stays', gen => {
+    const rules = withFeatures(gen, { trapAndWonderGuard: false });
+    const shedinja = ability => side({ types: ['BUG', 'GHOST'], ability });
+    const water = ability => calcMoveDamage(base({ moveType: 'WATER', defender: shedinja(ability) }), rules);
+    expect(calcMoveDamage(base({ moveType: 'WATER', defender: shedinja('WONDER_GUARD') }), gen).immuneBy).toBe('WONDER_GUARD');
+    expect(water('WONDER_GUARD')).toEqual(water(null));
+    expect(water('WONDER_GUARD').damage).toBeGreaterThan(0);
+    expect(calcMoveDamage(base({ defender: shedinja('WONDER_GUARD') }), rules).immuneBy).toBe('TYPE');
   });
   test('Reflect is ×2/3 in doubles with two defenders, ½ otherwise', () => {
     expect(calcMoveDamage(base({ field: { reflect: true } }), 3).damage).toBe(28); // 17+2=19, ×1.5

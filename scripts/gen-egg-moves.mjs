@@ -2,16 +2,19 @@
 /**
  * Writes the egg moves (what a baby can take from its father) from the decomps:
  *
+ *   src/learnsets/eggMoves/gen2.js  ← pokecrystal  data/pokemon/egg_moves.asm
  *   src/learnsets/eggMoves/gen3.js  ← pokefirered  src/data/pokemon/egg_moves.h
+ *   src/learnsets/eggMoves/gen4.js … gen9.js  ← see lib/learnsetSources.mjs
  *
  *   node scripts/gen-egg-moves.mjs
  *
- * The file exports `EGG_MOVES`: national dex id → the national move ids, in the game's order. Only the first stage of
+ * Each file exports `EGG_MOVES`: national dex id → the national move ids, in the game's order. Only the first stage of
  * a family has a list, as in the games (an egg is always one). FireRed / LeafGreen and Emerald share the table.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { readDecomp as read, DATA_ROOT } from './lib/dexFile.mjs';
+import { LATER_SOURCES, crystalEggMoves, laterTable, writeTable } from './lib/learnsetSources.mjs';
 
 const national = new Map();
 let n = 0;
@@ -46,3 +49,10 @@ ${ids.map(id => `  ${id}: ${JSON.stringify(table[id])},`).join('\n')}
 };
 `);
 console.log(`gen3.js: ${ids.length} species`);
+
+const more = (gen, source, eggs) => writeTable({
+  dir: 'eggMoves', gen, name: 'EGG_MOVES', what: 'egg moves', source, script: 'gen-egg-moves.mjs',
+  shape: 'National dex id (first stage of a family) → the move ids its egg can take from its parents.', table: eggs,
+});
+more(2, 'pokecrystal data/pokemon/egg_moves.asm', crystalEggMoves());
+for (const gen of [4, 5, 6, 7, 8, 9]) more(gen, LATER_SOURCES[gen], laterTable(gen, 'eggMoves'));

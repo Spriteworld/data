@@ -10,17 +10,17 @@ import { GEN_OVERRIDES } from './genOverrides.js';
  */
 
 /** Highest generation with a move list (later generations use it). */
-export const LAST_MOVE_GEN = 8;
+export const LAST_MOVE_GEN = 9;
 
-/** Whether a table row's move exists in a generation (`gen` introduced it, `removedIn` dropped it). */
-export const moveInGen = (row, gen) => row.gen <= gen && !(row.removedIn <= gen);
+/** Whether a table row's move exists in a generation (`gen` introduced it, `removedIn` dropped it, `returnedIn` brought it back). */
+export const moveInGen = (row, gen) => row.gen <= gen && (!(row.removedIn <= gen) || row.returnedIn <= gen);
 
 const clampGen = gen => Math.max(1, Math.min(Number.isFinite(Number(gen)) ? Number(gen) : 3, LAST_MOVE_GEN));
 
 const lists = new Map();
 
 /**
- * The moves of a generation (1–8; higher numbers give Gen 8's), as Move instances in id order.
+ * The moves of a generation (1–9; higher numbers give Gen 9's), as Move instances in id order.
  * @param {number} gen
  * @returns {Move[]}
  */
@@ -40,7 +40,7 @@ let all = null;
 
 /**
  * Every implemented move, each with the values of the last generation that has it (a move Gen 8
- * dropped keeps its Gen 7 values), in id order.
+ * dropped keeps its Gen 7 values, one Gen 9 dropped its Gen 8 ones), in id order.
  * @returns {Move[]}
  */
 export function allMoves() {

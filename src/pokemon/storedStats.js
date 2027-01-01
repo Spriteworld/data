@@ -25,7 +25,7 @@ const legacy = block => Object.fromEntries(STORED_STAT_KEYS.map(k => [LEGACY[k],
  *   null when the species isn't known
  */
 export function storedStats(mon, generation = 3, { evs } = {}) {
-  const species = getBattleSpecies(mon?.species, { game: mon?.game, generation });
+  const species = getBattleSpecies(mon?.species, { game: mon?.game, generation, forme: mon?.forme });
   if (!species?.baseStats) return null;
   const ev = toStoredStats(evs ?? mon.evs);
   const legacyEvs = legacy(ev);

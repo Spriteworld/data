@@ -56,6 +56,8 @@ export default class MoveAttr {
   constructor(opts = {}) {
     this.selfTarget = opts.selfTarget ?? false;
     this.secondary = opts.secondary ?? false;
+    /** Chance of this attr alone; null = the move's `effectChance`, rolled once for all its attrs. */
+    this.chance = opts.chance ?? null;
     const t = opts.trigger ?? this.constructor.defaultTrigger;
     /** @type {Set<MoveAttrTrigger>} */
     this.triggers = new Set(Array.isArray(t) ? t : [t]);
@@ -97,6 +99,8 @@ export default class MoveAttr {
     if (abilityIs(p.user, 'SHEER_FORCE')) return false;
     // Serene Grace doubles the chance (pokeemerald Cmd_seteffectwithchance).
     const serene = abilityIs(p.user, 'SERENE_GRACE') && genNumber(p.ctx.generation) >= 3;
-    return rollEffectChance(p.move.effectChance * (serene ? 2 : 1), p.ctx.rng, p.ctx.rules ?? p.ctx.generation);
+    // Water + Fire Pledge: the rainbow does the same.
+    const rainbow = !serene && !!p.ctx.sideCondition?.(p.user.side, 'RAINBOW');
+    return rollEffectChance((this.chance ?? p.move.effectChance) * (serene || rainbow ? 2 : 1), p.ctx.rng, p.ctx.rules ?? p.ctx.generation);
   }
 }

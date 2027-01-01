@@ -136,7 +136,7 @@ export class PoisonTouchAbAttr extends AbAttr {
 
   apply(p) {
     return p.ctx.trySetStatus(p.target, STATUS.POISON, {
-      source: p.holder, byAbility: true, sourceAbility: p.ability.id, fromSecondary: true,
+      source: p.holder, byAbility: true, sourceAbility: p.ability.id, fromSecondary: true, showAbility: true,
     });
   }
 }

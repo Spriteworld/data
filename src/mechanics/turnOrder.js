@@ -32,6 +32,8 @@ import { isIcy, isRainy, isSunny, weatherFor } from '../weather.js';
  * @property {{speed?:number}} [badgeBoost] - Badge boost counts (player side; mechanics/badges.js)
  * @property {boolean} [slowStart]   - Slow Start's five turns are running
  * @property {boolean} [unburden]    - Unburden is active (the holder's item was used or lost)
+ * @property {boolean} [tailwind]    - Tailwind blows on its side
+ * @property {boolean} [swamp]       - Its side is in a swamp (Grass Pledge with Water Pledge)
  */
 
 /**
@@ -66,6 +68,8 @@ export function getEffectiveSpeed(b, generation = 3, field = {}) {
   if (ab.has('SLOW_START') && b.slowStart) s = idiv(s, 2);
   if (is(b.holdEffect, 'MACHO_BRACE')) s = idiv(s, 2);
   if (paralyzed && !quickFeet) s = idiv(s, modernPara ? 2 : 4);
+  if (b.tailwind) s *= 2;
+  if (b.swamp) s = idiv(s, 4);
   return s;
 }
 

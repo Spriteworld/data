@@ -100,11 +100,12 @@ export const GEN_DIFFERENCES = [
   },
   {
     moves: ['Teleport'],
-    gens: [1, 2, 3],
+    gens: [1, 2, 3, 8],
     rules: {
       1: 'Level check against the foe; "ran from battle!"',
       2: 'Fails while trapped; a wild user always gets away; "fled from battle!"',
       3: 'No level check; a foe\'s Shadow Tag / Arena Trap / Magnet Pull makes it ineffective',
+      8: 'The user switches out, in any battle; only a wild Pokémon still flees',
     },
   },
   {

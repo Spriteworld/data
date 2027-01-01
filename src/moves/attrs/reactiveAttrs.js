@@ -115,7 +115,7 @@ export class RageAttr extends MoveAttr {
 }
 
 /**
- * Uproar: the user keeps attacking for 2–5 turns (label `uproarTurns`); no one on the field can
+ * Uproar: the user keeps attacking for 2–5 turns (label `uproarTurns`), 3–6 in Gen 4 and always 3 from Gen 5; no one on the field can
  * fall asleep and sleepers wake at the end of each turn (engine). pokeemerald MOVE_EFFECT_UPROAR.
  */
 export class UproarAttr extends MoveAttr {
@@ -127,7 +127,8 @@ export class UproarAttr extends MoveAttr {
 
   apply({ ctx, user }) {
     if (user.hasTag(VOLATILE.UPROAR)) return false;
-    const turns = ctx.rng.int(4, 'uproarTurns') + 2;
+    const gen = genNumber(ctx.generation);
+    const turns = gen >= 5 ? 3 : ctx.rng.int(4, 'uproarTurns') + (gen === 4 ? 3 : 2);
     ctx.addTag(user, VOLATILE.UPROAR, { turns }, { silent: true });
     ctx.message('causedUproar', { pokemon: user });
     return true;

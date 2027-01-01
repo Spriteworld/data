@@ -160,7 +160,7 @@ export class HealBellAttr extends MoveAttr {
   constructor(opts = {}) { super({ selfTarget: true, ...opts }); }
 
   apply(p) {
-    p.ctx.message(p.move.id === 312 ? 'aromatherapy' : 'healBell');
+    p.ctx.message([312, 740].includes(p.move.id) ? 'aromatherapy' : 'healBell');
     p.ctx.cureTeam(p.user.side, { source: p.user });
     return true;
   }
@@ -199,7 +199,22 @@ export class PsychUpAttr extends MoveAttr {
 
 // ─── Stockpile ──────────────────────────────────────────────────────────────
 
-/** Stockpile: up to three charges (tag STOCKPILE `{count}`). */
+/**
+ * Empty the stockpile (Spit Up, Swallow). Gen 4+: Defense and Sp. Def go back down by what
+ * Stockpile raised them.
+ */
+export function emptyStockpile(ctx, user) {
+  const { defense = 0, spDefense = 0 } = user.getTag(VOLATILE.STOCKPILE) ?? {};
+  ctx.removeTag(user, VOLATILE.STOCKPILE, { silent: true });
+  const drops = { ...(defense ? { defense: -defense } : {}), ...(spDefense ? { spDefense: -spDefense } : {}) };
+  if (defense || spDefense) ctx.changeStatStages(user, drops, { source: user, self: true });
+  ctx.message('stockpileWoreOff', { pokemon: user });
+}
+
+/**
+ * Stockpile: up to three charges (tag STOCKPILE `{count}`). Gen 4+ also raises Defense and
+ * Sp. Def each time; the tag's `defense` / `spDefense` count the stages it really gave.
+ */
 export class StockpileAttr extends MoveAttr {
   static key = 'StockpileAttr';
 
@@ -207,14 +222,23 @@ export class StockpileAttr extends MoveAttr {
 
   apply(p) {
     const { ctx, user } = p;
-    const count = user.getTag(VOLATILE.STOCKPILE)?.count ?? 0;
+    const before = user.getTag(VOLATILE.STOCKPILE);
+    const count = before?.count ?? 0;
     if (count >= 3) {
       ctx.message('cantStockpile', { pokemon: user });
       return true;
     }
     if (count === 0) ctx.addTag(user, VOLATILE.STOCKPILE, { count: 1 }, { silent: true });
-    else ctx.updateTag(user, VOLATILE.STOCKPILE, { count: count + 1 });
+    else ctx.updateTag(user, VOLATILE.STOCKPILE, { ...before, count: count + 1 });
     ctx.message('stockpiled', { pokemon: user, count: count + 1 });
+    if (genNumber(ctx.generation) >= 4) {
+      const rose = ctx.changeStatStages(user, { defense: 1, spDefense: 1 }, { source: user, self: true });
+      ctx.updateTag(user, VOLATILE.STOCKPILE, {
+        count: count + 1,
+        defense: (before?.defense ?? 0) + (rose.defense ?? 0),
+        spDefense: (before?.spDefense ?? 0) + (rose.spDefense ?? 0),
+      });
+    }
     return true;
   }
 }
@@ -230,8 +254,7 @@ export class SwallowAttr extends MoveAttr {
   apply(p) {
     const { ctx, user } = p;
     const count = user.getTag(VOLATILE.STOCKPILE).count;
-    ctx.removeTag(user, VOLATILE.STOCKPILE, { silent: true });
-    ctx.message('stockpileWoreOff', { pokemon: user });
+    emptyStockpile(ctx, user);
     if (user.hp >= user.maxHp) {
       ctx.message('hpFull', { pokemon: user });
       return true;

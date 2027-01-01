@@ -7,6 +7,7 @@
 import { NATURES } from './natures/definitions';
 import { GENDERS } from '../genders';
 import { genNumber } from '../mechanics/util.js';
+import { feature } from '../mechanics/features.js';
 
 /** Natures in pokeemerald's id order: `personality % 25` indexes it. */
 export const NATURE_ORDER = Object.freeze(Object.values(NATURES).map(n => n.name));
@@ -15,12 +16,13 @@ export const NATURE_ORDER = Object.freeze(Object.values(NATURES).map(n => n.name
 const GEN2_SHINY_ATTACK = new Set([2, 3, 6, 7, 10, 11, 14, 15]);
 
 /**
- * Shiny threshold: `SHINY_ODDS` 8 (1 in 8192) in Gen 3–5, 16 (1 in 4096) from Gen 6.
+ * Shiny threshold, out of 65536, from the `shinyRate` battle feature: `SHINY_ODDS` 8 (1 in 8192) in Gen 3–5,
+ * 16 (1 in 4096) from Gen 6, unless the generation's features say otherwise.
  * @param {number|object} generation
  * @returns {number}
  */
 export function shinyThreshold(generation) {
-  return genNumber(generation) >= 6 ? 16 : 8;
+  return Math.round(65536 / feature(generation, 'shinyRate'));
 }
 
 /**
@@ -86,7 +88,7 @@ function statOf(block, stored, legacy) {
  * A Gen 3+ spec without a personality or OT IDs (a hand-written test spec, an unmigrated save) falls back to its
  * `shiny` / `isShiny` flag.
  * @param {object} mon - a stored Pokémon (docs/StoredMon.md) or a battle spec
- * @param {number|object} [generation=3]
+ * @param {number|object} [generation=3] - with features (`withFeatures`), their `shinyRate` counts
  * @returns {boolean}
  */
 export function isShiny(mon, generation = 3) {
@@ -100,7 +102,7 @@ export function isShiny(mon, generation = 3) {
       && GEN2_SHINY_ATTACK.has(dv('attack', 'ATTACK'));
   }
   if (mon.personality == null || mon.tid == null || mon.sid == null) return !!(mon.shiny ?? mon.isShiny);
-  return shinyValue(mon.tid, mon.sid, mon.personality) < shinyThreshold(gen);
+  return shinyValue(mon.tid, mon.sid, mon.personality) < shinyThreshold(generation);
 }
 
 /**

@@ -172,18 +172,19 @@ export function gainStatExp(statExp, gains, { pokerus = false } = {}, generation
 /**
  * Friendship after a level-up (Gen 2 pokecrystal HAPPINESS_GAINLEVEL, Gen 3 pokeemerald AdjustFriendship
  * FRIENDSHIP_EVENT_GROW_LEVEL): +5 below 100, +3 below 200, else +2; Gen 3 Soothe Bell ×1.5 (rounded down),
- * then +1 when caught in a Luxury Ball. Clamped to 255. Gen 1 has no friendship (returned unchanged).
+ * then +1 when caught in a Luxury Ball and +1 where it was met. Clamped to 255. Gen 1 has no friendship (returned unchanged).
  * @param {number} friendship
- * @param {{holdEffect?:string, ball?:string}} [opts] - holdEffect 'FRIENDSHIP_UP' = Soothe Bell
+ * @param {{holdEffect?:string, ball?:string, atMetLocation?:boolean}} [opts] - holdEffect 'FRIENDSHIP_UP' = Soothe Bell
  * @param {number|object} [generation=3]
  */
-export function levelUpFriendship(friendship, { holdEffect, ball } = {}, generation = 3) {
+export function levelUpFriendship(friendship, { holdEffect, ball, atMetLocation = false } = {}, generation = 3) {
   const gen = genNumber(generation);
   if (gen <= 1) return friendship;
   let mod = friendship < 100 ? 5 : friendship < 200 ? 3 : 2;
   if (gen >= 3 && holdEffect === 'FRIENDSHIP_UP') mod = idiv(150 * mod, 100);
   let f = friendship + mod;
   if (gen >= 3 && isLuxuryBall(ball)) f += 1;
+  if (gen >= 3 && atMetLocation) f += 1;
   return clampFriendship(f);
 }
 

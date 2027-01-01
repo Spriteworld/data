@@ -159,8 +159,8 @@ export class ImposterAbAttr extends AbAttr {
 
 /**
  * Illusion (Gen 5): on switch-in the holder takes the name and look of the last party member able to
- * battle (not itself): VOLATILE.ILLUSION `{ species, name }`, read by the engine's battler name and
- * the scene. A damaging hit that reaches it (not a Substitute) breaks it: "X's illusion wore off!".
+ * battle (not itself): VOLATILE.ILLUSION `{ species, name }`, read by the engine's battler name
+ * (the scene still shows the holder's own sprite). A damaging hit that reaches it (not a Substitute) breaks it: "X's illusion wore off!".
  */
 export class IllusionAbAttr extends AbAttr {
   static key = 'IllusionAbAttr';

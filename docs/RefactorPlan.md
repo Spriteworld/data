@@ -86,7 +86,8 @@ Status: all five items are fixed, with regression tests in `pokemon/basePokemon.
 >   Move instances (`movesForGen`, `allMoves`) that `getMovesByGameId` / `getAllMoves` / `getMoveDef` read; every
 >   list deep-equals the old one. No move needed its own class: the only extras (Focus Punch priority, Switcheroo
 >   `implemented: false`) are row fields, and Skull Bash's unused `onCharge` was dropped. `scripts/gen-moves.mjs`
->   writes the two files through `scripts/lib/moveFile.mjs`. Gen 9 moves are not added yet (no data source chosen).
+>   writes the two files through `scripts/lib/moveFile.mjs`. Gen 9 moves were added 2027-01-01
+>   (893 rows, `returnedIn`; [moves.md](moves.md)).
 > - Per-game dexes: done 2026-12-08. Species data is stored once per generation in the national `gen_N.js`
 >   (`POKEDEX`). The 16 game files (`rby.js` … `sv.js`) export `GAME_DEX`: one line per entry with the regional `id`,
 >   `nat_dex_id`, `form` (when not `''`) and only the fields that differ from the national entry of the game's

@@ -73,6 +73,7 @@ import ThunderStone from './ThunderStone.js';
 import LeafStone    from './LeafStone.js';
 import MoonStone    from './MoonStone.js';
 import SunStone     from './SunStone.js';
+import LinkCable    from './LinkCable.js';
 
 // Region specialties
 import BerryJuice   from './BerryJuice.js';
@@ -85,10 +86,15 @@ import Bicycle      from './Bicycle.js';
 import MachBike     from './MachBike.js';
 import AcroBike     from './AcroBike.js';
 import TownMap      from './TownMap.js';
+import TmCase       from './TmCase.js';
+import BerryPouch   from './BerryPouch.js';
+import FameChecker  from './FameChecker.js';
+import TeachyTv     from './TeachyTv.js';
 import VsSeeker     from './VsSeeker.js';
 import WailmerPail  from './WailmerPail.js';
 import DexNav       from './DexNav.js';
 import SkyChart     from './SkyChart.js';
+import JumpBoots    from './JumpBoots.js';
 import OldRod       from './OldRod.js';
 import GoodRod      from './GoodRod.js';
 import SuperRod     from './SuperRod.js';
@@ -189,6 +195,7 @@ export default {
   LeafStone,
   MoonStone,
   SunStone,
+  LinkCable,
 
   // Region specialties
   BerryJuice,
@@ -201,10 +208,15 @@ export default {
   MachBike,
   AcroBike,
   TownMap,
+  TmCase,
+  BerryPouch,
+  FameChecker,
+  TeachyTv,
   VsSeeker,
   WailmerPail,
   DexNav,
   SkyChart,
+  JumpBoots,
   OldRod,
   GoodRod,
   SuperRod,

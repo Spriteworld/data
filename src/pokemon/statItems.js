@@ -32,15 +32,16 @@ function maxHpOf(mon, evs, generation) {
  *   total is 510; capped at 100 in the stat and 510 in total.
  * - Gen 1/2 (pokecrystal VitaminEffect): +2560 stat exp (10 on the high byte), refused once the high byte is 100.
  *   Calcium raises Special; there is no Zinc.
- * - Friendship (Gen 2+): +5 below 100, +3 below 200, else +2; Gen 3 Soothe Bell ×1.5 and Luxury Ball +1. The
- *   met-location bonus is not applied (met location isn't stored).
+ * - Friendship (Gen 2+): +5 below 100, +3 below 200, else +2; Gen 3 Soothe Bell ×1.5, Luxury Ball +1, and +1
+ *   where the Pokémon was met (`place`).
  * - When `hp` is set (the Pokémon is hurt), HP Up raises it by the max HP gained, as CalculateMonStats does.
  * @param {import('./storedMon.js').StoredMon} mon
  * @param {string} itemId - data item id ('carbos')
  * @param {number|object} [generation=3]
+ * @param {{place?: string|null}} [opts] - where the player is, named as `metLocation` is
  * @returns {{ok:boolean, mon:object}}
  */
-export function applyVitamin(mon, itemId, generation = 3) {
+export function applyVitamin(mon, itemId, generation = 3, { place = null } = {}) {
   const gen = genNumber(generation);
   let stat = VITAMIN_STATS[itemId];
   if (!stat || !mon) return { ok: false, mon };
@@ -61,7 +62,9 @@ export function applyVitamin(mon, itemId, generation = 3) {
 
   const out = { ...mon, evs };
   if (gen >= 2) {
-    out.friendship = levelUpFriendship(mon.friendship ?? 70, { holdEffect: holdEffectOf(mon.item), ball: mon.ball }, gen);
+    out.friendship = levelUpFriendship(mon.friendship ?? 70, {
+      holdEffect: holdEffectOf(mon.item), ball: mon.ball, atMetLocation: !!place && mon.metLocation === place,
+    }, gen);
   }
   if (stat === 'hp' && typeof mon.hp === 'number' && mon.hp > 0) {
     const before = maxHpOf(mon, toStoredStats(mon.evs), gen);

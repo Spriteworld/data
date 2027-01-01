@@ -15,6 +15,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 65,
       [STATS.SPEED]: 45,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'OVERGROW',
+      },
+      {
+        hidden: true,
+        name: 'CHLOROPHYLL',
+      },
+    ],
   },
   IVYSAUR: {
     nat_dex_id: 2,
@@ -28,6 +38,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'OVERGROW',
+      },
+      {
+        hidden: true,
+        name: 'CHLOROPHYLL',
+      },
+    ],
   },
   VENUSAUR: {
     nat_dex_id: 3,
@@ -41,6 +61,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 100,
       [STATS.SPEED]: 80,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'OVERGROW',
+      },
+      {
+        hidden: true,
+        name: 'CHLOROPHYLL',
+      },
+    ],
   },
   CHARMANDER: {
     nat_dex_id: 4,
@@ -54,6 +84,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 65,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BLAZE',
+      },
+      {
+        hidden: true,
+        name: 'SOLAR_POWER',
+      },
+    ],
   },
   CHARMELEON: {
     nat_dex_id: 5,
@@ -67,6 +107,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 65,
       [STATS.SPEED]: 80,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BLAZE',
+      },
+      {
+        hidden: true,
+        name: 'SOLAR_POWER',
+      },
+    ],
   },
   CHARIZARD: {
     nat_dex_id: 6,
@@ -80,6 +130,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 85,
       [STATS.SPEED]: 100,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BLAZE',
+      },
+      {
+        hidden: true,
+        name: 'SOLAR_POWER',
+      },
+    ],
   },
   SQUIRTLE: {
     nat_dex_id: 7,
@@ -93,6 +153,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 64,
       [STATS.SPEED]: 43,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'TORRENT',
+      },
+      {
+        hidden: true,
+        name: 'RAIN_DISH',
+      },
+    ],
   },
   WARTORTLE: {
     nat_dex_id: 8,
@@ -106,6 +176,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 58,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'TORRENT',
+      },
+      {
+        hidden: true,
+        name: 'RAIN_DISH',
+      },
+    ],
   },
   BLASTOISE: {
     nat_dex_id: 9,
@@ -119,6 +199,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 105,
       [STATS.SPEED]: 78,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'TORRENT',
+      },
+      {
+        hidden: true,
+        name: 'RAIN_DISH',
+      },
+    ],
   },
   CATERPIE: {
     nat_dex_id: 10,
@@ -132,6 +222,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 20,
       [STATS.SPEED]: 45,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SHIELD_DUST',
+      },
+      {
+        hidden: true,
+        name: 'RUN_AWAY',
+      },
+    ],
   },
   METAPOD: {
     nat_dex_id: 11,
@@ -145,6 +245,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 25,
       [STATS.SPEED]: 30,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SHED_SKIN',
+      },
+    ],
   },
   BUTTERFREE: {
     nat_dex_id: 12,
@@ -158,6 +264,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 70,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'COMPOUND_EYES',
+      },
+      {
+        hidden: true,
+        name: 'TINTED_LENS',
+      },
+    ],
   },
   WEEDLE: {
     nat_dex_id: 13,
@@ -171,6 +287,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 20,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SHIELD_DUST',
+      },
+      {
+        hidden: true,
+        name: 'RUN_AWAY',
+      },
+    ],
   },
   KAKUNA: {
     nat_dex_id: 14,
@@ -184,6 +310,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 25,
       [STATS.SPEED]: 35,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SHED_SKIN',
+      },
+    ],
   },
   BEEDRILL: {
     nat_dex_id: 15,
@@ -197,6 +329,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 75,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWARM',
+      },
+      {
+        hidden: true,
+        name: 'SNIPER',
+      },
+    ],
   },
   PIDGEY: {
     nat_dex_id: 16,
@@ -210,6 +352,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 35,
       [STATS.SPEED]: 56,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'KEEN_EYE',
+      },
+      {
+        hidden: false,
+        name: 'TANGLED_FEET',
+      },
+      {
+        hidden: true,
+        name: 'BIG_PECKS',
+      },
+    ],
   },
   PIDGEOTTO: {
     nat_dex_id: 17,
@@ -223,6 +379,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 71,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'KEEN_EYE',
+      },
+      {
+        hidden: false,
+        name: 'TANGLED_FEET',
+      },
+      {
+        hidden: true,
+        name: 'BIG_PECKS',
+      },
+    ],
   },
   PIDGEOT: {
     nat_dex_id: 18,
@@ -236,6 +406,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 101,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'KEEN_EYE',
+      },
+      {
+        hidden: false,
+        name: 'TANGLED_FEET',
+      },
+      {
+        hidden: true,
+        name: 'BIG_PECKS',
+      },
+    ],
   },
   RATTATA: {
     nat_dex_id: 19,
@@ -249,6 +433,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 35,
       [STATS.SPEED]: 72,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'RUN_AWAY',
+      },
+      {
+        hidden: false,
+        name: 'GUTS',
+      },
+      {
+        hidden: true,
+        name: 'HUSTLE',
+      },
+    ],
   },
   RATICATE: {
     nat_dex_id: 20,
@@ -262,6 +460,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 97,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'RUN_AWAY',
+      },
+      {
+        hidden: false,
+        name: 'GUTS',
+      },
+      {
+        hidden: true,
+        name: 'HUSTLE',
+      },
+    ],
   },
   SPEAROW: {
     nat_dex_id: 21,
@@ -275,6 +487,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 31,
       [STATS.SPEED]: 70,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'KEEN_EYE',
+      },
+      {
+        hidden: true,
+        name: 'SNIPER',
+      },
+    ],
   },
   FEAROW: {
     nat_dex_id: 22,
@@ -288,6 +510,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 61,
       [STATS.SPEED]: 100,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'KEEN_EYE',
+      },
+      {
+        hidden: true,
+        name: 'SNIPER',
+      },
+    ],
   },
   EKANS: {
     nat_dex_id: 23,
@@ -301,6 +533,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 54,
       [STATS.SPEED]: 55,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'INTIMIDATE',
+      },
+      {
+        hidden: false,
+        name: 'SHED_SKIN',
+      },
+      {
+        hidden: true,
+        name: 'UNNERVE',
+      },
+    ],
   },
   ARBOK: {
     nat_dex_id: 24,
@@ -314,6 +560,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 79,
       [STATS.SPEED]: 80,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'INTIMIDATE',
+      },
+      {
+        hidden: false,
+        name: 'SHED_SKIN',
+      },
+      {
+        hidden: true,
+        name: 'UNNERVE',
+      },
+    ],
   },
   PIKACHU: {
     nat_dex_id: 25,
@@ -327,6 +587,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 90,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STATIC',
+      },
+      {
+        hidden: true,
+        name: 'LIGHTNING_ROD',
+      },
+    ],
   },
   RAICHU: {
     nat_dex_id: 26,
@@ -340,6 +610,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 110,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STATIC',
+      },
+      {
+        hidden: true,
+        name: 'LIGHTNING_ROD',
+      },
+    ],
   },
   SANDSHREW: {
     nat_dex_id: 27,
@@ -353,6 +633,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 30,
       [STATS.SPEED]: 40,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SAND_VEIL',
+      },
+      {
+        hidden: true,
+        name: 'SAND_RUSH',
+      },
+    ],
   },
   SANDSLASH: {
     nat_dex_id: 28,
@@ -366,17 +656,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 55,
       [STATS.SPEED]: 65,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SAND_VEIL',
+      },
+      {
+        hidden: true,
+        name: 'SAND_RUSH',
+      },
+    ],
   },
   NIDORAN_F: {
     nat_dex_id: 29,
     species: 'nidoran_f',
-    displayName: 'Nidoran♀',
-    gender: [
-      {
-        name: GENDERS.FEMALE,
-        ratio: 100,
-      },
-    ],
     types: [TYPES.POISON],
     base_stats: {
       [STATS.HP]: 55,
@@ -386,6 +679,27 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 40,
       [STATS.SPEED]: 41,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'POISON_POINT',
+      },
+      {
+        hidden: false,
+        name: 'RIVALRY',
+      },
+      {
+        hidden: true,
+        name: 'HUSTLE',
+      },
+    ],
+    displayName: 'Nidoran♀',
+    gender: [
+      {
+        name: GENDERS.FEMALE,
+        ratio: 100,
+      },
+    ],
   },
   NIDORINA: {
     nat_dex_id: 30,
@@ -399,6 +713,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 55,
       [STATS.SPEED]: 56,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'POISON_POINT',
+      },
+      {
+        hidden: false,
+        name: 'RIVALRY',
+      },
+      {
+        hidden: true,
+        name: 'HUSTLE',
+      },
+    ],
   },
   NIDOQUEEN: {
     nat_dex_id: 31,
@@ -412,17 +740,24 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 85,
       [STATS.SPEED]: 76,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'POISON_POINT',
+      },
+      {
+        hidden: false,
+        name: 'RIVALRY',
+      },
+      {
+        hidden: true,
+        name: 'SHEER_FORCE',
+      },
+    ],
   },
   NIDORAN_M: {
     nat_dex_id: 32,
     species: 'nidoran_m',
-    displayName: 'Nidoran♂',
-    gender: [
-      {
-        name: GENDERS.MALE,
-        ratio: 100,
-      },
-    ],
     types: [TYPES.POISON],
     base_stats: {
       [STATS.HP]: 46,
@@ -432,6 +767,27 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 40,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'POISON_POINT',
+      },
+      {
+        hidden: false,
+        name: 'RIVALRY',
+      },
+      {
+        hidden: true,
+        name: 'HUSTLE',
+      },
+    ],
+    displayName: 'Nidoran♂',
+    gender: [
+      {
+        name: GENDERS.MALE,
+        ratio: 100,
+      },
+    ],
   },
   NIDORINO: {
     nat_dex_id: 33,
@@ -445,6 +801,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 55,
       [STATS.SPEED]: 65,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'POISON_POINT',
+      },
+      {
+        hidden: false,
+        name: 'RIVALRY',
+      },
+      {
+        hidden: true,
+        name: 'HUSTLE',
+      },
+    ],
   },
   NIDOKING: {
     nat_dex_id: 34,
@@ -458,6 +828,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 75,
       [STATS.SPEED]: 85,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'POISON_POINT',
+      },
+      {
+        hidden: false,
+        name: 'RIVALRY',
+      },
+      {
+        hidden: true,
+        name: 'SHEER_FORCE',
+      },
+    ],
   },
   CLEFAIRY: {
     nat_dex_id: 35,
@@ -471,6 +855,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 65,
       [STATS.SPEED]: 35,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CUTE_CHARM',
+      },
+      {
+        hidden: false,
+        name: 'MAGIC_GUARD',
+      },
+      {
+        hidden: true,
+        name: 'FRIEND_GUARD',
+      },
+    ],
   },
   CLEFABLE: {
     nat_dex_id: 36,
@@ -484,6 +882,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 90,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CUTE_CHARM',
+      },
+      {
+        hidden: false,
+        name: 'MAGIC_GUARD',
+      },
+      {
+        hidden: true,
+        name: 'UNAWARE',
+      },
+    ],
   },
   VULPIX: {
     nat_dex_id: 37,
@@ -497,6 +909,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 65,
       [STATS.SPEED]: 65,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'FLASH_FIRE',
+      },
+      {
+        hidden: true,
+        name: 'DROUGHT',
+      },
+    ],
   },
   NINETALES: {
     nat_dex_id: 38,
@@ -510,6 +932,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 100,
       [STATS.SPEED]: 100,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'FLASH_FIRE',
+      },
+      {
+        hidden: true,
+        name: 'DROUGHT',
+      },
+    ],
   },
   JIGGLYPUFF: {
     nat_dex_id: 39,
@@ -523,6 +955,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 25,
       [STATS.SPEED]: 20,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CUTE_CHARM',
+      },
+      {
+        hidden: false,
+        name: 'COMPETITIVE',
+      },
+      {
+        hidden: true,
+        name: 'FRIEND_GUARD',
+      },
+    ],
   },
   WIGGLYTUFF: {
     nat_dex_id: 40,
@@ -536,6 +982,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 45,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CUTE_CHARM',
+      },
+      {
+        hidden: false,
+        name: 'COMPETITIVE',
+      },
+      {
+        hidden: true,
+        name: 'FRISK',
+      },
+    ],
   },
   ZUBAT: {
     nat_dex_id: 41,
@@ -549,6 +1009,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 40,
       [STATS.SPEED]: 55,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'INNER_FOCUS',
+      },
+      {
+        hidden: true,
+        name: 'INFILTRATOR',
+      },
+    ],
   },
   GOLBAT: {
     nat_dex_id: 42,
@@ -562,6 +1032,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 75,
       [STATS.SPEED]: 90,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'INNER_FOCUS',
+      },
+      {
+        hidden: true,
+        name: 'INFILTRATOR',
+      },
+    ],
   },
   ODDISH: {
     nat_dex_id: 43,
@@ -575,6 +1055,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 65,
       [STATS.SPEED]: 30,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CHLOROPHYLL',
+      },
+      {
+        hidden: true,
+        name: 'RUN_AWAY',
+      },
+    ],
   },
   GLOOM: {
     nat_dex_id: 44,
@@ -588,6 +1078,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 75,
       [STATS.SPEED]: 40,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CHLOROPHYLL',
+      },
+      {
+        hidden: true,
+        name: 'STENCH',
+      },
+    ],
   },
   VILEPLUME: {
     nat_dex_id: 45,
@@ -601,6 +1101,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 90,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CHLOROPHYLL',
+      },
+      {
+        hidden: true,
+        name: 'EFFECT_SPORE',
+      },
+    ],
   },
   PARAS: {
     nat_dex_id: 46,
@@ -614,6 +1124,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 55,
       [STATS.SPEED]: 25,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'EFFECT_SPORE',
+      },
+      {
+        hidden: false,
+        name: 'DRY_SKIN',
+      },
+      {
+        hidden: true,
+        name: 'DAMP',
+      },
+    ],
   },
   PARASECT: {
     nat_dex_id: 47,
@@ -627,6 +1151,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 30,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'EFFECT_SPORE',
+      },
+      {
+        hidden: false,
+        name: 'DRY_SKIN',
+      },
+      {
+        hidden: true,
+        name: 'DAMP',
+      },
+    ],
   },
   VENONAT: {
     nat_dex_id: 48,
@@ -640,6 +1178,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 55,
       [STATS.SPEED]: 45,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'COMPOUND_EYES',
+      },
+      {
+        hidden: false,
+        name: 'TINTED_LENS',
+      },
+      {
+        hidden: true,
+        name: 'RUN_AWAY',
+      },
+    ],
   },
   VENOMOTH: {
     nat_dex_id: 49,
@@ -653,6 +1205,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 75,
       [STATS.SPEED]: 90,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SHIELD_DUST',
+      },
+      {
+        hidden: false,
+        name: 'TINTED_LENS',
+      },
+      {
+        hidden: true,
+        name: 'WONDER_SKIN',
+      },
+    ],
   },
   DIGLETT: {
     nat_dex_id: 50,
@@ -666,6 +1232,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 45,
       [STATS.SPEED]: 95,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SAND_VEIL',
+      },
+      {
+        hidden: false,
+        name: 'ARENA_TRAP',
+      },
+      {
+        hidden: true,
+        name: 'SAND_FORCE',
+      },
+    ],
   },
   DUGTRIO: {
     nat_dex_id: 51,
@@ -679,6 +1259,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 120,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SAND_VEIL',
+      },
+      {
+        hidden: false,
+        name: 'ARENA_TRAP',
+      },
+      {
+        hidden: true,
+        name: 'SAND_FORCE',
+      },
+    ],
   },
   MEOWTH: {
     nat_dex_id: 52,
@@ -692,6 +1286,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 40,
       [STATS.SPEED]: 90,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PICKUP',
+      },
+      {
+        hidden: false,
+        name: 'TECHNICIAN',
+      },
+      {
+        hidden: true,
+        name: 'UNNERVE',
+      },
+    ],
   },
   PERSIAN: {
     nat_dex_id: 53,
@@ -705,6 +1313,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 65,
       [STATS.SPEED]: 115,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LIMBER',
+      },
+      {
+        hidden: false,
+        name: 'TECHNICIAN',
+      },
+      {
+        hidden: true,
+        name: 'UNNERVE',
+      },
+    ],
   },
   PSYDUCK: {
     nat_dex_id: 54,
@@ -718,6 +1340,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 55,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'DAMP',
+      },
+      {
+        hidden: false,
+        name: 'CLOUD_NINE',
+      },
+      {
+        hidden: true,
+        name: 'SWIFT_SWIM',
+      },
+    ],
   },
   GOLDUCK: {
     nat_dex_id: 55,
@@ -731,6 +1367,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 85,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'DAMP',
+      },
+      {
+        hidden: false,
+        name: 'CLOUD_NINE',
+      },
+      {
+        hidden: true,
+        name: 'SWIFT_SWIM',
+      },
+    ],
   },
   MANKEY: {
     nat_dex_id: 56,
@@ -744,6 +1394,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 45,
       [STATS.SPEED]: 70,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'VITAL_SPIRIT',
+      },
+      {
+        hidden: false,
+        name: 'ANGER_POINT',
+      },
+      {
+        hidden: true,
+        name: 'DEFIANT',
+      },
+    ],
   },
   PRIMEAPE: {
     nat_dex_id: 57,
@@ -757,6 +1421,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 95,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'VITAL_SPIRIT',
+      },
+      {
+        hidden: false,
+        name: 'ANGER_POINT',
+      },
+      {
+        hidden: true,
+        name: 'DEFIANT',
+      },
+    ],
   },
   GROWLITHE: {
     nat_dex_id: 58,
@@ -770,6 +1448,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'INTIMIDATE',
+      },
+      {
+        hidden: false,
+        name: 'FLASH_FIRE',
+      },
+      {
+        hidden: true,
+        name: 'JUSTIFIED',
+      },
+    ],
   },
   ARCANINE: {
     nat_dex_id: 59,
@@ -783,6 +1475,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 95,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'INTIMIDATE',
+      },
+      {
+        hidden: false,
+        name: 'FLASH_FIRE',
+      },
+      {
+        hidden: true,
+        name: 'JUSTIFIED',
+      },
+    ],
   },
   POLIWAG: {
     nat_dex_id: 60,
@@ -796,6 +1502,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 40,
       [STATS.SPEED]: 90,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'WATER_ABSORB',
+      },
+      {
+        hidden: false,
+        name: 'DAMP',
+      },
+      {
+        hidden: true,
+        name: 'SWIFT_SWIM',
+      },
+    ],
   },
   POLIWHIRL: {
     nat_dex_id: 61,
@@ -809,6 +1529,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 90,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'WATER_ABSORB',
+      },
+      {
+        hidden: false,
+        name: 'DAMP',
+      },
+      {
+        hidden: true,
+        name: 'SWIFT_SWIM',
+      },
+    ],
   },
   POLIWRATH: {
     nat_dex_id: 62,
@@ -822,6 +1556,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 90,
       [STATS.SPEED]: 70,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'WATER_ABSORB',
+      },
+      {
+        hidden: false,
+        name: 'DAMP',
+      },
+      {
+        hidden: true,
+        name: 'SWIFT_SWIM',
+      },
+    ],
   },
   ABRA: {
     nat_dex_id: 63,
@@ -835,6 +1583,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 55,
       [STATS.SPEED]: 90,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SYNCHRONIZE',
+      },
+      {
+        hidden: false,
+        name: 'INNER_FOCUS',
+      },
+      {
+        hidden: true,
+        name: 'MAGIC_GUARD',
+      },
+    ],
   },
   KADABRA: {
     nat_dex_id: 64,
@@ -848,6 +1610,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 105,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SYNCHRONIZE',
+      },
+      {
+        hidden: false,
+        name: 'INNER_FOCUS',
+      },
+      {
+        hidden: true,
+        name: 'MAGIC_GUARD',
+      },
+    ],
   },
   ALAKAZAM: {
     nat_dex_id: 65,
@@ -861,6 +1637,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 95,
       [STATS.SPEED]: 120,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SYNCHRONIZE',
+      },
+      {
+        hidden: false,
+        name: 'INNER_FOCUS',
+      },
+      {
+        hidden: true,
+        name: 'MAGIC_GUARD',
+      },
+    ],
   },
   MACHOP: {
     nat_dex_id: 66,
@@ -874,6 +1664,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 35,
       [STATS.SPEED]: 35,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'GUTS',
+      },
+      {
+        hidden: false,
+        name: 'NO_GUARD',
+      },
+      {
+        hidden: true,
+        name: 'STEADFAST',
+      },
+    ],
   },
   MACHOKE: {
     nat_dex_id: 67,
@@ -887,6 +1691,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 45,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'GUTS',
+      },
+      {
+        hidden: false,
+        name: 'NO_GUARD',
+      },
+      {
+        hidden: true,
+        name: 'STEADFAST',
+      },
+    ],
   },
   MACHAMP: {
     nat_dex_id: 68,
@@ -900,6 +1718,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 85,
       [STATS.SPEED]: 55,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'GUTS',
+      },
+      {
+        hidden: false,
+        name: 'NO_GUARD',
+      },
+      {
+        hidden: true,
+        name: 'STEADFAST',
+      },
+    ],
   },
   BELLSPROUT: {
     nat_dex_id: 69,
@@ -913,6 +1745,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 30,
       [STATS.SPEED]: 40,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CHLOROPHYLL',
+      },
+      {
+        hidden: true,
+        name: 'GLUTTONY',
+      },
+    ],
   },
   WEEPINBELL: {
     nat_dex_id: 70,
@@ -926,6 +1768,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 45,
       [STATS.SPEED]: 55,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CHLOROPHYLL',
+      },
+      {
+        hidden: true,
+        name: 'GLUTTONY',
+      },
+    ],
   },
   VICTREEBEL: {
     nat_dex_id: 71,
@@ -939,6 +1791,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 70,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CHLOROPHYLL',
+      },
+      {
+        hidden: true,
+        name: 'GLUTTONY',
+      },
+    ],
   },
   TENTACOOL: {
     nat_dex_id: 72,
@@ -952,6 +1814,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 100,
       [STATS.SPEED]: 70,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CLEAR_BODY',
+      },
+      {
+        hidden: false,
+        name: 'LIQUID_OOZE',
+      },
+      {
+        hidden: true,
+        name: 'RAIN_DISH',
+      },
+    ],
   },
   TENTACRUEL: {
     nat_dex_id: 73,
@@ -965,6 +1841,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 120,
       [STATS.SPEED]: 100,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CLEAR_BODY',
+      },
+      {
+        hidden: false,
+        name: 'LIQUID_OOZE',
+      },
+      {
+        hidden: true,
+        name: 'RAIN_DISH',
+      },
+    ],
   },
   GEODUDE: {
     nat_dex_id: 74,
@@ -978,6 +1868,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 30,
       [STATS.SPEED]: 20,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'ROCK_HEAD',
+      },
+      {
+        hidden: false,
+        name: 'STURDY',
+      },
+      {
+        hidden: true,
+        name: 'SAND_VEIL',
+      },
+    ],
   },
   GRAVELER: {
     nat_dex_id: 75,
@@ -991,6 +1895,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 45,
       [STATS.SPEED]: 35,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'ROCK_HEAD',
+      },
+      {
+        hidden: false,
+        name: 'STURDY',
+      },
+      {
+        hidden: true,
+        name: 'SAND_VEIL',
+      },
+    ],
   },
   GOLEM: {
     nat_dex_id: 76,
@@ -1004,6 +1922,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 65,
       [STATS.SPEED]: 45,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'ROCK_HEAD',
+      },
+      {
+        hidden: false,
+        name: 'STURDY',
+      },
+      {
+        hidden: true,
+        name: 'SAND_VEIL',
+      },
+    ],
   },
   PONYTA: {
     nat_dex_id: 77,
@@ -1017,6 +1949,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 65,
       [STATS.SPEED]: 90,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'RUN_AWAY',
+      },
+      {
+        hidden: false,
+        name: 'FLASH_FIRE',
+      },
+      {
+        hidden: true,
+        name: 'FLAME_BODY',
+      },
+    ],
   },
   RAPIDASH: {
     nat_dex_id: 78,
@@ -1030,6 +1976,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 105,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'RUN_AWAY',
+      },
+      {
+        hidden: false,
+        name: 'FLASH_FIRE',
+      },
+      {
+        hidden: true,
+        name: 'FLAME_BODY',
+      },
+    ],
   },
   SLOWPOKE: {
     nat_dex_id: 79,
@@ -1043,6 +2003,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 40,
       [STATS.SPEED]: 15,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'OBLIVIOUS',
+      },
+      {
+        hidden: false,
+        name: 'OWN_TEMPO',
+      },
+      {
+        hidden: true,
+        name: 'REGENERATOR',
+      },
+    ],
   },
   SLOWBRO: {
     nat_dex_id: 80,
@@ -1056,6 +2030,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 30,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'OBLIVIOUS',
+      },
+      {
+        hidden: false,
+        name: 'OWN_TEMPO',
+      },
+      {
+        hidden: true,
+        name: 'REGENERATOR',
+      },
+    ],
   },
   MAGNEMITE: {
     nat_dex_id: 81,
@@ -1069,6 +2057,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 55,
       [STATS.SPEED]: 45,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'MAGNET_PULL',
+      },
+      {
+        hidden: false,
+        name: 'STURDY',
+      },
+      {
+        hidden: true,
+        name: 'ANALYTIC',
+      },
+    ],
   },
   MAGNETON: {
     nat_dex_id: 82,
@@ -1082,11 +2084,24 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 70,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'MAGNET_PULL',
+      },
+      {
+        hidden: false,
+        name: 'STURDY',
+      },
+      {
+        hidden: true,
+        name: 'ANALYTIC',
+      },
+    ],
   },
   FARFETCHD: {
     nat_dex_id: 83,
     species: 'farfetchd',
-    displayName: 'Farfetch\'d',
     types: [TYPES.NORMAL, TYPES.FLYING],
     base_stats: {
       [STATS.HP]: 52,
@@ -1096,6 +2111,21 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 62,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'KEEN_EYE',
+      },
+      {
+        hidden: false,
+        name: 'INNER_FOCUS',
+      },
+      {
+        hidden: true,
+        name: 'DEFIANT',
+      },
+    ],
+    displayName: 'Farfetch\'d',
   },
   DODUO: {
     nat_dex_id: 84,
@@ -1109,6 +2139,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 35,
       [STATS.SPEED]: 75,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'RUN_AWAY',
+      },
+      {
+        hidden: false,
+        name: 'EARLY_BIRD',
+      },
+      {
+        hidden: true,
+        name: 'TANGLED_FEET',
+      },
+    ],
   },
   DODRIO: {
     nat_dex_id: 85,
@@ -1122,6 +2166,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 110,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'RUN_AWAY',
+      },
+      {
+        hidden: false,
+        name: 'EARLY_BIRD',
+      },
+      {
+        hidden: true,
+        name: 'TANGLED_FEET',
+      },
+    ],
   },
   SEEL: {
     nat_dex_id: 86,
@@ -1135,6 +2193,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 45,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'THICK_FAT',
+      },
+      {
+        hidden: false,
+        name: 'HYDRATION',
+      },
+      {
+        hidden: true,
+        name: 'ICE_BODY',
+      },
+    ],
   },
   DEWGONG: {
     nat_dex_id: 87,
@@ -1148,6 +2220,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 95,
       [STATS.SPEED]: 70,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'THICK_FAT',
+      },
+      {
+        hidden: false,
+        name: 'HYDRATION',
+      },
+      {
+        hidden: true,
+        name: 'ICE_BODY',
+      },
+    ],
   },
   GRIMER: {
     nat_dex_id: 88,
@@ -1161,6 +2247,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 25,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STENCH',
+      },
+      {
+        hidden: false,
+        name: 'STICKY_HOLD',
+      },
+      {
+        hidden: true,
+        name: 'POISON_TOUCH',
+      },
+    ],
   },
   MUK: {
     nat_dex_id: 89,
@@ -1174,6 +2274,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 100,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STENCH',
+      },
+      {
+        hidden: false,
+        name: 'STICKY_HOLD',
+      },
+      {
+        hidden: true,
+        name: 'POISON_TOUCH',
+      },
+    ],
   },
   SHELLDER: {
     nat_dex_id: 90,
@@ -1187,6 +2301,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 25,
       [STATS.SPEED]: 40,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SHELL_ARMOR',
+      },
+      {
+        hidden: false,
+        name: 'SKILL_LINK',
+      },
+      {
+        hidden: true,
+        name: 'OVERCOAT',
+      },
+    ],
   },
   CLOYSTER: {
     nat_dex_id: 91,
@@ -1200,6 +2328,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 45,
       [STATS.SPEED]: 70,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SHELL_ARMOR',
+      },
+      {
+        hidden: false,
+        name: 'SKILL_LINK',
+      },
+      {
+        hidden: true,
+        name: 'OVERCOAT',
+      },
+    ],
   },
   GASTLY: {
     nat_dex_id: 92,
@@ -1213,6 +2355,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 35,
       [STATS.SPEED]: 80,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LEVITATE',
+      },
+    ],
   },
   HAUNTER: {
     nat_dex_id: 93,
@@ -1226,6 +2374,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 55,
       [STATS.SPEED]: 95,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LEVITATE',
+      },
+    ],
   },
   GENGAR: {
     nat_dex_id: 94,
@@ -1239,6 +2393,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 75,
       [STATS.SPEED]: 110,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CURSED_BODY',
+      },
+    ],
   },
   ONIX: {
     nat_dex_id: 95,
@@ -1252,6 +2412,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 45,
       [STATS.SPEED]: 70,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'ROCK_HEAD',
+      },
+      {
+        hidden: false,
+        name: 'STURDY',
+      },
+      {
+        hidden: true,
+        name: 'WEAK_ARMOR',
+      },
+    ],
   },
   DROWZEE: {
     nat_dex_id: 96,
@@ -1265,6 +2439,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 90,
       [STATS.SPEED]: 42,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'INSOMNIA',
+      },
+      {
+        hidden: false,
+        name: 'FOREWARN',
+      },
+      {
+        hidden: true,
+        name: 'INNER_FOCUS',
+      },
+    ],
   },
   HYPNO: {
     nat_dex_id: 97,
@@ -1278,6 +2466,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 115,
       [STATS.SPEED]: 67,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'INSOMNIA',
+      },
+      {
+        hidden: false,
+        name: 'FOREWARN',
+      },
+      {
+        hidden: true,
+        name: 'INNER_FOCUS',
+      },
+    ],
   },
   KRABBY: {
     nat_dex_id: 98,
@@ -1291,6 +2493,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 25,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'HYPER_CUTTER',
+      },
+      {
+        hidden: false,
+        name: 'SHELL_ARMOR',
+      },
+      {
+        hidden: true,
+        name: 'SHEER_FORCE',
+      },
+    ],
   },
   KINGLER: {
     nat_dex_id: 99,
@@ -1304,6 +2520,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 75,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'HYPER_CUTTER',
+      },
+      {
+        hidden: false,
+        name: 'SHELL_ARMOR',
+      },
+      {
+        hidden: true,
+        name: 'SHEER_FORCE',
+      },
+    ],
   },
   VOLTORB: {
     nat_dex_id: 100,
@@ -1317,6 +2547,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 55,
       [STATS.SPEED]: 100,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SOUNDPROOF',
+      },
+      {
+        hidden: false,
+        name: 'STATIC',
+      },
+      {
+        hidden: true,
+        name: 'AFTERMATH',
+      },
+    ],
   },
   ELECTRODE: {
     nat_dex_id: 101,
@@ -1330,6 +2574,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 150,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SOUNDPROOF',
+      },
+      {
+        hidden: false,
+        name: 'STATIC',
+      },
+      {
+        hidden: true,
+        name: 'AFTERMATH',
+      },
+    ],
   },
   EXEGGCUTE: {
     nat_dex_id: 102,
@@ -1343,6 +2601,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 45,
       [STATS.SPEED]: 40,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CHLOROPHYLL',
+      },
+      {
+        hidden: true,
+        name: 'HARVEST',
+      },
+    ],
   },
   EXEGGUTOR: {
     nat_dex_id: 103,
@@ -1356,6 +2624,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 75,
       [STATS.SPEED]: 55,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CHLOROPHYLL',
+      },
+      {
+        hidden: true,
+        name: 'HARVEST',
+      },
+    ],
   },
   CUBONE: {
     nat_dex_id: 104,
@@ -1369,6 +2647,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 35,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'ROCK_HEAD',
+      },
+      {
+        hidden: false,
+        name: 'LIGHTNING_ROD',
+      },
+      {
+        hidden: true,
+        name: 'BATTLE_ARMOR',
+      },
+    ],
   },
   MAROWAK: {
     nat_dex_id: 105,
@@ -1382,6 +2674,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 45,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'ROCK_HEAD',
+      },
+      {
+        hidden: false,
+        name: 'LIGHTNING_ROD',
+      },
+      {
+        hidden: true,
+        name: 'BATTLE_ARMOR',
+      },
+    ],
   },
   HITMONLEE: {
     nat_dex_id: 106,
@@ -1395,6 +2701,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 110,
       [STATS.SPEED]: 87,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LIMBER',
+      },
+      {
+        hidden: false,
+        name: 'RECKLESS',
+      },
+      {
+        hidden: true,
+        name: 'UNBURDEN',
+      },
+    ],
   },
   HITMONCHAN: {
     nat_dex_id: 107,
@@ -1408,6 +2728,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 110,
       [STATS.SPEED]: 76,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'KEEN_EYE',
+      },
+      {
+        hidden: false,
+        name: 'IRON_FIST',
+      },
+      {
+        hidden: true,
+        name: 'INNER_FOCUS',
+      },
+    ],
   },
   LICKITUNG: {
     nat_dex_id: 108,
@@ -1421,6 +2755,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 75,
       [STATS.SPEED]: 30,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'OWN_TEMPO',
+      },
+      {
+        hidden: false,
+        name: 'OBLIVIOUS',
+      },
+      {
+        hidden: true,
+        name: 'CLOUD_NINE',
+      },
+    ],
   },
   KOFFING: {
     nat_dex_id: 109,
@@ -1434,6 +2782,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 45,
       [STATS.SPEED]: 35,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LEVITATE',
+      },
+      {
+        hidden: false,
+        name: 'NEUTRALIZING_GAS',
+      },
+      {
+        hidden: true,
+        name: 'STENCH',
+      },
+    ],
   },
   WEEZING: {
     nat_dex_id: 110,
@@ -1447,6 +2809,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LEVITATE',
+      },
+      {
+        hidden: false,
+        name: 'NEUTRALIZING_GAS',
+      },
+      {
+        hidden: true,
+        name: 'STENCH',
+      },
+    ],
   },
   RHYHORN: {
     nat_dex_id: 111,
@@ -1460,6 +2836,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 30,
       [STATS.SPEED]: 25,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LIGHTNING_ROD',
+      },
+      {
+        hidden: false,
+        name: 'ROCK_HEAD',
+      },
+      {
+        hidden: true,
+        name: 'RECKLESS',
+      },
+    ],
   },
   RHYDON: {
     nat_dex_id: 112,
@@ -1473,6 +2863,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 45,
       [STATS.SPEED]: 40,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LIGHTNING_ROD',
+      },
+      {
+        hidden: false,
+        name: 'ROCK_HEAD',
+      },
+      {
+        hidden: true,
+        name: 'RECKLESS',
+      },
+    ],
   },
   CHANSEY: {
     nat_dex_id: 113,
@@ -1486,6 +2890,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 105,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'NATURAL_CURE',
+      },
+      {
+        hidden: false,
+        name: 'SERENE_GRACE',
+      },
+      {
+        hidden: true,
+        name: 'HEALER',
+      },
+    ],
   },
   TANGELA: {
     nat_dex_id: 114,
@@ -1499,6 +2917,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 40,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CHLOROPHYLL',
+      },
+      {
+        hidden: false,
+        name: 'LEAF_GUARD',
+      },
+      {
+        hidden: true,
+        name: 'REGENERATOR',
+      },
+    ],
   },
   KANGASKHAN: {
     nat_dex_id: 115,
@@ -1512,6 +2944,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 90,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'EARLY_BIRD',
+      },
+      {
+        hidden: false,
+        name: 'SCRAPPY',
+      },
+      {
+        hidden: true,
+        name: 'INNER_FOCUS',
+      },
+    ],
   },
   HORSEA: {
     nat_dex_id: 116,
@@ -1525,6 +2971,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 25,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWIFT_SWIM',
+      },
+      {
+        hidden: false,
+        name: 'SNIPER',
+      },
+      {
+        hidden: true,
+        name: 'DAMP',
+      },
+    ],
   },
   SEADRA: {
     nat_dex_id: 117,
@@ -1538,6 +2998,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 45,
       [STATS.SPEED]: 85,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'POISON_POINT',
+      },
+      {
+        hidden: false,
+        name: 'SNIPER',
+      },
+      {
+        hidden: true,
+        name: 'DAMP',
+      },
+    ],
   },
   GOLDEEN: {
     nat_dex_id: 118,
@@ -1551,6 +3025,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 63,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWIFT_SWIM',
+      },
+      {
+        hidden: false,
+        name: 'WATER_VEIL',
+      },
+      {
+        hidden: true,
+        name: 'LIGHTNING_ROD',
+      },
+    ],
   },
   SEAKING: {
     nat_dex_id: 119,
@@ -1564,6 +3052,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 68,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWIFT_SWIM',
+      },
+      {
+        hidden: false,
+        name: 'WATER_VEIL',
+      },
+      {
+        hidden: true,
+        name: 'LIGHTNING_ROD',
+      },
+    ],
   },
   STARYU: {
     nat_dex_id: 120,
@@ -1577,6 +3079,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 55,
       [STATS.SPEED]: 85,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'ILLUMINATE',
+      },
+      {
+        hidden: false,
+        name: 'NATURAL_CURE',
+      },
+      {
+        hidden: true,
+        name: 'ANALYTIC',
+      },
+    ],
   },
   STARMIE: {
     nat_dex_id: 121,
@@ -1590,11 +3106,24 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 85,
       [STATS.SPEED]: 115,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'ILLUMINATE',
+      },
+      {
+        hidden: false,
+        name: 'NATURAL_CURE',
+      },
+      {
+        hidden: true,
+        name: 'ANALYTIC',
+      },
+    ],
   },
   MR_MIME: {
     nat_dex_id: 122,
     species: 'mr_mime',
-    displayName: 'Mr. Mime',
     types: [TYPES.PSYCHIC, TYPES.FAIRY],
     base_stats: {
       [STATS.HP]: 40,
@@ -1604,6 +3133,21 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 120,
       [STATS.SPEED]: 90,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SOUNDPROOF',
+      },
+      {
+        hidden: false,
+        name: 'FILTER',
+      },
+      {
+        hidden: true,
+        name: 'TECHNICIAN',
+      },
+    ],
+    displayName: 'Mr. Mime',
   },
   SCYTHER: {
     nat_dex_id: 123,
@@ -1617,6 +3161,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 105,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWARM',
+      },
+      {
+        hidden: false,
+        name: 'TECHNICIAN',
+      },
+      {
+        hidden: true,
+        name: 'STEADFAST',
+      },
+    ],
   },
   JYNX: {
     nat_dex_id: 124,
@@ -1630,6 +3188,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 95,
       [STATS.SPEED]: 95,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'OBLIVIOUS',
+      },
+      {
+        hidden: false,
+        name: 'FOREWARN',
+      },
+      {
+        hidden: true,
+        name: 'DRY_SKIN',
+      },
+    ],
   },
   ELECTABUZZ: {
     nat_dex_id: 125,
@@ -1643,6 +3215,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 85,
       [STATS.SPEED]: 105,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STATIC',
+      },
+      {
+        hidden: true,
+        name: 'VITAL_SPIRIT',
+      },
+    ],
   },
   MAGMAR: {
     nat_dex_id: 126,
@@ -1656,6 +3238,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 85,
       [STATS.SPEED]: 93,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'FLAME_BODY',
+      },
+      {
+        hidden: true,
+        name: 'VITAL_SPIRIT',
+      },
+    ],
   },
   PINSIR: {
     nat_dex_id: 127,
@@ -1669,6 +3261,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 85,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'HYPER_CUTTER',
+      },
+      {
+        hidden: false,
+        name: 'MOLD_BREAKER',
+      },
+      {
+        hidden: true,
+        name: 'MOXIE',
+      },
+    ],
   },
   TAUROS: {
     nat_dex_id: 128,
@@ -1682,6 +3288,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 110,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'INTIMIDATE',
+      },
+      {
+        hidden: false,
+        name: 'ANGER_POINT',
+      },
+      {
+        hidden: true,
+        name: 'SHEER_FORCE',
+      },
+    ],
   },
   MAGIKARP: {
     nat_dex_id: 129,
@@ -1695,6 +3315,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 20,
       [STATS.SPEED]: 80,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWIFT_SWIM',
+      },
+      {
+        hidden: true,
+        name: 'RATTLED',
+      },
+    ],
   },
   GYARADOS: {
     nat_dex_id: 130,
@@ -1708,6 +3338,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 100,
       [STATS.SPEED]: 81,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'INTIMIDATE',
+      },
+      {
+        hidden: true,
+        name: 'MOXIE',
+      },
+    ],
   },
   LAPRAS: {
     nat_dex_id: 131,
@@ -1721,6 +3361,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 95,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'WATER_ABSORB',
+      },
+      {
+        hidden: false,
+        name: 'SHELL_ARMOR',
+      },
+      {
+        hidden: true,
+        name: 'HYDRATION',
+      },
+    ],
   },
   DITTO: {
     nat_dex_id: 132,
@@ -1734,6 +3388,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 48,
       [STATS.SPEED]: 48,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LIMBER',
+      },
+      {
+        hidden: true,
+        name: 'IMPOSTER',
+      },
+    ],
   },
   EEVEE: {
     nat_dex_id: 133,
@@ -1747,6 +3411,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 65,
       [STATS.SPEED]: 55,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'RUN_AWAY',
+      },
+      {
+        hidden: false,
+        name: 'ADAPTABILITY',
+      },
+      {
+        hidden: true,
+        name: 'ANTICIPATION',
+      },
+    ],
   },
   VAPOREON: {
     nat_dex_id: 134,
@@ -1760,6 +3438,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 95,
       [STATS.SPEED]: 65,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'WATER_ABSORB',
+      },
+      {
+        hidden: true,
+        name: 'HYDRATION',
+      },
+    ],
   },
   JOLTEON: {
     nat_dex_id: 135,
@@ -1773,6 +3461,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 95,
       [STATS.SPEED]: 130,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'VOLT_ABSORB',
+      },
+      {
+        hidden: true,
+        name: 'QUICK_FEET',
+      },
+    ],
   },
   FLAREON: {
     nat_dex_id: 136,
@@ -1786,6 +3484,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 110,
       [STATS.SPEED]: 65,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'FLASH_FIRE',
+      },
+      {
+        hidden: true,
+        name: 'GUTS',
+      },
+    ],
   },
   PORYGON: {
     nat_dex_id: 137,
@@ -1799,6 +3507,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 75,
       [STATS.SPEED]: 40,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'TRACE',
+      },
+      {
+        hidden: false,
+        name: 'DOWNLOAD',
+      },
+      {
+        hidden: true,
+        name: 'ANALYTIC',
+      },
+    ],
   },
   OMANYTE: {
     nat_dex_id: 138,
@@ -1812,6 +3534,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 55,
       [STATS.SPEED]: 35,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWIFT_SWIM',
+      },
+      {
+        hidden: false,
+        name: 'SHELL_ARMOR',
+      },
+      {
+        hidden: true,
+        name: 'WEAK_ARMOR',
+      },
+    ],
   },
   OMASTAR: {
     nat_dex_id: 139,
@@ -1825,6 +3561,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 55,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWIFT_SWIM',
+      },
+      {
+        hidden: false,
+        name: 'SHELL_ARMOR',
+      },
+      {
+        hidden: true,
+        name: 'WEAK_ARMOR',
+      },
+    ],
   },
   KABUTO: {
     nat_dex_id: 140,
@@ -1838,6 +3588,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 45,
       [STATS.SPEED]: 55,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWIFT_SWIM',
+      },
+      {
+        hidden: false,
+        name: 'BATTLE_ARMOR',
+      },
+      {
+        hidden: true,
+        name: 'WEAK_ARMOR',
+      },
+    ],
   },
   KABUTOPS: {
     nat_dex_id: 141,
@@ -1851,6 +3615,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 80,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWIFT_SWIM',
+      },
+      {
+        hidden: false,
+        name: 'BATTLE_ARMOR',
+      },
+      {
+        hidden: true,
+        name: 'WEAK_ARMOR',
+      },
+    ],
   },
   AERODACTYL: {
     nat_dex_id: 142,
@@ -1864,6 +3642,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 75,
       [STATS.SPEED]: 130,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'ROCK_HEAD',
+      },
+      {
+        hidden: false,
+        name: 'PRESSURE',
+      },
+      {
+        hidden: true,
+        name: 'UNNERVE',
+      },
+    ],
   },
   SNORLAX: {
     nat_dex_id: 143,
@@ -1877,6 +3669,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 110,
       [STATS.SPEED]: 30,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'IMMUNITY',
+      },
+      {
+        hidden: false,
+        name: 'THICK_FAT',
+      },
+      {
+        hidden: true,
+        name: 'GLUTTONY',
+      },
+    ],
   },
   ARTICUNO: {
     nat_dex_id: 144,
@@ -1890,6 +3696,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 125,
       [STATS.SPEED]: 85,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PRESSURE',
+      },
+      {
+        hidden: true,
+        name: 'SNOW_CLOAK',
+      },
+    ],
   },
   ZAPDOS: {
     nat_dex_id: 145,
@@ -1903,6 +3719,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 90,
       [STATS.SPEED]: 100,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PRESSURE',
+      },
+      {
+        hidden: true,
+        name: 'STATIC',
+      },
+    ],
   },
   MOLTRES: {
     nat_dex_id: 146,
@@ -1916,6 +3742,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 85,
       [STATS.SPEED]: 90,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PRESSURE',
+      },
+      {
+        hidden: true,
+        name: 'FLAME_BODY',
+      },
+    ],
   },
   DRATINI: {
     nat_dex_id: 147,
@@ -1929,6 +3765,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SHED_SKIN',
+      },
+      {
+        hidden: true,
+        name: 'MARVEL_SCALE',
+      },
+    ],
   },
   DRAGONAIR: {
     nat_dex_id: 148,
@@ -1942,6 +3788,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 70,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SHED_SKIN',
+      },
+      {
+        hidden: true,
+        name: 'MARVEL_SCALE',
+      },
+    ],
   },
   DRAGONITE: {
     nat_dex_id: 149,
@@ -1955,6 +3811,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 100,
       [STATS.SPEED]: 80,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'INNER_FOCUS',
+      },
+      {
+        hidden: true,
+        name: 'MULTISCALE',
+      },
+    ],
   },
   MEWTWO: {
     nat_dex_id: 150,
@@ -1968,6 +3834,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 90,
       [STATS.SPEED]: 130,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PRESSURE',
+      },
+      {
+        hidden: true,
+        name: 'UNNERVE',
+      },
+    ],
   },
   MEW: {
     nat_dex_id: 151,
@@ -1981,6 +3857,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 100,
       [STATS.SPEED]: 100,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SYNCHRONIZE',
+      },
+    ],
   },
   CHIKORITA: {
     nat_dex_id: 152,
@@ -1994,6 +3876,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 65,
       [STATS.SPEED]: 45,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'OVERGROW',
+      },
+      {
+        hidden: true,
+        name: 'LEAF_GUARD',
+      },
+    ],
   },
   BAYLEEF: {
     nat_dex_id: 153,
@@ -2007,6 +3899,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'OVERGROW',
+      },
+      {
+        hidden: true,
+        name: 'LEAF_GUARD',
+      },
+    ],
   },
   MEGANIUM: {
     nat_dex_id: 154,
@@ -2020,6 +3922,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 100,
       [STATS.SPEED]: 80,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'OVERGROW',
+      },
+      {
+        hidden: true,
+        name: 'LEAF_GUARD',
+      },
+    ],
   },
   CYNDAQUIL: {
     nat_dex_id: 155,
@@ -2033,6 +3945,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 65,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BLAZE',
+      },
+      {
+        hidden: true,
+        name: 'FLASH_FIRE',
+      },
+    ],
   },
   QUILAVA: {
     nat_dex_id: 156,
@@ -2046,6 +3968,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 65,
       [STATS.SPEED]: 80,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BLAZE',
+      },
+      {
+        hidden: true,
+        name: 'FLASH_FIRE',
+      },
+    ],
   },
   TYPHLOSION: {
     nat_dex_id: 157,
@@ -2059,6 +3991,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 85,
       [STATS.SPEED]: 100,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BLAZE',
+      },
+      {
+        hidden: true,
+        name: 'FLASH_FIRE',
+      },
+    ],
   },
   TOTODILE: {
     nat_dex_id: 158,
@@ -2072,6 +4014,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 48,
       [STATS.SPEED]: 43,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'TORRENT',
+      },
+      {
+        hidden: true,
+        name: 'SHEER_FORCE',
+      },
+    ],
   },
   CROCONAW: {
     nat_dex_id: 159,
@@ -2085,6 +4037,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 63,
       [STATS.SPEED]: 58,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'TORRENT',
+      },
+      {
+        hidden: true,
+        name: 'SHEER_FORCE',
+      },
+    ],
   },
   FERALIGATR: {
     nat_dex_id: 160,
@@ -2098,6 +4060,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 83,
       [STATS.SPEED]: 78,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'TORRENT',
+      },
+      {
+        hidden: true,
+        name: 'SHEER_FORCE',
+      },
+    ],
   },
   SENTRET: {
     nat_dex_id: 161,
@@ -2111,6 +4083,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 45,
       [STATS.SPEED]: 20,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'RUN_AWAY',
+      },
+      {
+        hidden: false,
+        name: 'KEEN_EYE',
+      },
+      {
+        hidden: true,
+        name: 'FRISK',
+      },
+    ],
   },
   FURRET: {
     nat_dex_id: 162,
@@ -2124,6 +4110,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 55,
       [STATS.SPEED]: 90,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'RUN_AWAY',
+      },
+      {
+        hidden: false,
+        name: 'KEEN_EYE',
+      },
+      {
+        hidden: true,
+        name: 'FRISK',
+      },
+    ],
   },
   HOOTHOOT: {
     nat_dex_id: 163,
@@ -2137,6 +4137,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 56,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'INSOMNIA',
+      },
+      {
+        hidden: false,
+        name: 'KEEN_EYE',
+      },
+      {
+        hidden: true,
+        name: 'TINTED_LENS',
+      },
+    ],
   },
   NOCTOWL: {
     nat_dex_id: 164,
@@ -2150,6 +4164,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 96,
       [STATS.SPEED]: 70,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'INSOMNIA',
+      },
+      {
+        hidden: false,
+        name: 'KEEN_EYE',
+      },
+      {
+        hidden: true,
+        name: 'TINTED_LENS',
+      },
+    ],
   },
   LEDYBA: {
     nat_dex_id: 165,
@@ -2163,6 +4191,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 55,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWARM',
+      },
+      {
+        hidden: false,
+        name: 'EARLY_BIRD',
+      },
+      {
+        hidden: true,
+        name: 'RATTLED',
+      },
+    ],
   },
   LEDIAN: {
     nat_dex_id: 166,
@@ -2176,6 +4218,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 110,
       [STATS.SPEED]: 85,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWARM',
+      },
+      {
+        hidden: false,
+        name: 'EARLY_BIRD',
+      },
+      {
+        hidden: true,
+        name: 'IRON_FIST',
+      },
+    ],
   },
   SPINARAK: {
     nat_dex_id: 167,
@@ -2189,6 +4245,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 40,
       [STATS.SPEED]: 30,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWARM',
+      },
+      {
+        hidden: false,
+        name: 'INSOMNIA',
+      },
+      {
+        hidden: true,
+        name: 'SNIPER',
+      },
+    ],
   },
   ARIADOS: {
     nat_dex_id: 168,
@@ -2202,6 +4272,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 40,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWARM',
+      },
+      {
+        hidden: false,
+        name: 'INSOMNIA',
+      },
+      {
+        hidden: true,
+        name: 'SNIPER',
+      },
+    ],
   },
   CROBAT: {
     nat_dex_id: 169,
@@ -2215,6 +4299,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 130,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'INNER_FOCUS',
+      },
+      {
+        hidden: true,
+        name: 'INFILTRATOR',
+      },
+    ],
   },
   CHINCHOU: {
     nat_dex_id: 170,
@@ -2228,6 +4322,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 56,
       [STATS.SPEED]: 67,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'VOLT_ABSORB',
+      },
+      {
+        hidden: false,
+        name: 'ILLUMINATE',
+      },
+      {
+        hidden: true,
+        name: 'WATER_ABSORB',
+      },
+    ],
   },
   LANTURN: {
     nat_dex_id: 171,
@@ -2241,6 +4349,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 76,
       [STATS.SPEED]: 67,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'VOLT_ABSORB',
+      },
+      {
+        hidden: false,
+        name: 'ILLUMINATE',
+      },
+      {
+        hidden: true,
+        name: 'WATER_ABSORB',
+      },
+    ],
   },
   PICHU: {
     nat_dex_id: 172,
@@ -2254,6 +4376,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 35,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STATIC',
+      },
+      {
+        hidden: true,
+        name: 'LIGHTNING_ROD',
+      },
+    ],
   },
   CLEFFA: {
     nat_dex_id: 173,
@@ -2267,6 +4399,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 55,
       [STATS.SPEED]: 15,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CUTE_CHARM',
+      },
+      {
+        hidden: false,
+        name: 'MAGIC_GUARD',
+      },
+      {
+        hidden: true,
+        name: 'FRIEND_GUARD',
+      },
+    ],
   },
   IGGLYBUFF: {
     nat_dex_id: 174,
@@ -2280,6 +4426,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 20,
       [STATS.SPEED]: 15,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CUTE_CHARM',
+      },
+      {
+        hidden: false,
+        name: 'COMPETITIVE',
+      },
+      {
+        hidden: true,
+        name: 'FRIEND_GUARD',
+      },
+    ],
   },
   TOGEPI: {
     nat_dex_id: 175,
@@ -2293,6 +4453,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 65,
       [STATS.SPEED]: 20,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'HUSTLE',
+      },
+      {
+        hidden: false,
+        name: 'SERENE_GRACE',
+      },
+      {
+        hidden: true,
+        name: 'SUPER_LUCK',
+      },
+    ],
   },
   TOGETIC: {
     nat_dex_id: 176,
@@ -2306,6 +4480,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 105,
       [STATS.SPEED]: 40,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'HUSTLE',
+      },
+      {
+        hidden: false,
+        name: 'SERENE_GRACE',
+      },
+      {
+        hidden: true,
+        name: 'SUPER_LUCK',
+      },
+    ],
   },
   NATU: {
     nat_dex_id: 177,
@@ -2319,6 +4507,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 45,
       [STATS.SPEED]: 70,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SYNCHRONIZE',
+      },
+      {
+        hidden: false,
+        name: 'EARLY_BIRD',
+      },
+      {
+        hidden: true,
+        name: 'MAGIC_BOUNCE',
+      },
+    ],
   },
   XATU: {
     nat_dex_id: 178,
@@ -2332,6 +4534,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 95,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SYNCHRONIZE',
+      },
+      {
+        hidden: false,
+        name: 'EARLY_BIRD',
+      },
+      {
+        hidden: true,
+        name: 'MAGIC_BOUNCE',
+      },
+    ],
   },
   MAREEP: {
     nat_dex_id: 179,
@@ -2345,6 +4561,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 45,
       [STATS.SPEED]: 35,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STATIC',
+      },
+      {
+        hidden: true,
+        name: 'PLUS',
+      },
+    ],
   },
   FLAAFFY: {
     nat_dex_id: 180,
@@ -2358,6 +4584,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 45,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STATIC',
+      },
+      {
+        hidden: true,
+        name: 'PLUS',
+      },
+    ],
   },
   AMPHAROS: {
     nat_dex_id: 181,
@@ -2371,6 +4607,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 90,
       [STATS.SPEED]: 55,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STATIC',
+      },
+      {
+        hidden: true,
+        name: 'PLUS',
+      },
+    ],
   },
   BELLOSSOM: {
     nat_dex_id: 182,
@@ -2384,6 +4630,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 100,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CHLOROPHYLL',
+      },
+      {
+        hidden: true,
+        name: 'HEALER',
+      },
+    ],
   },
   MARILL: {
     nat_dex_id: 183,
@@ -2397,6 +4653,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 40,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'THICK_FAT',
+      },
+      {
+        hidden: false,
+        name: 'HUGE_POWER',
+      },
+      {
+        hidden: true,
+        name: 'SAP_SIPPER',
+      },
+    ],
   },
   AZUMARILL: {
     nat_dex_id: 184,
@@ -2410,6 +4680,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'THICK_FAT',
+      },
+      {
+        hidden: false,
+        name: 'HUGE_POWER',
+      },
+      {
+        hidden: true,
+        name: 'SAP_SIPPER',
+      },
+    ],
   },
   SUDOWOODO: {
     nat_dex_id: 185,
@@ -2423,6 +4707,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 65,
       [STATS.SPEED]: 30,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STURDY',
+      },
+      {
+        hidden: false,
+        name: 'ROCK_HEAD',
+      },
+      {
+        hidden: true,
+        name: 'RATTLED',
+      },
+    ],
   },
   POLITOED: {
     nat_dex_id: 186,
@@ -2436,6 +4734,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 100,
       [STATS.SPEED]: 70,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'WATER_ABSORB',
+      },
+      {
+        hidden: false,
+        name: 'DAMP',
+      },
+      {
+        hidden: true,
+        name: 'DRIZZLE',
+      },
+    ],
   },
   HOPPIP: {
     nat_dex_id: 187,
@@ -2449,6 +4761,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 55,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CHLOROPHYLL',
+      },
+      {
+        hidden: false,
+        name: 'LEAF_GUARD',
+      },
+      {
+        hidden: true,
+        name: 'INFILTRATOR',
+      },
+    ],
   },
   SKIPLOOM: {
     nat_dex_id: 188,
@@ -2462,6 +4788,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 65,
       [STATS.SPEED]: 80,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CHLOROPHYLL',
+      },
+      {
+        hidden: false,
+        name: 'LEAF_GUARD',
+      },
+      {
+        hidden: true,
+        name: 'INFILTRATOR',
+      },
+    ],
   },
   JUMPLUFF: {
     nat_dex_id: 189,
@@ -2475,6 +4815,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 95,
       [STATS.SPEED]: 110,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CHLOROPHYLL',
+      },
+      {
+        hidden: false,
+        name: 'LEAF_GUARD',
+      },
+      {
+        hidden: true,
+        name: 'INFILTRATOR',
+      },
+    ],
   },
   AIPOM: {
     nat_dex_id: 190,
@@ -2488,6 +4842,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 55,
       [STATS.SPEED]: 85,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'RUN_AWAY',
+      },
+      {
+        hidden: false,
+        name: 'PICKUP',
+      },
+      {
+        hidden: true,
+        name: 'SKILL_LINK',
+      },
+    ],
   },
   SUNKERN: {
     nat_dex_id: 191,
@@ -2501,6 +4869,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 30,
       [STATS.SPEED]: 30,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CHLOROPHYLL',
+      },
+      {
+        hidden: false,
+        name: 'SOLAR_POWER',
+      },
+      {
+        hidden: true,
+        name: 'EARLY_BIRD',
+      },
+    ],
   },
   SUNFLORA: {
     nat_dex_id: 192,
@@ -2514,6 +4896,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 85,
       [STATS.SPEED]: 30,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CHLOROPHYLL',
+      },
+      {
+        hidden: false,
+        name: 'SOLAR_POWER',
+      },
+      {
+        hidden: true,
+        name: 'EARLY_BIRD',
+      },
+    ],
   },
   YANMA: {
     nat_dex_id: 193,
@@ -2527,6 +4923,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 45,
       [STATS.SPEED]: 95,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SPEED_BOOST',
+      },
+      {
+        hidden: false,
+        name: 'COMPOUND_EYES',
+      },
+      {
+        hidden: true,
+        name: 'FRISK',
+      },
+    ],
   },
   WOOPER: {
     nat_dex_id: 194,
@@ -2540,6 +4950,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 25,
       [STATS.SPEED]: 15,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'DAMP',
+      },
+      {
+        hidden: false,
+        name: 'WATER_ABSORB',
+      },
+      {
+        hidden: true,
+        name: 'UNAWARE',
+      },
+    ],
   },
   QUAGSIRE: {
     nat_dex_id: 195,
@@ -2553,6 +4977,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 65,
       [STATS.SPEED]: 35,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'DAMP',
+      },
+      {
+        hidden: false,
+        name: 'WATER_ABSORB',
+      },
+      {
+        hidden: true,
+        name: 'UNAWARE',
+      },
+    ],
   },
   ESPEON: {
     nat_dex_id: 196,
@@ -2566,6 +5004,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 95,
       [STATS.SPEED]: 110,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SYNCHRONIZE',
+      },
+      {
+        hidden: true,
+        name: 'MAGIC_BOUNCE',
+      },
+    ],
   },
   UMBREON: {
     nat_dex_id: 197,
@@ -2579,6 +5027,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 130,
       [STATS.SPEED]: 65,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SYNCHRONIZE',
+      },
+      {
+        hidden: true,
+        name: 'INNER_FOCUS',
+      },
+    ],
   },
   MURKROW: {
     nat_dex_id: 198,
@@ -2592,6 +5050,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 42,
       [STATS.SPEED]: 91,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'INSOMNIA',
+      },
+      {
+        hidden: false,
+        name: 'SUPER_LUCK',
+      },
+      {
+        hidden: true,
+        name: 'PRANKSTER',
+      },
+    ],
   },
   SLOWKING: {
     nat_dex_id: 199,
@@ -2605,6 +5077,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 110,
       [STATS.SPEED]: 30,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'OBLIVIOUS',
+      },
+      {
+        hidden: false,
+        name: 'OWN_TEMPO',
+      },
+      {
+        hidden: true,
+        name: 'REGENERATOR',
+      },
+    ],
   },
   MISDREAVUS: {
     nat_dex_id: 200,
@@ -2618,6 +5104,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 85,
       [STATS.SPEED]: 85,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LEVITATE',
+      },
+    ],
   },
   UNOWN: {
     nat_dex_id: 201,
@@ -2631,6 +5123,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 48,
       [STATS.SPEED]: 48,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LEVITATE',
+      },
+    ],
   },
   WOBBUFFET: {
     nat_dex_id: 202,
@@ -2644,6 +5142,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 58,
       [STATS.SPEED]: 33,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SHADOW_TAG',
+      },
+      {
+        hidden: true,
+        name: 'TELEPATHY',
+      },
+    ],
   },
   GIRAFARIG: {
     nat_dex_id: 203,
@@ -2657,6 +5165,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 65,
       [STATS.SPEED]: 85,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'INNER_FOCUS',
+      },
+      {
+        hidden: false,
+        name: 'EARLY_BIRD',
+      },
+      {
+        hidden: true,
+        name: 'SAP_SIPPER',
+      },
+    ],
   },
   PINECO: {
     nat_dex_id: 204,
@@ -2670,6 +5192,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 35,
       [STATS.SPEED]: 15,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STURDY',
+      },
+      {
+        hidden: true,
+        name: 'OVERCOAT',
+      },
+    ],
   },
   FORRETRESS: {
     nat_dex_id: 205,
@@ -2683,6 +5215,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 40,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STURDY',
+      },
+      {
+        hidden: true,
+        name: 'OVERCOAT',
+      },
+    ],
   },
   DUNSPARCE: {
     nat_dex_id: 206,
@@ -2696,6 +5238,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 65,
       [STATS.SPEED]: 45,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SERENE_GRACE',
+      },
+      {
+        hidden: false,
+        name: 'RUN_AWAY',
+      },
+      {
+        hidden: true,
+        name: 'RATTLED',
+      },
+    ],
   },
   GLIGAR: {
     nat_dex_id: 207,
@@ -2709,6 +5265,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 65,
       [STATS.SPEED]: 85,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'HYPER_CUTTER',
+      },
+      {
+        hidden: false,
+        name: 'SAND_VEIL',
+      },
+      {
+        hidden: true,
+        name: 'IMMUNITY',
+      },
+    ],
   },
   STEELIX: {
     nat_dex_id: 208,
@@ -2722,6 +5292,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 65,
       [STATS.SPEED]: 30,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'ROCK_HEAD',
+      },
+      {
+        hidden: false,
+        name: 'STURDY',
+      },
+      {
+        hidden: true,
+        name: 'SHEER_FORCE',
+      },
+    ],
   },
   SNUBBULL: {
     nat_dex_id: 209,
@@ -2735,6 +5319,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 40,
       [STATS.SPEED]: 30,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'INTIMIDATE',
+      },
+      {
+        hidden: false,
+        name: 'RUN_AWAY',
+      },
+      {
+        hidden: true,
+        name: 'RATTLED',
+      },
+    ],
   },
   GRANBULL: {
     nat_dex_id: 210,
@@ -2748,6 +5346,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 45,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'INTIMIDATE',
+      },
+      {
+        hidden: false,
+        name: 'QUICK_FEET',
+      },
+      {
+        hidden: true,
+        name: 'RATTLED',
+      },
+    ],
   },
   QWILFISH: {
     nat_dex_id: 211,
@@ -2761,6 +5373,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 55,
       [STATS.SPEED]: 85,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'POISON_POINT',
+      },
+      {
+        hidden: false,
+        name: 'SWIFT_SWIM',
+      },
+      {
+        hidden: true,
+        name: 'INTIMIDATE',
+      },
+    ],
   },
   SCIZOR: {
     nat_dex_id: 212,
@@ -2774,6 +5400,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 65,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWARM',
+      },
+      {
+        hidden: false,
+        name: 'TECHNICIAN',
+      },
+      {
+        hidden: true,
+        name: 'LIGHT_METAL',
+      },
+    ],
   },
   SHUCKLE: {
     nat_dex_id: 213,
@@ -2787,6 +5427,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 230,
       [STATS.SPEED]: 5,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STURDY',
+      },
+      {
+        hidden: false,
+        name: 'GLUTTONY',
+      },
+      {
+        hidden: true,
+        name: 'CONTRARY',
+      },
+    ],
   },
   HERACROSS: {
     nat_dex_id: 214,
@@ -2800,6 +5454,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 95,
       [STATS.SPEED]: 85,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWARM',
+      },
+      {
+        hidden: false,
+        name: 'GUTS',
+      },
+      {
+        hidden: true,
+        name: 'MOXIE',
+      },
+    ],
   },
   SNEASEL: {
     nat_dex_id: 215,
@@ -2813,6 +5481,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 75,
       [STATS.SPEED]: 115,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'INNER_FOCUS',
+      },
+      {
+        hidden: false,
+        name: 'KEEN_EYE',
+      },
+      {
+        hidden: true,
+        name: 'PICKPOCKET',
+      },
+    ],
   },
   TEDDIURSA: {
     nat_dex_id: 216,
@@ -2826,6 +5508,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 40,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PICKUP',
+      },
+      {
+        hidden: false,
+        name: 'QUICK_FEET',
+      },
+      {
+        hidden: true,
+        name: 'HONEY_GATHER',
+      },
+    ],
   },
   URSARING: {
     nat_dex_id: 217,
@@ -2839,6 +5535,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 75,
       [STATS.SPEED]: 55,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'GUTS',
+      },
+      {
+        hidden: false,
+        name: 'QUICK_FEET',
+      },
+      {
+        hidden: true,
+        name: 'UNNERVE',
+      },
+    ],
   },
   SLUGMA: {
     nat_dex_id: 218,
@@ -2852,6 +5562,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 40,
       [STATS.SPEED]: 20,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'MAGMA_ARMOR',
+      },
+      {
+        hidden: false,
+        name: 'FLAME_BODY',
+      },
+      {
+        hidden: true,
+        name: 'WEAK_ARMOR',
+      },
+    ],
   },
   MAGCARGO: {
     nat_dex_id: 219,
@@ -2865,6 +5589,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 30,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'MAGMA_ARMOR',
+      },
+      {
+        hidden: false,
+        name: 'FLAME_BODY',
+      },
+      {
+        hidden: true,
+        name: 'WEAK_ARMOR',
+      },
+    ],
   },
   SWINUB: {
     nat_dex_id: 220,
@@ -2878,6 +5616,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 30,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'OBLIVIOUS',
+      },
+      {
+        hidden: false,
+        name: 'SNOW_CLOAK',
+      },
+      {
+        hidden: true,
+        name: 'THICK_FAT',
+      },
+    ],
   },
   PILOSWINE: {
     nat_dex_id: 221,
@@ -2891,6 +5643,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'OBLIVIOUS',
+      },
+      {
+        hidden: false,
+        name: 'SNOW_CLOAK',
+      },
+      {
+        hidden: true,
+        name: 'THICK_FAT',
+      },
+    ],
   },
   CORSOLA: {
     nat_dex_id: 222,
@@ -2904,6 +5670,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 95,
       [STATS.SPEED]: 35,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'HUSTLE',
+      },
+      {
+        hidden: false,
+        name: 'NATURAL_CURE',
+      },
+      {
+        hidden: true,
+        name: 'REGENERATOR',
+      },
+    ],
   },
   REMORAID: {
     nat_dex_id: 223,
@@ -2917,6 +5697,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 35,
       [STATS.SPEED]: 65,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'HUSTLE',
+      },
+      {
+        hidden: false,
+        name: 'SNIPER',
+      },
+      {
+        hidden: true,
+        name: 'MOODY',
+      },
+    ],
   },
   OCTILLERY: {
     nat_dex_id: 224,
@@ -2930,6 +5724,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 75,
       [STATS.SPEED]: 45,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SUCTION_CUPS',
+      },
+      {
+        hidden: false,
+        name: 'SNIPER',
+      },
+      {
+        hidden: true,
+        name: 'MOODY',
+      },
+    ],
   },
   DELIBIRD: {
     nat_dex_id: 225,
@@ -2943,6 +5751,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 45,
       [STATS.SPEED]: 75,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'VITAL_SPIRIT',
+      },
+      {
+        hidden: false,
+        name: 'HUSTLE',
+      },
+      {
+        hidden: true,
+        name: 'INSOMNIA',
+      },
+    ],
   },
   MANTINE: {
     nat_dex_id: 226,
@@ -2956,6 +5778,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 140,
       [STATS.SPEED]: 70,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWIFT_SWIM',
+      },
+      {
+        hidden: false,
+        name: 'WATER_ABSORB',
+      },
+      {
+        hidden: true,
+        name: 'WATER_VEIL',
+      },
+    ],
   },
   SKARMORY: {
     nat_dex_id: 227,
@@ -2969,6 +5805,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 70,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'KEEN_EYE',
+      },
+      {
+        hidden: false,
+        name: 'STURDY',
+      },
+      {
+        hidden: true,
+        name: 'WEAK_ARMOR',
+      },
+    ],
   },
   HOUNDOUR: {
     nat_dex_id: 228,
@@ -2982,6 +5832,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 65,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'EARLY_BIRD',
+      },
+      {
+        hidden: false,
+        name: 'FLASH_FIRE',
+      },
+      {
+        hidden: true,
+        name: 'UNNERVE',
+      },
+    ],
   },
   HOUNDOOM: {
     nat_dex_id: 229,
@@ -2995,6 +5859,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 95,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'EARLY_BIRD',
+      },
+      {
+        hidden: false,
+        name: 'FLASH_FIRE',
+      },
+      {
+        hidden: true,
+        name: 'UNNERVE',
+      },
+    ],
   },
   KINGDRA: {
     nat_dex_id: 230,
@@ -3008,6 +5886,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 95,
       [STATS.SPEED]: 85,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWIFT_SWIM',
+      },
+      {
+        hidden: false,
+        name: 'SNIPER',
+      },
+      {
+        hidden: true,
+        name: 'DAMP',
+      },
+    ],
   },
   PHANPY: {
     nat_dex_id: 231,
@@ -3021,6 +5913,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 40,
       [STATS.SPEED]: 40,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PICKUP',
+      },
+      {
+        hidden: true,
+        name: 'SAND_VEIL',
+      },
+    ],
   },
   DONPHAN: {
     nat_dex_id: 232,
@@ -3034,6 +5936,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STURDY',
+      },
+      {
+        hidden: true,
+        name: 'SAND_VEIL',
+      },
+    ],
   },
   PORYGON2: {
     nat_dex_id: 233,
@@ -3047,6 +5959,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 95,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'TRACE',
+      },
+      {
+        hidden: false,
+        name: 'DOWNLOAD',
+      },
+      {
+        hidden: true,
+        name: 'ANALYTIC',
+      },
+    ],
   },
   STANTLER: {
     nat_dex_id: 234,
@@ -3060,6 +5986,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 65,
       [STATS.SPEED]: 85,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'INTIMIDATE',
+      },
+      {
+        hidden: false,
+        name: 'FRISK',
+      },
+      {
+        hidden: true,
+        name: 'SAP_SIPPER',
+      },
+    ],
   },
   SMEARGLE: {
     nat_dex_id: 235,
@@ -3073,6 +6013,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 45,
       [STATS.SPEED]: 75,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'OWN_TEMPO',
+      },
+      {
+        hidden: false,
+        name: 'TECHNICIAN',
+      },
+      {
+        hidden: true,
+        name: 'MOODY',
+      },
+    ],
   },
   TYROGUE: {
     nat_dex_id: 236,
@@ -3086,6 +6040,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 35,
       [STATS.SPEED]: 35,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'GUTS',
+      },
+      {
+        hidden: false,
+        name: 'STEADFAST',
+      },
+      {
+        hidden: true,
+        name: 'VITAL_SPIRIT',
+      },
+    ],
   },
   HITMONTOP: {
     nat_dex_id: 237,
@@ -3099,6 +6067,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 110,
       [STATS.SPEED]: 70,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'INTIMIDATE',
+      },
+      {
+        hidden: false,
+        name: 'TECHNICIAN',
+      },
+      {
+        hidden: true,
+        name: 'STEADFAST',
+      },
+    ],
   },
   SMOOCHUM: {
     nat_dex_id: 238,
@@ -3112,6 +6094,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 65,
       [STATS.SPEED]: 65,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'OBLIVIOUS',
+      },
+      {
+        hidden: false,
+        name: 'FOREWARN',
+      },
+      {
+        hidden: true,
+        name: 'HYDRATION',
+      },
+    ],
   },
   ELEKID: {
     nat_dex_id: 239,
@@ -3125,6 +6121,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 55,
       [STATS.SPEED]: 95,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STATIC',
+      },
+      {
+        hidden: true,
+        name: 'VITAL_SPIRIT',
+      },
+    ],
   },
   MAGBY: {
     nat_dex_id: 240,
@@ -3138,6 +6144,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 55,
       [STATS.SPEED]: 83,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'FLAME_BODY',
+      },
+      {
+        hidden: true,
+        name: 'VITAL_SPIRIT',
+      },
+    ],
   },
   MILTANK: {
     nat_dex_id: 241,
@@ -3151,6 +6167,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 100,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'THICK_FAT',
+      },
+      {
+        hidden: false,
+        name: 'SCRAPPY',
+      },
+      {
+        hidden: true,
+        name: 'SAP_SIPPER',
+      },
+    ],
   },
   BLISSEY: {
     nat_dex_id: 242,
@@ -3164,6 +6194,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 135,
       [STATS.SPEED]: 55,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'NATURAL_CURE',
+      },
+      {
+        hidden: false,
+        name: 'SERENE_GRACE',
+      },
+      {
+        hidden: true,
+        name: 'HEALER',
+      },
+    ],
   },
   RAIKOU: {
     nat_dex_id: 243,
@@ -3177,6 +6221,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 100,
       [STATS.SPEED]: 115,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PRESSURE',
+      },
+      {
+        hidden: true,
+        name: 'INNER_FOCUS',
+      },
+    ],
   },
   ENTEI: {
     nat_dex_id: 244,
@@ -3190,6 +6244,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 75,
       [STATS.SPEED]: 100,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PRESSURE',
+      },
+      {
+        hidden: true,
+        name: 'INNER_FOCUS',
+      },
+    ],
   },
   SUICUNE: {
     nat_dex_id: 245,
@@ -3203,6 +6267,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 115,
       [STATS.SPEED]: 85,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PRESSURE',
+      },
+      {
+        hidden: true,
+        name: 'INNER_FOCUS',
+      },
+    ],
   },
   LARVITAR: {
     nat_dex_id: 246,
@@ -3216,6 +6290,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 41,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'GUTS',
+      },
+      {
+        hidden: true,
+        name: 'SAND_VEIL',
+      },
+    ],
   },
   PUPITAR: {
     nat_dex_id: 247,
@@ -3229,6 +6313,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 51,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SHED_SKIN',
+      },
+    ],
   },
   TYRANITAR: {
     nat_dex_id: 248,
@@ -3242,6 +6332,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 100,
       [STATS.SPEED]: 61,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SAND_STREAM',
+      },
+      {
+        hidden: true,
+        name: 'UNNERVE',
+      },
+    ],
   },
   LUGIA: {
     nat_dex_id: 249,
@@ -3255,11 +6355,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 154,
       [STATS.SPEED]: 110,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PRESSURE',
+      },
+      {
+        hidden: true,
+        name: 'MULTISCALE',
+      },
+    ],
   },
   HO_OH: {
     nat_dex_id: 250,
     species: 'ho_oh',
-    displayName: 'Ho-Oh',
     types: [TYPES.FIRE, TYPES.FLYING],
     base_stats: {
       [STATS.HP]: 106,
@@ -3269,6 +6378,17 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 154,
       [STATS.SPEED]: 90,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PRESSURE',
+      },
+      {
+        hidden: true,
+        name: 'REGENERATOR',
+      },
+    ],
+    displayName: 'Ho-Oh',
   },
   CELEBI: {
     nat_dex_id: 251,
@@ -3282,6 +6402,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 100,
       [STATS.SPEED]: 100,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'NATURAL_CURE',
+      },
+    ],
   },
   TREECKO: {
     nat_dex_id: 252,
@@ -3295,6 +6421,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 55,
       [STATS.SPEED]: 70,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'OVERGROW',
+      },
+      {
+        hidden: true,
+        name: 'UNBURDEN',
+      },
+    ],
   },
   GROVYLE: {
     nat_dex_id: 253,
@@ -3308,6 +6444,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 65,
       [STATS.SPEED]: 95,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'OVERGROW',
+      },
+      {
+        hidden: true,
+        name: 'UNBURDEN',
+      },
+    ],
   },
   SCEPTILE: {
     nat_dex_id: 254,
@@ -3321,6 +6467,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 85,
       [STATS.SPEED]: 120,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'OVERGROW',
+      },
+      {
+        hidden: true,
+        name: 'UNBURDEN',
+      },
+    ],
   },
   TORCHIC: {
     nat_dex_id: 255,
@@ -3334,6 +6490,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 45,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BLAZE',
+      },
+      {
+        hidden: true,
+        name: 'SPEED_BOOST',
+      },
+    ],
   },
   COMBUSKEN: {
     nat_dex_id: 256,
@@ -3347,6 +6513,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 55,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BLAZE',
+      },
+      {
+        hidden: true,
+        name: 'SPEED_BOOST',
+      },
+    ],
   },
   BLAZIKEN: {
     nat_dex_id: 257,
@@ -3360,6 +6536,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 80,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BLAZE',
+      },
+      {
+        hidden: true,
+        name: 'SPEED_BOOST',
+      },
+    ],
   },
   MUDKIP: {
     nat_dex_id: 258,
@@ -3373,6 +6559,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 40,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'TORRENT',
+      },
+      {
+        hidden: true,
+        name: 'DAMP',
+      },
+    ],
   },
   MARSHTOMP: {
     nat_dex_id: 259,
@@ -3386,6 +6582,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'TORRENT',
+      },
+      {
+        hidden: true,
+        name: 'DAMP',
+      },
+    ],
   },
   SWAMPERT: {
     nat_dex_id: 260,
@@ -3399,6 +6605,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 90,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'TORRENT',
+      },
+      {
+        hidden: true,
+        name: 'DAMP',
+      },
+    ],
   },
   POOCHYENA: {
     nat_dex_id: 261,
@@ -3412,6 +6628,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 30,
       [STATS.SPEED]: 35,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'RUN_AWAY',
+      },
+      {
+        hidden: false,
+        name: 'QUICK_FEET',
+      },
+      {
+        hidden: true,
+        name: 'RATTLED',
+      },
+    ],
   },
   MIGHTYENA: {
     nat_dex_id: 262,
@@ -3425,6 +6655,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 70,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'INTIMIDATE',
+      },
+      {
+        hidden: false,
+        name: 'QUICK_FEET',
+      },
+      {
+        hidden: true,
+        name: 'MOXIE',
+      },
+    ],
   },
   ZIGZAGOON: {
     nat_dex_id: 263,
@@ -3438,6 +6682,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 41,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PICKUP',
+      },
+      {
+        hidden: false,
+        name: 'GLUTTONY',
+      },
+      {
+        hidden: true,
+        name: 'QUICK_FEET',
+      },
+    ],
   },
   LINOONE: {
     nat_dex_id: 264,
@@ -3451,6 +6709,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 61,
       [STATS.SPEED]: 100,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PICKUP',
+      },
+      {
+        hidden: false,
+        name: 'GLUTTONY',
+      },
+      {
+        hidden: true,
+        name: 'QUICK_FEET',
+      },
+    ],
   },
   WURMPLE: {
     nat_dex_id: 265,
@@ -3464,6 +6736,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 30,
       [STATS.SPEED]: 20,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SHIELD_DUST',
+      },
+      {
+        hidden: true,
+        name: 'RUN_AWAY',
+      },
+    ],
   },
   SILCOON: {
     nat_dex_id: 266,
@@ -3477,6 +6759,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 25,
       [STATS.SPEED]: 15,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SHED_SKIN',
+      },
+    ],
   },
   BEAUTIFLY: {
     nat_dex_id: 267,
@@ -3490,6 +6778,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 65,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWARM',
+      },
+      {
+        hidden: true,
+        name: 'RIVALRY',
+      },
+    ],
   },
   CASCOON: {
     nat_dex_id: 268,
@@ -3503,6 +6801,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 25,
       [STATS.SPEED]: 15,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SHED_SKIN',
+      },
+    ],
   },
   DUSTOX: {
     nat_dex_id: 269,
@@ -3516,6 +6820,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 90,
       [STATS.SPEED]: 65,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SHIELD_DUST',
+      },
+      {
+        hidden: true,
+        name: 'COMPOUND_EYES',
+      },
+    ],
   },
   LOTAD: {
     nat_dex_id: 270,
@@ -3529,6 +6843,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 30,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWIFT_SWIM',
+      },
+      {
+        hidden: false,
+        name: 'RAIN_DISH',
+      },
+      {
+        hidden: true,
+        name: 'OWN_TEMPO',
+      },
+    ],
   },
   LOMBRE: {
     nat_dex_id: 271,
@@ -3542,6 +6870,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWIFT_SWIM',
+      },
+      {
+        hidden: false,
+        name: 'RAIN_DISH',
+      },
+      {
+        hidden: true,
+        name: 'OWN_TEMPO',
+      },
+    ],
   },
   LUDICOLO: {
     nat_dex_id: 272,
@@ -3555,6 +6897,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 100,
       [STATS.SPEED]: 70,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWIFT_SWIM',
+      },
+      {
+        hidden: false,
+        name: 'RAIN_DISH',
+      },
+      {
+        hidden: true,
+        name: 'OWN_TEMPO',
+      },
+    ],
   },
   SEEDOT: {
     nat_dex_id: 273,
@@ -3568,6 +6924,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 30,
       [STATS.SPEED]: 30,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CHLOROPHYLL',
+      },
+      {
+        hidden: false,
+        name: 'EARLY_BIRD',
+      },
+      {
+        hidden: true,
+        name: 'PICKPOCKET',
+      },
+    ],
   },
   NUZLEAF: {
     nat_dex_id: 274,
@@ -3581,6 +6951,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 40,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CHLOROPHYLL',
+      },
+      {
+        hidden: false,
+        name: 'EARLY_BIRD',
+      },
+      {
+        hidden: true,
+        name: 'PICKPOCKET',
+      },
+    ],
   },
   SHIFTRY: {
     nat_dex_id: 275,
@@ -3594,6 +6978,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 80,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CHLOROPHYLL',
+      },
+      {
+        hidden: false,
+        name: 'EARLY_BIRD',
+      },
+      {
+        hidden: true,
+        name: 'PICKPOCKET',
+      },
+    ],
   },
   TAILLOW: {
     nat_dex_id: 276,
@@ -3607,6 +7005,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 30,
       [STATS.SPEED]: 85,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'GUTS',
+      },
+      {
+        hidden: true,
+        name: 'SCRAPPY',
+      },
+    ],
   },
   SWELLOW: {
     nat_dex_id: 277,
@@ -3620,6 +7028,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 125,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'GUTS',
+      },
+      {
+        hidden: true,
+        name: 'SCRAPPY',
+      },
+    ],
   },
   WINGULL: {
     nat_dex_id: 278,
@@ -3633,6 +7051,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 30,
       [STATS.SPEED]: 85,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'KEEN_EYE',
+      },
+      {
+        hidden: false,
+        name: 'HYDRATION',
+      },
+      {
+        hidden: true,
+        name: 'RAIN_DISH',
+      },
+    ],
   },
   PELIPPER: {
     nat_dex_id: 279,
@@ -3646,6 +7078,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 65,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'KEEN_EYE',
+      },
+      {
+        hidden: false,
+        name: 'DRIZZLE',
+      },
+      {
+        hidden: true,
+        name: 'RAIN_DISH',
+      },
+    ],
   },
   RALTS: {
     nat_dex_id: 280,
@@ -3659,6 +7105,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 35,
       [STATS.SPEED]: 40,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SYNCHRONIZE',
+      },
+      {
+        hidden: false,
+        name: 'TRACE',
+      },
+      {
+        hidden: true,
+        name: 'TELEPATHY',
+      },
+    ],
   },
   KIRLIA: {
     nat_dex_id: 281,
@@ -3672,6 +7132,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 55,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SYNCHRONIZE',
+      },
+      {
+        hidden: false,
+        name: 'TRACE',
+      },
+      {
+        hidden: true,
+        name: 'TELEPATHY',
+      },
+    ],
   },
   GARDEVOIR: {
     nat_dex_id: 282,
@@ -3685,6 +7159,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 115,
       [STATS.SPEED]: 80,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SYNCHRONIZE',
+      },
+      {
+        hidden: false,
+        name: 'TRACE',
+      },
+      {
+        hidden: true,
+        name: 'TELEPATHY',
+      },
+    ],
   },
   SURSKIT: {
     nat_dex_id: 283,
@@ -3698,6 +7186,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 52,
       [STATS.SPEED]: 65,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWIFT_SWIM',
+      },
+      {
+        hidden: true,
+        name: 'RAIN_DISH',
+      },
+    ],
   },
   MASQUERAIN: {
     nat_dex_id: 284,
@@ -3711,6 +7209,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 82,
       [STATS.SPEED]: 80,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'INTIMIDATE',
+      },
+      {
+        hidden: true,
+        name: 'UNNERVE',
+      },
+    ],
   },
   SHROOMISH: {
     nat_dex_id: 285,
@@ -3724,6 +7232,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 35,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'EFFECT_SPORE',
+      },
+      {
+        hidden: false,
+        name: 'POISON_HEAL',
+      },
+      {
+        hidden: true,
+        name: 'QUICK_FEET',
+      },
+    ],
   },
   BRELOOM: {
     nat_dex_id: 286,
@@ -3737,6 +7259,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 70,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'EFFECT_SPORE',
+      },
+      {
+        hidden: false,
+        name: 'POISON_HEAL',
+      },
+      {
+        hidden: true,
+        name: 'TECHNICIAN',
+      },
+    ],
   },
   SLAKOTH: {
     nat_dex_id: 287,
@@ -3750,6 +7286,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 35,
       [STATS.SPEED]: 30,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'TRUANT',
+      },
+    ],
   },
   VIGOROTH: {
     nat_dex_id: 288,
@@ -3763,6 +7305,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 55,
       [STATS.SPEED]: 90,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'VITAL_SPIRIT',
+      },
+    ],
   },
   SLAKING: {
     nat_dex_id: 289,
@@ -3776,6 +7324,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 65,
       [STATS.SPEED]: 100,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'TRUANT',
+      },
+    ],
   },
   NINCADA: {
     nat_dex_id: 290,
@@ -3789,6 +7343,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 30,
       [STATS.SPEED]: 40,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'COMPOUND_EYES',
+      },
+      {
+        hidden: true,
+        name: 'RUN_AWAY',
+      },
+    ],
   },
   NINJASK: {
     nat_dex_id: 291,
@@ -3802,6 +7366,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 160,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SPEED_BOOST',
+      },
+      {
+        hidden: true,
+        name: 'INFILTRATOR',
+      },
+    ],
   },
   SHEDINJA: {
     nat_dex_id: 292,
@@ -3815,6 +7389,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 30,
       [STATS.SPEED]: 40,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'WONDER_GUARD',
+      },
+    ],
   },
   WHISMUR: {
     nat_dex_id: 293,
@@ -3828,6 +7408,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 23,
       [STATS.SPEED]: 28,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SOUNDPROOF',
+      },
+      {
+        hidden: true,
+        name: 'RATTLED',
+      },
+    ],
   },
   LOUDRED: {
     nat_dex_id: 294,
@@ -3841,6 +7431,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 43,
       [STATS.SPEED]: 48,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SOUNDPROOF',
+      },
+      {
+        hidden: true,
+        name: 'SCRAPPY',
+      },
+    ],
   },
   EXPLOUD: {
     nat_dex_id: 295,
@@ -3854,6 +7454,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 73,
       [STATS.SPEED]: 68,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SOUNDPROOF',
+      },
+      {
+        hidden: true,
+        name: 'SCRAPPY',
+      },
+    ],
   },
   MAKUHITA: {
     nat_dex_id: 296,
@@ -3867,6 +7477,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 30,
       [STATS.SPEED]: 25,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'THICK_FAT',
+      },
+      {
+        hidden: false,
+        name: 'GUTS',
+      },
+      {
+        hidden: true,
+        name: 'SHEER_FORCE',
+      },
+    ],
   },
   HARIYAMA: {
     nat_dex_id: 297,
@@ -3880,6 +7504,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'THICK_FAT',
+      },
+      {
+        hidden: false,
+        name: 'GUTS',
+      },
+      {
+        hidden: true,
+        name: 'SHEER_FORCE',
+      },
+    ],
   },
   AZURILL: {
     nat_dex_id: 298,
@@ -3893,6 +7531,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 40,
       [STATS.SPEED]: 20,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'THICK_FAT',
+      },
+      {
+        hidden: false,
+        name: 'HUGE_POWER',
+      },
+      {
+        hidden: true,
+        name: 'SAP_SIPPER',
+      },
+    ],
   },
   NOSEPASS: {
     nat_dex_id: 299,
@@ -3906,6 +7558,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 90,
       [STATS.SPEED]: 30,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STURDY',
+      },
+      {
+        hidden: false,
+        name: 'MAGNET_PULL',
+      },
+      {
+        hidden: true,
+        name: 'SAND_FORCE',
+      },
+    ],
   },
   SKITTY: {
     nat_dex_id: 300,
@@ -3919,6 +7585,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 35,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CUTE_CHARM',
+      },
+      {
+        hidden: false,
+        name: 'NORMALIZE',
+      },
+      {
+        hidden: true,
+        name: 'WONDER_SKIN',
+      },
+    ],
   },
   DELCATTY: {
     nat_dex_id: 301,
@@ -3932,6 +7612,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 55,
       [STATS.SPEED]: 90,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CUTE_CHARM',
+      },
+      {
+        hidden: false,
+        name: 'NORMALIZE',
+      },
+      {
+        hidden: true,
+        name: 'WONDER_SKIN',
+      },
+    ],
   },
   SABLEYE: {
     nat_dex_id: 302,
@@ -3945,6 +7639,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 65,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'KEEN_EYE',
+      },
+      {
+        hidden: false,
+        name: 'STALL',
+      },
+      {
+        hidden: true,
+        name: 'PRANKSTER',
+      },
+    ],
   },
   MAWILE: {
     nat_dex_id: 303,
@@ -3958,6 +7666,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 55,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'HYPER_CUTTER',
+      },
+      {
+        hidden: false,
+        name: 'INTIMIDATE',
+      },
+      {
+        hidden: true,
+        name: 'SHEER_FORCE',
+      },
+    ],
   },
   ARON: {
     nat_dex_id: 304,
@@ -3971,6 +7693,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 40,
       [STATS.SPEED]: 30,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STURDY',
+      },
+      {
+        hidden: false,
+        name: 'ROCK_HEAD',
+      },
+      {
+        hidden: true,
+        name: 'HEAVY_METAL',
+      },
+    ],
   },
   LAIRON: {
     nat_dex_id: 305,
@@ -3984,6 +7720,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 40,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STURDY',
+      },
+      {
+        hidden: false,
+        name: 'ROCK_HEAD',
+      },
+      {
+        hidden: true,
+        name: 'HEAVY_METAL',
+      },
+    ],
   },
   AGGRON: {
     nat_dex_id: 306,
@@ -3997,6 +7747,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STURDY',
+      },
+      {
+        hidden: false,
+        name: 'ROCK_HEAD',
+      },
+      {
+        hidden: true,
+        name: 'HEAVY_METAL',
+      },
+    ],
   },
   MEDITITE: {
     nat_dex_id: 307,
@@ -4010,6 +7774,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 55,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PURE_POWER',
+      },
+      {
+        hidden: true,
+        name: 'TELEPATHY',
+      },
+    ],
   },
   MEDICHAM: {
     nat_dex_id: 308,
@@ -4023,6 +7797,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 75,
       [STATS.SPEED]: 80,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PURE_POWER',
+      },
+      {
+        hidden: true,
+        name: 'TELEPATHY',
+      },
+    ],
   },
   ELECTRIKE: {
     nat_dex_id: 309,
@@ -4036,6 +7820,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 40,
       [STATS.SPEED]: 65,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STATIC',
+      },
+      {
+        hidden: false,
+        name: 'LIGHTNING_ROD',
+      },
+      {
+        hidden: true,
+        name: 'MINUS',
+      },
+    ],
   },
   MANECTRIC: {
     nat_dex_id: 310,
@@ -4049,6 +7847,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 105,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STATIC',
+      },
+      {
+        hidden: false,
+        name: 'LIGHTNING_ROD',
+      },
+      {
+        hidden: true,
+        name: 'MINUS',
+      },
+    ],
   },
   PLUSLE: {
     nat_dex_id: 311,
@@ -4062,6 +7874,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 75,
       [STATS.SPEED]: 95,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PLUS',
+      },
+      {
+        hidden: true,
+        name: 'LIGHTNING_ROD',
+      },
+    ],
   },
   MINUN: {
     nat_dex_id: 312,
@@ -4075,6 +7897,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 85,
       [STATS.SPEED]: 95,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'MINUS',
+      },
+      {
+        hidden: true,
+        name: 'VOLT_ABSORB',
+      },
+    ],
   },
   VOLBEAT: {
     nat_dex_id: 313,
@@ -4088,6 +7920,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 85,
       [STATS.SPEED]: 85,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'ILLUMINATE',
+      },
+      {
+        hidden: false,
+        name: 'SWARM',
+      },
+      {
+        hidden: true,
+        name: 'PRANKSTER',
+      },
+    ],
   },
   ILLUMISE: {
     nat_dex_id: 314,
@@ -4101,6 +7947,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 85,
       [STATS.SPEED]: 85,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'OBLIVIOUS',
+      },
+      {
+        hidden: false,
+        name: 'TINTED_LENS',
+      },
+      {
+        hidden: true,
+        name: 'PRANKSTER',
+      },
+    ],
   },
   ROSELIA: {
     nat_dex_id: 315,
@@ -4114,6 +7974,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 65,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'NATURAL_CURE',
+      },
+      {
+        hidden: false,
+        name: 'POISON_POINT',
+      },
+      {
+        hidden: true,
+        name: 'LEAF_GUARD',
+      },
+    ],
   },
   GULPIN: {
     nat_dex_id: 316,
@@ -4127,6 +8001,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 53,
       [STATS.SPEED]: 40,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LIQUID_OOZE',
+      },
+      {
+        hidden: false,
+        name: 'STICKY_HOLD',
+      },
+      {
+        hidden: true,
+        name: 'GLUTTONY',
+      },
+    ],
   },
   SWALOT: {
     nat_dex_id: 317,
@@ -4140,6 +8028,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 83,
       [STATS.SPEED]: 55,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LIQUID_OOZE',
+      },
+      {
+        hidden: false,
+        name: 'STICKY_HOLD',
+      },
+      {
+        hidden: true,
+        name: 'GLUTTONY',
+      },
+    ],
   },
   CARVANHA: {
     nat_dex_id: 318,
@@ -4153,6 +8055,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 20,
       [STATS.SPEED]: 65,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'ROUGH_SKIN',
+      },
+      {
+        hidden: true,
+        name: 'SPEED_BOOST',
+      },
+    ],
   },
   SHARPEDO: {
     nat_dex_id: 319,
@@ -4166,6 +8078,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 40,
       [STATS.SPEED]: 95,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'ROUGH_SKIN',
+      },
+      {
+        hidden: true,
+        name: 'SPEED_BOOST',
+      },
+    ],
   },
   WAILMER: {
     nat_dex_id: 320,
@@ -4179,6 +8101,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 35,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'WATER_VEIL',
+      },
+      {
+        hidden: false,
+        name: 'OBLIVIOUS',
+      },
+      {
+        hidden: true,
+        name: 'PRESSURE',
+      },
+    ],
   },
   WAILORD: {
     nat_dex_id: 321,
@@ -4192,6 +8128,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 45,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'WATER_VEIL',
+      },
+      {
+        hidden: false,
+        name: 'OBLIVIOUS',
+      },
+      {
+        hidden: true,
+        name: 'PRESSURE',
+      },
+    ],
   },
   NUMEL: {
     nat_dex_id: 322,
@@ -4205,6 +8155,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 45,
       [STATS.SPEED]: 35,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'OBLIVIOUS',
+      },
+      {
+        hidden: false,
+        name: 'SIMPLE',
+      },
+      {
+        hidden: true,
+        name: 'OWN_TEMPO',
+      },
+    ],
   },
   CAMERUPT: {
     nat_dex_id: 323,
@@ -4218,6 +8182,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 75,
       [STATS.SPEED]: 40,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'MAGMA_ARMOR',
+      },
+      {
+        hidden: false,
+        name: 'SOLID_ROCK',
+      },
+      {
+        hidden: true,
+        name: 'ANGER_POINT',
+      },
+    ],
   },
   TORKOAL: {
     nat_dex_id: 324,
@@ -4231,6 +8209,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 20,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'WHITE_SMOKE',
+      },
+      {
+        hidden: false,
+        name: 'DROUGHT',
+      },
+      {
+        hidden: true,
+        name: 'SHELL_ARMOR',
+      },
+    ],
   },
   SPOINK: {
     nat_dex_id: 325,
@@ -4244,6 +8236,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'THICK_FAT',
+      },
+      {
+        hidden: false,
+        name: 'OWN_TEMPO',
+      },
+      {
+        hidden: true,
+        name: 'GLUTTONY',
+      },
+    ],
   },
   GRUMPIG: {
     nat_dex_id: 326,
@@ -4257,6 +8263,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 110,
       [STATS.SPEED]: 80,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'THICK_FAT',
+      },
+      {
+        hidden: false,
+        name: 'OWN_TEMPO',
+      },
+      {
+        hidden: true,
+        name: 'GLUTTONY',
+      },
+    ],
   },
   SPINDA: {
     nat_dex_id: 327,
@@ -4270,6 +8290,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'OWN_TEMPO',
+      },
+      {
+        hidden: false,
+        name: 'TANGLED_FEET',
+      },
+      {
+        hidden: true,
+        name: 'CONTRARY',
+      },
+    ],
   },
   TRAPINCH: {
     nat_dex_id: 328,
@@ -4283,6 +8317,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 45,
       [STATS.SPEED]: 10,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'HYPER_CUTTER',
+      },
+      {
+        hidden: false,
+        name: 'ARENA_TRAP',
+      },
+      {
+        hidden: true,
+        name: 'SHEER_FORCE',
+      },
+    ],
   },
   VIBRAVA: {
     nat_dex_id: 329,
@@ -4296,6 +8344,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 70,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LEVITATE',
+      },
+    ],
   },
   FLYGON: {
     nat_dex_id: 330,
@@ -4309,6 +8363,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 100,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LEVITATE',
+      },
+    ],
   },
   CACNEA: {
     nat_dex_id: 331,
@@ -4322,6 +8382,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 40,
       [STATS.SPEED]: 35,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SAND_VEIL',
+      },
+      {
+        hidden: true,
+        name: 'WATER_ABSORB',
+      },
+    ],
   },
   CACTURNE: {
     nat_dex_id: 332,
@@ -4335,6 +8405,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 55,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SAND_VEIL',
+      },
+      {
+        hidden: true,
+        name: 'WATER_ABSORB',
+      },
+    ],
   },
   SWABLU: {
     nat_dex_id: 333,
@@ -4348,6 +8428,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 75,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'NATURAL_CURE',
+      },
+      {
+        hidden: true,
+        name: 'CLOUD_NINE',
+      },
+    ],
   },
   ALTARIA: {
     nat_dex_id: 334,
@@ -4361,6 +8451,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 105,
       [STATS.SPEED]: 80,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'NATURAL_CURE',
+      },
+      {
+        hidden: true,
+        name: 'CLOUD_NINE',
+      },
+    ],
   },
   ZANGOOSE: {
     nat_dex_id: 335,
@@ -4374,6 +8474,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 90,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'IMMUNITY',
+      },
+      {
+        hidden: true,
+        name: 'TOXIC_BOOST',
+      },
+    ],
   },
   SEVIPER: {
     nat_dex_id: 336,
@@ -4387,6 +8497,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 65,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SHED_SKIN',
+      },
+      {
+        hidden: true,
+        name: 'INFILTRATOR',
+      },
+    ],
   },
   LUNATONE: {
     nat_dex_id: 337,
@@ -4400,6 +8520,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 85,
       [STATS.SPEED]: 70,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LEVITATE',
+      },
+    ],
   },
   SOLROCK: {
     nat_dex_id: 338,
@@ -4413,6 +8539,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 65,
       [STATS.SPEED]: 70,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LEVITATE',
+      },
+    ],
   },
   BARBOACH: {
     nat_dex_id: 339,
@@ -4426,6 +8558,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 41,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'OBLIVIOUS',
+      },
+      {
+        hidden: false,
+        name: 'ANTICIPATION',
+      },
+      {
+        hidden: true,
+        name: 'HYDRATION',
+      },
+    ],
   },
   WHISCASH: {
     nat_dex_id: 340,
@@ -4439,6 +8585,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 71,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'OBLIVIOUS',
+      },
+      {
+        hidden: false,
+        name: 'ANTICIPATION',
+      },
+      {
+        hidden: true,
+        name: 'HYDRATION',
+      },
+    ],
   },
   CORPHISH: {
     nat_dex_id: 341,
@@ -4452,6 +8612,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 35,
       [STATS.SPEED]: 35,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'HYPER_CUTTER',
+      },
+      {
+        hidden: false,
+        name: 'SHELL_ARMOR',
+      },
+      {
+        hidden: true,
+        name: 'ADAPTABILITY',
+      },
+    ],
   },
   CRAWDAUNT: {
     nat_dex_id: 342,
@@ -4465,6 +8639,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 55,
       [STATS.SPEED]: 55,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'HYPER_CUTTER',
+      },
+      {
+        hidden: false,
+        name: 'SHELL_ARMOR',
+      },
+      {
+        hidden: true,
+        name: 'ADAPTABILITY',
+      },
+    ],
   },
   BALTOY: {
     nat_dex_id: 343,
@@ -4478,6 +8666,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 55,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LEVITATE',
+      },
+    ],
   },
   CLAYDOL: {
     nat_dex_id: 344,
@@ -4491,6 +8685,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 120,
       [STATS.SPEED]: 75,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LEVITATE',
+      },
+    ],
   },
   LILEEP: {
     nat_dex_id: 345,
@@ -4504,6 +8704,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 87,
       [STATS.SPEED]: 23,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SUCTION_CUPS',
+      },
+      {
+        hidden: true,
+        name: 'STORM_DRAIN',
+      },
+    ],
   },
   CRADILY: {
     nat_dex_id: 346,
@@ -4517,6 +8727,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 107,
       [STATS.SPEED]: 43,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SUCTION_CUPS',
+      },
+      {
+        hidden: true,
+        name: 'STORM_DRAIN',
+      },
+    ],
   },
   ANORITH: {
     nat_dex_id: 347,
@@ -4530,6 +8750,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 75,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BATTLE_ARMOR',
+      },
+      {
+        hidden: true,
+        name: 'SWIFT_SWIM',
+      },
+    ],
   },
   ARMALDO: {
     nat_dex_id: 348,
@@ -4543,6 +8773,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 45,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BATTLE_ARMOR',
+      },
+      {
+        hidden: true,
+        name: 'SWIFT_SWIM',
+      },
+    ],
   },
   FEEBAS: {
     nat_dex_id: 349,
@@ -4556,6 +8796,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 55,
       [STATS.SPEED]: 80,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWIFT_SWIM',
+      },
+      {
+        hidden: false,
+        name: 'OBLIVIOUS',
+      },
+      {
+        hidden: true,
+        name: 'ADAPTABILITY',
+      },
+    ],
   },
   MILOTIC: {
     nat_dex_id: 350,
@@ -4569,6 +8823,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 125,
       [STATS.SPEED]: 81,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'MARVEL_SCALE',
+      },
+      {
+        hidden: false,
+        name: 'COMPETITIVE',
+      },
+      {
+        hidden: true,
+        name: 'CUTE_CHARM',
+      },
+    ],
   },
   CASTFORM: {
     nat_dex_id: 351,
@@ -4582,6 +8850,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 70,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'FORECAST',
+      },
+    ],
   },
   KECLEON: {
     nat_dex_id: 352,
@@ -4595,6 +8869,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 120,
       [STATS.SPEED]: 40,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'COLOR_CHANGE',
+      },
+      {
+        hidden: true,
+        name: 'PROTEAN',
+      },
+    ],
   },
   SHUPPET: {
     nat_dex_id: 353,
@@ -4608,6 +8892,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 33,
       [STATS.SPEED]: 45,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'INSOMNIA',
+      },
+      {
+        hidden: false,
+        name: 'FRISK',
+      },
+      {
+        hidden: true,
+        name: 'CURSED_BODY',
+      },
+    ],
   },
   BANETTE: {
     nat_dex_id: 354,
@@ -4621,6 +8919,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 63,
       [STATS.SPEED]: 65,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'INSOMNIA',
+      },
+      {
+        hidden: false,
+        name: 'FRISK',
+      },
+      {
+        hidden: true,
+        name: 'CURSED_BODY',
+      },
+    ],
   },
   DUSKULL: {
     nat_dex_id: 355,
@@ -4634,6 +8946,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 90,
       [STATS.SPEED]: 25,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LEVITATE',
+      },
+      {
+        hidden: true,
+        name: 'FRISK',
+      },
+    ],
   },
   DUSCLOPS: {
     nat_dex_id: 356,
@@ -4647,6 +8969,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 130,
       [STATS.SPEED]: 25,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PRESSURE',
+      },
+      {
+        hidden: true,
+        name: 'FRISK',
+      },
+    ],
   },
   TROPIUS: {
     nat_dex_id: 357,
@@ -4660,6 +8992,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 87,
       [STATS.SPEED]: 51,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CHLOROPHYLL',
+      },
+      {
+        hidden: false,
+        name: 'SOLAR_POWER',
+      },
+      {
+        hidden: true,
+        name: 'HARVEST',
+      },
+    ],
   },
   CHIMECHO: {
     nat_dex_id: 358,
@@ -4673,6 +9019,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 90,
       [STATS.SPEED]: 65,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LEVITATE',
+      },
+    ],
   },
   ABSOL: {
     nat_dex_id: 359,
@@ -4686,6 +9038,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 75,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PRESSURE',
+      },
+      {
+        hidden: false,
+        name: 'SUPER_LUCK',
+      },
+      {
+        hidden: true,
+        name: 'JUSTIFIED',
+      },
+    ],
   },
   WYNAUT: {
     nat_dex_id: 360,
@@ -4699,6 +9065,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 48,
       [STATS.SPEED]: 23,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SHADOW_TAG',
+      },
+      {
+        hidden: true,
+        name: 'TELEPATHY',
+      },
+    ],
   },
   SNORUNT: {
     nat_dex_id: 361,
@@ -4712,6 +9088,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'INNER_FOCUS',
+      },
+      {
+        hidden: false,
+        name: 'ICE_BODY',
+      },
+      {
+        hidden: true,
+        name: 'MOODY',
+      },
+    ],
   },
   GLALIE: {
     nat_dex_id: 362,
@@ -4725,6 +9115,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 80,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'INNER_FOCUS',
+      },
+      {
+        hidden: false,
+        name: 'ICE_BODY',
+      },
+      {
+        hidden: true,
+        name: 'MOODY',
+      },
+    ],
   },
   SPHEAL: {
     nat_dex_id: 363,
@@ -4738,6 +9142,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 25,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'THICK_FAT',
+      },
+      {
+        hidden: false,
+        name: 'ICE_BODY',
+      },
+      {
+        hidden: true,
+        name: 'OBLIVIOUS',
+      },
+    ],
   },
   SEALEO: {
     nat_dex_id: 364,
@@ -4751,6 +9169,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 45,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'THICK_FAT',
+      },
+      {
+        hidden: false,
+        name: 'ICE_BODY',
+      },
+      {
+        hidden: true,
+        name: 'OBLIVIOUS',
+      },
+    ],
   },
   WALREIN: {
     nat_dex_id: 365,
@@ -4764,6 +9196,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 90,
       [STATS.SPEED]: 65,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'THICK_FAT',
+      },
+      {
+        hidden: false,
+        name: 'ICE_BODY',
+      },
+      {
+        hidden: true,
+        name: 'OBLIVIOUS',
+      },
+    ],
   },
   CLAMPERL: {
     nat_dex_id: 366,
@@ -4777,6 +9223,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 55,
       [STATS.SPEED]: 32,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SHELL_ARMOR',
+      },
+      {
+        hidden: true,
+        name: 'RATTLED',
+      },
+    ],
   },
   HUNTAIL: {
     nat_dex_id: 367,
@@ -4790,6 +9246,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 75,
       [STATS.SPEED]: 52,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWIFT_SWIM',
+      },
+      {
+        hidden: true,
+        name: 'WATER_VEIL',
+      },
+    ],
   },
   GOREBYSS: {
     nat_dex_id: 368,
@@ -4803,6 +9269,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 75,
       [STATS.SPEED]: 52,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWIFT_SWIM',
+      },
+      {
+        hidden: true,
+        name: 'HYDRATION',
+      },
+    ],
   },
   RELICANTH: {
     nat_dex_id: 369,
@@ -4816,6 +9292,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 65,
       [STATS.SPEED]: 55,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWIFT_SWIM',
+      },
+      {
+        hidden: false,
+        name: 'ROCK_HEAD',
+      },
+      {
+        hidden: true,
+        name: 'STURDY',
+      },
+    ],
   },
   LUVDISC: {
     nat_dex_id: 370,
@@ -4829,6 +9319,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 65,
       [STATS.SPEED]: 97,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWIFT_SWIM',
+      },
+      {
+        hidden: true,
+        name: 'HYDRATION',
+      },
+    ],
   },
   BAGON: {
     nat_dex_id: 371,
@@ -4842,6 +9342,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 30,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'ROCK_HEAD',
+      },
+      {
+        hidden: true,
+        name: 'SHEER_FORCE',
+      },
+    ],
   },
   SHELGON: {
     nat_dex_id: 372,
@@ -4855,6 +9365,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'ROCK_HEAD',
+      },
+      {
+        hidden: true,
+        name: 'OVERCOAT',
+      },
+    ],
   },
   SALAMENCE: {
     nat_dex_id: 373,
@@ -4868,6 +9388,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 100,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'INTIMIDATE',
+      },
+      {
+        hidden: true,
+        name: 'MOXIE',
+      },
+    ],
   },
   BELDUM: {
     nat_dex_id: 374,
@@ -4881,6 +9411,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 30,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CLEAR_BODY',
+      },
+      {
+        hidden: true,
+        name: 'LIGHT_METAL',
+      },
+    ],
   },
   METANG: {
     nat_dex_id: 375,
@@ -4894,6 +9434,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CLEAR_BODY',
+      },
+      {
+        hidden: true,
+        name: 'LIGHT_METAL',
+      },
+    ],
   },
   METAGROSS: {
     nat_dex_id: 376,
@@ -4907,6 +9457,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 90,
       [STATS.SPEED]: 70,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CLEAR_BODY',
+      },
+      {
+        hidden: true,
+        name: 'LIGHT_METAL',
+      },
+    ],
   },
   REGIROCK: {
     nat_dex_id: 377,
@@ -4920,6 +9480,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 100,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CLEAR_BODY',
+      },
+      {
+        hidden: true,
+        name: 'STURDY',
+      },
+    ],
   },
   REGICE: {
     nat_dex_id: 378,
@@ -4933,6 +9503,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 200,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CLEAR_BODY',
+      },
+      {
+        hidden: true,
+        name: 'ICE_BODY',
+      },
+    ],
   },
   REGISTEEL: {
     nat_dex_id: 379,
@@ -4946,6 +9526,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 150,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CLEAR_BODY',
+      },
+      {
+        hidden: true,
+        name: 'LIGHT_METAL',
+      },
+    ],
   },
   LATIAS: {
     nat_dex_id: 380,
@@ -4959,6 +9549,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 130,
       [STATS.SPEED]: 110,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LEVITATE',
+      },
+    ],
   },
   LATIOS: {
     nat_dex_id: 381,
@@ -4972,6 +9568,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 110,
       [STATS.SPEED]: 110,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LEVITATE',
+      },
+    ],
   },
   KYOGRE: {
     nat_dex_id: 382,
@@ -4985,6 +9587,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 140,
       [STATS.SPEED]: 90,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'DRIZZLE',
+      },
+    ],
   },
   GROUDON: {
     nat_dex_id: 383,
@@ -4998,6 +9606,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 90,
       [STATS.SPEED]: 90,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'DROUGHT',
+      },
+    ],
   },
   RAYQUAZA: {
     nat_dex_id: 384,
@@ -5011,6 +9625,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 90,
       [STATS.SPEED]: 95,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'AIR_LOCK',
+      },
+    ],
   },
   JIRACHI: {
     nat_dex_id: 385,
@@ -5024,6 +9644,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 100,
       [STATS.SPEED]: 100,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SERENE_GRACE',
+      },
+    ],
   },
   DEOXYS: {
     nat_dex_id: 386,
@@ -5037,6 +9663,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 150,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PRESSURE',
+      },
+    ],
   },
   TURTWIG: {
     nat_dex_id: 387,
@@ -5050,6 +9682,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 55,
       [STATS.SPEED]: 31,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'OVERGROW',
+      },
+      {
+        hidden: true,
+        name: 'SHELL_ARMOR',
+      },
+    ],
   },
   GROTLE: {
     nat_dex_id: 388,
@@ -5063,6 +9705,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 65,
       [STATS.SPEED]: 36,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'OVERGROW',
+      },
+      {
+        hidden: true,
+        name: 'SHELL_ARMOR',
+      },
+    ],
   },
   TORTERRA: {
     nat_dex_id: 389,
@@ -5076,6 +9728,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 85,
       [STATS.SPEED]: 56,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'OVERGROW',
+      },
+      {
+        hidden: true,
+        name: 'SHELL_ARMOR',
+      },
+    ],
   },
   CHIMCHAR: {
     nat_dex_id: 390,
@@ -5089,6 +9751,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 44,
       [STATS.SPEED]: 61,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BLAZE',
+      },
+      {
+        hidden: true,
+        name: 'IRON_FIST',
+      },
+    ],
   },
   MONFERNO: {
     nat_dex_id: 391,
@@ -5102,6 +9774,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 52,
       [STATS.SPEED]: 81,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BLAZE',
+      },
+      {
+        hidden: true,
+        name: 'IRON_FIST',
+      },
+    ],
   },
   INFERNAPE: {
     nat_dex_id: 392,
@@ -5115,6 +9797,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 71,
       [STATS.SPEED]: 108,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BLAZE',
+      },
+      {
+        hidden: true,
+        name: 'IRON_FIST',
+      },
+    ],
   },
   PIPLUP: {
     nat_dex_id: 393,
@@ -5128,6 +9820,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 56,
       [STATS.SPEED]: 40,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'TORRENT',
+      },
+      {
+        hidden: true,
+        name: 'DEFIANT',
+      },
+    ],
   },
   PRINPLUP: {
     nat_dex_id: 394,
@@ -5141,6 +9843,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 76,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'TORRENT',
+      },
+      {
+        hidden: true,
+        name: 'DEFIANT',
+      },
+    ],
   },
   EMPOLEON: {
     nat_dex_id: 395,
@@ -5154,6 +9866,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 101,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'TORRENT',
+      },
+      {
+        hidden: true,
+        name: 'DEFIANT',
+      },
+    ],
   },
   STARLY: {
     nat_dex_id: 396,
@@ -5167,6 +9889,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 30,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'KEEN_EYE',
+      },
+      {
+        hidden: true,
+        name: 'RECKLESS',
+      },
+    ],
   },
   STARAVIA: {
     nat_dex_id: 397,
@@ -5180,6 +9912,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 40,
       [STATS.SPEED]: 80,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'INTIMIDATE',
+      },
+      {
+        hidden: true,
+        name: 'RECKLESS',
+      },
+    ],
   },
   STARAPTOR: {
     nat_dex_id: 398,
@@ -5193,6 +9935,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 100,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'INTIMIDATE',
+      },
+      {
+        hidden: true,
+        name: 'RECKLESS',
+      },
+    ],
   },
   BIDOOF: {
     nat_dex_id: 399,
@@ -5206,6 +9958,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 40,
       [STATS.SPEED]: 31,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SIMPLE',
+      },
+      {
+        hidden: false,
+        name: 'UNAWARE',
+      },
+      {
+        hidden: true,
+        name: 'MOODY',
+      },
+    ],
   },
   BIBAREL: {
     nat_dex_id: 400,
@@ -5219,6 +9985,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 71,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SIMPLE',
+      },
+      {
+        hidden: false,
+        name: 'UNAWARE',
+      },
+      {
+        hidden: true,
+        name: 'MOODY',
+      },
+    ],
   },
   KRICKETOT: {
     nat_dex_id: 401,
@@ -5232,6 +10012,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 41,
       [STATS.SPEED]: 25,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SHED_SKIN',
+      },
+      {
+        hidden: true,
+        name: 'RUN_AWAY',
+      },
+    ],
   },
   KRICKETUNE: {
     nat_dex_id: 402,
@@ -5245,6 +10035,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 51,
       [STATS.SPEED]: 65,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWARM',
+      },
+      {
+        hidden: true,
+        name: 'TECHNICIAN',
+      },
+    ],
   },
   SHINX: {
     nat_dex_id: 403,
@@ -5258,6 +10058,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 34,
       [STATS.SPEED]: 45,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'RIVALRY',
+      },
+      {
+        hidden: false,
+        name: 'INTIMIDATE',
+      },
+      {
+        hidden: true,
+        name: 'GUTS',
+      },
+    ],
   },
   LUXIO: {
     nat_dex_id: 404,
@@ -5271,6 +10085,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 49,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'RIVALRY',
+      },
+      {
+        hidden: false,
+        name: 'INTIMIDATE',
+      },
+      {
+        hidden: true,
+        name: 'GUTS',
+      },
+    ],
   },
   LUXRAY: {
     nat_dex_id: 405,
@@ -5284,6 +10112,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 79,
       [STATS.SPEED]: 70,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'RIVALRY',
+      },
+      {
+        hidden: false,
+        name: 'INTIMIDATE',
+      },
+      {
+        hidden: true,
+        name: 'GUTS',
+      },
+    ],
   },
   BUDEW: {
     nat_dex_id: 406,
@@ -5297,6 +10139,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 55,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'NATURAL_CURE',
+      },
+      {
+        hidden: false,
+        name: 'POISON_POINT',
+      },
+      {
+        hidden: true,
+        name: 'LEAF_GUARD',
+      },
+    ],
   },
   ROSERADE: {
     nat_dex_id: 407,
@@ -5310,6 +10166,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 105,
       [STATS.SPEED]: 90,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'NATURAL_CURE',
+      },
+      {
+        hidden: false,
+        name: 'POISON_POINT',
+      },
+      {
+        hidden: true,
+        name: 'TECHNICIAN',
+      },
+    ],
   },
   CRANIDOS: {
     nat_dex_id: 408,
@@ -5323,6 +10193,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 30,
       [STATS.SPEED]: 58,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'MOLD_BREAKER',
+      },
+      {
+        hidden: true,
+        name: 'SHEER_FORCE',
+      },
+    ],
   },
   RAMPARDOS: {
     nat_dex_id: 409,
@@ -5336,6 +10216,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 58,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'MOLD_BREAKER',
+      },
+      {
+        hidden: true,
+        name: 'SHEER_FORCE',
+      },
+    ],
   },
   SHIELDON: {
     nat_dex_id: 410,
@@ -5349,6 +10239,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 88,
       [STATS.SPEED]: 30,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STURDY',
+      },
+      {
+        hidden: true,
+        name: 'SOUNDPROOF',
+      },
+    ],
   },
   BASTIODON: {
     nat_dex_id: 411,
@@ -5362,6 +10262,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 138,
       [STATS.SPEED]: 30,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STURDY',
+      },
+      {
+        hidden: true,
+        name: 'SOUNDPROOF',
+      },
+    ],
   },
   BURMY: {
     nat_dex_id: 412,
@@ -5375,6 +10285,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 45,
       [STATS.SPEED]: 36,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SHED_SKIN',
+      },
+      {
+        hidden: true,
+        name: 'OVERCOAT',
+      },
+    ],
   },
   WORMADAM: {
     nat_dex_id: 413,
@@ -5388,6 +10308,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 105,
       [STATS.SPEED]: 36,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'ANTICIPATION',
+      },
+      {
+        hidden: true,
+        name: 'OVERCOAT',
+      },
+    ],
   },
   MOTHIM: {
     nat_dex_id: 414,
@@ -5401,6 +10331,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 66,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWARM',
+      },
+      {
+        hidden: true,
+        name: 'TINTED_LENS',
+      },
+    ],
   },
   COMBEE: {
     nat_dex_id: 415,
@@ -5414,6 +10354,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 42,
       [STATS.SPEED]: 70,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'HONEY_GATHER',
+      },
+      {
+        hidden: true,
+        name: 'HUSTLE',
+      },
+    ],
   },
   VESPIQUEN: {
     nat_dex_id: 416,
@@ -5427,6 +10377,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 102,
       [STATS.SPEED]: 40,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PRESSURE',
+      },
+      {
+        hidden: true,
+        name: 'UNNERVE',
+      },
+    ],
   },
   PACHIRISU: {
     nat_dex_id: 417,
@@ -5440,6 +10400,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 90,
       [STATS.SPEED]: 95,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'RUN_AWAY',
+      },
+      {
+        hidden: false,
+        name: 'PICKUP',
+      },
+      {
+        hidden: true,
+        name: 'VOLT_ABSORB',
+      },
+    ],
   },
   BUIZEL: {
     nat_dex_id: 418,
@@ -5453,6 +10427,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 30,
       [STATS.SPEED]: 85,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWIFT_SWIM',
+      },
+      {
+        hidden: true,
+        name: 'WATER_VEIL',
+      },
+    ],
   },
   FLOATZEL: {
     nat_dex_id: 419,
@@ -5466,6 +10450,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 115,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWIFT_SWIM',
+      },
+      {
+        hidden: true,
+        name: 'WATER_VEIL',
+      },
+    ],
   },
   CHERUBI: {
     nat_dex_id: 420,
@@ -5479,6 +10473,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 53,
       [STATS.SPEED]: 35,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CHLOROPHYLL',
+      },
+    ],
   },
   CHERRIM: {
     nat_dex_id: 421,
@@ -5492,6 +10492,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 78,
       [STATS.SPEED]: 85,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'FLOWER_GIFT',
+      },
+    ],
   },
   SHELLOS: {
     nat_dex_id: 422,
@@ -5505,6 +10511,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 62,
       [STATS.SPEED]: 34,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STICKY_HOLD',
+      },
+      {
+        hidden: false,
+        name: 'STORM_DRAIN',
+      },
+      {
+        hidden: true,
+        name: 'SAND_FORCE',
+      },
+    ],
   },
   GASTRODON: {
     nat_dex_id: 423,
@@ -5518,6 +10538,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 82,
       [STATS.SPEED]: 39,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STICKY_HOLD',
+      },
+      {
+        hidden: false,
+        name: 'STORM_DRAIN',
+      },
+      {
+        hidden: true,
+        name: 'SAND_FORCE',
+      },
+    ],
   },
   AMBIPOM: {
     nat_dex_id: 424,
@@ -5531,6 +10565,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 66,
       [STATS.SPEED]: 115,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'TECHNICIAN',
+      },
+      {
+        hidden: false,
+        name: 'PICKUP',
+      },
+      {
+        hidden: true,
+        name: 'SKILL_LINK',
+      },
+    ],
   },
   DRIFLOON: {
     nat_dex_id: 425,
@@ -5544,6 +10592,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 44,
       [STATS.SPEED]: 70,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'AFTERMATH',
+      },
+      {
+        hidden: false,
+        name: 'UNBURDEN',
+      },
+      {
+        hidden: true,
+        name: 'FLARE_BOOST',
+      },
+    ],
   },
   DRIFBLIM: {
     nat_dex_id: 426,
@@ -5557,6 +10619,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 54,
       [STATS.SPEED]: 80,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'AFTERMATH',
+      },
+      {
+        hidden: false,
+        name: 'UNBURDEN',
+      },
+      {
+        hidden: true,
+        name: 'FLARE_BOOST',
+      },
+    ],
   },
   BUNEARY: {
     nat_dex_id: 427,
@@ -5570,6 +10646,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 56,
       [STATS.SPEED]: 85,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'RUN_AWAY',
+      },
+      {
+        hidden: false,
+        name: 'KLUTZ',
+      },
+      {
+        hidden: true,
+        name: 'LIMBER',
+      },
+    ],
   },
   LOPUNNY: {
     nat_dex_id: 428,
@@ -5583,6 +10673,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 96,
       [STATS.SPEED]: 105,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CUTE_CHARM',
+      },
+      {
+        hidden: false,
+        name: 'KLUTZ',
+      },
+      {
+        hidden: true,
+        name: 'LIMBER',
+      },
+    ],
   },
   MISMAGIUS: {
     nat_dex_id: 429,
@@ -5596,6 +10700,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 105,
       [STATS.SPEED]: 105,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LEVITATE',
+      },
+    ],
   },
   HONCHKROW: {
     nat_dex_id: 430,
@@ -5609,6 +10719,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 52,
       [STATS.SPEED]: 71,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'INSOMNIA',
+      },
+      {
+        hidden: false,
+        name: 'SUPER_LUCK',
+      },
+      {
+        hidden: true,
+        name: 'MOXIE',
+      },
+    ],
   },
   GLAMEOW: {
     nat_dex_id: 431,
@@ -5622,6 +10746,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 37,
       [STATS.SPEED]: 85,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LIMBER',
+      },
+      {
+        hidden: false,
+        name: 'OWN_TEMPO',
+      },
+      {
+        hidden: true,
+        name: 'KEEN_EYE',
+      },
+    ],
   },
   PURUGLY: {
     nat_dex_id: 432,
@@ -5635,6 +10773,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 59,
       [STATS.SPEED]: 112,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'THICK_FAT',
+      },
+      {
+        hidden: false,
+        name: 'OWN_TEMPO',
+      },
+      {
+        hidden: true,
+        name: 'DEFIANT',
+      },
+    ],
   },
   CHINGLING: {
     nat_dex_id: 433,
@@ -5648,6 +10800,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 45,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LEVITATE',
+      },
+    ],
   },
   STUNKY: {
     nat_dex_id: 434,
@@ -5661,6 +10819,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 41,
       [STATS.SPEED]: 74,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STENCH',
+      },
+      {
+        hidden: false,
+        name: 'AFTERMATH',
+      },
+      {
+        hidden: true,
+        name: 'KEEN_EYE',
+      },
+    ],
   },
   SKUNTANK: {
     nat_dex_id: 435,
@@ -5674,6 +10846,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 61,
       [STATS.SPEED]: 84,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STENCH',
+      },
+      {
+        hidden: false,
+        name: 'AFTERMATH',
+      },
+      {
+        hidden: true,
+        name: 'KEEN_EYE',
+      },
+    ],
   },
   BRONZOR: {
     nat_dex_id: 436,
@@ -5687,6 +10873,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 86,
       [STATS.SPEED]: 23,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LEVITATE',
+      },
+      {
+        hidden: false,
+        name: 'HEATPROOF',
+      },
+      {
+        hidden: true,
+        name: 'HEAVY_METAL',
+      },
+    ],
   },
   BRONZONG: {
     nat_dex_id: 437,
@@ -5700,6 +10900,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 116,
       [STATS.SPEED]: 33,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LEVITATE',
+      },
+      {
+        hidden: false,
+        name: 'HEATPROOF',
+      },
+      {
+        hidden: true,
+        name: 'HEAVY_METAL',
+      },
+    ],
   },
   BONSLY: {
     nat_dex_id: 438,
@@ -5713,6 +10927,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 45,
       [STATS.SPEED]: 10,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STURDY',
+      },
+      {
+        hidden: false,
+        name: 'ROCK_HEAD',
+      },
+      {
+        hidden: true,
+        name: 'RATTLED',
+      },
+    ],
   },
   MIME_JR: {
     nat_dex_id: 439,
@@ -5726,6 +10954,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 90,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SOUNDPROOF',
+      },
+      {
+        hidden: false,
+        name: 'FILTER',
+      },
+      {
+        hidden: true,
+        name: 'TECHNICIAN',
+      },
+    ],
   },
   HAPPINY: {
     nat_dex_id: 440,
@@ -5739,6 +10981,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 65,
       [STATS.SPEED]: 30,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'NATURAL_CURE',
+      },
+      {
+        hidden: false,
+        name: 'SERENE_GRACE',
+      },
+      {
+        hidden: true,
+        name: 'FRIEND_GUARD',
+      },
+    ],
   },
   CHATOT: {
     nat_dex_id: 441,
@@ -5752,6 +11008,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 42,
       [STATS.SPEED]: 91,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'KEEN_EYE',
+      },
+      {
+        hidden: false,
+        name: 'TANGLED_FEET',
+      },
+      {
+        hidden: true,
+        name: 'BIG_PECKS',
+      },
+    ],
   },
   SPIRITOMB: {
     nat_dex_id: 442,
@@ -5765,6 +11035,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 108,
       [STATS.SPEED]: 35,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PRESSURE',
+      },
+      {
+        hidden: true,
+        name: 'INFILTRATOR',
+      },
+    ],
   },
   GIBLE: {
     nat_dex_id: 443,
@@ -5778,6 +11058,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 45,
       [STATS.SPEED]: 42,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SAND_VEIL',
+      },
+      {
+        hidden: true,
+        name: 'ROUGH_SKIN',
+      },
+    ],
   },
   GABITE: {
     nat_dex_id: 444,
@@ -5791,6 +11081,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 55,
       [STATS.SPEED]: 82,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SAND_VEIL',
+      },
+      {
+        hidden: true,
+        name: 'ROUGH_SKIN',
+      },
+    ],
   },
   GARCHOMP: {
     nat_dex_id: 445,
@@ -5804,6 +11104,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 85,
       [STATS.SPEED]: 102,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SAND_VEIL',
+      },
+      {
+        hidden: true,
+        name: 'ROUGH_SKIN',
+      },
+    ],
   },
   MUNCHLAX: {
     nat_dex_id: 446,
@@ -5817,6 +11127,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 85,
       [STATS.SPEED]: 5,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PICKUP',
+      },
+      {
+        hidden: false,
+        name: 'THICK_FAT',
+      },
+      {
+        hidden: true,
+        name: 'GLUTTONY',
+      },
+    ],
   },
   RIOLU: {
     nat_dex_id: 447,
@@ -5830,6 +11154,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 40,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STEADFAST',
+      },
+      {
+        hidden: false,
+        name: 'INNER_FOCUS',
+      },
+      {
+        hidden: true,
+        name: 'PRANKSTER',
+      },
+    ],
   },
   LUCARIO: {
     nat_dex_id: 448,
@@ -5843,6 +11181,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 90,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STEADFAST',
+      },
+      {
+        hidden: false,
+        name: 'INNER_FOCUS',
+      },
+      {
+        hidden: true,
+        name: 'JUSTIFIED',
+      },
+    ],
   },
   HIPPOPOTAS: {
     nat_dex_id: 449,
@@ -5856,6 +11208,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 42,
       [STATS.SPEED]: 32,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SAND_STREAM',
+      },
+      {
+        hidden: true,
+        name: 'SAND_FORCE',
+      },
+    ],
   },
   HIPPOWDON: {
     nat_dex_id: 450,
@@ -5869,6 +11231,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 72,
       [STATS.SPEED]: 47,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SAND_STREAM',
+      },
+      {
+        hidden: true,
+        name: 'SAND_FORCE',
+      },
+    ],
   },
   SKORUPI: {
     nat_dex_id: 451,
@@ -5882,6 +11254,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 55,
       [STATS.SPEED]: 65,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BATTLE_ARMOR',
+      },
+      {
+        hidden: false,
+        name: 'SNIPER',
+      },
+      {
+        hidden: true,
+        name: 'KEEN_EYE',
+      },
+    ],
   },
   DRAPION: {
     nat_dex_id: 452,
@@ -5895,6 +11281,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 75,
       [STATS.SPEED]: 95,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BATTLE_ARMOR',
+      },
+      {
+        hidden: false,
+        name: 'SNIPER',
+      },
+      {
+        hidden: true,
+        name: 'KEEN_EYE',
+      },
+    ],
   },
   CROAGUNK: {
     nat_dex_id: 453,
@@ -5908,6 +11308,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 40,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'ANTICIPATION',
+      },
+      {
+        hidden: false,
+        name: 'DRY_SKIN',
+      },
+      {
+        hidden: true,
+        name: 'POISON_TOUCH',
+      },
+    ],
   },
   TOXICROAK: {
     nat_dex_id: 454,
@@ -5921,6 +11335,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 65,
       [STATS.SPEED]: 85,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'ANTICIPATION',
+      },
+      {
+        hidden: false,
+        name: 'DRY_SKIN',
+      },
+      {
+        hidden: true,
+        name: 'POISON_TOUCH',
+      },
+    ],
   },
   CARNIVINE: {
     nat_dex_id: 455,
@@ -5934,6 +11362,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 72,
       [STATS.SPEED]: 46,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LEVITATE',
+      },
+    ],
   },
   FINNEON: {
     nat_dex_id: 456,
@@ -5947,6 +11381,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 61,
       [STATS.SPEED]: 66,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWIFT_SWIM',
+      },
+      {
+        hidden: false,
+        name: 'STORM_DRAIN',
+      },
+      {
+        hidden: true,
+        name: 'WATER_VEIL',
+      },
+    ],
   },
   LUMINEON: {
     nat_dex_id: 457,
@@ -5960,6 +11408,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 86,
       [STATS.SPEED]: 91,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWIFT_SWIM',
+      },
+      {
+        hidden: false,
+        name: 'STORM_DRAIN',
+      },
+      {
+        hidden: true,
+        name: 'WATER_VEIL',
+      },
+    ],
   },
   MANTYKE: {
     nat_dex_id: 458,
@@ -5973,6 +11435,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 120,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWIFT_SWIM',
+      },
+      {
+        hidden: false,
+        name: 'WATER_ABSORB',
+      },
+      {
+        hidden: true,
+        name: 'WATER_VEIL',
+      },
+    ],
   },
   SNOVER: {
     nat_dex_id: 459,
@@ -5986,6 +11462,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 40,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SNOW_WARNING',
+      },
+      {
+        hidden: true,
+        name: 'SOUNDPROOF',
+      },
+    ],
   },
   ABOMASNOW: {
     nat_dex_id: 460,
@@ -5999,6 +11485,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 85,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SNOW_WARNING',
+      },
+      {
+        hidden: true,
+        name: 'SOUNDPROOF',
+      },
+    ],
   },
   WEAVILE: {
     nat_dex_id: 461,
@@ -6012,6 +11508,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 85,
       [STATS.SPEED]: 125,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PRESSURE',
+      },
+      {
+        hidden: true,
+        name: 'PICKPOCKET',
+      },
+    ],
   },
   MAGNEZONE: {
     nat_dex_id: 462,
@@ -6025,6 +11531,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 90,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'MAGNET_PULL',
+      },
+      {
+        hidden: false,
+        name: 'STURDY',
+      },
+      {
+        hidden: true,
+        name: 'ANALYTIC',
+      },
+    ],
   },
   LICKILICKY: {
     nat_dex_id: 463,
@@ -6038,6 +11558,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 95,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'OWN_TEMPO',
+      },
+      {
+        hidden: false,
+        name: 'OBLIVIOUS',
+      },
+      {
+        hidden: true,
+        name: 'CLOUD_NINE',
+      },
+    ],
   },
   RHYPERIOR: {
     nat_dex_id: 464,
@@ -6051,6 +11585,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 55,
       [STATS.SPEED]: 40,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LIGHTNING_ROD',
+      },
+      {
+        hidden: false,
+        name: 'SOLID_ROCK',
+      },
+      {
+        hidden: true,
+        name: 'RECKLESS',
+      },
+    ],
   },
   TANGROWTH: {
     nat_dex_id: 465,
@@ -6064,6 +11612,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CHLOROPHYLL',
+      },
+      {
+        hidden: false,
+        name: 'LEAF_GUARD',
+      },
+      {
+        hidden: true,
+        name: 'REGENERATOR',
+      },
+    ],
   },
   ELECTIVIRE: {
     nat_dex_id: 466,
@@ -6077,6 +11639,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 85,
       [STATS.SPEED]: 95,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'MOTOR_DRIVE',
+      },
+      {
+        hidden: true,
+        name: 'VITAL_SPIRIT',
+      },
+    ],
   },
   MAGMORTAR: {
     nat_dex_id: 467,
@@ -6090,6 +11662,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 95,
       [STATS.SPEED]: 83,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'FLAME_BODY',
+      },
+      {
+        hidden: true,
+        name: 'VITAL_SPIRIT',
+      },
+    ],
   },
   TOGEKISS: {
     nat_dex_id: 468,
@@ -6103,6 +11685,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 115,
       [STATS.SPEED]: 80,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'HUSTLE',
+      },
+      {
+        hidden: false,
+        name: 'SERENE_GRACE',
+      },
+      {
+        hidden: true,
+        name: 'SUPER_LUCK',
+      },
+    ],
   },
   YANMEGA: {
     nat_dex_id: 469,
@@ -6116,6 +11712,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 56,
       [STATS.SPEED]: 95,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SPEED_BOOST',
+      },
+      {
+        hidden: false,
+        name: 'TINTED_LENS',
+      },
+      {
+        hidden: true,
+        name: 'FRISK',
+      },
+    ],
   },
   LEAFEON: {
     nat_dex_id: 470,
@@ -6129,6 +11739,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 65,
       [STATS.SPEED]: 95,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LEAF_GUARD',
+      },
+      {
+        hidden: true,
+        name: 'CHLOROPHYLL',
+      },
+    ],
   },
   GLACEON: {
     nat_dex_id: 471,
@@ -6142,6 +11762,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 95,
       [STATS.SPEED]: 65,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SNOW_CLOAK',
+      },
+      {
+        hidden: true,
+        name: 'ICE_BODY',
+      },
+    ],
   },
   GLISCOR: {
     nat_dex_id: 472,
@@ -6155,6 +11785,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 75,
       [STATS.SPEED]: 95,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'HYPER_CUTTER',
+      },
+      {
+        hidden: false,
+        name: 'SAND_VEIL',
+      },
+      {
+        hidden: true,
+        name: 'POISON_HEAL',
+      },
+    ],
   },
   MAMOSWINE: {
     nat_dex_id: 473,
@@ -6168,11 +11812,24 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 80,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'OBLIVIOUS',
+      },
+      {
+        hidden: false,
+        name: 'SNOW_CLOAK',
+      },
+      {
+        hidden: true,
+        name: 'THICK_FAT',
+      },
+    ],
   },
   PORYGON_Z: {
     nat_dex_id: 474,
     species: 'porygon-z',
-    displayName: 'Porygon-Z',
     types: [TYPES.NORMAL],
     base_stats: {
       [STATS.HP]: 85,
@@ -6182,6 +11839,21 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 75,
       [STATS.SPEED]: 90,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'ADAPTABILITY',
+      },
+      {
+        hidden: false,
+        name: 'DOWNLOAD',
+      },
+      {
+        hidden: true,
+        name: 'ANALYTIC',
+      },
+    ],
+    displayName: 'Porygon-Z',
   },
   GALLADE: {
     nat_dex_id: 475,
@@ -6195,6 +11867,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 115,
       [STATS.SPEED]: 80,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STEADFAST',
+      },
+      {
+        hidden: true,
+        name: 'JUSTIFIED',
+      },
+    ],
   },
   PROBOPASS: {
     nat_dex_id: 476,
@@ -6208,6 +11890,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 150,
       [STATS.SPEED]: 40,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STURDY',
+      },
+      {
+        hidden: false,
+        name: 'MAGNET_PULL',
+      },
+      {
+        hidden: true,
+        name: 'SAND_FORCE',
+      },
+    ],
   },
   DUSKNOIR: {
     nat_dex_id: 477,
@@ -6221,6 +11917,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 135,
       [STATS.SPEED]: 45,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PRESSURE',
+      },
+      {
+        hidden: true,
+        name: 'FRISK',
+      },
+    ],
   },
   FROSLASS: {
     nat_dex_id: 478,
@@ -6234,6 +11940,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 110,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SNOW_CLOAK',
+      },
+      {
+        hidden: true,
+        name: 'CURSED_BODY',
+      },
+    ],
   },
   ROTOM: {
     nat_dex_id: 479,
@@ -6247,6 +11963,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 77,
       [STATS.SPEED]: 91,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LEVITATE',
+      },
+    ],
   },
   UXIE: {
     nat_dex_id: 480,
@@ -6260,6 +11982,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 130,
       [STATS.SPEED]: 95,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LEVITATE',
+      },
+    ],
   },
   MESPRIT: {
     nat_dex_id: 481,
@@ -6273,6 +12001,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 105,
       [STATS.SPEED]: 80,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LEVITATE',
+      },
+    ],
   },
   AZELF: {
     nat_dex_id: 482,
@@ -6286,6 +12020,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 115,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LEVITATE',
+      },
+    ],
   },
   DIALGA: {
     nat_dex_id: 483,
@@ -6299,6 +12039,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 100,
       [STATS.SPEED]: 90,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PRESSURE',
+      },
+      {
+        hidden: true,
+        name: 'TELEPATHY',
+      },
+    ],
   },
   PALKIA: {
     nat_dex_id: 484,
@@ -6312,6 +12062,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 120,
       [STATS.SPEED]: 100,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PRESSURE',
+      },
+      {
+        hidden: true,
+        name: 'TELEPATHY',
+      },
+    ],
   },
   HEATRAN: {
     nat_dex_id: 485,
@@ -6325,6 +12085,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 106,
       [STATS.SPEED]: 77,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'FLASH_FIRE',
+      },
+      {
+        hidden: true,
+        name: 'FLAME_BODY',
+      },
+    ],
   },
   REGIGIGAS: {
     nat_dex_id: 486,
@@ -6338,6 +12108,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 110,
       [STATS.SPEED]: 100,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SLOW_START',
+      },
+    ],
   },
   GIRATINA: {
     nat_dex_id: 487,
@@ -6351,6 +12127,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 120,
       [STATS.SPEED]: 90,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PRESSURE',
+      },
+      {
+        hidden: true,
+        name: 'TELEPATHY',
+      },
+    ],
   },
   CRESSELIA: {
     nat_dex_id: 488,
@@ -6364,6 +12150,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 130,
       [STATS.SPEED]: 85,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LEVITATE',
+      },
+    ],
   },
   PHIONE: {
     nat_dex_id: 489,
@@ -6377,6 +12169,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 80,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'HYDRATION',
+      },
+    ],
   },
   MANAPHY: {
     nat_dex_id: 490,
@@ -6390,6 +12188,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 100,
       [STATS.SPEED]: 100,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'HYDRATION',
+      },
+    ],
   },
   DARKRAI: {
     nat_dex_id: 491,
@@ -6403,6 +12207,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 90,
       [STATS.SPEED]: 125,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BAD_DREAMS',
+      },
+    ],
   },
   SHAYMIN: {
     nat_dex_id: 492,
@@ -6416,6 +12226,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 100,
       [STATS.SPEED]: 100,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'NATURAL_CURE',
+      },
+    ],
   },
   ARCEUS: {
     nat_dex_id: 493,
@@ -6429,6 +12245,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 120,
       [STATS.SPEED]: 120,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'MULTITYPE',
+      },
+    ],
   },
   VICTINI: {
     nat_dex_id: 494,
@@ -6442,6 +12264,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 100,
       [STATS.SPEED]: 100,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'VICTORY_STAR',
+      },
+    ],
   },
   SNIVY: {
     nat_dex_id: 495,
@@ -6455,6 +12283,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 55,
       [STATS.SPEED]: 63,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'OVERGROW',
+      },
+      {
+        hidden: true,
+        name: 'CONTRARY',
+      },
+    ],
   },
   SERVINE: {
     nat_dex_id: 496,
@@ -6468,6 +12306,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 75,
       [STATS.SPEED]: 83,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'OVERGROW',
+      },
+      {
+        hidden: true,
+        name: 'CONTRARY',
+      },
+    ],
   },
   SERPERIOR: {
     nat_dex_id: 497,
@@ -6481,6 +12329,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 95,
       [STATS.SPEED]: 113,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'OVERGROW',
+      },
+      {
+        hidden: true,
+        name: 'CONTRARY',
+      },
+    ],
   },
   TEPIG: {
     nat_dex_id: 498,
@@ -6494,6 +12352,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 45,
       [STATS.SPEED]: 45,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BLAZE',
+      },
+      {
+        hidden: true,
+        name: 'THICK_FAT',
+      },
+    ],
   },
   PIGNITE: {
     nat_dex_id: 499,
@@ -6507,6 +12375,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 55,
       [STATS.SPEED]: 55,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BLAZE',
+      },
+      {
+        hidden: true,
+        name: 'THICK_FAT',
+      },
+    ],
   },
   EMBOAR: {
     nat_dex_id: 500,
@@ -6520,6 +12398,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 65,
       [STATS.SPEED]: 65,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BLAZE',
+      },
+      {
+        hidden: true,
+        name: 'RECKLESS',
+      },
+    ],
   },
   OSHAWOTT: {
     nat_dex_id: 501,
@@ -6533,6 +12421,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 45,
       [STATS.SPEED]: 45,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'TORRENT',
+      },
+      {
+        hidden: true,
+        name: 'SHELL_ARMOR',
+      },
+    ],
   },
   DEWOTT: {
     nat_dex_id: 502,
@@ -6546,6 +12444,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'TORRENT',
+      },
+      {
+        hidden: true,
+        name: 'SHELL_ARMOR',
+      },
+    ],
   },
   SAMUROTT: {
     nat_dex_id: 503,
@@ -6559,6 +12467,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 70,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'TORRENT',
+      },
+      {
+        hidden: true,
+        name: 'SHELL_ARMOR',
+      },
+    ],
   },
   PATRAT: {
     nat_dex_id: 504,
@@ -6572,6 +12490,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 39,
       [STATS.SPEED]: 42,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'RUN_AWAY',
+      },
+      {
+        hidden: false,
+        name: 'KEEN_EYE',
+      },
+      {
+        hidden: true,
+        name: 'ANALYTIC',
+      },
+    ],
   },
   WATCHOG: {
     nat_dex_id: 505,
@@ -6585,6 +12517,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 69,
       [STATS.SPEED]: 77,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'ILLUMINATE',
+      },
+      {
+        hidden: false,
+        name: 'KEEN_EYE',
+      },
+      {
+        hidden: true,
+        name: 'ANALYTIC',
+      },
+    ],
   },
   LILLIPUP: {
     nat_dex_id: 506,
@@ -6598,6 +12544,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 45,
       [STATS.SPEED]: 55,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'VITAL_SPIRIT',
+      },
+      {
+        hidden: false,
+        name: 'PICKUP',
+      },
+      {
+        hidden: true,
+        name: 'RUN_AWAY',
+      },
+    ],
   },
   HERDIER: {
     nat_dex_id: 507,
@@ -6611,6 +12571,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 65,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'INTIMIDATE',
+      },
+      {
+        hidden: false,
+        name: 'SAND_RUSH',
+      },
+      {
+        hidden: true,
+        name: 'SCRAPPY',
+      },
+    ],
   },
   STOUTLAND: {
     nat_dex_id: 508,
@@ -6624,6 +12598,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 90,
       [STATS.SPEED]: 80,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'INTIMIDATE',
+      },
+      {
+        hidden: false,
+        name: 'SAND_RUSH',
+      },
+      {
+        hidden: true,
+        name: 'SCRAPPY',
+      },
+    ],
   },
   PURRLOIN: {
     nat_dex_id: 509,
@@ -6637,6 +12625,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 37,
       [STATS.SPEED]: 66,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LIMBER',
+      },
+      {
+        hidden: false,
+        name: 'UNBURDEN',
+      },
+      {
+        hidden: true,
+        name: 'PRANKSTER',
+      },
+    ],
   },
   LIEPARD: {
     nat_dex_id: 510,
@@ -6650,6 +12652,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 106,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LIMBER',
+      },
+      {
+        hidden: false,
+        name: 'UNBURDEN',
+      },
+      {
+        hidden: true,
+        name: 'PRANKSTER',
+      },
+    ],
   },
   PANSAGE: {
     nat_dex_id: 511,
@@ -6663,6 +12679,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 48,
       [STATS.SPEED]: 64,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'GLUTTONY',
+      },
+      {
+        hidden: true,
+        name: 'OVERGROW',
+      },
+    ],
   },
   SIMISAGE: {
     nat_dex_id: 512,
@@ -6676,6 +12702,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 63,
       [STATS.SPEED]: 101,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'GLUTTONY',
+      },
+      {
+        hidden: true,
+        name: 'OVERGROW',
+      },
+    ],
   },
   PANSEAR: {
     nat_dex_id: 513,
@@ -6689,6 +12725,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 48,
       [STATS.SPEED]: 64,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'GLUTTONY',
+      },
+      {
+        hidden: true,
+        name: 'BLAZE',
+      },
+    ],
   },
   SIMISEAR: {
     nat_dex_id: 514,
@@ -6702,6 +12748,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 63,
       [STATS.SPEED]: 101,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'GLUTTONY',
+      },
+      {
+        hidden: true,
+        name: 'BLAZE',
+      },
+    ],
   },
   PANPOUR: {
     nat_dex_id: 515,
@@ -6715,6 +12771,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 48,
       [STATS.SPEED]: 64,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'GLUTTONY',
+      },
+      {
+        hidden: true,
+        name: 'TORRENT',
+      },
+    ],
   },
   SIMIPOUR: {
     nat_dex_id: 516,
@@ -6728,6 +12794,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 63,
       [STATS.SPEED]: 101,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'GLUTTONY',
+      },
+      {
+        hidden: true,
+        name: 'TORRENT',
+      },
+    ],
   },
   MUNNA: {
     nat_dex_id: 517,
@@ -6741,6 +12817,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 55,
       [STATS.SPEED]: 24,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'FOREWARN',
+      },
+      {
+        hidden: false,
+        name: 'SYNCHRONIZE',
+      },
+      {
+        hidden: true,
+        name: 'TELEPATHY',
+      },
+    ],
   },
   MUSHARNA: {
     nat_dex_id: 518,
@@ -6754,6 +12844,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 95,
       [STATS.SPEED]: 29,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'FOREWARN',
+      },
+      {
+        hidden: false,
+        name: 'SYNCHRONIZE',
+      },
+      {
+        hidden: true,
+        name: 'TELEPATHY',
+      },
+    ],
   },
   PIDOVE: {
     nat_dex_id: 519,
@@ -6767,6 +12871,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 30,
       [STATS.SPEED]: 43,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BIG_PECKS',
+      },
+      {
+        hidden: false,
+        name: 'SUPER_LUCK',
+      },
+      {
+        hidden: true,
+        name: 'RIVALRY',
+      },
+    ],
   },
   TRANQUILL: {
     nat_dex_id: 520,
@@ -6780,6 +12898,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 42,
       [STATS.SPEED]: 65,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BIG_PECKS',
+      },
+      {
+        hidden: false,
+        name: 'SUPER_LUCK',
+      },
+      {
+        hidden: true,
+        name: 'RIVALRY',
+      },
+    ],
   },
   UNFEZANT: {
     nat_dex_id: 521,
@@ -6793,6 +12925,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 55,
       [STATS.SPEED]: 93,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BIG_PECKS',
+      },
+      {
+        hidden: false,
+        name: 'SUPER_LUCK',
+      },
+      {
+        hidden: true,
+        name: 'RIVALRY',
+      },
+    ],
   },
   BLITZLE: {
     nat_dex_id: 522,
@@ -6806,6 +12952,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 32,
       [STATS.SPEED]: 76,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LIGHTNING_ROD',
+      },
+      {
+        hidden: false,
+        name: 'MOTOR_DRIVE',
+      },
+      {
+        hidden: true,
+        name: 'SAP_SIPPER',
+      },
+    ],
   },
   ZEBSTRIKA: {
     nat_dex_id: 523,
@@ -6819,6 +12979,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 63,
       [STATS.SPEED]: 116,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LIGHTNING_ROD',
+      },
+      {
+        hidden: false,
+        name: 'MOTOR_DRIVE',
+      },
+      {
+        hidden: true,
+        name: 'SAP_SIPPER',
+      },
+    ],
   },
   ROGGENROLA: {
     nat_dex_id: 524,
@@ -6832,6 +13006,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 25,
       [STATS.SPEED]: 15,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STURDY',
+      },
+      {
+        hidden: false,
+        name: 'WEAK_ARMOR',
+      },
+      {
+        hidden: true,
+        name: 'SAND_FORCE',
+      },
+    ],
   },
   BOLDORE: {
     nat_dex_id: 525,
@@ -6845,6 +13033,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 40,
       [STATS.SPEED]: 20,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STURDY',
+      },
+      {
+        hidden: false,
+        name: 'WEAK_ARMOR',
+      },
+      {
+        hidden: true,
+        name: 'SAND_FORCE',
+      },
+    ],
   },
   GIGALITH: {
     nat_dex_id: 526,
@@ -6858,6 +13060,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 25,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STURDY',
+      },
+      {
+        hidden: false,
+        name: 'SAND_STREAM',
+      },
+      {
+        hidden: true,
+        name: 'SAND_FORCE',
+      },
+    ],
   },
   WOOBAT: {
     nat_dex_id: 527,
@@ -6871,6 +13087,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 43,
       [STATS.SPEED]: 72,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'UNAWARE',
+      },
+      {
+        hidden: false,
+        name: 'KLUTZ',
+      },
+      {
+        hidden: true,
+        name: 'SIMPLE',
+      },
+    ],
   },
   SWOOBAT: {
     nat_dex_id: 528,
@@ -6884,6 +13114,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 55,
       [STATS.SPEED]: 114,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'UNAWARE',
+      },
+      {
+        hidden: false,
+        name: 'KLUTZ',
+      },
+      {
+        hidden: true,
+        name: 'SIMPLE',
+      },
+    ],
   },
   DRILBUR: {
     nat_dex_id: 529,
@@ -6897,6 +13141,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 45,
       [STATS.SPEED]: 68,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SAND_RUSH',
+      },
+      {
+        hidden: false,
+        name: 'SAND_FORCE',
+      },
+      {
+        hidden: true,
+        name: 'MOLD_BREAKER',
+      },
+    ],
   },
   EXCADRILL: {
     nat_dex_id: 530,
@@ -6910,6 +13168,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 65,
       [STATS.SPEED]: 88,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SAND_RUSH',
+      },
+      {
+        hidden: false,
+        name: 'SAND_FORCE',
+      },
+      {
+        hidden: true,
+        name: 'MOLD_BREAKER',
+      },
+    ],
   },
   AUDINO: {
     nat_dex_id: 531,
@@ -6923,6 +13195,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 86,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'HEALER',
+      },
+      {
+        hidden: false,
+        name: 'REGENERATOR',
+      },
+      {
+        hidden: true,
+        name: 'KLUTZ',
+      },
+    ],
   },
   TIMBURR: {
     nat_dex_id: 532,
@@ -6936,6 +13222,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 35,
       [STATS.SPEED]: 35,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'GUTS',
+      },
+      {
+        hidden: false,
+        name: 'SHEER_FORCE',
+      },
+      {
+        hidden: true,
+        name: 'IRON_FIST',
+      },
+    ],
   },
   GURDURR: {
     nat_dex_id: 533,
@@ -6949,6 +13249,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 40,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'GUTS',
+      },
+      {
+        hidden: false,
+        name: 'SHEER_FORCE',
+      },
+      {
+        hidden: true,
+        name: 'IRON_FIST',
+      },
+    ],
   },
   CONKELDURR: {
     nat_dex_id: 534,
@@ -6962,6 +13276,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 65,
       [STATS.SPEED]: 45,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'GUTS',
+      },
+      {
+        hidden: false,
+        name: 'SHEER_FORCE',
+      },
+      {
+        hidden: true,
+        name: 'IRON_FIST',
+      },
+    ],
   },
   TYMPOLE: {
     nat_dex_id: 535,
@@ -6975,6 +13303,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 40,
       [STATS.SPEED]: 64,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWIFT_SWIM',
+      },
+      {
+        hidden: false,
+        name: 'HYDRATION',
+      },
+      {
+        hidden: true,
+        name: 'WATER_ABSORB',
+      },
+    ],
   },
   PALPITOAD: {
     nat_dex_id: 536,
@@ -6988,6 +13330,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 55,
       [STATS.SPEED]: 69,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWIFT_SWIM',
+      },
+      {
+        hidden: false,
+        name: 'HYDRATION',
+      },
+      {
+        hidden: true,
+        name: 'WATER_ABSORB',
+      },
+    ],
   },
   SEISMITOAD: {
     nat_dex_id: 537,
@@ -7001,6 +13357,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 75,
       [STATS.SPEED]: 74,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWIFT_SWIM',
+      },
+      {
+        hidden: false,
+        name: 'POISON_TOUCH',
+      },
+      {
+        hidden: true,
+        name: 'WATER_ABSORB',
+      },
+    ],
   },
   THROH: {
     nat_dex_id: 538,
@@ -7014,6 +13384,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 85,
       [STATS.SPEED]: 45,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'GUTS',
+      },
+      {
+        hidden: false,
+        name: 'INNER_FOCUS',
+      },
+      {
+        hidden: true,
+        name: 'MOLD_BREAKER',
+      },
+    ],
   },
   SAWK: {
     nat_dex_id: 539,
@@ -7027,6 +13411,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 75,
       [STATS.SPEED]: 85,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STURDY',
+      },
+      {
+        hidden: false,
+        name: 'INNER_FOCUS',
+      },
+      {
+        hidden: true,
+        name: 'MOLD_BREAKER',
+      },
+    ],
   },
   SEWADDLE: {
     nat_dex_id: 540,
@@ -7040,6 +13438,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 42,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWARM',
+      },
+      {
+        hidden: false,
+        name: 'CHLOROPHYLL',
+      },
+      {
+        hidden: true,
+        name: 'OVERCOAT',
+      },
+    ],
   },
   SWADLOON: {
     nat_dex_id: 541,
@@ -7053,6 +13465,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 42,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LEAF_GUARD',
+      },
+      {
+        hidden: false,
+        name: 'CHLOROPHYLL',
+      },
+      {
+        hidden: true,
+        name: 'OVERCOAT',
+      },
+    ],
   },
   LEAVANNY: {
     nat_dex_id: 542,
@@ -7066,6 +13492,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 92,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWARM',
+      },
+      {
+        hidden: false,
+        name: 'CHLOROPHYLL',
+      },
+      {
+        hidden: true,
+        name: 'OVERCOAT',
+      },
+    ],
   },
   VENIPEDE: {
     nat_dex_id: 543,
@@ -7079,6 +13519,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 39,
       [STATS.SPEED]: 57,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'POISON_POINT',
+      },
+      {
+        hidden: false,
+        name: 'SWARM',
+      },
+      {
+        hidden: true,
+        name: 'SPEED_BOOST',
+      },
+    ],
   },
   WHIRLIPEDE: {
     nat_dex_id: 544,
@@ -7092,6 +13546,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 79,
       [STATS.SPEED]: 47,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'POISON_POINT',
+      },
+      {
+        hidden: false,
+        name: 'SWARM',
+      },
+      {
+        hidden: true,
+        name: 'SPEED_BOOST',
+      },
+    ],
   },
   SCOLIPEDE: {
     nat_dex_id: 545,
@@ -7105,6 +13573,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 69,
       [STATS.SPEED]: 112,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'POISON_POINT',
+      },
+      {
+        hidden: false,
+        name: 'SWARM',
+      },
+      {
+        hidden: true,
+        name: 'SPEED_BOOST',
+      },
+    ],
   },
   COTTONEE: {
     nat_dex_id: 546,
@@ -7118,6 +13600,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 66,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PRANKSTER',
+      },
+      {
+        hidden: false,
+        name: 'INFILTRATOR',
+      },
+      {
+        hidden: true,
+        name: 'CHLOROPHYLL',
+      },
+    ],
   },
   WHIMSICOTT: {
     nat_dex_id: 547,
@@ -7131,6 +13627,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 75,
       [STATS.SPEED]: 116,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PRANKSTER',
+      },
+      {
+        hidden: false,
+        name: 'INFILTRATOR',
+      },
+      {
+        hidden: true,
+        name: 'CHLOROPHYLL',
+      },
+    ],
   },
   PETILIL: {
     nat_dex_id: 548,
@@ -7144,6 +13654,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 30,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CHLOROPHYLL',
+      },
+      {
+        hidden: false,
+        name: 'OWN_TEMPO',
+      },
+      {
+        hidden: true,
+        name: 'LEAF_GUARD',
+      },
+    ],
   },
   LILLIGANT: {
     nat_dex_id: 549,
@@ -7157,6 +13681,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 75,
       [STATS.SPEED]: 90,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CHLOROPHYLL',
+      },
+      {
+        hidden: false,
+        name: 'OWN_TEMPO',
+      },
+      {
+        hidden: true,
+        name: 'LEAF_GUARD',
+      },
+    ],
   },
   BASCULIN: {
     nat_dex_id: 550,
@@ -7170,6 +13708,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 55,
       [STATS.SPEED]: 98,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'RECKLESS',
+      },
+      {
+        hidden: false,
+        name: 'ADAPTABILITY',
+      },
+      {
+        hidden: true,
+        name: 'MOLD_BREAKER',
+      },
+    ],
   },
   SANDILE: {
     nat_dex_id: 551,
@@ -7183,6 +13735,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 35,
       [STATS.SPEED]: 65,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'INTIMIDATE',
+      },
+      {
+        hidden: false,
+        name: 'MOXIE',
+      },
+      {
+        hidden: true,
+        name: 'ANGER_POINT',
+      },
+    ],
   },
   KROKOROK: {
     nat_dex_id: 552,
@@ -7196,6 +13762,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 45,
       [STATS.SPEED]: 74,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'INTIMIDATE',
+      },
+      {
+        hidden: false,
+        name: 'MOXIE',
+      },
+      {
+        hidden: true,
+        name: 'ANGER_POINT',
+      },
+    ],
   },
   KROOKODILE: {
     nat_dex_id: 553,
@@ -7209,6 +13789,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 92,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'INTIMIDATE',
+      },
+      {
+        hidden: false,
+        name: 'MOXIE',
+      },
+      {
+        hidden: true,
+        name: 'ANGER_POINT',
+      },
+    ],
   },
   DARUMAKA: {
     nat_dex_id: 554,
@@ -7222,6 +13816,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 45,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'HUSTLE',
+      },
+      {
+        hidden: true,
+        name: 'INNER_FOCUS',
+      },
+    ],
   },
   DARMANITAN: {
     nat_dex_id: 555,
@@ -7235,6 +13839,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 55,
       [STATS.SPEED]: 95,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SHEER_FORCE',
+      },
+      {
+        hidden: true,
+        name: 'ZEN_MODE',
+      },
+    ],
   },
   MARACTUS: {
     nat_dex_id: 556,
@@ -7248,6 +13862,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 67,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'WATER_ABSORB',
+      },
+      {
+        hidden: false,
+        name: 'CHLOROPHYLL',
+      },
+      {
+        hidden: true,
+        name: 'STORM_DRAIN',
+      },
+    ],
   },
   DWEBBLE: {
     nat_dex_id: 557,
@@ -7261,6 +13889,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 35,
       [STATS.SPEED]: 55,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STURDY',
+      },
+      {
+        hidden: false,
+        name: 'SHELL_ARMOR',
+      },
+      {
+        hidden: true,
+        name: 'WEAK_ARMOR',
+      },
+    ],
   },
   CRUSTLE: {
     nat_dex_id: 558,
@@ -7274,6 +13916,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 75,
       [STATS.SPEED]: 45,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STURDY',
+      },
+      {
+        hidden: false,
+        name: 'SHELL_ARMOR',
+      },
+      {
+        hidden: true,
+        name: 'WEAK_ARMOR',
+      },
+    ],
   },
   SCRAGGY: {
     nat_dex_id: 559,
@@ -7287,6 +13943,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 48,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SHED_SKIN',
+      },
+      {
+        hidden: false,
+        name: 'MOXIE',
+      },
+      {
+        hidden: true,
+        name: 'INTIMIDATE',
+      },
+    ],
   },
   SCRAFTY: {
     nat_dex_id: 560,
@@ -7300,6 +13970,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 115,
       [STATS.SPEED]: 58,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SHED_SKIN',
+      },
+      {
+        hidden: false,
+        name: 'MOXIE',
+      },
+      {
+        hidden: true,
+        name: 'INTIMIDATE',
+      },
+    ],
   },
   SIGILYPH: {
     nat_dex_id: 561,
@@ -7313,6 +13997,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 97,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'WONDER_SKIN',
+      },
+      {
+        hidden: false,
+        name: 'MAGIC_GUARD',
+      },
+      {
+        hidden: true,
+        name: 'TINTED_LENS',
+      },
+    ],
   },
   YAMASK: {
     nat_dex_id: 562,
@@ -7326,6 +14024,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 65,
       [STATS.SPEED]: 30,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'MUMMY',
+      },
+    ],
   },
   COFAGRIGUS: {
     nat_dex_id: 563,
@@ -7339,6 +14043,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 105,
       [STATS.SPEED]: 30,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'MUMMY',
+      },
+    ],
   },
   TIRTOUGA: {
     nat_dex_id: 564,
@@ -7352,6 +14062,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 45,
       [STATS.SPEED]: 22,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SOLID_ROCK',
+      },
+      {
+        hidden: false,
+        name: 'STURDY',
+      },
+      {
+        hidden: true,
+        name: 'SWIFT_SWIM',
+      },
+    ],
   },
   CARRACOSTA: {
     nat_dex_id: 565,
@@ -7365,6 +14089,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 65,
       [STATS.SPEED]: 32,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SOLID_ROCK',
+      },
+      {
+        hidden: false,
+        name: 'STURDY',
+      },
+      {
+        hidden: true,
+        name: 'SWIFT_SWIM',
+      },
+    ],
   },
   ARCHEN: {
     nat_dex_id: 566,
@@ -7378,6 +14116,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 45,
       [STATS.SPEED]: 70,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'DEFEATIST',
+      },
+    ],
   },
   ARCHEOPS: {
     nat_dex_id: 567,
@@ -7391,6 +14135,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 65,
       [STATS.SPEED]: 110,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'DEFEATIST',
+      },
+    ],
   },
   TRUBBISH: {
     nat_dex_id: 568,
@@ -7404,6 +14154,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 62,
       [STATS.SPEED]: 65,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STENCH',
+      },
+      {
+        hidden: false,
+        name: 'STICKY_HOLD',
+      },
+      {
+        hidden: true,
+        name: 'AFTERMATH',
+      },
+    ],
   },
   GARBODOR: {
     nat_dex_id: 569,
@@ -7417,6 +14181,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 82,
       [STATS.SPEED]: 75,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STENCH',
+      },
+      {
+        hidden: false,
+        name: 'WEAK_ARMOR',
+      },
+      {
+        hidden: true,
+        name: 'AFTERMATH',
+      },
+    ],
   },
   ZORUA: {
     nat_dex_id: 570,
@@ -7430,6 +14208,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 40,
       [STATS.SPEED]: 65,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'ILLUSION',
+      },
+    ],
   },
   ZOROARK: {
     nat_dex_id: 571,
@@ -7443,6 +14227,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 105,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'ILLUSION',
+      },
+    ],
   },
   MINCCINO: {
     nat_dex_id: 572,
@@ -7456,6 +14246,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 40,
       [STATS.SPEED]: 75,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CUTE_CHARM',
+      },
+      {
+        hidden: false,
+        name: 'TECHNICIAN',
+      },
+      {
+        hidden: true,
+        name: 'SKILL_LINK',
+      },
+    ],
   },
   CINCCINO: {
     nat_dex_id: 573,
@@ -7469,6 +14273,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 115,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CUTE_CHARM',
+      },
+      {
+        hidden: false,
+        name: 'TECHNICIAN',
+      },
+      {
+        hidden: true,
+        name: 'SKILL_LINK',
+      },
+    ],
   },
   GOTHITA: {
     nat_dex_id: 574,
@@ -7482,6 +14300,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 65,
       [STATS.SPEED]: 45,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'FRISK',
+      },
+      {
+        hidden: false,
+        name: 'COMPETITIVE',
+      },
+      {
+        hidden: true,
+        name: 'SHADOW_TAG',
+      },
+    ],
   },
   GOTHORITA: {
     nat_dex_id: 575,
@@ -7495,6 +14327,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 85,
       [STATS.SPEED]: 55,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'FRISK',
+      },
+      {
+        hidden: false,
+        name: 'COMPETITIVE',
+      },
+      {
+        hidden: true,
+        name: 'SHADOW_TAG',
+      },
+    ],
   },
   GOTHITELLE: {
     nat_dex_id: 576,
@@ -7508,6 +14354,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 110,
       [STATS.SPEED]: 65,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'FRISK',
+      },
+      {
+        hidden: false,
+        name: 'COMPETITIVE',
+      },
+      {
+        hidden: true,
+        name: 'SHADOW_TAG',
+      },
+    ],
   },
   SOLOSIS: {
     nat_dex_id: 577,
@@ -7521,6 +14381,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 20,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'OVERCOAT',
+      },
+      {
+        hidden: false,
+        name: 'MAGIC_GUARD',
+      },
+      {
+        hidden: true,
+        name: 'REGENERATOR',
+      },
+    ],
   },
   DUOSION: {
     nat_dex_id: 578,
@@ -7534,6 +14408,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 30,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'OVERCOAT',
+      },
+      {
+        hidden: false,
+        name: 'MAGIC_GUARD',
+      },
+      {
+        hidden: true,
+        name: 'REGENERATOR',
+      },
+    ],
   },
   REUNICLUS: {
     nat_dex_id: 579,
@@ -7547,6 +14435,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 85,
       [STATS.SPEED]: 30,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'OVERCOAT',
+      },
+      {
+        hidden: false,
+        name: 'MAGIC_GUARD',
+      },
+      {
+        hidden: true,
+        name: 'REGENERATOR',
+      },
+    ],
   },
   DUCKLETT: {
     nat_dex_id: 580,
@@ -7560,6 +14462,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 55,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'KEEN_EYE',
+      },
+      {
+        hidden: false,
+        name: 'BIG_PECKS',
+      },
+      {
+        hidden: true,
+        name: 'HYDRATION',
+      },
+    ],
   },
   SWANNA: {
     nat_dex_id: 581,
@@ -7573,6 +14489,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 63,
       [STATS.SPEED]: 98,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'KEEN_EYE',
+      },
+      {
+        hidden: false,
+        name: 'BIG_PECKS',
+      },
+      {
+        hidden: true,
+        name: 'HYDRATION',
+      },
+    ],
   },
   VANILLITE: {
     nat_dex_id: 582,
@@ -7586,6 +14516,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 44,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'ICE_BODY',
+      },
+      {
+        hidden: false,
+        name: 'SNOW_CLOAK',
+      },
+      {
+        hidden: true,
+        name: 'WEAK_ARMOR',
+      },
+    ],
   },
   VANILLISH: {
     nat_dex_id: 583,
@@ -7599,6 +14543,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 75,
       [STATS.SPEED]: 59,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'ICE_BODY',
+      },
+      {
+        hidden: false,
+        name: 'SNOW_CLOAK',
+      },
+      {
+        hidden: true,
+        name: 'WEAK_ARMOR',
+      },
+    ],
   },
   VANILLUXE: {
     nat_dex_id: 584,
@@ -7612,6 +14570,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 95,
       [STATS.SPEED]: 79,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'ICE_BODY',
+      },
+      {
+        hidden: false,
+        name: 'SNOW_WARNING',
+      },
+      {
+        hidden: true,
+        name: 'WEAK_ARMOR',
+      },
+    ],
   },
   DEERLING: {
     nat_dex_id: 585,
@@ -7625,6 +14597,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 75,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CHLOROPHYLL',
+      },
+      {
+        hidden: false,
+        name: 'SAP_SIPPER',
+      },
+      {
+        hidden: true,
+        name: 'SERENE_GRACE',
+      },
+    ],
   },
   SAWSBUCK: {
     nat_dex_id: 586,
@@ -7638,6 +14624,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 95,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CHLOROPHYLL',
+      },
+      {
+        hidden: false,
+        name: 'SAP_SIPPER',
+      },
+      {
+        hidden: true,
+        name: 'SERENE_GRACE',
+      },
+    ],
   },
   EMOLGA: {
     nat_dex_id: 587,
@@ -7651,6 +14651,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 103,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STATIC',
+      },
+      {
+        hidden: true,
+        name: 'MOTOR_DRIVE',
+      },
+    ],
   },
   KARRABLAST: {
     nat_dex_id: 588,
@@ -7664,6 +14674,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 45,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWARM',
+      },
+      {
+        hidden: false,
+        name: 'SHED_SKIN',
+      },
+      {
+        hidden: true,
+        name: 'NO_GUARD',
+      },
+    ],
   },
   ESCAVALIER: {
     nat_dex_id: 589,
@@ -7677,6 +14701,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 105,
       [STATS.SPEED]: 20,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWARM',
+      },
+      {
+        hidden: false,
+        name: 'SHELL_ARMOR',
+      },
+      {
+        hidden: true,
+        name: 'OVERCOAT',
+      },
+    ],
   },
   FOONGUS: {
     nat_dex_id: 590,
@@ -7690,6 +14728,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 55,
       [STATS.SPEED]: 15,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'EFFECT_SPORE',
+      },
+      {
+        hidden: true,
+        name: 'REGENERATOR',
+      },
+    ],
   },
   AMOONGUSS: {
     nat_dex_id: 591,
@@ -7703,6 +14751,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 30,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'EFFECT_SPORE',
+      },
+      {
+        hidden: true,
+        name: 'REGENERATOR',
+      },
+    ],
   },
   FRILLISH: {
     nat_dex_id: 592,
@@ -7716,6 +14774,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 85,
       [STATS.SPEED]: 40,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'WATER_ABSORB',
+      },
+      {
+        hidden: false,
+        name: 'CURSED_BODY',
+      },
+      {
+        hidden: true,
+        name: 'DAMP',
+      },
+    ],
   },
   JELLICENT: {
     nat_dex_id: 593,
@@ -7729,6 +14801,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 105,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'WATER_ABSORB',
+      },
+      {
+        hidden: false,
+        name: 'CURSED_BODY',
+      },
+      {
+        hidden: true,
+        name: 'DAMP',
+      },
+    ],
   },
   ALOMOMOLA: {
     nat_dex_id: 594,
@@ -7742,6 +14828,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 45,
       [STATS.SPEED]: 65,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'HEALER',
+      },
+      {
+        hidden: false,
+        name: 'HYDRATION',
+      },
+      {
+        hidden: true,
+        name: 'REGENERATOR',
+      },
+    ],
   },
   JOLTIK: {
     nat_dex_id: 595,
@@ -7755,6 +14855,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 65,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'COMPOUND_EYES',
+      },
+      {
+        hidden: false,
+        name: 'UNNERVE',
+      },
+      {
+        hidden: true,
+        name: 'SWARM',
+      },
+    ],
   },
   GALVANTULA: {
     nat_dex_id: 596,
@@ -7768,6 +14882,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 108,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'COMPOUND_EYES',
+      },
+      {
+        hidden: false,
+        name: 'UNNERVE',
+      },
+      {
+        hidden: true,
+        name: 'SWARM',
+      },
+    ],
   },
   FERROSEED: {
     nat_dex_id: 597,
@@ -7781,6 +14909,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 86,
       [STATS.SPEED]: 10,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'IRON_BARBS',
+      },
+    ],
   },
   FERROTHORN: {
     nat_dex_id: 598,
@@ -7794,6 +14928,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 116,
       [STATS.SPEED]: 20,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'IRON_BARBS',
+      },
+      {
+        hidden: true,
+        name: 'ANTICIPATION',
+      },
+    ],
   },
   KLINK: {
     nat_dex_id: 599,
@@ -7807,6 +14951,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 30,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PLUS',
+      },
+      {
+        hidden: false,
+        name: 'MINUS',
+      },
+      {
+        hidden: true,
+        name: 'CLEAR_BODY',
+      },
+    ],
   },
   KLANG: {
     nat_dex_id: 600,
@@ -7820,6 +14978,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 85,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PLUS',
+      },
+      {
+        hidden: false,
+        name: 'MINUS',
+      },
+      {
+        hidden: true,
+        name: 'CLEAR_BODY',
+      },
+    ],
   },
   KLINKLANG: {
     nat_dex_id: 601,
@@ -7833,6 +15005,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 85,
       [STATS.SPEED]: 90,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PLUS',
+      },
+      {
+        hidden: false,
+        name: 'MINUS',
+      },
+      {
+        hidden: true,
+        name: 'CLEAR_BODY',
+      },
+    ],
   },
   TYNAMO: {
     nat_dex_id: 602,
@@ -7846,6 +15032,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 40,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LEVITATE',
+      },
+    ],
   },
   EELEKTRIK: {
     nat_dex_id: 603,
@@ -7859,6 +15051,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 40,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LEVITATE',
+      },
+    ],
   },
   EELEKTROSS: {
     nat_dex_id: 604,
@@ -7872,6 +15070,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LEVITATE',
+      },
+    ],
   },
   ELGYEM: {
     nat_dex_id: 605,
@@ -7885,6 +15089,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 55,
       [STATS.SPEED]: 30,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'TELEPATHY',
+      },
+      {
+        hidden: false,
+        name: 'SYNCHRONIZE',
+      },
+      {
+        hidden: true,
+        name: 'ANALYTIC',
+      },
+    ],
   },
   BEHEEYEM: {
     nat_dex_id: 606,
@@ -7898,6 +15116,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 95,
       [STATS.SPEED]: 40,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'TELEPATHY',
+      },
+      {
+        hidden: false,
+        name: 'SYNCHRONIZE',
+      },
+      {
+        hidden: true,
+        name: 'ANALYTIC',
+      },
+    ],
   },
   LITWICK: {
     nat_dex_id: 607,
@@ -7911,6 +15143,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 55,
       [STATS.SPEED]: 20,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'FLASH_FIRE',
+      },
+      {
+        hidden: false,
+        name: 'FLAME_BODY',
+      },
+      {
+        hidden: true,
+        name: 'INFILTRATOR',
+      },
+    ],
   },
   LAMPENT: {
     nat_dex_id: 608,
@@ -7924,6 +15170,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 55,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'FLASH_FIRE',
+      },
+      {
+        hidden: false,
+        name: 'FLAME_BODY',
+      },
+      {
+        hidden: true,
+        name: 'INFILTRATOR',
+      },
+    ],
   },
   CHANDELURE: {
     nat_dex_id: 609,
@@ -7937,6 +15197,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 90,
       [STATS.SPEED]: 80,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'FLASH_FIRE',
+      },
+      {
+        hidden: false,
+        name: 'FLAME_BODY',
+      },
+      {
+        hidden: true,
+        name: 'INFILTRATOR',
+      },
+    ],
   },
   AXEW: {
     nat_dex_id: 610,
@@ -7950,6 +15224,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 40,
       [STATS.SPEED]: 57,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'RIVALRY',
+      },
+      {
+        hidden: false,
+        name: 'MOLD_BREAKER',
+      },
+      {
+        hidden: true,
+        name: 'UNNERVE',
+      },
+    ],
   },
   FRAXURE: {
     nat_dex_id: 611,
@@ -7963,6 +15251,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 67,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'RIVALRY',
+      },
+      {
+        hidden: false,
+        name: 'MOLD_BREAKER',
+      },
+      {
+        hidden: true,
+        name: 'UNNERVE',
+      },
+    ],
   },
   HAXORUS: {
     nat_dex_id: 612,
@@ -7976,6 +15278,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 97,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'RIVALRY',
+      },
+      {
+        hidden: false,
+        name: 'MOLD_BREAKER',
+      },
+      {
+        hidden: true,
+        name: 'UNNERVE',
+      },
+    ],
   },
   CUBCHOO: {
     nat_dex_id: 613,
@@ -7989,6 +15305,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 40,
       [STATS.SPEED]: 40,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SNOW_CLOAK',
+      },
+      {
+        hidden: false,
+        name: 'SLUSH_RUSH',
+      },
+      {
+        hidden: true,
+        name: 'RATTLED',
+      },
+    ],
   },
   BEARTIC: {
     nat_dex_id: 614,
@@ -8002,6 +15332,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SNOW_CLOAK',
+      },
+      {
+        hidden: false,
+        name: 'SLUSH_RUSH',
+      },
+      {
+        hidden: true,
+        name: 'SWIFT_SWIM',
+      },
+    ],
   },
   CRYOGONAL: {
     nat_dex_id: 615,
@@ -8015,6 +15359,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 135,
       [STATS.SPEED]: 105,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LEVITATE',
+      },
+    ],
   },
   SHELMET: {
     nat_dex_id: 616,
@@ -8028,6 +15378,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 65,
       [STATS.SPEED]: 25,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'HYDRATION',
+      },
+      {
+        hidden: false,
+        name: 'SHELL_ARMOR',
+      },
+      {
+        hidden: true,
+        name: 'OVERCOAT',
+      },
+    ],
   },
   ACCELGOR: {
     nat_dex_id: 617,
@@ -8041,6 +15405,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 145,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'HYDRATION',
+      },
+      {
+        hidden: false,
+        name: 'STICKY_HOLD',
+      },
+      {
+        hidden: true,
+        name: 'UNBURDEN',
+      },
+    ],
   },
   STUNFISK: {
     nat_dex_id: 618,
@@ -8054,6 +15432,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 99,
       [STATS.SPEED]: 32,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STATIC',
+      },
+      {
+        hidden: false,
+        name: 'LIMBER',
+      },
+      {
+        hidden: true,
+        name: 'SAND_VEIL',
+      },
+    ],
   },
   MIENFOO: {
     nat_dex_id: 619,
@@ -8067,6 +15459,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 65,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'INNER_FOCUS',
+      },
+      {
+        hidden: false,
+        name: 'REGENERATOR',
+      },
+      {
+        hidden: true,
+        name: 'RECKLESS',
+      },
+    ],
   },
   MIENSHAO: {
     nat_dex_id: 620,
@@ -8080,6 +15486,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 105,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'INNER_FOCUS',
+      },
+      {
+        hidden: false,
+        name: 'REGENERATOR',
+      },
+      {
+        hidden: true,
+        name: 'RECKLESS',
+      },
+    ],
   },
   DRUDDIGON: {
     nat_dex_id: 621,
@@ -8093,6 +15513,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 90,
       [STATS.SPEED]: 48,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'ROUGH_SKIN',
+      },
+      {
+        hidden: false,
+        name: 'SHEER_FORCE',
+      },
+      {
+        hidden: true,
+        name: 'MOLD_BREAKER',
+      },
+    ],
   },
   GOLETT: {
     nat_dex_id: 622,
@@ -8106,6 +15540,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 35,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'IRON_FIST',
+      },
+      {
+        hidden: false,
+        name: 'KLUTZ',
+      },
+      {
+        hidden: true,
+        name: 'NO_GUARD',
+      },
+    ],
   },
   GOLURK: {
     nat_dex_id: 623,
@@ -8119,6 +15567,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 55,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'IRON_FIST',
+      },
+      {
+        hidden: false,
+        name: 'KLUTZ',
+      },
+      {
+        hidden: true,
+        name: 'NO_GUARD',
+      },
+    ],
   },
   PAWNIARD: {
     nat_dex_id: 624,
@@ -8132,6 +15594,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 40,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'DEFIANT',
+      },
+      {
+        hidden: false,
+        name: 'INNER_FOCUS',
+      },
+      {
+        hidden: true,
+        name: 'PRESSURE',
+      },
+    ],
   },
   BISHARP: {
     nat_dex_id: 625,
@@ -8145,6 +15621,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 70,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'DEFIANT',
+      },
+      {
+        hidden: false,
+        name: 'INNER_FOCUS',
+      },
+      {
+        hidden: true,
+        name: 'PRESSURE',
+      },
+    ],
   },
   BOUFFALANT: {
     nat_dex_id: 626,
@@ -8158,6 +15648,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 95,
       [STATS.SPEED]: 55,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'RECKLESS',
+      },
+      {
+        hidden: false,
+        name: 'SAP_SIPPER',
+      },
+      {
+        hidden: true,
+        name: 'SOUNDPROOF',
+      },
+    ],
   },
   RUFFLET: {
     nat_dex_id: 627,
@@ -8171,6 +15675,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'KEEN_EYE',
+      },
+      {
+        hidden: false,
+        name: 'SHEER_FORCE',
+      },
+      {
+        hidden: true,
+        name: 'HUSTLE',
+      },
+    ],
   },
   BRAVIARY: {
     nat_dex_id: 628,
@@ -8184,6 +15702,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 75,
       [STATS.SPEED]: 80,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'KEEN_EYE',
+      },
+      {
+        hidden: false,
+        name: 'SHEER_FORCE',
+      },
+      {
+        hidden: true,
+        name: 'DEFIANT',
+      },
+    ],
   },
   VULLABY: {
     nat_dex_id: 629,
@@ -8197,6 +15729,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 65,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BIG_PECKS',
+      },
+      {
+        hidden: false,
+        name: 'OVERCOAT',
+      },
+      {
+        hidden: true,
+        name: 'WEAK_ARMOR',
+      },
+    ],
   },
   MANDIBUZZ: {
     nat_dex_id: 630,
@@ -8210,6 +15756,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 95,
       [STATS.SPEED]: 80,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BIG_PECKS',
+      },
+      {
+        hidden: false,
+        name: 'OVERCOAT',
+      },
+      {
+        hidden: true,
+        name: 'WEAK_ARMOR',
+      },
+    ],
   },
   HEATMOR: {
     nat_dex_id: 631,
@@ -8223,6 +15783,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 66,
       [STATS.SPEED]: 65,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'GLUTTONY',
+      },
+      {
+        hidden: false,
+        name: 'FLASH_FIRE',
+      },
+      {
+        hidden: true,
+        name: 'WHITE_SMOKE',
+      },
+    ],
   },
   DURANT: {
     nat_dex_id: 632,
@@ -8236,6 +15810,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 48,
       [STATS.SPEED]: 109,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWARM',
+      },
+      {
+        hidden: false,
+        name: 'HUSTLE',
+      },
+      {
+        hidden: true,
+        name: 'TRUANT',
+      },
+    ],
   },
   DEINO: {
     nat_dex_id: 633,
@@ -8249,6 +15837,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 38,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'HUSTLE',
+      },
+    ],
   },
   ZWEILOUS: {
     nat_dex_id: 634,
@@ -8262,6 +15856,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 58,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'HUSTLE',
+      },
+    ],
   },
   HYDREIGON: {
     nat_dex_id: 635,
@@ -8275,6 +15875,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 90,
       [STATS.SPEED]: 98,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LEVITATE',
+      },
+    ],
   },
   LARVESTA: {
     nat_dex_id: 636,
@@ -8288,6 +15894,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 55,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'FLAME_BODY',
+      },
+      {
+        hidden: true,
+        name: 'SWARM',
+      },
+    ],
   },
   VOLCARONA: {
     nat_dex_id: 637,
@@ -8301,6 +15917,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 105,
       [STATS.SPEED]: 100,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'FLAME_BODY',
+      },
+      {
+        hidden: true,
+        name: 'SWARM',
+      },
+    ],
   },
   COBALION: {
     nat_dex_id: 638,
@@ -8314,6 +15940,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 72,
       [STATS.SPEED]: 108,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'JUSTIFIED',
+      },
+    ],
   },
   TERRAKION: {
     nat_dex_id: 639,
@@ -8327,6 +15959,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 90,
       [STATS.SPEED]: 108,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'JUSTIFIED',
+      },
+    ],
   },
   VIRIZION: {
     nat_dex_id: 640,
@@ -8340,6 +15978,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 129,
       [STATS.SPEED]: 108,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'JUSTIFIED',
+      },
+    ],
   },
   TORNADUS: {
     nat_dex_id: 641,
@@ -8353,6 +15997,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 111,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PRANKSTER',
+      },
+      {
+        hidden: true,
+        name: 'DEFIANT',
+      },
+    ],
   },
   THUNDURUS: {
     nat_dex_id: 642,
@@ -8366,6 +16020,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 111,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PRANKSTER',
+      },
+      {
+        hidden: true,
+        name: 'DEFIANT',
+      },
+    ],
   },
   RESHIRAM: {
     nat_dex_id: 643,
@@ -8379,6 +16043,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 120,
       [STATS.SPEED]: 90,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'TURBOBLAZE',
+      },
+    ],
   },
   ZEKROM: {
     nat_dex_id: 644,
@@ -8392,6 +16062,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 100,
       [STATS.SPEED]: 90,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'TERAVOLT',
+      },
+    ],
   },
   LANDORUS: {
     nat_dex_id: 645,
@@ -8405,6 +16081,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 101,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SAND_FORCE',
+      },
+      {
+        hidden: true,
+        name: 'SHEER_FORCE',
+      },
+    ],
   },
   KYUREM: {
     nat_dex_id: 646,
@@ -8418,6 +16104,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 90,
       [STATS.SPEED]: 95,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PRESSURE',
+      },
+    ],
   },
   KELDEO: {
     nat_dex_id: 647,
@@ -8431,6 +16123,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 90,
       [STATS.SPEED]: 108,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'JUSTIFIED',
+      },
+    ],
   },
   MELOETTA: {
     nat_dex_id: 648,
@@ -8444,6 +16142,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 128,
       [STATS.SPEED]: 90,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SERENE_GRACE',
+      },
+    ],
   },
   GENESECT: {
     nat_dex_id: 649,
@@ -8457,6 +16161,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 95,
       [STATS.SPEED]: 99,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'DOWNLOAD',
+      },
+    ],
   },
   CHESPIN: {
     nat_dex_id: 650,
@@ -8470,6 +16180,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 45,
       [STATS.SPEED]: 38,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'OVERGROW',
+      },
+      {
+        hidden: true,
+        name: 'BULLETPROOF',
+      },
+    ],
   },
   QUILLADIN: {
     nat_dex_id: 651,
@@ -8483,6 +16203,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 58,
       [STATS.SPEED]: 57,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'OVERGROW',
+      },
+      {
+        hidden: true,
+        name: 'BULLETPROOF',
+      },
+    ],
   },
   CHESNAUGHT: {
     nat_dex_id: 652,
@@ -8496,6 +16226,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 75,
       [STATS.SPEED]: 64,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'OVERGROW',
+      },
+      {
+        hidden: true,
+        name: 'BULLETPROOF',
+      },
+    ],
   },
   FENNEKIN: {
     nat_dex_id: 653,
@@ -8509,6 +16249,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BLAZE',
+      },
+      {
+        hidden: true,
+        name: 'MAGICIAN',
+      },
+    ],
   },
   BRAIXEN: {
     nat_dex_id: 654,
@@ -8522,6 +16272,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 73,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BLAZE',
+      },
+      {
+        hidden: true,
+        name: 'MAGICIAN',
+      },
+    ],
   },
   DELPHOX: {
     nat_dex_id: 655,
@@ -8535,6 +16295,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 100,
       [STATS.SPEED]: 104,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BLAZE',
+      },
+      {
+        hidden: true,
+        name: 'MAGICIAN',
+      },
+    ],
   },
   FROAKIE: {
     nat_dex_id: 656,
@@ -8548,6 +16318,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 44,
       [STATS.SPEED]: 71,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'TORRENT',
+      },
+      {
+        hidden: true,
+        name: 'PROTEAN',
+      },
+    ],
   },
   FROGADIER: {
     nat_dex_id: 657,
@@ -8561,6 +16341,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 56,
       [STATS.SPEED]: 97,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'TORRENT',
+      },
+      {
+        hidden: true,
+        name: 'PROTEAN',
+      },
+    ],
   },
   GRENINJA: {
     nat_dex_id: 658,
@@ -8574,6 +16364,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 71,
       [STATS.SPEED]: 122,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'TORRENT',
+      },
+      {
+        hidden: true,
+        name: 'PROTEAN',
+      },
+    ],
   },
   BUNNELBY: {
     nat_dex_id: 659,
@@ -8587,6 +16387,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 36,
       [STATS.SPEED]: 57,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PICKUP',
+      },
+      {
+        hidden: false,
+        name: 'CHEEK_POUCH',
+      },
+      {
+        hidden: true,
+        name: 'HUGE_POWER',
+      },
+    ],
   },
   DIGGERSBY: {
     nat_dex_id: 660,
@@ -8600,6 +16414,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 77,
       [STATS.SPEED]: 78,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PICKUP',
+      },
+      {
+        hidden: false,
+        name: 'CHEEK_POUCH',
+      },
+      {
+        hidden: true,
+        name: 'HUGE_POWER',
+      },
+    ],
   },
   FLETCHLING: {
     nat_dex_id: 661,
@@ -8613,6 +16441,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 38,
       [STATS.SPEED]: 62,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BIG_PECKS',
+      },
+      {
+        hidden: true,
+        name: 'GALE_WINGS',
+      },
+    ],
   },
   FLETCHINDER: {
     nat_dex_id: 662,
@@ -8626,6 +16464,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 52,
       [STATS.SPEED]: 84,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'FLAME_BODY',
+      },
+      {
+        hidden: true,
+        name: 'GALE_WINGS',
+      },
+    ],
   },
   TALONFLAME: {
     nat_dex_id: 663,
@@ -8639,6 +16487,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 69,
       [STATS.SPEED]: 126,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'FLAME_BODY',
+      },
+      {
+        hidden: true,
+        name: 'GALE_WINGS',
+      },
+    ],
   },
   SCATTERBUG: {
     nat_dex_id: 664,
@@ -8652,6 +16510,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 25,
       [STATS.SPEED]: 35,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SHIELD_DUST',
+      },
+      {
+        hidden: false,
+        name: 'COMPOUND_EYES',
+      },
+      {
+        hidden: true,
+        name: 'FRIEND_GUARD',
+      },
+    ],
   },
   SPEWPA: {
     nat_dex_id: 665,
@@ -8665,6 +16537,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 30,
       [STATS.SPEED]: 29,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SHED_SKIN',
+      },
+      {
+        hidden: true,
+        name: 'FRIEND_GUARD',
+      },
+    ],
   },
   VIVILLON: {
     nat_dex_id: 666,
@@ -8678,6 +16560,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 89,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SHIELD_DUST',
+      },
+      {
+        hidden: false,
+        name: 'COMPOUND_EYES',
+      },
+      {
+        hidden: true,
+        name: 'FRIEND_GUARD',
+      },
+    ],
   },
   LITLEO: {
     nat_dex_id: 667,
@@ -8691,6 +16587,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 54,
       [STATS.SPEED]: 72,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'RIVALRY',
+      },
+      {
+        hidden: false,
+        name: 'UNNERVE',
+      },
+      {
+        hidden: true,
+        name: 'MOXIE',
+      },
+    ],
   },
   PYROAR: {
     nat_dex_id: 668,
@@ -8704,11 +16614,24 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 66,
       [STATS.SPEED]: 106,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'RIVALRY',
+      },
+      {
+        hidden: false,
+        name: 'UNNERVE',
+      },
+      {
+        hidden: true,
+        name: 'MOXIE',
+      },
+    ],
   },
   FLABEBE: {
     nat_dex_id: 669,
     species: 'flabebe',
-    displayName: 'Flabébé',
     types: [TYPES.FAIRY],
     base_stats: {
       [STATS.HP]: 44,
@@ -8718,6 +16641,17 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 79,
       [STATS.SPEED]: 42,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'FLOWER_VEIL',
+      },
+      {
+        hidden: true,
+        name: 'SYMBIOSIS',
+      },
+    ],
+    displayName: 'Flabébé',
   },
   FLOETTE: {
     nat_dex_id: 670,
@@ -8731,6 +16665,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 98,
       [STATS.SPEED]: 52,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'FLOWER_VEIL',
+      },
+      {
+        hidden: true,
+        name: 'SYMBIOSIS',
+      },
+    ],
   },
   FLORGES: {
     nat_dex_id: 671,
@@ -8744,6 +16688,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 154,
       [STATS.SPEED]: 75,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'FLOWER_VEIL',
+      },
+      {
+        hidden: true,
+        name: 'SYMBIOSIS',
+      },
+    ],
   },
   SKIDDO: {
     nat_dex_id: 672,
@@ -8757,6 +16711,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 57,
       [STATS.SPEED]: 52,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SAP_SIPPER',
+      },
+      {
+        hidden: true,
+        name: 'GRASS_PELT',
+      },
+    ],
   },
   GOGOAT: {
     nat_dex_id: 673,
@@ -8770,6 +16734,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 81,
       [STATS.SPEED]: 68,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SAP_SIPPER',
+      },
+      {
+        hidden: true,
+        name: 'GRASS_PELT',
+      },
+    ],
   },
   PANCHAM: {
     nat_dex_id: 674,
@@ -8783,6 +16757,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 48,
       [STATS.SPEED]: 43,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'IRON_FIST',
+      },
+      {
+        hidden: false,
+        name: 'MOLD_BREAKER',
+      },
+      {
+        hidden: true,
+        name: 'SCRAPPY',
+      },
+    ],
   },
   PANGORO: {
     nat_dex_id: 675,
@@ -8796,6 +16784,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 71,
       [STATS.SPEED]: 58,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'IRON_FIST',
+      },
+      {
+        hidden: false,
+        name: 'MOLD_BREAKER',
+      },
+      {
+        hidden: true,
+        name: 'SCRAPPY',
+      },
+    ],
   },
   FURFROU: {
     nat_dex_id: 676,
@@ -8809,6 +16811,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 90,
       [STATS.SPEED]: 102,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'FUR_COAT',
+      },
+    ],
   },
   ESPURR: {
     nat_dex_id: 677,
@@ -8822,6 +16830,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 68,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'KEEN_EYE',
+      },
+      {
+        hidden: false,
+        name: 'INFILTRATOR',
+      },
+      {
+        hidden: true,
+        name: 'OWN_TEMPO',
+      },
+    ],
   },
   MEOWSTIC: {
     nat_dex_id: 678,
@@ -8835,6 +16857,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 81,
       [STATS.SPEED]: 104,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'KEEN_EYE',
+      },
+      {
+        hidden: false,
+        name: 'INFILTRATOR',
+      },
+      {
+        hidden: true,
+        name: 'PRANKSTER',
+      },
+    ],
   },
   HONEDGE: {
     nat_dex_id: 679,
@@ -8848,6 +16884,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 37,
       [STATS.SPEED]: 28,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'NO_GUARD',
+      },
+    ],
   },
   DOUBLADE: {
     nat_dex_id: 680,
@@ -8861,6 +16903,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 49,
       [STATS.SPEED]: 35,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'NO_GUARD',
+      },
+    ],
   },
   AEGISLASH: {
     nat_dex_id: 681,
@@ -8874,6 +16922,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 140,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STANCE_CHANGE',
+      },
+    ],
   },
   SPRITZEE: {
     nat_dex_id: 682,
@@ -8887,6 +16941,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 65,
       [STATS.SPEED]: 23,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'HEALER',
+      },
+      {
+        hidden: true,
+        name: 'AROMA_VEIL',
+      },
+    ],
   },
   AROMATISSE: {
     nat_dex_id: 683,
@@ -8900,6 +16964,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 89,
       [STATS.SPEED]: 29,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'HEALER',
+      },
+      {
+        hidden: true,
+        name: 'AROMA_VEIL',
+      },
+    ],
   },
   SWIRLIX: {
     nat_dex_id: 684,
@@ -8913,6 +16987,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 57,
       [STATS.SPEED]: 49,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWEET_VEIL',
+      },
+      {
+        hidden: true,
+        name: 'UNBURDEN',
+      },
+    ],
   },
   SLURPUFF: {
     nat_dex_id: 685,
@@ -8926,6 +17010,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 75,
       [STATS.SPEED]: 72,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWEET_VEIL',
+      },
+      {
+        hidden: true,
+        name: 'UNBURDEN',
+      },
+    ],
   },
   INKAY: {
     nat_dex_id: 686,
@@ -8939,6 +17033,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 46,
       [STATS.SPEED]: 45,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CONTRARY',
+      },
+      {
+        hidden: false,
+        name: 'SUCTION_CUPS',
+      },
+      {
+        hidden: true,
+        name: 'INFILTRATOR',
+      },
+    ],
   },
   MALAMAR: {
     nat_dex_id: 687,
@@ -8952,6 +17060,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 75,
       [STATS.SPEED]: 73,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CONTRARY',
+      },
+      {
+        hidden: false,
+        name: 'SUCTION_CUPS',
+      },
+      {
+        hidden: true,
+        name: 'INFILTRATOR',
+      },
+    ],
   },
   BINACLE: {
     nat_dex_id: 688,
@@ -8965,6 +17087,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 56,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'TOUGH_CLAWS',
+      },
+      {
+        hidden: false,
+        name: 'SNIPER',
+      },
+      {
+        hidden: true,
+        name: 'PICKPOCKET',
+      },
+    ],
   },
   BARBARACLE: {
     nat_dex_id: 689,
@@ -8978,6 +17114,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 86,
       [STATS.SPEED]: 68,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'TOUGH_CLAWS',
+      },
+      {
+        hidden: false,
+        name: 'SNIPER',
+      },
+      {
+        hidden: true,
+        name: 'PICKPOCKET',
+      },
+    ],
   },
   SKRELP: {
     nat_dex_id: 690,
@@ -8991,6 +17141,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 30,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'POISON_POINT',
+      },
+      {
+        hidden: false,
+        name: 'POISON_TOUCH',
+      },
+      {
+        hidden: true,
+        name: 'ADAPTABILITY',
+      },
+    ],
   },
   DRAGALGE: {
     nat_dex_id: 691,
@@ -9004,6 +17168,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 123,
       [STATS.SPEED]: 44,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'POISON_POINT',
+      },
+      {
+        hidden: false,
+        name: 'POISON_TOUCH',
+      },
+      {
+        hidden: true,
+        name: 'ADAPTABILITY',
+      },
+    ],
   },
   CLAUNCHER: {
     nat_dex_id: 692,
@@ -9017,6 +17195,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 63,
       [STATS.SPEED]: 44,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'MEGA_LAUNCHER',
+      },
+    ],
   },
   CLAWITZER: {
     nat_dex_id: 693,
@@ -9030,6 +17214,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 89,
       [STATS.SPEED]: 59,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'MEGA_LAUNCHER',
+      },
+    ],
   },
   HELIOPTILE: {
     nat_dex_id: 694,
@@ -9043,6 +17233,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 43,
       [STATS.SPEED]: 70,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'DRY_SKIN',
+      },
+      {
+        hidden: false,
+        name: 'SAND_VEIL',
+      },
+      {
+        hidden: true,
+        name: 'SOLAR_POWER',
+      },
+    ],
   },
   HELIOLISK: {
     nat_dex_id: 695,
@@ -9056,6 +17260,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 94,
       [STATS.SPEED]: 109,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'DRY_SKIN',
+      },
+      {
+        hidden: false,
+        name: 'SAND_VEIL',
+      },
+      {
+        hidden: true,
+        name: 'SOLAR_POWER',
+      },
+    ],
   },
   TYRUNT: {
     nat_dex_id: 696,
@@ -9069,6 +17287,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 45,
       [STATS.SPEED]: 48,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STRONG_JAW',
+      },
+      {
+        hidden: true,
+        name: 'STURDY',
+      },
+    ],
   },
   TYRANTRUM: {
     nat_dex_id: 697,
@@ -9082,6 +17310,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 59,
       [STATS.SPEED]: 71,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STRONG_JAW',
+      },
+      {
+        hidden: true,
+        name: 'ROCK_HEAD',
+      },
+    ],
   },
   AMAURA: {
     nat_dex_id: 698,
@@ -9095,6 +17333,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 63,
       [STATS.SPEED]: 46,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'REFRIGERATE',
+      },
+      {
+        hidden: true,
+        name: 'SNOW_WARNING',
+      },
+    ],
   },
   AURORUS: {
     nat_dex_id: 699,
@@ -9108,6 +17356,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 92,
       [STATS.SPEED]: 58,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'REFRIGERATE',
+      },
+      {
+        hidden: true,
+        name: 'SNOW_WARNING',
+      },
+    ],
   },
   SYLVEON: {
     nat_dex_id: 700,
@@ -9121,6 +17379,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 130,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CUTE_CHARM',
+      },
+      {
+        hidden: true,
+        name: 'PIXILATE',
+      },
+    ],
   },
   HAWLUCHA: {
     nat_dex_id: 701,
@@ -9134,6 +17402,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 63,
       [STATS.SPEED]: 118,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LIMBER',
+      },
+      {
+        hidden: false,
+        name: 'UNBURDEN',
+      },
+      {
+        hidden: true,
+        name: 'MOLD_BREAKER',
+      },
+    ],
   },
   DEDENNE: {
     nat_dex_id: 702,
@@ -9147,6 +17429,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 67,
       [STATS.SPEED]: 101,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CHEEK_POUCH',
+      },
+      {
+        hidden: false,
+        name: 'PICKUP',
+      },
+      {
+        hidden: true,
+        name: 'PLUS',
+      },
+    ],
   },
   CARBINK: {
     nat_dex_id: 703,
@@ -9160,6 +17456,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 150,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CLEAR_BODY',
+      },
+      {
+        hidden: true,
+        name: 'STURDY',
+      },
+    ],
   },
   GOOMY: {
     nat_dex_id: 704,
@@ -9173,6 +17479,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 75,
       [STATS.SPEED]: 40,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SAP_SIPPER',
+      },
+      {
+        hidden: false,
+        name: 'HYDRATION',
+      },
+      {
+        hidden: true,
+        name: 'GOOEY',
+      },
+    ],
   },
   SLIGGOO: {
     nat_dex_id: 705,
@@ -9186,6 +17506,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 113,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SAP_SIPPER',
+      },
+      {
+        hidden: false,
+        name: 'HYDRATION',
+      },
+      {
+        hidden: true,
+        name: 'GOOEY',
+      },
+    ],
   },
   GOODRA: {
     nat_dex_id: 706,
@@ -9199,6 +17533,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 150,
       [STATS.SPEED]: 80,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SAP_SIPPER',
+      },
+      {
+        hidden: false,
+        name: 'HYDRATION',
+      },
+      {
+        hidden: true,
+        name: 'GOOEY',
+      },
+    ],
   },
   KLEFKI: {
     nat_dex_id: 707,
@@ -9212,6 +17560,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 87,
       [STATS.SPEED]: 75,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PRANKSTER',
+      },
+      {
+        hidden: true,
+        name: 'MAGICIAN',
+      },
+    ],
   },
   PHANTUMP: {
     nat_dex_id: 708,
@@ -9225,6 +17583,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 38,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'NATURAL_CURE',
+      },
+      {
+        hidden: false,
+        name: 'FRISK',
+      },
+      {
+        hidden: true,
+        name: 'HARVEST',
+      },
+    ],
   },
   TREVENANT: {
     nat_dex_id: 709,
@@ -9238,6 +17610,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 82,
       [STATS.SPEED]: 56,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'NATURAL_CURE',
+      },
+      {
+        hidden: false,
+        name: 'FRISK',
+      },
+      {
+        hidden: true,
+        name: 'HARVEST',
+      },
+    ],
   },
   PUMPKABOO: {
     nat_dex_id: 710,
@@ -9251,6 +17637,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 55,
       [STATS.SPEED]: 51,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PICKUP',
+      },
+      {
+        hidden: false,
+        name: 'FRISK',
+      },
+      {
+        hidden: true,
+        name: 'INSOMNIA',
+      },
+    ],
   },
   GOURGEIST: {
     nat_dex_id: 711,
@@ -9264,6 +17664,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 75,
       [STATS.SPEED]: 84,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PICKUP',
+      },
+      {
+        hidden: false,
+        name: 'FRISK',
+      },
+      {
+        hidden: true,
+        name: 'INSOMNIA',
+      },
+    ],
   },
   BERGMITE: {
     nat_dex_id: 712,
@@ -9277,6 +17691,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 35,
       [STATS.SPEED]: 28,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'OWN_TEMPO',
+      },
+      {
+        hidden: false,
+        name: 'ICE_BODY',
+      },
+      {
+        hidden: true,
+        name: 'STURDY',
+      },
+    ],
   },
   AVALUGG: {
     nat_dex_id: 713,
@@ -9290,6 +17718,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 46,
       [STATS.SPEED]: 28,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'OWN_TEMPO',
+      },
+      {
+        hidden: false,
+        name: 'ICE_BODY',
+      },
+      {
+        hidden: true,
+        name: 'STURDY',
+      },
+    ],
   },
   NOIBAT: {
     nat_dex_id: 714,
@@ -9303,6 +17745,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 40,
       [STATS.SPEED]: 55,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'FRISK',
+      },
+      {
+        hidden: false,
+        name: 'INFILTRATOR',
+      },
+      {
+        hidden: true,
+        name: 'TELEPATHY',
+      },
+    ],
   },
   NOIVERN: {
     nat_dex_id: 715,
@@ -9316,6 +17772,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 123,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'FRISK',
+      },
+      {
+        hidden: false,
+        name: 'INFILTRATOR',
+      },
+      {
+        hidden: true,
+        name: 'TELEPATHY',
+      },
+    ],
   },
   XERNEAS: {
     nat_dex_id: 716,
@@ -9329,6 +17799,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 98,
       [STATS.SPEED]: 99,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'FAIRY_AURA',
+      },
+    ],
   },
   YVELTAL: {
     nat_dex_id: 717,
@@ -9342,6 +17818,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 98,
       [STATS.SPEED]: 99,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'DARK_AURA',
+      },
+    ],
   },
   ZYGARDE: {
     nat_dex_id: 718,
@@ -9355,6 +17837,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 95,
       [STATS.SPEED]: 95,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'AURA_BREAK',
+      },
+    ],
   },
   DIANCIE: {
     nat_dex_id: 719,
@@ -9368,6 +17856,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 150,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CLEAR_BODY',
+      },
+    ],
   },
   HOOPA: {
     nat_dex_id: 720,
@@ -9381,6 +17875,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 130,
       [STATS.SPEED]: 70,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'MAGICIAN',
+      },
+    ],
   },
   VOLCANION: {
     nat_dex_id: 721,
@@ -9394,6 +17894,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 90,
       [STATS.SPEED]: 70,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'WATER_ABSORB',
+      },
+    ],
   },
   ROWLET: {
     nat_dex_id: 722,
@@ -9407,6 +17913,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 42,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'OVERGROW',
+      },
+      {
+        hidden: true,
+        name: 'LONG_REACH',
+      },
+    ],
   },
   DARTRIX: {
     nat_dex_id: 723,
@@ -9420,6 +17936,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 52,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'OVERGROW',
+      },
+      {
+        hidden: true,
+        name: 'LONG_REACH',
+      },
+    ],
   },
   DECIDUEYE: {
     nat_dex_id: 724,
@@ -9433,6 +17959,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 100,
       [STATS.SPEED]: 70,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'OVERGROW',
+      },
+      {
+        hidden: true,
+        name: 'LONG_REACH',
+      },
+    ],
   },
   LITTEN: {
     nat_dex_id: 725,
@@ -9446,6 +17982,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 40,
       [STATS.SPEED]: 70,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BLAZE',
+      },
+      {
+        hidden: true,
+        name: 'INTIMIDATE',
+      },
+    ],
   },
   TORRACAT: {
     nat_dex_id: 726,
@@ -9459,6 +18005,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 90,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BLAZE',
+      },
+      {
+        hidden: true,
+        name: 'INTIMIDATE',
+      },
+    ],
   },
   INCINEROAR: {
     nat_dex_id: 727,
@@ -9472,6 +18028,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 90,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BLAZE',
+      },
+      {
+        hidden: true,
+        name: 'INTIMIDATE',
+      },
+    ],
   },
   POPPLIO: {
     nat_dex_id: 728,
@@ -9485,6 +18051,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 56,
       [STATS.SPEED]: 40,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'TORRENT',
+      },
+      {
+        hidden: true,
+        name: 'LIQUID_VOICE',
+      },
+    ],
   },
   BRIONNE: {
     nat_dex_id: 729,
@@ -9498,6 +18074,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 81,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'TORRENT',
+      },
+      {
+        hidden: true,
+        name: 'LIQUID_VOICE',
+      },
+    ],
   },
   PRIMARINA: {
     nat_dex_id: 730,
@@ -9511,6 +18097,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 116,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'TORRENT',
+      },
+      {
+        hidden: true,
+        name: 'LIQUID_VOICE',
+      },
+    ],
   },
   PIKIPEK: {
     nat_dex_id: 731,
@@ -9524,6 +18120,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 30,
       [STATS.SPEED]: 65,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'KEEN_EYE',
+      },
+      {
+        hidden: false,
+        name: 'SKILL_LINK',
+      },
+      {
+        hidden: true,
+        name: 'PICKUP',
+      },
+    ],
   },
   TRUMBEAK: {
     nat_dex_id: 732,
@@ -9537,6 +18147,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 75,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'KEEN_EYE',
+      },
+      {
+        hidden: false,
+        name: 'SKILL_LINK',
+      },
+      {
+        hidden: true,
+        name: 'PICKUP',
+      },
+    ],
   },
   TOUCANNON: {
     nat_dex_id: 733,
@@ -9550,6 +18174,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 75,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'KEEN_EYE',
+      },
+      {
+        hidden: false,
+        name: 'SKILL_LINK',
+      },
+      {
+        hidden: true,
+        name: 'SHEER_FORCE',
+      },
+    ],
   },
   YUNGOOS: {
     nat_dex_id: 734,
@@ -9563,6 +18201,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 30,
       [STATS.SPEED]: 45,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STAKEOUT',
+      },
+      {
+        hidden: false,
+        name: 'STRONG_JAW',
+      },
+      {
+        hidden: true,
+        name: 'ADAPTABILITY',
+      },
+    ],
   },
   GUMSHOOS: {
     nat_dex_id: 735,
@@ -9576,6 +18228,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 45,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STAKEOUT',
+      },
+      {
+        hidden: false,
+        name: 'STRONG_JAW',
+      },
+      {
+        hidden: true,
+        name: 'ADAPTABILITY',
+      },
+    ],
   },
   GRUBBIN: {
     nat_dex_id: 736,
@@ -9589,6 +18255,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 45,
       [STATS.SPEED]: 46,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWARM',
+      },
+    ],
   },
   CHARJABUG: {
     nat_dex_id: 737,
@@ -9602,6 +18274,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 75,
       [STATS.SPEED]: 36,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BATTERY',
+      },
+    ],
   },
   VIKAVOLT: {
     nat_dex_id: 738,
@@ -9615,6 +18293,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 75,
       [STATS.SPEED]: 43,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LEVITATE',
+      },
+    ],
   },
   CRABRAWLER: {
     nat_dex_id: 739,
@@ -9628,6 +18312,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 47,
       [STATS.SPEED]: 63,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'HYPER_CUTTER',
+      },
+      {
+        hidden: false,
+        name: 'IRON_FIST',
+      },
+      {
+        hidden: true,
+        name: 'ANGER_POINT',
+      },
+    ],
   },
   CRABOMINABLE: {
     nat_dex_id: 740,
@@ -9641,6 +18339,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 67,
       [STATS.SPEED]: 43,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'HYPER_CUTTER',
+      },
+      {
+        hidden: false,
+        name: 'IRON_FIST',
+      },
+      {
+        hidden: true,
+        name: 'ANGER_POINT',
+      },
+    ],
   },
   ORICORIO: {
     nat_dex_id: 741,
@@ -9654,6 +18366,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 93,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'DANCER',
+      },
+    ],
   },
   CUTIEFLY: {
     nat_dex_id: 742,
@@ -9667,6 +18385,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 40,
       [STATS.SPEED]: 84,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'HONEY_GATHER',
+      },
+      {
+        hidden: false,
+        name: 'SHIELD_DUST',
+      },
+      {
+        hidden: true,
+        name: 'SWEET_VEIL',
+      },
+    ],
   },
   RIBOMBEE: {
     nat_dex_id: 743,
@@ -9680,6 +18412,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 124,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'HONEY_GATHER',
+      },
+      {
+        hidden: false,
+        name: 'SHIELD_DUST',
+      },
+      {
+        hidden: true,
+        name: 'SWEET_VEIL',
+      },
+    ],
   },
   ROCKRUFF: {
     nat_dex_id: 744,
@@ -9693,6 +18439,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 40,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'KEEN_EYE',
+      },
+      {
+        hidden: false,
+        name: 'VITAL_SPIRIT',
+      },
+      {
+        hidden: true,
+        name: 'STEADFAST',
+      },
+    ],
   },
   LYCANROC: {
     nat_dex_id: 745,
@@ -9706,6 +18466,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 65,
       [STATS.SPEED]: 112,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'KEEN_EYE',
+      },
+      {
+        hidden: false,
+        name: 'SAND_RUSH',
+      },
+      {
+        hidden: true,
+        name: 'STEADFAST',
+      },
+    ],
   },
   WISHIWASHI: {
     nat_dex_id: 746,
@@ -9719,6 +18493,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 25,
       [STATS.SPEED]: 40,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SCHOOLING',
+      },
+    ],
   },
   MAREANIE: {
     nat_dex_id: 747,
@@ -9732,6 +18512,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 52,
       [STATS.SPEED]: 45,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'MERCILESS',
+      },
+      {
+        hidden: false,
+        name: 'LIMBER',
+      },
+      {
+        hidden: true,
+        name: 'REGENERATOR',
+      },
+    ],
   },
   TOXAPEX: {
     nat_dex_id: 748,
@@ -9745,6 +18539,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 142,
       [STATS.SPEED]: 35,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'MERCILESS',
+      },
+      {
+        hidden: false,
+        name: 'LIMBER',
+      },
+      {
+        hidden: true,
+        name: 'REGENERATOR',
+      },
+    ],
   },
   MUDBRAY: {
     nat_dex_id: 749,
@@ -9758,6 +18566,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 55,
       [STATS.SPEED]: 45,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'OWN_TEMPO',
+      },
+      {
+        hidden: false,
+        name: 'STAMINA',
+      },
+      {
+        hidden: true,
+        name: 'INNER_FOCUS',
+      },
+    ],
   },
   MUDSDALE: {
     nat_dex_id: 750,
@@ -9771,6 +18593,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 85,
       [STATS.SPEED]: 35,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'OWN_TEMPO',
+      },
+      {
+        hidden: false,
+        name: 'STAMINA',
+      },
+      {
+        hidden: true,
+        name: 'INNER_FOCUS',
+      },
+    ],
   },
   DEWPIDER: {
     nat_dex_id: 751,
@@ -9784,6 +18620,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 72,
       [STATS.SPEED]: 27,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'WATER_BUBBLE',
+      },
+      {
+        hidden: true,
+        name: 'WATER_ABSORB',
+      },
+    ],
   },
   ARAQUANID: {
     nat_dex_id: 752,
@@ -9797,6 +18643,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 132,
       [STATS.SPEED]: 42,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'WATER_BUBBLE',
+      },
+      {
+        hidden: true,
+        name: 'WATER_ABSORB',
+      },
+    ],
   },
   FOMANTIS: {
     nat_dex_id: 753,
@@ -9810,6 +18666,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 35,
       [STATS.SPEED]: 35,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LEAF_GUARD',
+      },
+      {
+        hidden: true,
+        name: 'CONTRARY',
+      },
+    ],
   },
   LURANTIS: {
     nat_dex_id: 754,
@@ -9823,6 +18689,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 90,
       [STATS.SPEED]: 45,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LEAF_GUARD',
+      },
+      {
+        hidden: true,
+        name: 'CONTRARY',
+      },
+    ],
   },
   MORELULL: {
     nat_dex_id: 755,
@@ -9836,6 +18712,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 75,
       [STATS.SPEED]: 15,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'ILLUMINATE',
+      },
+      {
+        hidden: false,
+        name: 'EFFECT_SPORE',
+      },
+      {
+        hidden: true,
+        name: 'RAIN_DISH',
+      },
+    ],
   },
   SHIINOTIC: {
     nat_dex_id: 756,
@@ -9849,6 +18739,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 100,
       [STATS.SPEED]: 30,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'ILLUMINATE',
+      },
+      {
+        hidden: false,
+        name: 'EFFECT_SPORE',
+      },
+      {
+        hidden: true,
+        name: 'RAIN_DISH',
+      },
+    ],
   },
   SALANDIT: {
     nat_dex_id: 757,
@@ -9862,6 +18766,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 40,
       [STATS.SPEED]: 77,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CORROSION',
+      },
+      {
+        hidden: true,
+        name: 'OBLIVIOUS',
+      },
+    ],
   },
   SALAZZLE: {
     nat_dex_id: 758,
@@ -9875,6 +18789,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 117,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CORROSION',
+      },
+      {
+        hidden: true,
+        name: 'OBLIVIOUS',
+      },
+    ],
   },
   STUFFUL: {
     nat_dex_id: 759,
@@ -9888,6 +18812,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'FLUFFY',
+      },
+      {
+        hidden: false,
+        name: 'KLUTZ',
+      },
+      {
+        hidden: true,
+        name: 'CUTE_CHARM',
+      },
+    ],
   },
   BEWEAR: {
     nat_dex_id: 760,
@@ -9901,6 +18839,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'FLUFFY',
+      },
+      {
+        hidden: false,
+        name: 'KLUTZ',
+      },
+      {
+        hidden: true,
+        name: 'UNNERVE',
+      },
+    ],
   },
   BOUNSWEET: {
     nat_dex_id: 761,
@@ -9914,6 +18866,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 38,
       [STATS.SPEED]: 32,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LEAF_GUARD',
+      },
+      {
+        hidden: false,
+        name: 'OBLIVIOUS',
+      },
+      {
+        hidden: true,
+        name: 'SWEET_VEIL',
+      },
+    ],
   },
   STEENEE: {
     nat_dex_id: 762,
@@ -9927,6 +18893,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 48,
       [STATS.SPEED]: 62,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LEAF_GUARD',
+      },
+      {
+        hidden: false,
+        name: 'OBLIVIOUS',
+      },
+      {
+        hidden: true,
+        name: 'SWEET_VEIL',
+      },
+    ],
   },
   TSAREENA: {
     nat_dex_id: 763,
@@ -9940,6 +18920,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 98,
       [STATS.SPEED]: 72,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LEAF_GUARD',
+      },
+      {
+        hidden: false,
+        name: 'QUEENLY_MAJESTY',
+      },
+      {
+        hidden: true,
+        name: 'SWEET_VEIL',
+      },
+    ],
   },
   COMFEY: {
     nat_dex_id: 764,
@@ -9953,6 +18947,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 110,
       [STATS.SPEED]: 100,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'FLOWER_VEIL',
+      },
+      {
+        hidden: false,
+        name: 'TRIAGE',
+      },
+      {
+        hidden: true,
+        name: 'NATURAL_CURE',
+      },
+    ],
   },
   ORANGURU: {
     nat_dex_id: 765,
@@ -9966,6 +18974,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 110,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'INNER_FOCUS',
+      },
+      {
+        hidden: false,
+        name: 'TELEPATHY',
+      },
+      {
+        hidden: true,
+        name: 'SYMBIOSIS',
+      },
+    ],
   },
   PASSIMIAN: {
     nat_dex_id: 766,
@@ -9979,6 +19001,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 80,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'RECEIVER',
+      },
+      {
+        hidden: true,
+        name: 'DEFIANT',
+      },
+    ],
   },
   WIMPOD: {
     nat_dex_id: 767,
@@ -9992,6 +19024,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 30,
       [STATS.SPEED]: 80,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'WIMP_OUT',
+      },
+    ],
   },
   GOLISOPOD: {
     nat_dex_id: 768,
@@ -10005,6 +19043,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 90,
       [STATS.SPEED]: 40,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'EMERGENCY_EXIT',
+      },
+    ],
   },
   SANDYGAST: {
     nat_dex_id: 769,
@@ -10018,6 +19062,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 45,
       [STATS.SPEED]: 15,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'WATER_COMPACTION',
+      },
+      {
+        hidden: true,
+        name: 'SAND_VEIL',
+      },
+    ],
   },
   PALOSSAND: {
     nat_dex_id: 770,
@@ -10031,6 +19085,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 75,
       [STATS.SPEED]: 35,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'WATER_COMPACTION',
+      },
+      {
+        hidden: true,
+        name: 'SAND_VEIL',
+      },
+    ],
   },
   PYUKUMUKU: {
     nat_dex_id: 771,
@@ -10044,6 +19108,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 130,
       [STATS.SPEED]: 5,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'INNARDS_OUT',
+      },
+      {
+        hidden: true,
+        name: 'UNAWARE',
+      },
+    ],
   },
   TYPE_NULL: {
     nat_dex_id: 772,
@@ -10057,6 +19131,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 95,
       [STATS.SPEED]: 59,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BATTLE_ARMOR',
+      },
+    ],
   },
   SILVALLY: {
     nat_dex_id: 773,
@@ -10070,6 +19150,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 95,
       [STATS.SPEED]: 95,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'RKS_SYSTEM',
+      },
+    ],
   },
   MINIOR: {
     nat_dex_id: 774,
@@ -10083,6 +19169,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 100,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SHIELDS_DOWN',
+      },
+    ],
   },
   KOMALA: {
     nat_dex_id: 775,
@@ -10096,6 +19188,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 95,
       [STATS.SPEED]: 65,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'COMATOSE',
+      },
+    ],
   },
   TURTONATOR: {
     nat_dex_id: 776,
@@ -10109,6 +19207,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 85,
       [STATS.SPEED]: 36,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SHELL_ARMOR',
+      },
+    ],
   },
   TOGEDEMARU: {
     nat_dex_id: 777,
@@ -10122,6 +19226,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 73,
       [STATS.SPEED]: 96,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'IRON_BARBS',
+      },
+      {
+        hidden: false,
+        name: 'LIGHTNING_ROD',
+      },
+      {
+        hidden: true,
+        name: 'STURDY',
+      },
+    ],
   },
   MIMIKYU: {
     nat_dex_id: 778,
@@ -10135,6 +19253,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 105,
       [STATS.SPEED]: 96,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'DISGUISE',
+      },
+    ],
   },
   BRUXISH: {
     nat_dex_id: 779,
@@ -10148,6 +19272,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 92,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'DAZZLING',
+      },
+      {
+        hidden: false,
+        name: 'STRONG_JAW',
+      },
+      {
+        hidden: true,
+        name: 'WONDER_SKIN',
+      },
+    ],
   },
   DRAMPA: {
     nat_dex_id: 780,
@@ -10161,6 +19299,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 91,
       [STATS.SPEED]: 36,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BERSERK',
+      },
+      {
+        hidden: false,
+        name: 'SAP_SIPPER',
+      },
+      {
+        hidden: true,
+        name: 'CLOUD_NINE',
+      },
+    ],
   },
   DHELMISE: {
     nat_dex_id: 781,
@@ -10174,6 +19326,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 90,
       [STATS.SPEED]: 40,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STEELWORKER',
+      },
+    ],
   },
   JANGMO_O: {
     nat_dex_id: 782,
@@ -10187,6 +19345,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 45,
       [STATS.SPEED]: 45,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BULLETPROOF',
+      },
+      {
+        hidden: false,
+        name: 'SOUNDPROOF',
+      },
+      {
+        hidden: true,
+        name: 'OVERCOAT',
+      },
+    ],
   },
   HAKAMO_O: {
     nat_dex_id: 783,
@@ -10200,6 +19372,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 65,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BULLETPROOF',
+      },
+      {
+        hidden: false,
+        name: 'SOUNDPROOF',
+      },
+      {
+        hidden: true,
+        name: 'OVERCOAT',
+      },
+    ],
   },
   KOMMO_O: {
     nat_dex_id: 784,
@@ -10213,6 +19399,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 105,
       [STATS.SPEED]: 85,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BULLETPROOF',
+      },
+      {
+        hidden: false,
+        name: 'SOUNDPROOF',
+      },
+      {
+        hidden: true,
+        name: 'OVERCOAT',
+      },
+    ],
   },
   TAPU_KOKO: {
     nat_dex_id: 785,
@@ -10226,6 +19426,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 75,
       [STATS.SPEED]: 130,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'ELECTRIC_SURGE',
+      },
+      {
+        hidden: true,
+        name: 'TELEPATHY',
+      },
+    ],
   },
   TAPU_LELE: {
     nat_dex_id: 786,
@@ -10239,6 +19449,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 115,
       [STATS.SPEED]: 95,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PSYCHIC_SURGE',
+      },
+      {
+        hidden: true,
+        name: 'TELEPATHY',
+      },
+    ],
   },
   TAPU_BULU: {
     nat_dex_id: 787,
@@ -10252,6 +19472,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 95,
       [STATS.SPEED]: 75,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'GRASSY_SURGE',
+      },
+      {
+        hidden: true,
+        name: 'TELEPATHY',
+      },
+    ],
   },
   TAPU_FINI: {
     nat_dex_id: 788,
@@ -10265,6 +19495,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 130,
       [STATS.SPEED]: 85,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'MISTY_SURGE',
+      },
+      {
+        hidden: true,
+        name: 'TELEPATHY',
+      },
+    ],
   },
   COSMOG: {
     nat_dex_id: 789,
@@ -10278,6 +19518,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 31,
       [STATS.SPEED]: 37,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'UNAWARE',
+      },
+    ],
   },
   COSMOEM: {
     nat_dex_id: 790,
@@ -10291,6 +19537,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 131,
       [STATS.SPEED]: 37,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STURDY',
+      },
+    ],
   },
   SOLGALEO: {
     nat_dex_id: 791,
@@ -10304,6 +19556,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 89,
       [STATS.SPEED]: 97,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'FULL_METAL_BODY',
+      },
+    ],
   },
   LUNALA: {
     nat_dex_id: 792,
@@ -10317,6 +19575,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 107,
       [STATS.SPEED]: 97,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SHADOW_SHIELD',
+      },
+    ],
   },
   NIHILEGO: {
     nat_dex_id: 793,
@@ -10330,6 +19594,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 131,
       [STATS.SPEED]: 103,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BEAST_BOOST',
+      },
+    ],
   },
   BUZZWOLE: {
     nat_dex_id: 794,
@@ -10343,6 +19613,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 53,
       [STATS.SPEED]: 79,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BEAST_BOOST',
+      },
+    ],
   },
   PHEROMOSA: {
     nat_dex_id: 795,
@@ -10356,6 +19632,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 37,
       [STATS.SPEED]: 151,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BEAST_BOOST',
+      },
+    ],
   },
   XURKITREE: {
     nat_dex_id: 796,
@@ -10369,6 +19651,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 71,
       [STATS.SPEED]: 83,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BEAST_BOOST',
+      },
+    ],
   },
   CELESTEELA: {
     nat_dex_id: 797,
@@ -10382,6 +19670,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 101,
       [STATS.SPEED]: 61,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BEAST_BOOST',
+      },
+    ],
   },
   KARTANA: {
     nat_dex_id: 798,
@@ -10395,6 +19689,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 31,
       [STATS.SPEED]: 109,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BEAST_BOOST',
+      },
+    ],
   },
   GUZZLORD: {
     nat_dex_id: 799,
@@ -10408,6 +19708,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 53,
       [STATS.SPEED]: 43,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BEAST_BOOST',
+      },
+    ],
   },
   NECROZMA: {
     nat_dex_id: 800,
@@ -10421,6 +19727,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 89,
       [STATS.SPEED]: 79,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PRISM_ARMOR',
+      },
+    ],
   },
   MAGEARNA: {
     nat_dex_id: 801,
@@ -10434,6 +19746,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 115,
       [STATS.SPEED]: 65,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SOUL_HEART',
+      },
+    ],
   },
   MARSHADOW: {
     nat_dex_id: 802,
@@ -10447,6 +19765,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 90,
       [STATS.SPEED]: 125,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'TECHNICIAN',
+      },
+    ],
   },
   POIPOLE: {
     nat_dex_id: 803,
@@ -10460,6 +19784,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 67,
       [STATS.SPEED]: 73,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BEAST_BOOST',
+      },
+    ],
   },
   NAGANADEL: {
     nat_dex_id: 804,
@@ -10473,6 +19803,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 73,
       [STATS.SPEED]: 121,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BEAST_BOOST',
+      },
+    ],
   },
   STAKATAKA: {
     nat_dex_id: 805,
@@ -10486,6 +19822,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 101,
       [STATS.SPEED]: 13,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BEAST_BOOST',
+      },
+    ],
   },
   BLACEPHALON: {
     nat_dex_id: 806,
@@ -10499,6 +19841,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 79,
       [STATS.SPEED]: 107,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BEAST_BOOST',
+      },
+    ],
   },
   ZERAORA: {
     nat_dex_id: 807,
@@ -10512,6 +19860,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 143,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'VOLT_ABSORB',
+      },
+    ],
   },
   MELTAN: {
     nat_dex_id: 808,
@@ -10525,6 +19879,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 35,
       [STATS.SPEED]: 34,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'MAGNET_PULL',
+      },
+    ],
   },
   MELMETAL: {
     nat_dex_id: 809,
@@ -10538,6 +19898,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 65,
       [STATS.SPEED]: 34,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'IRON_FIST',
+      },
+    ],
   },
   GROOKEY: {
     nat_dex_id: 810,
@@ -10551,6 +19917,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 40,
       [STATS.SPEED]: 65,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'OVERGROW',
+      },
+      {
+        hidden: true,
+        name: 'GRASSY_SURGE',
+      },
+    ],
   },
   THWACKEY: {
     nat_dex_id: 811,
@@ -10564,6 +19940,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 80,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'OVERGROW',
+      },
+      {
+        hidden: true,
+        name: 'GRASSY_SURGE',
+      },
+    ],
   },
   RILLABOOM: {
     nat_dex_id: 812,
@@ -10577,6 +19963,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 85,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'OVERGROW',
+      },
+      {
+        hidden: true,
+        name: 'GRASSY_SURGE',
+      },
+    ],
   },
   SCORBUNNY: {
     nat_dex_id: 813,
@@ -10590,6 +19986,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 40,
       [STATS.SPEED]: 69,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BLAZE',
+      },
+      {
+        hidden: true,
+        name: 'LIBERO',
+      },
+    ],
   },
   RABOOT: {
     nat_dex_id: 814,
@@ -10603,6 +20009,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 94,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BLAZE',
+      },
+      {
+        hidden: true,
+        name: 'LIBERO',
+      },
+    ],
   },
   CINDERACE: {
     nat_dex_id: 815,
@@ -10616,6 +20032,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 75,
       [STATS.SPEED]: 119,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BLAZE',
+      },
+      {
+        hidden: true,
+        name: 'LIBERO',
+      },
+    ],
   },
   SOBBLE: {
     nat_dex_id: 816,
@@ -10629,6 +20055,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 40,
       [STATS.SPEED]: 70,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'TORRENT',
+      },
+      {
+        hidden: true,
+        name: 'SNIPER',
+      },
+    ],
   },
   DRIZZILE: {
     nat_dex_id: 817,
@@ -10642,6 +20078,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 55,
       [STATS.SPEED]: 90,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'TORRENT',
+      },
+      {
+        hidden: true,
+        name: 'SNIPER',
+      },
+    ],
   },
   INTELEON: {
     nat_dex_id: 818,
@@ -10655,6 +20101,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 65,
       [STATS.SPEED]: 120,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'TORRENT',
+      },
+      {
+        hidden: true,
+        name: 'SNIPER',
+      },
+    ],
   },
   SKWOVET: {
     nat_dex_id: 819,
@@ -10668,6 +20124,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 35,
       [STATS.SPEED]: 25,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CHEEK_POUCH',
+      },
+      {
+        hidden: true,
+        name: 'GLUTTONY',
+      },
+    ],
   },
   GREEDENT: {
     nat_dex_id: 820,
@@ -10681,6 +20147,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 75,
       [STATS.SPEED]: 20,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CHEEK_POUCH',
+      },
+      {
+        hidden: true,
+        name: 'GLUTTONY',
+      },
+    ],
   },
   ROOKIDEE: {
     nat_dex_id: 821,
@@ -10694,6 +20170,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 35,
       [STATS.SPEED]: 57,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'KEEN_EYE',
+      },
+      {
+        hidden: false,
+        name: 'UNNERVE',
+      },
+      {
+        hidden: true,
+        name: 'BIG_PECKS',
+      },
+    ],
   },
   CORVISQUIRE: {
     nat_dex_id: 822,
@@ -10707,6 +20197,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 55,
       [STATS.SPEED]: 77,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'KEEN_EYE',
+      },
+      {
+        hidden: false,
+        name: 'UNNERVE',
+      },
+      {
+        hidden: true,
+        name: 'BIG_PECKS',
+      },
+    ],
   },
   CORVIKNIGHT: {
     nat_dex_id: 823,
@@ -10720,6 +20224,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 85,
       [STATS.SPEED]: 67,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PRESSURE',
+      },
+      {
+        hidden: false,
+        name: 'UNNERVE',
+      },
+      {
+        hidden: true,
+        name: 'MIRROR_ARMOR',
+      },
+    ],
   },
   BLIPBUG: {
     nat_dex_id: 824,
@@ -10733,6 +20251,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 45,
       [STATS.SPEED]: 45,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWARM',
+      },
+      {
+        hidden: false,
+        name: 'COMPOUND_EYES',
+      },
+      {
+        hidden: true,
+        name: 'TELEPATHY',
+      },
+    ],
   },
   DOTTLER: {
     nat_dex_id: 825,
@@ -10746,6 +20278,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 90,
       [STATS.SPEED]: 30,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWARM',
+      },
+      {
+        hidden: false,
+        name: 'COMPOUND_EYES',
+      },
+      {
+        hidden: true,
+        name: 'TELEPATHY',
+      },
+    ],
   },
   ORBEETLE: {
     nat_dex_id: 826,
@@ -10759,6 +20305,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 120,
       [STATS.SPEED]: 90,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWARM',
+      },
+      {
+        hidden: false,
+        name: 'FRISK',
+      },
+      {
+        hidden: true,
+        name: 'TELEPATHY',
+      },
+    ],
   },
   NICKIT: {
     nat_dex_id: 827,
@@ -10772,6 +20332,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 52,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'RUN_AWAY',
+      },
+      {
+        hidden: false,
+        name: 'UNBURDEN',
+      },
+      {
+        hidden: true,
+        name: 'STAKEOUT',
+      },
+    ],
   },
   THIEVUL: {
     nat_dex_id: 828,
@@ -10785,6 +20359,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 92,
       [STATS.SPEED]: 90,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'RUN_AWAY',
+      },
+      {
+        hidden: false,
+        name: 'UNBURDEN',
+      },
+      {
+        hidden: true,
+        name: 'STAKEOUT',
+      },
+    ],
   },
   GOSSIFLEUR: {
     nat_dex_id: 829,
@@ -10798,6 +20386,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 10,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'COTTON_DOWN',
+      },
+      {
+        hidden: false,
+        name: 'REGENERATOR',
+      },
+      {
+        hidden: true,
+        name: 'EFFECT_SPORE',
+      },
+    ],
   },
   ELDEGOSS: {
     nat_dex_id: 830,
@@ -10811,6 +20413,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 120,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'COTTON_DOWN',
+      },
+      {
+        hidden: false,
+        name: 'REGENERATOR',
+      },
+      {
+        hidden: true,
+        name: 'EFFECT_SPORE',
+      },
+    ],
   },
   WOOLOO: {
     nat_dex_id: 831,
@@ -10824,6 +20440,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 45,
       [STATS.SPEED]: 48,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'FLUFFY',
+      },
+      {
+        hidden: false,
+        name: 'RUN_AWAY',
+      },
+      {
+        hidden: true,
+        name: 'BULLETPROOF',
+      },
+    ],
   },
   DUBWOOL: {
     nat_dex_id: 832,
@@ -10837,6 +20467,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 90,
       [STATS.SPEED]: 88,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'FLUFFY',
+      },
+      {
+        hidden: false,
+        name: 'STEADFAST',
+      },
+      {
+        hidden: true,
+        name: 'BULLETPROOF',
+      },
+    ],
   },
   CHEWTLE: {
     nat_dex_id: 833,
@@ -10850,6 +20494,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 38,
       [STATS.SPEED]: 44,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STRONG_JAW',
+      },
+      {
+        hidden: false,
+        name: 'SHELL_ARMOR',
+      },
+      {
+        hidden: true,
+        name: 'SWIFT_SWIM',
+      },
+    ],
   },
   DREDNAW: {
     nat_dex_id: 834,
@@ -10863,6 +20521,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 68,
       [STATS.SPEED]: 74,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STRONG_JAW',
+      },
+      {
+        hidden: false,
+        name: 'SHELL_ARMOR',
+      },
+      {
+        hidden: true,
+        name: 'SWIFT_SWIM',
+      },
+    ],
   },
   YAMPER: {
     nat_dex_id: 835,
@@ -10876,6 +20548,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 26,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BALL_FETCH',
+      },
+      {
+        hidden: true,
+        name: 'RATTLED',
+      },
+    ],
   },
   BOLTUND: {
     nat_dex_id: 836,
@@ -10889,6 +20571,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 121,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STRONG_JAW',
+      },
+      {
+        hidden: true,
+        name: 'COMPETITIVE',
+      },
+    ],
   },
   ROLYCOLY: {
     nat_dex_id: 837,
@@ -10902,6 +20594,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 30,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STEAM_ENGINE',
+      },
+      {
+        hidden: false,
+        name: 'HEATPROOF',
+      },
+      {
+        hidden: true,
+        name: 'FLASH_FIRE',
+      },
+    ],
   },
   CARKOL: {
     nat_dex_id: 838,
@@ -10915,6 +20621,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STEAM_ENGINE',
+      },
+      {
+        hidden: false,
+        name: 'FLAME_BODY',
+      },
+      {
+        hidden: true,
+        name: 'FLASH_FIRE',
+      },
+    ],
   },
   COALOSSAL: {
     nat_dex_id: 839,
@@ -10928,6 +20648,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 90,
       [STATS.SPEED]: 30,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STEAM_ENGINE',
+      },
+      {
+        hidden: false,
+        name: 'FLAME_BODY',
+      },
+      {
+        hidden: true,
+        name: 'FLASH_FIRE',
+      },
+    ],
   },
   APPLIN: {
     nat_dex_id: 840,
@@ -10941,6 +20675,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 40,
       [STATS.SPEED]: 20,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'RIPEN',
+      },
+      {
+        hidden: false,
+        name: 'GLUTTONY',
+      },
+      {
+        hidden: true,
+        name: 'BULLETPROOF',
+      },
+    ],
   },
   FLAPPLE: {
     nat_dex_id: 841,
@@ -10954,6 +20702,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 70,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'RIPEN',
+      },
+      {
+        hidden: false,
+        name: 'GLUTTONY',
+      },
+      {
+        hidden: true,
+        name: 'HUSTLE',
+      },
+    ],
   },
   APPLETUN: {
     nat_dex_id: 842,
@@ -10967,6 +20729,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 30,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'RIPEN',
+      },
+      {
+        hidden: false,
+        name: 'GLUTTONY',
+      },
+      {
+        hidden: true,
+        name: 'THICK_FAT',
+      },
+    ],
   },
   SILICOBRA: {
     nat_dex_id: 843,
@@ -10980,6 +20756,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 46,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SAND_SPIT',
+      },
+      {
+        hidden: false,
+        name: 'SHED_SKIN',
+      },
+      {
+        hidden: true,
+        name: 'SAND_VEIL',
+      },
+    ],
   },
   SANDACONDA: {
     nat_dex_id: 844,
@@ -10993,6 +20783,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 71,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SAND_SPIT',
+      },
+      {
+        hidden: false,
+        name: 'SHED_SKIN',
+      },
+      {
+        hidden: true,
+        name: 'SAND_VEIL',
+      },
+    ],
   },
   CRAMORANT: {
     nat_dex_id: 845,
@@ -11006,6 +20810,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 95,
       [STATS.SPEED]: 85,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'GULP_MISSILE',
+      },
+    ],
   },
   ARROKUDA: {
     nat_dex_id: 846,
@@ -11019,6 +20829,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 30,
       [STATS.SPEED]: 66,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWIFT_SWIM',
+      },
+      {
+        hidden: true,
+        name: 'PROPELLER_TAIL',
+      },
+    ],
   },
   BARRASKEWDA: {
     nat_dex_id: 847,
@@ -11032,6 +20852,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 136,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWIFT_SWIM',
+      },
+      {
+        hidden: true,
+        name: 'PROPELLER_TAIL',
+      },
+    ],
   },
   TOXEL: {
     nat_dex_id: 848,
@@ -11045,6 +20875,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 35,
       [STATS.SPEED]: 40,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'RATTLED',
+      },
+      {
+        hidden: false,
+        name: 'STATIC',
+      },
+      {
+        hidden: true,
+        name: 'KLUTZ',
+      },
+    ],
   },
   TOXTRICITY: {
     nat_dex_id: 849,
@@ -11058,6 +20902,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 75,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PUNK_ROCK',
+      },
+      {
+        hidden: false,
+        name: 'PLUS',
+      },
+      {
+        hidden: true,
+        name: 'TECHNICIAN',
+      },
+    ],
   },
   SIZZLIPEDE: {
     nat_dex_id: 850,
@@ -11071,6 +20929,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 45,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'FLASH_FIRE',
+      },
+      {
+        hidden: false,
+        name: 'WHITE_SMOKE',
+      },
+      {
+        hidden: true,
+        name: 'FLAME_BODY',
+      },
+    ],
   },
   CENTISKORCH: {
     nat_dex_id: 851,
@@ -11084,6 +20956,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 90,
       [STATS.SPEED]: 65,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'FLASH_FIRE',
+      },
+      {
+        hidden: false,
+        name: 'WHITE_SMOKE',
+      },
+      {
+        hidden: true,
+        name: 'FLAME_BODY',
+      },
+    ],
   },
   CLOBBOPUS: {
     nat_dex_id: 852,
@@ -11097,6 +20983,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 32,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LIMBER',
+      },
+      {
+        hidden: true,
+        name: 'TECHNICIAN',
+      },
+    ],
   },
   GRAPPLOCT: {
     nat_dex_id: 853,
@@ -11110,6 +21006,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 42,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LIMBER',
+      },
+      {
+        hidden: true,
+        name: 'TECHNICIAN',
+      },
+    ],
   },
   SINISTEA: {
     nat_dex_id: 854,
@@ -11123,6 +21029,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 54,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'WEAK_ARMOR',
+      },
+      {
+        hidden: true,
+        name: 'CURSED_BODY',
+      },
+    ],
   },
   POLTEAGEIST: {
     nat_dex_id: 855,
@@ -11136,6 +21052,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 114,
       [STATS.SPEED]: 70,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'WEAK_ARMOR',
+      },
+      {
+        hidden: true,
+        name: 'CURSED_BODY',
+      },
+    ],
   },
   HATENNA: {
     nat_dex_id: 856,
@@ -11149,6 +21075,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 53,
       [STATS.SPEED]: 39,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'HEALER',
+      },
+      {
+        hidden: false,
+        name: 'ANTICIPATION',
+      },
+      {
+        hidden: true,
+        name: 'MAGIC_BOUNCE',
+      },
+    ],
   },
   HATTREM: {
     nat_dex_id: 857,
@@ -11162,6 +21102,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 73,
       [STATS.SPEED]: 49,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'HEALER',
+      },
+      {
+        hidden: false,
+        name: 'ANTICIPATION',
+      },
+      {
+        hidden: true,
+        name: 'MAGIC_BOUNCE',
+      },
+    ],
   },
   HATTERENE: {
     nat_dex_id: 858,
@@ -11175,6 +21129,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 103,
       [STATS.SPEED]: 29,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'HEALER',
+      },
+      {
+        hidden: false,
+        name: 'ANTICIPATION',
+      },
+      {
+        hidden: true,
+        name: 'MAGIC_BOUNCE',
+      },
+    ],
   },
   IMPIDIMP: {
     nat_dex_id: 859,
@@ -11188,6 +21156,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 40,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PRANKSTER',
+      },
+      {
+        hidden: false,
+        name: 'FRISK',
+      },
+      {
+        hidden: true,
+        name: 'PICKPOCKET',
+      },
+    ],
   },
   MORGREM: {
     nat_dex_id: 860,
@@ -11201,6 +21183,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 55,
       [STATS.SPEED]: 70,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PRANKSTER',
+      },
+      {
+        hidden: false,
+        name: 'FRISK',
+      },
+      {
+        hidden: true,
+        name: 'PICKPOCKET',
+      },
+    ],
   },
   GRIMMSNARL: {
     nat_dex_id: 861,
@@ -11214,6 +21210,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 75,
       [STATS.SPEED]: 60,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PRANKSTER',
+      },
+      {
+        hidden: false,
+        name: 'FRISK',
+      },
+      {
+        hidden: true,
+        name: 'PICKPOCKET',
+      },
+    ],
   },
   OBSTAGOON: {
     nat_dex_id: 862,
@@ -11227,6 +21237,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 81,
       [STATS.SPEED]: 95,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'RECKLESS',
+      },
+      {
+        hidden: false,
+        name: 'GUTS',
+      },
+      {
+        hidden: true,
+        name: 'DEFIANT',
+      },
+    ],
   },
   PERRSERKER: {
     nat_dex_id: 863,
@@ -11240,6 +21264,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BATTLE_ARMOR',
+      },
+      {
+        hidden: false,
+        name: 'TOUGH_CLAWS',
+      },
+      {
+        hidden: true,
+        name: 'STEELY_SPIRIT',
+      },
+    ],
   },
   CURSOLA: {
     nat_dex_id: 864,
@@ -11253,11 +21291,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 130,
       [STATS.SPEED]: 30,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'WEAK_ARMOR',
+      },
+      {
+        hidden: true,
+        name: 'PERISH_BODY',
+      },
+    ],
   },
   SIRFETCHD: {
     nat_dex_id: 865,
     species: 'sirfetchd',
-    displayName: 'Sirfetch\'d',
     types: [TYPES.FIGHTING],
     base_stats: {
       [STATS.HP]: 62,
@@ -11267,6 +21314,17 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 82,
       [STATS.SPEED]: 65,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'STEADFAST',
+      },
+      {
+        hidden: true,
+        name: 'SCRAPPY',
+      },
+    ],
+    displayName: 'Sirfetch\'d',
   },
   MR_RIME: {
     nat_dex_id: 866,
@@ -11280,6 +21338,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 100,
       [STATS.SPEED]: 70,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'TANGLED_FEET',
+      },
+      {
+        hidden: false,
+        name: 'SCREEN_CLEANER',
+      },
+      {
+        hidden: true,
+        name: 'ICE_BODY',
+      },
+    ],
   },
   RUNERIGUS: {
     nat_dex_id: 867,
@@ -11293,6 +21365,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 105,
       [STATS.SPEED]: 30,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'WANDERING_SPIRIT',
+      },
+    ],
   },
   MILCERY: {
     nat_dex_id: 868,
@@ -11306,6 +21384,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 61,
       [STATS.SPEED]: 34,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWEET_VEIL',
+      },
+      {
+        hidden: true,
+        name: 'AROMA_VEIL',
+      },
+    ],
   },
   ALCREMIE: {
     nat_dex_id: 869,
@@ -11319,6 +21407,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 121,
       [STATS.SPEED]: 64,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWEET_VEIL',
+      },
+      {
+        hidden: true,
+        name: 'AROMA_VEIL',
+      },
+    ],
   },
   FALINKS: {
     nat_dex_id: 870,
@@ -11332,6 +21430,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 75,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'BATTLE_ARMOR',
+      },
+      {
+        hidden: true,
+        name: 'DEFIANT',
+      },
+    ],
   },
   PINCURCHIN: {
     nat_dex_id: 871,
@@ -11345,6 +21453,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 85,
       [STATS.SPEED]: 15,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LIGHTNING_ROD',
+      },
+      {
+        hidden: true,
+        name: 'ELECTRIC_SURGE',
+      },
+    ],
   },
   SNOM: {
     nat_dex_id: 872,
@@ -11358,6 +21476,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 30,
       [STATS.SPEED]: 20,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SHIELD_DUST',
+      },
+      {
+        hidden: true,
+        name: 'ICE_SCALES',
+      },
+    ],
   },
   FROSMOTH: {
     nat_dex_id: 873,
@@ -11371,6 +21499,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 90,
       [STATS.SPEED]: 65,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SHIELD_DUST',
+      },
+      {
+        hidden: true,
+        name: 'ICE_SCALES',
+      },
+    ],
   },
   STONJOURNER: {
     nat_dex_id: 874,
@@ -11384,6 +21522,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 20,
       [STATS.SPEED]: 70,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'POWER_SPOT',
+      },
+    ],
   },
   EISCUE: {
     nat_dex_id: 875,
@@ -11397,6 +21541,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 90,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'ICE_FACE',
+      },
+    ],
   },
   INDEEDEE: {
     nat_dex_id: 876,
@@ -11410,6 +21560,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 95,
       [STATS.SPEED]: 95,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'INNER_FOCUS',
+      },
+      {
+        hidden: false,
+        name: 'SYNCHRONIZE',
+      },
+      {
+        hidden: true,
+        name: 'PSYCHIC_SURGE',
+      },
+    ],
   },
   MORPEKO: {
     nat_dex_id: 877,
@@ -11423,6 +21587,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 58,
       [STATS.SPEED]: 97,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'HUNGER_SWITCH',
+      },
+    ],
   },
   CUFANT: {
     nat_dex_id: 878,
@@ -11436,6 +21606,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 49,
       [STATS.SPEED]: 40,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SHEER_FORCE',
+      },
+      {
+        hidden: true,
+        name: 'HEAVY_METAL',
+      },
+    ],
   },
   COPPERAJAH: {
     nat_dex_id: 879,
@@ -11449,6 +21629,16 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 69,
       [STATS.SPEED]: 30,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SHEER_FORCE',
+      },
+      {
+        hidden: true,
+        name: 'HEAVY_METAL',
+      },
+    ],
   },
   DRACOZOLT: {
     nat_dex_id: 880,
@@ -11462,6 +21652,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 75,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'VOLT_ABSORB',
+      },
+      {
+        hidden: false,
+        name: 'HUSTLE',
+      },
+      {
+        hidden: true,
+        name: 'SAND_RUSH',
+      },
+    ],
   },
   ARCTOZOLT: {
     nat_dex_id: 881,
@@ -11475,6 +21679,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 55,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'VOLT_ABSORB',
+      },
+      {
+        hidden: false,
+        name: 'STATIC',
+      },
+      {
+        hidden: true,
+        name: 'SLUSH_RUSH',
+      },
+    ],
   },
   DRACOVISH: {
     nat_dex_id: 882,
@@ -11488,6 +21706,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 75,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'WATER_ABSORB',
+      },
+      {
+        hidden: false,
+        name: 'STRONG_JAW',
+      },
+      {
+        hidden: true,
+        name: 'SAND_RUSH',
+      },
+    ],
   },
   ARCTOVISH: {
     nat_dex_id: 883,
@@ -11501,6 +21733,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 90,
       [STATS.SPEED]: 55,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'WATER_ABSORB',
+      },
+      {
+        hidden: false,
+        name: 'ICE_BODY',
+      },
+      {
+        hidden: true,
+        name: 'SLUSH_RUSH',
+      },
+    ],
   },
   DURALUDON: {
     nat_dex_id: 884,
@@ -11514,6 +21760,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 85,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LIGHT_METAL',
+      },
+      {
+        hidden: false,
+        name: 'HEAVY_METAL',
+      },
+      {
+        hidden: true,
+        name: 'STALWART',
+      },
+    ],
   },
   DREEPY: {
     nat_dex_id: 885,
@@ -11527,6 +21787,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 30,
       [STATS.SPEED]: 82,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CLEAR_BODY',
+      },
+      {
+        hidden: false,
+        name: 'INFILTRATOR',
+      },
+      {
+        hidden: true,
+        name: 'CURSED_BODY',
+      },
+    ],
   },
   DRAKLOAK: {
     nat_dex_id: 886,
@@ -11540,6 +21814,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 102,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CLEAR_BODY',
+      },
+      {
+        hidden: false,
+        name: 'INFILTRATOR',
+      },
+      {
+        hidden: true,
+        name: 'CURSED_BODY',
+      },
+    ],
   },
   DRAGAPULT: {
     nat_dex_id: 887,
@@ -11553,6 +21841,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 75,
       [STATS.SPEED]: 142,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CLEAR_BODY',
+      },
+      {
+        hidden: false,
+        name: 'INFILTRATOR',
+      },
+      {
+        hidden: true,
+        name: 'CURSED_BODY',
+      },
+    ],
   },
   ZACIAN: {
     nat_dex_id: 888,
@@ -11566,6 +21868,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 115,
       [STATS.SPEED]: 138,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'INTREPID_SWORD',
+      },
+    ],
   },
   ZAMAZENTA: {
     nat_dex_id: 889,
@@ -11579,6 +21887,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 115,
       [STATS.SPEED]: 138,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'DAUNTLESS_SHIELD',
+      },
+    ],
   },
   ETERNATUS: {
     nat_dex_id: 890,
@@ -11592,6 +21906,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 95,
       [STATS.SPEED]: 130,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PRESSURE',
+      },
+    ],
   },
   KUBFU: {
     nat_dex_id: 891,
@@ -11605,6 +21925,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 72,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'INNER_FOCUS',
+      },
+    ],
   },
   URSHIFU: {
     nat_dex_id: 892,
@@ -11618,6 +21944,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 60,
       [STATS.SPEED]: 97,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'UNSEEN_FIST',
+      },
+    ],
   },
   ZARUDE: {
     nat_dex_id: 893,
@@ -11631,6 +21963,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 95,
       [STATS.SPEED]: 105,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'LEAF_GUARD',
+      },
+    ],
   },
   REGIELEKI: {
     nat_dex_id: 894,
@@ -11644,6 +21982,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 200,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'TRANSISTOR',
+      },
+    ],
   },
   REGIDRAGO: {
     nat_dex_id: 895,
@@ -11657,6 +22001,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 50,
       [STATS.SPEED]: 80,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'DRAGONS_MAW',
+      },
+    ],
   },
   GLASTRIER: {
     nat_dex_id: 896,
@@ -11670,6 +22020,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 110,
       [STATS.SPEED]: 30,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CHILLING_NEIGH',
+      },
+    ],
   },
   SPECTRIER: {
     nat_dex_id: 897,
@@ -11683,6 +22039,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 130,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'GRIM_NEIGH',
+      },
+    ],
   },
   CALYREX: {
     nat_dex_id: 898,
@@ -11696,6 +22058,12 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 80,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'UNNERVE',
+      },
+    ],
   },
   WYRDEER: {
     nat_dex_id: 899,
@@ -11709,6 +22077,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 75,
       [STATS.SPEED]: 65,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'INTIMIDATE',
+      },
+      {
+        hidden: false,
+        name: 'FRISK',
+      },
+      {
+        hidden: true,
+        name: 'SAP_SIPPER',
+      },
+    ],
   },
   KLEAVOR: {
     nat_dex_id: 900,
@@ -11722,6 +22104,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 70,
       [STATS.SPEED]: 85,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWARM',
+      },
+      {
+        hidden: false,
+        name: 'SHEER_FORCE',
+      },
+      {
+        hidden: true,
+        name: 'SHARPNESS',
+      },
+    ],
   },
   URSALUNA: {
     nat_dex_id: 901,
@@ -11735,6 +22131,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 50,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'GUTS',
+      },
+      {
+        hidden: false,
+        name: 'BULLETPROOF',
+      },
+      {
+        hidden: true,
+        name: 'UNNERVE',
+      },
+    ],
   },
   BASCULEGION: {
     nat_dex_id: 902,
@@ -11748,6 +22158,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 75,
       [STATS.SPEED]: 78,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'SWIFT_SWIM',
+      },
+      {
+        hidden: false,
+        name: 'ADAPTABILITY',
+      },
+      {
+        hidden: true,
+        name: 'MOLD_BREAKER',
+      },
+    ],
   },
   SNEASLER: {
     nat_dex_id: 903,
@@ -11761,6 +22185,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 120,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'PRESSURE',
+      },
+      {
+        hidden: false,
+        name: 'UNBURDEN',
+      },
+      {
+        hidden: true,
+        name: 'POISON_TOUCH',
+      },
+    ],
   },
   OVERQWIL: {
     nat_dex_id: 904,
@@ -11774,6 +22212,20 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 65,
       [STATS.SPEED]: 85,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'POISON_POINT',
+      },
+      {
+        hidden: false,
+        name: 'SWIFT_SWIM',
+      },
+      {
+        hidden: true,
+        name: 'INTIMIDATE',
+      },
+    ],
   },
   ENAMORUS: {
     nat_dex_id: 905,
@@ -11787,5 +22239,15 @@ export const POKEDEX = {
       [STATS.SPECIAL_DEFENSE]: 80,
       [STATS.SPEED]: 106,
     },
+    abilities: [
+      {
+        hidden: false,
+        name: 'CUTE_CHARM',
+      },
+      {
+        hidden: true,
+        name: 'CONTRARY',
+      },
+    ],
   },
 };

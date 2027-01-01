@@ -1,5 +1,6 @@
 import * as GAMES from '../games.js';
 import { createDex, Dex } from './dex.js';
+import { DEX_HABITATS } from './dexHabitats.js';
 import { withFeatures } from '../mechanics/features.js';
 import { getBattleSpecies } from '../pokedex/battleSpecies.js';
 import { getEvolutions, getLevelUpEvolution } from '../pokemon/evolutions/levelUpEvolution.js';
@@ -28,6 +29,15 @@ describe('createDex', () => {
     expect(dex.getEvolutions(42).map(e => e.target)).toEqual(getEvolutions(42, 3).map(e => e.target));
     expect(dex.getLevelUpLearnset(25)).toEqual(getLevelUpLearnset(25, 3));
     expect(dex.battleSpecies(25)).toEqual(getBattleSpecies(25, { generation: 3 }));
+  });
+
+  test("a species outside the game's own dex has its generation's data", () => {
+    const dex = createDex({ game: GAMES.POKEMON_FIRE_RED });
+    expect(dex.getEntry('CHIKORITA').abilities).toEqual([{ hidden: false, name: 'OVERGROW' }]);
+    expect(dex.ids().filter(id => !dex.getEntry(id).abilities.length)).toEqual([]);
+    expect(createDex({ game: GAMES.POKEMON_CRYSTAL }).getEntry('CHIKORITA').abilities ?? []).toEqual([]);
+    // gen_8 has types, stats and abilities only: the rest is Generation 7's.
+    expect(createDex({ game: GAMES.POKEMON_SWORD }).getEntry('CHIKORITA')).toMatchObject({ capture_rate: 45, growth: 'MEDIUM_SLOW' });
   });
 
   test('species sets', () => {
@@ -187,4 +197,86 @@ describe('buildMon with a dex', () => {
     const mon = buildMon('magikarp', 10, { game: FR, rng: () => 0.5 });
     expect(mon.moves.map(m => m.name.toLowerCase())).toEqual(['splash']);
   });
+});
+
+describe('Dex.getFormes', () => {
+  const formes = (game, id) => createDex({ game }).getFormes(id);
+  const names = (game, id) => formes(game, id).map(f => f.name);
+
+  test('gives the plain one first, then the others with what they have different', () => {
+    const deoxys = formes(FR, 386);
+    expect(deoxys.map(f => f.name)).toEqual(['NORMAL', 'ATTACK', 'DEFENSE', 'SPEED']);
+    expect(deoxys[0]).toEqual({ name: 'NORMAL', sprite: '386', entry: {} });
+    expect(createDex({ game: FR }).getEntry(386).base_stats.ATTACK).toBe(150);
+    expect(deoxys[1].sprite).toBe('10001');
+    expect(deoxys[1].entry.base_stats).toMatchObject({ ATTACK: 180, DEFENSE: 20 });
+    expect(formes(FR, 'castform')[2].entry.types).toEqual(['WATER']);
+  });
+
+  test('is empty for a species with only one', () => {
+    expect(formes(FR, 1)).toEqual([]);
+    expect(formes(FR, 9999)).toEqual([]);
+  });
+
+  test("has only the generation's formes, as they were in it", () => {
+    expect(names(FR, 201)).toHaveLength(28);
+    expect(names(GAMES.POKEMON_CRYSTAL, 201)).toHaveLength(26);
+    expect(names(FR, 6)).toEqual([]);
+    expect(names(GAMES.POKEMON_X, 6)).toEqual(['NORMAL', 'MEGA X', 'MEGA Y']);
+    expect(formes(GAMES.POKEMON_PLATINUM, 479)[1].entry.types).toEqual(['ELECTRIC', 'GHOST']);
+    expect(formes(GAMES.POKEMON_BLACK, 479)[1].entry.types).toEqual(['ELECTRIC', 'FIRE']);
+    expect(formes(GAMES.POKEMON_BLACK, 479)[1].entry).not.toHaveProperty('before');
+  });
+});
+
+describe('Dex.getDexText', () => {
+  test('gives the category, description and size figures of its game', () => {
+    const fire = createDex({ game: FR }).getDexText(1);
+    expect(fire).toEqual({ category: 'SEED', text: expect.stringMatching(/^There is a plant seed/), size: [356, 16, 256, -2] });
+    expect(createDex({ game: GAMES.POKEMON_LEAF_GREEN }).getDexText(1).text).toMatch(/^A strange seed/);
+  });
+
+  test('every species up to #649 has its texts, those of Gen 5 without size figures', () => {
+    const dex = createDex({ game: FR, species: [1, 649] });
+    for (const id of dex.ids()) {
+      const t = dex.getDexText(id);
+      expect(t.category).toMatch(/\S/);
+      expect(t.text).toMatch(/\S/);
+      if (id <= 493) expect(t.size).toHaveLength(4);
+    }
+    expect(dex.getDexText(494).size).toBeNull();
+    expect(dex.getDexText(700)).toBeNull();
+  });
+
+  test("follows copyOf and the world's own texts", () => {
+    const dex = createDex({ game: FR, pokemon: {
+      10001: { copyOf: 'pikachu', name: 'voltmouse', dexText: 'It hums.' },
+      EEVEE: { category: 'FOX' },
+    } });
+    expect(dex.getDexText('voltmouse')).toMatchObject({ category: 'MOUSE', text: 'It hums.' });
+    expect(dex.getDexText('eevee')).toMatchObject({ category: 'FOX', text: expect.stringMatching(/\S/) });
+  });
+});
+
+describe('DEX_HABITATS', () => {
+  test("FireRed's nine habitats hold each of the 386 species once, four at most on a page", () => {
+    expect(DEX_HABITATS.map(h => h.id)).toEqual([
+      'grassland', 'forest', 'waters_edge', 'sea', 'cave', 'mountain', 'rough_terrain', 'urban', 'rare',
+    ]);
+    const pages = DEX_HABITATS.flatMap(h => h.pages);
+    expect(pages.every(p => p.length >= 1 && p.length <= 4)).toBe(true);
+    expect(pages.flat().sort((a, b) => a - b)).toEqual(Array.from({ length: 386 }, (_, i) => i + 1));
+  });
+});
+
+test('laterAbilities: a Gen 3 species has the second and hidden ability later games gave it', () => {
+  const abilities = (id, spec) => createDex({ game: 'POKEMON FIRE', ...spec }).getEntry(id).abilities;
+  expect(abilities(16)).toEqual([{ hidden: false, name: 'KEEN_EYE' }]);
+  expect(abilities(16, { laterAbilities: true })).toEqual([
+    { hidden: false, name: 'KEEN_EYE' },
+    { hidden: false, name: 'TANGLED_FEET', later: true },
+    { hidden: true, name: 'BIG_PECKS', later: true },
+  ]);
+  expect(abilities(94, { laterAbilities: true })).toEqual([{ hidden: false, name: 'LEVITATE' }]); // Cursed Body replaced it
+  expect(abilities(16, { laterAbilities: true, pokemon: { PIDGEY: { abilities: ['STATIC'] } } })).toEqual([{ hidden: false, name: 'STATIC' }]);
 });

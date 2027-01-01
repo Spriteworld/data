@@ -49,6 +49,9 @@ import {
 import {
   DisableAttr, EncoreAttr, TauntAttr, TormentAttr, ImprisonAttr, SpiteAttr, GrudgeAttr,
 } from './restrictionAttrs.js';
+import { POWER_EFFECTS } from './modernPowerEffects.js';
+import { STATUS_EFFECTS } from './modernStatusEffects.js';
+import { GEN9_EFFECTS } from './gen9Effects.js';
 import { CounterAttr, BideAttr, RageAttr, UproarAttr } from './reactiveAttrs.js';
 
 /**
@@ -77,7 +80,7 @@ const CANONICAL_BY_ID = Object.freeze({
  * @param {{id:number, effect:string|null}} def
  */
 export function canonicalEffect(def) {
-  return CANONICAL_BY_ID[def.id] ?? def.effect ?? 'HIT';
+  return CANONICAL_BY_ID[def.id] ?? def.effect ?? null;
 }
 
 const STAT_KEY = {
@@ -119,7 +122,7 @@ const BUILDERS = {
   CALM_MIND: () => [new StatStageChangeAttr({ spAttack: 1, spDefense: 1 }, self)],
   DRAGON_DANCE: () => [new StatStageChangeAttr({ attack: 1, speed: 1 }, self)],
   TICKLE: () => [new StatStageChangeAttr({ attack: -1, defense: -1 })],
-  MINIMIZE: () => [new StatStageChangeAttr({ evasion: 1 }, self), new AddTagAttr(VOLATILE.MINIMIZED, { ...self, quiet: true })],
+  MINIMIZE: gen => [new StatStageChangeAttr({ evasion: gen >= 5 ? 2 : 1 }, self), new AddTagAttr(VOLATILE.MINIMIZED, { ...self, quiet: true })],
   DEFENSE_CURL: () => [new StatStageChangeAttr({ defense: 1 }, self), new AddTagAttr(VOLATILE.DEFENSE_CURL, { ...self, quiet: true })],
 
   // ─── Flinch / confusion ───────────────────────────────────────────────────
@@ -134,7 +137,7 @@ const BUILDERS = {
   FLATTER: () => [new StatStageChangeAttr({ spAttack: 1 }), new ConfuseAttr()],
 
   // ─── HP ───────────────────────────────────────────────────────────────────
-  RECOIL: (gen, def) => [new RecoilAttr(def.id === 165 && gen === 1 ? 1 / 2 : 1 / 4)],
+  RECOIL: (gen, def) => [new RecoilAttr(def.id === 165 && gen === 1 ? 1 / 2 : 1 / 4, { ofMaxHp: def.id === 165 && gen >= 4 })],
   DOUBLE_EDGE: () => [new RecoilAttr(1 / 3)],
   ABSORB: () => [new DrainAttr(1 / 2)],
   RESTORE_HP: () => [new HealAttr(1 / 2)],
@@ -146,7 +149,7 @@ const BUILDERS = {
   EXPLOSION: () => [new ExplodeAttr()],
 
   // ─── Hits and turns ───────────────────────────────────────────────────────
-  MULTI_HIT: () => [new MultiHitAttr('2-5')],
+  MULTI_HIT: (gen, def) => [new MultiHitAttr(def.multiHit?.minHits === def.multiHit?.maxHits && def.multiHit ? def.multiHit.maxHits : '2-5')],
   DOUBLE_HIT: () => [new MultiHitAttr(2)],
   RAZOR_WIND: () => [new ChargeAttr()],
   SOLAR_BEAM: () => [new ChargeAttr({ sunSkips: true })],
@@ -237,7 +240,10 @@ const BUILDERS = {
   LOCK_ON: () => [new LockOnAttr()],
   FORESIGHT: () => [new ForesightAttr()],
   DESTINY_BOND: () => [new RefreshTagAttr(VOLATILE.DESTINY_BOND, 'destinyBond')],
-  CHARGE: () => [new RefreshTagAttr(VOLATILE.CHARGED, 'charging', { turns: 2 })],
+  CHARGE: gen => [
+    new RefreshTagAttr(VOLATILE.CHARGED, 'charging', { turns: 2 }),
+    ...(gen >= 4 ? [new StatStageChangeAttr({ spDefense: 1 }, self)] : []),
+  ],
   INGRAIN: () => [new AddTagAttr(VOLATILE.INGRAIN, self)],
   HELPING_HAND: () => [new HelpingHandAttr()],
   FOLLOW_ME: () => [new RefreshTagAttr(VOLATILE.FOLLOW_ME, 'centerOfAttention')],
@@ -285,6 +291,11 @@ const BUILDERS = {
   BATON_PASS: () => [new BatonPassAttr()],
   PURSUIT: () => [new PursuitAttr()],
   BEAT_UP: () => [new BeatUpAttr()],
+
+  // ─── Gen 4+ moves ─────────────────────────────────────────────────────────
+  ...POWER_EFFECTS,
+  ...STATUS_EFFECTS,
+  ...GEN9_EFFECTS,
 };
 
 function statAttrs(effect) {

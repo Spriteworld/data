@@ -61,5 +61,31 @@ export const VOLATILE = Object.freeze({
   CHOICE_LOCKED: 'CHOICE_LOCKED',  // Choice Band: { moveId } while the holder keeps the band
   SLOW_START: 'SLOW_START',      // Slow Start: { turns } left with Attack and Speed halved
   ILLUSION: 'ILLUSION',          // Illusion: { species, name } the holder is disguised as
+  // ─── Gen 4+ moves ─────────────────────────────────────────────────────────
+  AQUA_RING: 'AQUA_RING',
+  MAGNET_RISE: 'MAGNET_RISE',    // { turns }
+  EMBARGO: 'EMBARGO',            // { turns }
+  HEAL_BLOCK: 'HEAL_BLOCK',      // { turns }
+  GASTRO_ACID: 'GASTRO_ACID',    // the ability is suppressed
+  POWER_TRICK: 'POWER_TRICK',
+  MIRACLE_EYE: 'MIRACLE_EYE',
+  TELEKINESIS: 'TELEKINESIS',    // { turns }
+  SMACKED_DOWN: 'SMACKED_DOWN',
+  ROOSTING: 'ROOSTING',          // { types }: Flying type lost until the turn ends
+  LASER_FOCUS: 'LASER_FOCUS',    // { turns }
+  THROAT_CHOP: 'THROAT_CHOP',    // { turns }: no sound moves
+  TAR_SHOT: 'TAR_SHOT',
+  OCTOLOCK: 'OCTOLOCK',          // { sourceIndex }: trapped, Def and Sp. Def fall each turn
+  NO_RETREAT: 'NO_RETREAT',
+  POWDER: 'POWDER',
+  ELECTRIFIED: 'ELECTRIFIED',
+  AUTOTOMIZED: 'AUTOTOMIZED',    // { layers }: 100 kg lighter each
+  BEAK_BLAST: 'BEAK_BLAST',      // heating its beak: contact burns
+  SHELL_TRAP: 'SHELL_TRAP',      // { sprung }
+  SKY_DROPPED: 'SKY_DROPPED',    // { sourceIndex }: held in the air, can't act
   UNBURDEN: 'UNBURDEN',          // Unburden: the holder lost its held item (Speed ×2)
+  SALT_CURED: 'SALT_CURED',      // loses HP every turn, more as a Water or Steel type
+  SYRUP_BOMB: 'SYRUP_BOMB',      // { turns, sourceIndex }: Speed falls every turn
+  GLAIVE_RUSH: 'GLAIVE_RUSH',    // until its next move, hits on it can't miss and do double damage
+  DRAGON_CHEER: 'DRAGON_CHEER',  // { stages }: critical-hit stages
 });
