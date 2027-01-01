@@ -3,6 +3,7 @@ import { MACHINE_LEARNSET } from './gen3.js';
 import { ITEM_CATALOG_GEN3 } from '../../items/catalog/gen_3.js';
 import { createDex } from '../../dex/dex.js';
 import { withFeatures } from '../../mechanics/index.js';
+import { getMoveDef } from '../../moves/moveDefs.js';
 import Items from '../../items/index.js';
 
 const MACHINES = Object.keys(ITEM_CATALOG_GEN3).filter(id => /^(tm|hm)\d\d_/.test(id));
@@ -23,6 +24,23 @@ describe('machine learnsets (Gen 3, pokefirered)', () => {
     expect(getMachineLearnset(129)).toEqual([]);  // Magikarp
     expect(getMachineLearnset(201)).toEqual([]);  // Unown
     expect(getMachineLearnset(9999)).toEqual([]);
+  });
+
+  test('each generation has its own machines', () => {
+    expect(canLearnMachine(1, 72, 1)).toBe(true);    // pokered Bulbasaur: TM21 Mega Drain
+    expect(canLearnMachine(1, 72, 3)).toBe(false);
+    expect(canLearnMachine(25, 85, 2)).toBe(false);  // pokecrystal: Thunderbolt is a tutor's, not a TM
+    expect(canLearnMachine(1, 447, 4)).toBe(true);   // pokeplatinum: TM86 Grass Knot
+    expect(canLearnMachine(6, 468, 5)).toBe(true);   // pokebw2: TM01 Hone Claws
+    expect(canLearnMachine(6, 432, 4)).toBe(true);   // Platinum's HM05 Defog
+    expect(canLearnMachine(143, 555, 5)).toBe(false);
+    expect(canLearnMachine(570, 555, 5)).toBe(true); // Zorua: TM95 Snarl, after the HMs in the game's list
+    expect(getMachineLearnset(151, 1)).toHaveLength(55); // Mew: every machine
+    expect(getMachineLearnset(129, 4)).toEqual([]);
+  });
+
+  test.each([1, 2, 4, 5, 6, 7, 8, 9])('every Gen %i machine move is one the generation has', (gen) => {
+    for (let id = 1; id <= 1025; id++) for (const m of getMachineLearnset(id, gen)) expect(getMoveDef(m, gen)).not.toBeNull();
   });
 
   test('a machine item teaches its move; other items teach nothing', () => {
